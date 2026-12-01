@@ -1659,7 +1659,7 @@ def settle_pot(g: str, R: dict) -> None:
 
 
 def settle_tvt(R: dict) -> None:
-    """TvT: g'oliblar ulushiga ko'ra mag'lub jamoa sovg'alarini oladi, qolgan qiymat TON bo'ladi."""
+    """TvT: g'olgan jamoaning eng katta tikkan haqiqiy o'yinchisi mag'lub jamoaning barcha NFTlarini oladi."""
     it = sum(p["amt"] for p in R["ice"])
     ft = sum(p["amt"] for p in R["fire"])
     tot = round(it + ft, 2)
@@ -1668,41 +1668,18 @@ def settle_tvt(R: dict) -> None:
     lose = "fire" if win == "ice" else "ice"
     R["win"] = win
 
-    # Botlar natijaga ta'sir qiladi, lekin mukofot faqat haqiqiy o'yinchilarga tarqatiladi.
     winners = [p for p in R[win] if int(p["uid"]) > 0]
-    human_stake = sum(p["amt"] for p in winners)
-    remaining = {}
-    for p in winners:
-        own_value = sum(float(x.get("p", 0) or 0) for x in p.get("gifts", []))
-        share = (float(p["amt"]) / (human_stake or 1)) * tot if human_stake else 0
-        remaining[int(p["uid"])] = max(0.0, round(share - own_value, 2))
-
-    assigned = {}
-    losing_gifts = [(p, x) for p in R[lose] for x in p.get("gifts", [])
+    human_stake = sum(float(p["amt"]) for p in winners)
+    top_winner = max(winners, key=lambda p: (float(p["amt"]), -int(p["uid"]))) if winners else None
+    losing_gifts = [x for p in R[lose] for x in p.get("gifts", [])
                     if float(x.get("p", 0) or 0) > 0]
-    losing_gifts.sort(key=lambda pair: float(pair[1].get("p", 0) or 0), reverse=True)
-    unassigned_value = 0.0
-    for idx, (loser, gift) in enumerate(losing_gifts):
-        value = round(float(gift.get("p", 0) or 0), 2)
-        eligible = [p for p in winners if remaining.get(int(p["uid"]), 0) + 0.001 >= value]
-        if not eligible:
-            unassigned_value += value
-            continue
-        recipient = pick_weighted(eligible, f'{R["seed"]}:tvt-gift:{idx}')
-        uid = int(recipient["uid"])
-        assigned.setdefault(uid, []).append(gift)
-        remaining[uid] = round(max(0.0, remaining[uid] - value), 2)
-
-    # Sig'magan NFT qiymati ham yutuqning bir qismi sifatida TONga qo'shiladi.
-    if winners and unassigned_value:
-        weights = [p["amt"] for p in winners]
-        weight_total = sum(weights) or 1
-        for p in winners:
-            uid = int(p["uid"])
-            remaining[uid] = round(remaining.get(uid, 0.0) + unassigned_value * p["amt"] / weight_total, 2)
+    assigned = {int(top_winner["uid"]): losing_gifts} if top_winner and losing_gifts else {}
 
     for p in winners:
         uid = int(p["uid"])
+        own_value = sum(float(x.get("p", 0) or 0) for x in p.get("gifts", []))
+        share = (float(p["amt"]) / (human_stake or 1)) * tot if human_stake else 0
+        cash = round(max(0.0, share - own_value), 2)
         gifts_to_give = [
             {"id": x.get("iid"), "sh": x.get("sh", ""), "nm": x.get("n", ""),
              "v": x.get("p", 0), "m": x.get("m"), "ms": x.get("ms")}
@@ -1717,10 +1694,14 @@ def settle_tvt(R: dict) -> None:
             if gifts_to_give:
                 W.give_items(uid, gifts_to_give, "win", "TvT NFT payout", "tvt",
                              idem=f'tvt:{R["id"]}:{uid}:gifts')
-            cash = round(remaining.get(uid, 0.0), 2)
+                for x in gifts_to_give:
+                    reward(uid, {"kind": "gift", "from": "TvT", "win": True, "game": R["id"],
+                                 "sh": x.get("sh", ""), "n": x.get("nm", ""), "p": x.get("v", 0),
+                                 "m": x.get("m"), "ms": x.get("ms")}, 8)
             if cash > 0:
                 W.credit(uid, cash, "win", "TvT team prize", "tvt",
                          idem=f'tvt:{R["id"]}:{uid}:cash')
+                reward(uid, {"kind": "win", "p": cash, "from": "TvT", "tot": share, "game": R["id"]}, 8)
             for x in gifts_to_give:
                 feed_add(uid, p["name"], "TvT", float(x.get("v", 0) or 0),
                          {"sh": x.get("sh", ""), "n": x.get("nm", ""), "p": x.get("v", 0),
