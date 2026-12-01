@@ -36,21 +36,44 @@ ${o.top}
     return null;
   }
 
-  // ---------- Anonymous mode: hayvonlar (bir xil fon) ----------
-  const ANIM = {
-    Gazelle: '🦌', Otter: '🦦', Fox: '🦊', Panda: '🐼', Koala: '🐨', Tiger: '🐯', Lion: '🦁', Owl: '🦉',
-    Penguin: '🐧', Dolphin: '🐬', Wolf: '🐺', Rabbit: '🐰', Frog: '🐸', Hamster: '🐹', Raccoon: '🦝', Flamingo: '🦩',
-    Parrot: '🦜', Turtle: '🐢', Bear: '🐻', Monkey: '🐵', Unicorn: '🦄', Hedgehog: '🦔', Whale: '🐳', Butterfly: '🦋'
+  // ---------- Anonymous mode: tekis vektor hayvon boshlari, bir xil uslubdagi fon ----------
+  const E = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c || '#1f2430'}"/>`;
+  const EYES = (y, r, c) => E(25, y, r, c) + E(39, y, r, c) + E(26.2, y - 1.2, r * .35, '#fff') + E(40.2, y - 1.2, r * .35, '#fff');
+  const HEAD = (c, extra) => `<ellipse cx="32" cy="36" rx="17" ry="15.5" fill="${c}"/>${extra || ''}`;
+  const A = {
+    Cat: () => `<path d="M17 30 19 13l11 9zM47 30 45 13l-11 9z" fill="#f3d6ff"/><path d="M20 26 21 17l6 5zM44 26 43 17l-6 5z" fill="#f9a8d4"/>` + HEAD('#f3d6ff') + EYES(35, 3.4) + '<path d="M30 41l2 2 2-2z" fill="#f472b6"/><path d="M32 43c-1 2-3 2-4 1M32 43c1 2 3 2 4 1" stroke="#1f2430" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    Fox: () => `<path d="M16 32 18 12l13 10zM48 32 46 12 33 22z" fill="#f97316"/><path d="M20 27 21 17l6 5zM44 27 43 17l-6 5z" fill="#fff3e0"/>` + HEAD('#f97316', '<path d="M15 38c6 0 11 3 17 11 6-8 11-11 17-11-2 7-8 13-17 13S17 45 15 38z" fill="#fff7ed"/>') + EYES(34, 3) + E(32, 45, 2.4),
+    Panda: () => E(19, 22, 6) + E(45, 22, 6) + HEAD('#fafafa') + '<ellipse cx="25" cy="35" rx="5" ry="6" fill="#1f2430" transform="rotate(-20 25 35)"/><ellipse cx="39" cy="35" rx="5" ry="6" fill="#1f2430" transform="rotate(20 39 35)"/>' + E(25.5, 34, 1.8, '#fff') + E(38.5, 34, 1.8, '#fff') + E(32, 42, 2.4),
+    Bear: () => E(19, 23, 6, '#a16207') + E(45, 23, 6, '#a16207') + E(19, 23, 3, '#fcd9a8') + E(45, 23, 3, '#fcd9a8') + HEAD('#b45309') + '<ellipse cx="32" cy="42" rx="7" ry="5.5" fill="#fcd9a8"/>' + EYES(33, 2.8) + E(32, 40, 2.3),
+    Rabbit: () => '<ellipse cx="24" cy="15" rx="4.5" ry="12" fill="#f1f5f9"/><ellipse cx="40" cy="15" rx="4.5" ry="12" fill="#f1f5f9"/><ellipse cx="24" cy="16" rx="2" ry="8" fill="#fbcfe8"/><ellipse cx="40" cy="16" rx="2" ry="8" fill="#fbcfe8"/>' + HEAD('#f1f5f9') + EYES(35, 3) + '<path d="M30 41l2 2 2-2z" fill="#f472b6"/>' + E(22, 41, 2.6, '#fbcfe8') + E(42, 41, 2.6, '#fbcfe8'),
+    Owl: () => '<path d="M17 26 20 16l7 6zM47 26 44 16l-7 6z" fill="#7c5a3a"/>' + HEAD('#8b6b4a') + E(25, 34, 7, '#fef3c7') + E(39, 34, 7, '#fef3c7') + EYES(34, 3.4) + '<path d="M30 39l2 5 2-5z" fill="#f59e0b"/>',
+    Frog: () => E(23, 24, 7, '#4ade80') + E(41, 24, 7, '#4ade80') + E(23, 24, 4.5, '#fff') + E(41, 24, 4.5, '#fff') + E(23, 24.5, 2.6) + E(41, 24.5, 2.6) + HEAD('#4ade80') + '<path d="M22 40c5 5 15 5 20 0" stroke="#166534" stroke-width="2" fill="none" stroke-linecap="round"/>' + E(20, 38, 2.4, '#f9a8d4') + E(44, 38, 2.4, '#f9a8d4'),
+    Ghost: () => '<path d="M16 50V32a16 16 0 0 1 32 0v18l-5.3-4-5.3 4-5.4-4-5.3 4-5.4-4z" fill="#1e3a3a"/>' + '<ellipse cx="26" cy="33" rx="3.2" ry="4.4" fill="#9ae6b4"/><ellipse cx="38" cy="33" rx="3.2" ry="4.4" fill="#9ae6b4"/>',
+    Raccoon: () => '<path d="M17 28 19 14l10 8zM47 28 45 14l-10 8z" fill="#6b7280"/>' + HEAD('#9ca3af') + '<path d="M14 34c6-5 12-5 18 0 6-5 12-5 18 0-4 4-10 5-18 1-8 4-14 3-18-1z" fill="#1f2430"/>' + E(25, 34, 2, '#fff') + E(39, 34, 2, '#fff') + '<ellipse cx="32" cy="43" rx="6" ry="4.5" fill="#f3f4f6"/>' + E(32, 41.5, 2),
+    Penguin: () => HEAD('#1f2937', '<path d="M20 40c0-10 5-14 12-14s12 4 12 14c0 5-5 9-12 9s-12-4-12-9z" fill="#f8fafc"/>') + EYES(35, 2.6) + '<path d="M29 40h6l-3 4z" fill="#f59e0b"/>',
+    Tiger: () => E(20, 22, 5.5, '#f59e0b') + E(44, 22, 5.5, '#f59e0b') + HEAD('#f59e0b', '<path d="M32 21v6M27 22l1 5M37 22l-1 5M16 34h5M16 39h4M48 34h-5M48 39h-4" stroke="#1f2430" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="8" ry="5.5" fill="#fff7ed"/>') + EYES(34, 2.8) + E(32, 41, 2.2),
+    Koala: () => E(17, 27, 8, '#9ca3af') + E(47, 27, 8, '#9ca3af') + E(17, 27, 4.5, '#f3f4f6') + E(47, 27, 4.5, '#f3f4f6') + HEAD('#9ca3af') + EYES(34, 2.6) + '<ellipse cx="32" cy="41" rx="4" ry="5.5" fill="#374151"/>',
+    Raven: () => HEAD('#334155', '<path d="M32 38l12 4-12 5z" fill="#facc15"/>') + EYES(33, 3, '#0f172a') + E(25.5, 32, 1.1, '#fff') + E(39.5, 32, 1.1, '#fff') + '<path d="M20 22c4-4 8-5 12-5 5 0 9 2 12 6" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    Gazelle: () => '<path d="M24 22c-3-5-3-10 0-14M40 22c3-5 3-10 0-14" stroke="#78350f" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="28" rx="6" ry="3.2" fill="#d97706" transform="rotate(-25 17 28)"/><ellipse cx="47" cy="28" rx="6" ry="3.2" fill="#d97706" transform="rotate(25 47 28)"/>' + HEAD('#d97706', '<ellipse cx="32" cy="44" rx="7" ry="5" fill="#fef3c7"/>') + EYES(34, 2.8) + E(32, 42.5, 2)
   };
-  window.ANON_ANIMALS = ANIM;
-  const ANON_RE = new RegExp('^[A-Z][a-z]+ (' + Object.keys(ANIM).join('|') + ') \\d{3}$');
+  const BG = [['#a3e635', '#3f8f2f'], ['#5eead4', '#0f766e'], ['#7dd3fc', '#1e6fa8'], ['#c4b5fd', '#5b3fb5'], ['#fda4af', '#b4234a'], ['#fcd34d', '#b7791f']];
+  const anonSvg = (animal, seed) => {
+    const [c1, c2] = BG[seed % BG.length];
+    return `<svg class="anv" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ab${seed}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+<circle cx="32" cy="32" r="32" fill="url(#ab${seed})"/><path d="M0 20h64M0 44h64M20 0v64M44 0v64" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>${A[animal]()}</svg>`;
+  };
+  const SPY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11h18M6 11l1.5-5h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg>';
+  window.ANON_ANIMALS = A;
+  window.anonAvatar = name => { const m = String(name || '').match(ANON_RE); return m ? anonSvg(m[1], [...name].reduce((s, c) => s + c.charCodeAt(0), 0)) : '' };
+  const ANON_RE = new RegExp('^[A-Z][a-z]+ (' + Object.keys(A).join('|') + ') \\d{3}$');
+  window.ANON_SPY = SPY;
 
   window.AVHOOK = function (name, cls) {
     name = String(name || '');
     const k = botKind(name);
     if (k) return `<span class="av bot rbav rb-${k} ${cls || ''}">${RB[k]}<i class="bb">BOT</i></span>`;
     const m = name.match(ANON_RE);
-    if (m) return `<span class="av anav ${cls || ''}"><i>${ANIM[m[1]]}</i></span>`;
+    if (m) return `<span class="av anav ${cls || ''}">${anonSvg(m[1], [...name].reduce((s, c) => s + c.charCodeAt(0), 0))}<i class="spy">${SPY}</i></span>`;
     return '';
   };
   window.ROBOT_SVG = RB;

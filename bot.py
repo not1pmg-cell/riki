@@ -1570,7 +1570,8 @@ def pinfo(user: dict, body: dict) -> dict:
 def add_stake(lst: list, who: dict, ton: float, gifts: list, bot: bool = False) -> dict:
     p = next((x for x in lst if x["uid"] == who["uid"]), None)
     if not p:
-        p = {**who, "ton": 0.0, "gifts": [], "amt": 0.0, "bot": bot, "c": LIVE_COLORS[len(lst) % len(LIVE_COLORS)]}
+        p = {**who, "ton": 0.0, "gifts": [], "amt": 0.0, "bot": bot, "c": LIVE_COLORS[len(lst) % len(LIVE_COLORS)],
+             "cs": uuid.uuid4().hex[:16]}   # o'yinchining client seed'i (provably fair)
         lst.append(p)
     p["ton"] = round(p["ton"] + ton, 2)
     p["gifts"] += gifts
@@ -1595,13 +1596,21 @@ def reward(uid: int, item: dict, delay: float = 0) -> None:
     push_reward(str(uid), item, delay_at=(now_ms() + int(delay * 1000)) if delay else None)   # animatsiya tugamaguncha ko'rsatilmaydi
 
 
+def pot_roll(players: list, seed: str) -> float:
+    """Provably fair: sha256("serverSeed:clientSeed1,clientSeed2,...") -> 0..100 (ilovada xuddi shunday tekshiriladi)."""
+    msg = seed + ":" + ",".join(str(p.get("cs", "")) for p in players)
+    return int(hashlib.sha256(msg.encode()).hexdigest()[:13], 16) / float(16 ** 13) * 100
+
+
 def pick_weighted(players: list, seed: str) -> dict:
+    """Natija (0..100) o'yinchilar qo'shilish tartibida, har birining ulushi bo'yicha intervalga tushadi."""
     tot = sum(p["amt"] for p in players) or 1
-    r = int(hashlib.sha256(seed.encode()).hexdigest()[:13], 16) / float(16 ** 13) * tot
+    r = pot_roll(players, seed)
     for p in players:
-        if r < p["amt"]:
+        sh = p["amt"] / tot * 100
+        if r < sh:
             return p
-        r -= p["amt"]
+        r -= sh
     return players[-1]
 
 
@@ -1687,7 +1696,8 @@ def settle_pot(g: str, R: dict) -> None:
     LIVE_HIST[g].insert(0, {"id": R["id"], "n": w["name"], "photo": w.get("photo", ""), "tot": tot, "ch": round(w["amt"] / (tot or 1) * 100, 1),
                             "win": round(tot - w["amt"], 2), "t": now_ms() + int(SPIN_TIME * 1000), "uids": [p["uid"] for p in R["players"]],
                             "wuid": w["uid"], "ton": ton, "bot": bool(w.get("bot")),
-                            "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "ton": p["ton"], "amt": p["amt"],
+                            "hash": R["hash"], "seed": R["seed"], "roll": round(pot_roll(R["players"], R["seed"]), 4),
+                            "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "ton": p["ton"], "amt": p["amt"], "cs": p.get("cs", ""),
                                     "gifts": [{k: x.get(k) for k in ("n", "sh", "p", "m", "ms")} for x in p["gifts"]]} for p in R["players"]]})
     del LIVE_HIST[g][50:]
     for p in R["players"]:
@@ -1800,7 +1810,7 @@ async def live_loop() -> None:
 
 
 def pub_players(lst: list) -> list:
-    return [{k: p[k] for k in ("uid", "name", "photo", "ton", "gifts", "amt", "bot", "c")} for p in lst]
+    return [{**{k: p[k] for k in ("uid", "name", "photo", "ton", "gifts", "amt", "bot", "c")}, "cs": p.get("cs", "")} for p in lst]
 
 
 def pot_top(g: str, t: int) -> dict | None:
