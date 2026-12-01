@@ -1741,6 +1741,11 @@ function lvTvt(d) {
     TV.phase = 'wait'; TV.game = d.id; TV.ice = map(d.ice); TV.fire = map(d.fire); TV.end = lvEnd(d.endAt, d.now);
   } else if (LV.played.tvt !== d.id && d.win) {
     LV.played.tvt = d.id; TV.game = d.id; TV.ice = map(d.ice); TV.fire = map(d.fire); tvPlay(d.win);
+    const winningTeam = d.win === 'ice' ? d.ice : d.fire;
+    if ((winningTeam || []).some(p => isMe(p.uid))) {
+      // Server TvT mukofotlari animatsiya tugagach 8 soniyada ochiladi.
+      setTimeout(() => pullRewards(), 8500);
+    }
   }
   S.tvh = (d.hist || []).map(h => ({ id: h.id, win: h.win, i: h.i, f: h.f, me: (h.uids || []).some(isMe), pl: (h.pl || []).map(p => ({ name: p.name, bot: p.bot, me: isMe(p.uid), team: p.team, amt: p.amt, photo: p.photo })) }));
   if (cur === 'tvt') tvRender(true); if (cur === 'pvphub') pvHub();
