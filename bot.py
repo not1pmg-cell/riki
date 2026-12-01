@@ -1740,9 +1740,13 @@ async def live_loop() -> None:
                         humans = any(not p["bot"] for p in R["players"])
                         if g == "pvp":   # PvP: bitta RIKI bot, bitta NFT (Plush Pepe gacha)
                             if (humans or cfg("bots_always")) and not any(p["bot"] for p in R["players"]) and random.random() < (.06 if humans else .04):
-                                nf = bot_rand_nft()
-                                if nf:
-                                    add_stake(R["players"], dict(HOUSE_PVP), 0.0, [nf], True)
+                                if random.random() < .5:   # skrinshotdagidek: kichik TON tikish (masalan 0.32)
+                                    hb = add_stake(R["players"], dict(HOUSE_PVP), round(random.uniform(.1, min(5.0, float(cfg("bot_max")))), 2), [], True)
+                                else:
+                                    nf = bot_rand_nft()
+                                    hb = add_stake(R["players"], dict(HOUSE_PVP), 0.0, [nf], True) if nf else None
+                                if hb:
+                                    hb["c"] = "#8b5cf6"   # uy botining chap chizig'i doim binafsha
                         elif humans or cfg("bots_always"):   # botlar doim o'ynaydi (BOT belgisi bilan), 3–4 tagacha
                             bots_join(R["players"], int(cfg("live_bots")), .035 if humans else .05)
                         if len(R["players"]) >= 2 and not R["endAt"]:
