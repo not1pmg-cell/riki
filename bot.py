@@ -1461,6 +1461,72 @@ def bots_join(lst: list, want: int, chance: float) -> None:
         b = random.choice(have)
         if b["amt"] < cfg("bot_max"):
             add_stake(lst, b, bot_amt(cfg("bot_max") - b["amt"]), [], True)
+# ---- Epic uslubidagi asosiy botlar: PvP'da 1 ta NFT, TvT'da Ice va Fire 3–4 tadan NFT (jamoalar teng-ma-teng)
+def _ico_av(kind: str) -> str:
+    import urllib.parse
+    if kind == "ice":
+        inner = ("<path d='M32 12v40M14 22l36 20M50 22 14 42M26 14l6 5 6-5M26 50l6-5 6 5' stroke='#e9fbff' stroke-width='4' "
+                 "stroke-linecap='round' fill='none'/>")
+        c1, c2 = "#39c6e6", "#0b4a66"
+    else:
+        inner = "<path d='M32 10c3 9 15 14 15 28a15 15 0 0 1-30 0c0-6 3-9 6-12 0 6 3 9 6 9 0-12-3-17 3-25z' fill='#ffe08a'/>"
+        c1, c2 = "#ff8a2a", "#7a1f0c"
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0' stop-color='{c1}'/>"
+           f"<stop offset='1' stop-color='{c2}'/></radialGradient></defs><circle cx='32' cy='32' r='32' fill='url(#g)'/>{inner}</svg>")
+    return "data:image/svg+xml," + urllib.parse.quote(svg)
+
+
+HOUSE_PVP = {"uid": -30, "name": BRAND, "photo": "icon.png"}
+HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": _ico_av("ice")}
+HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": _ico_av("fire")}
+
+
+def bot_nft_cap() -> float:
+    """Bot NFT'ining eng yuqori narxi: Plush Pepe narxigacha, lekin admin paneldagi 'Bot max bet' dan oshmaydi."""
+    pepe = (CATALOG.by_sh.get("plush_pepe") or {}).get("p") or max(x["p"] for x in CATALOG.nfts)
+    return max(1.0, min(float(pepe), float(cfg("bot_max"))))
+
+
+def _nft_dict(x: dict) -> dict:
+    return {"sh": x["g"]["sh"], "n": x["g"]["n"], "p": round(float(x["p"]), 2), "m": x["m"] or "", "ms": x["ms"] or "", "iid": ""}
+
+
+def bot_rand_nft(lo: float = 1.0, hi: float | None = None) -> dict | None:
+    """Narxi lo..hi oralig'ida tasodifiy NFT (log-taqsimot: arzon ham, qimmat ham chiqadi)."""
+    hi = min(hi or bot_nft_cap(), bot_nft_cap())
+    pool = [x for x in CATALOG.nfts if lo <= x["p"] <= hi] or [x for x in CATALOG.nfts if x["p"] <= hi]
+    if not pool:
+        return None
+    v = math.exp(random.uniform(math.log(max(lo, pool[0]["p"])), math.log(hi)))
+    near = sorted(pool, key=lambda x: abs(math.log(x["p"]) - math.log(v)))[:12]
+    return _nft_dict(random.choice(near))
+
+
+def bot_nft_set(k: int, target: float | None = None) -> list:
+    """k ta har xil NFT. target berilsa — jami qiymat target ga yaqin (±12%)."""
+    cap = bot_nft_cap()
+    best, err = [], 1e18
+    for _ in range(40):
+        if target:
+            parts = [random.uniform(.5, 1.5) for _ in range(k)]
+            sp = sum(parts)
+            items = [bot_rand_nft(max(1.0, target * w / sp * .8), max(1.2, target * w / sp * 1.25)) for w in parts]
+        else:
+            top = math.exp(random.uniform(math.log(5), math.log(cap)))   # bitta "asosiy" NFT, qolganlari kichikroq
+            items = [bot_rand_nft(max(1.0, top * .5), top)] + [bot_rand_nft(1.0, max(1.5, top * .6)) for _ in range(k - 1)]
+        items = [x for x in items if x]
+        if len(items) < k or len({(x["sh"], x["ms"]) for x in items}) < k:
+            continue
+        if not target:
+            return items
+        e = abs(sum(x["p"] for x in items) - target)
+        if e < err:
+            best, err = items, e
+        if e <= target * .12:
+            break
+    return best
+
+
 RK_BOTS = [(-10, "Astro"), (-11, "Comet"), (-12, "Nova"), (-13, "Orbit"), (-14, "Pulsar"), (-15, "Vega"), (-16, "Zenith"), (-17, "Quasar")]   # Rocket botlari (BOT belgisi bilan ko'rinadi)
 
 
@@ -1675,7 +1741,12 @@ async def live_loop() -> None:
                     R = LIVE[g]
                     if R["phase"] == "wait":
                         humans = any(not p["bot"] for p in R["players"])
-                        if humans or cfg("bots_always"):   # botlar doim o'ynaydi (BOT belgisi bilan), 3–4 tagacha
+                        if g == "pvp":   # PvP: bitta RIKI bot, bitta NFT (Plush Pepe gacha)
+                            if (humans or cfg("bots_always")) and not any(p["bot"] for p in R["players"]) and random.random() < (.06 if humans else .04):
+                                nf = bot_rand_nft()
+                                if nf:
+                                    add_stake(R["players"], dict(HOUSE_PVP), 0.0, [nf], True)
+                        elif humans or cfg("bots_always"):   # botlar doim o'ynaydi (BOT belgisi bilan), 3–4 tagacha
                             bots_join(R["players"], int(cfg("live_bots")), .035 if humans else .05)
                         if len(R["players"]) >= 2 and not R["endAt"]:
                             R["endAt"] = t + int(BET_TIME * 1000)
@@ -1689,15 +1760,22 @@ async def live_loop() -> None:
                 R = LIVE["tvt"]
                 if R["phase"] == "wait":
                     humans = any(not p["bot"] for p in R["ice"] + R["fire"])
-                    if humans or cfg("bots_always"):   # har jamoaga 1–2 bot (umumiy 3–4), bo'sh jamoa birinchi to'ldiriladi
-                        for team in (("fire", "ice") if not R["fire"] else ("ice", "fire")):
-                            other = R["fire" if team == "ice" else "ice"]
-                            taken = {p["uid"] for p in other}
-                            lst = R[team]
-                            if sum(1 for p in lst if p["bot"]) < max(1, int(cfg("live_bots")) // 2) and random.random() < (.08 if not lst else .02):
-                                free = [b for uid, b in BOT_PROFILES.items() if uid not in taken and not any(p["uid"] == uid for p in lst)]
-                                if free:
-                                    add_stake(lst, dict(random.choice(free)), bot_amt(), [], True)
+                    if humans or cfg("bots_always"):   # Ice va Fire botlari: har biri 3–4 ta NFT, jamoalar teng-ma-teng
+                        hb = {p["uid"] for p in R["ice"] + R["fire"]}
+                        first = R.setdefault("first", random.choice(("ice", "fire")))
+                        for team, prof in ((first, HOUSE_ICE if first == "ice" else HOUSE_FIRE),
+                                           ("fire" if first == "ice" else "ice", HOUSE_FIRE if first == "ice" else HOUSE_ICE)):
+                            if prof["uid"] in hb:
+                                continue
+                            other = "fire" if team == "ice" else "ice"
+                            if team != first and HOUSE_ICE["uid"] not in hb and HOUSE_FIRE["uid"] not in hb:
+                                break   # avval birinchi bot kiradi ("Waiting for Ice/Fire")
+                            if random.random() < (.05 if team == first else .03):
+                                ot = sum(p["amt"] for p in R[other])
+                                gifts = bot_nft_set(random.randint(3, 4), ot if ot > 0 else None)
+                                if gifts:
+                                    add_stake(R[team], dict(prof), 0.0, gifts, True)
+                            break
                     if R["ice"] and R["fire"] and not R["endAt"]:
                         R["endAt"] = t + 20000
                     if R["endAt"] and t >= R["endAt"]:
