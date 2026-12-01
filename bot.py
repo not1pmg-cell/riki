@@ -1489,6 +1489,7 @@ def bots_join(lst: list, want: int, chance: float) -> None:
             add_stake(lst, b, bot_amt(cfg("bot_max") - b["amt"]), [], True)
 # ---- Epic uslubidagi asosiy botlar: PvP'da 1 ta NFT, TvT'da Ice va Fire 3–4 tadan NFT (jamoalar teng-ma-teng)
 # avatar ilovada chiziladi (robotlar, js/pvptvt2.js BOTAV) — shuning uchun photo bo'sh
+PVP_BOT_NFT_MAX = 20.0   # PvP uy botining NFT narxi chegarasi (TON)
 HOUSE_PVP = {"uid": -30, "name": "PvP", "photo": ""}   # videodagidek: "PvP" + BOT
 HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": ""}
 HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": ""}
@@ -1889,7 +1890,7 @@ async def live_loop() -> None:
                                 if random.random() < .5:   # skrinshotdagidek: kichik TON tikish (masalan 0.32)
                                     hb = add_stake(R["players"], dict(HOUSE_PVP), round(random.uniform(.1, min(5.0, float(cfg("bot_max")))), 2), [], True)
                                 else:
-                                    nf = bot_rand_nft()
+                                    nf = bot_rand_nft(1.0, PVP_BOT_NFT_MAX)   # PvP boti 20 TON dan qimmat NFT tikmaydi
                                     hb = add_stake(R["players"], dict(HOUSE_PVP), 0.0, [nf], True) if nf else None
                                 if hb:
                                     hb["c"] = "#8b5cf6"   # uy botining chap chizig'i doim binafsha

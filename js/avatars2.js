@@ -28,11 +28,11 @@ ${o.top}
     ice: robot('ri', { bg: '#0f3346', h1: '#f2fdff', h2: '#8fd8ea', vis: '#0e4d63', eye: '#5ee0ff', top: ICEC }),
     fire: robot('rf', { bg: '#3a130b', h1: '#ff9d3c', h2: '#c2410c', vis: '#3d1208', eye: '#ffd166', top: FLM })
   };
-  // Bot avatarlari — o'yin bannerlaridan kesilgan rasmlar (PvP → PvP Hub banneri, Ice/Fire → TvT banneri)
+  // Bot avatarlari — Epic skrinshotlaridan kesilgan robotlar (PvP binafsha, Ice ko'k, Fire olovrang)
   const BANAV = {
-    gift: '<img class="rbt" src="assets/bots/ban_pvp.png" alt="">',
-    ice: '<img class="rbt" src="assets/bots/ban_ice.png" alt="">',
-    fire: '<img class="rbt" src="assets/bots/ban_fire.png" alt="">'
+    gift: '<img class="rbt" src="assets/bots/pvp.png" alt="">',
+    ice: '<img class="rbt" src="assets/bots/ice.png" alt="">',
+    fire: '<img class="rbt" src="assets/bots/fire.png" alt="">'
   };
   const brand = () => (window.CFG && CFG.BRAND) || 'RIKI';
   function botKind(name) {

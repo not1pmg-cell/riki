@@ -218,7 +218,7 @@ const avHTML = (name, cls = '') => {
 const bot = () => ({ name: pick(BOTN), bot: true });
 // Bot tikishi: ko'pincha kichik, ba'zan katta — eng ko'pi 1000
 function botAmt(cap) { const r = Math.random(); const v = r < .55 ? rnd(.1, 3) : r < .85 ? rnd(3, 60) : r < .97 ? rnd(60, 300) : rnd(300, 1000); return Math.round(Math.min(cap || 1000, v) * 100) / 100 }
-const BOTAV = { PvP: '<img src="assets/bots/ban_pvp.png" alt="">', Ice: '<img src="assets/bots/ban_ice.png" alt="">', Fire: '<img src="assets/bots/ban_fire.png" alt="">' };   // o'yin bannerlaridan kesilgan
+const BOTAV = { PvP: '<img src="assets/bots/pvp.png" alt="">', Ice: '<img src="assets/bots/ice.png" alt="">', Fire: '<img src="assets/bots/fire.png" alt="">' };   // Epic skrinshotlaridan kesilgan robotlar
 
 function fillStatic() {
   $$('.gm').forEach(e => e.innerHTML = GEM);
@@ -571,7 +571,7 @@ function pvRender(force) {
     tr.innerHTML = PV.pl.length ? PV.pl.map(p => `<div class="scard" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${(p.amt / tot * 100).toFixed(1)}%</em></div>`).join('') : '';
   }
   $('#pvCnt').textContent = PV.pl.length;
-  $('#pvPl').innerHTML = [...PV.pl].sort((a, b) => b.amt - a.amt).map(p => `<div class="vrow ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c}">${pvAv(p)}<div><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="youb">YOU</span>' : ''}</b><small>${g$(p.amt)}</small></div><span class="pc2">${(p.amt / (tot || 1) * 100).toFixed(1)}%</span></div>`).join('') || '<div class="pvempty"><b>Place Bet</b><small>Waiting for players..</small></div>';   // frames2/18
+  if (!window.PV_ROWS2) $('#pvPl').innerHTML = [...PV.pl].sort((a, b) => b.amt - a.amt).map(p => `<div class="vrow ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c}">${pvAv(p)}<div><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="youb">YOU</span>' : ''}</b><small>${g$(p.amt)}</small></div><span class="pc2">${(p.amt / (tot || 1) * 100).toFixed(1)}%</span></div>`).join('') || '<div class="pvempty"><b>Place Bet</b><small>Waiting for players..</small></div>';   // frames2/18
   $('#pvp').classList.toggle('pv-empty', !PV.pl.length);
 }
 function pvHub() {

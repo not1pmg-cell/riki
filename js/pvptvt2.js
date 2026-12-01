@@ -57,6 +57,7 @@
 
   // ---------- PvP ----------
   const pv0 = window.pvRender;
+  window.PV_ROWS2 = true;   // app.js dagi eski #pvPl chizishini o'chiradi (aks holda har tikda NFT rasmlari qayta yuklanib, bo'sh plitka ko'rinardi)
   window.pvRender = function () {
     const r = pv0.apply(this, arguments);
     try {
