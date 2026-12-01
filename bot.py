@@ -1659,54 +1659,81 @@ def settle_pot(g: str, R: dict) -> None:
 
 
 def settle_tvt(R: dict) -> None:
-    """TvT: g'olgan jamoaning eng katta tikkan haqiqiy o'yinchisi mag'lub jamoaning barcha NFTlarini oladi."""
-    it = sum(p["amt"] for p in R["ice"])
-    ft = sum(p["amt"] for p in R["fire"])
+    """TvT: mag'lub jamoa puli g'olib jamoadagi haqiqiy o'yinchilarga tikish ulushi bo'yicha bo'linadi."""
+    it = sum(float(p["amt"]) for p in R["ice"])
+    ft = sum(float(p["amt"]) for p in R["fire"])
     tot = round(it + ft, 2)
     r = int(hashlib.sha256(R["seed"].encode()).hexdigest()[:13], 16) / float(16 ** 13)
     win = "ice" if r < it / (tot or 1) else "fire"
     lose = "fire" if win == "ice" else "ice"
     R["win"] = win
 
+    # Botlar yutuq olmaydi. Haqiqiy g'oliblar o'z ulushini faqat o'z tikishiga qarab oladi.
     winners = [p for p in R[win] if int(p["uid"]) > 0]
     human_stake = sum(float(p["amt"]) for p in winners)
-    top_winner = max(winners, key=lambda p: (float(p["amt"]), -int(p["uid"]))) if winners else None
+    losing_ton = round(sum(float(p.get("ton", 0) or 0) for p in R[lose]), 2)
     losing_gifts = [x for p in R[lose] for x in p.get("gifts", [])
                     if float(x.get("p", 0) or 0) > 0]
-    assigned = {int(top_winner["uid"]): losing_gifts} if top_winner and losing_gifts else {}
+
+    # Yutqazgan jamoaning TON'ini aniq proporsional taqsimlash (oxirgi odam rounding farqini oladi).
+    cash_shares = {}
+    remaining = losing_ton
+    for i, p in enumerate(winners):
+        uid = int(p["uid"])
+        if i == len(winners) - 1:
+            part = remaining
+        else:
+            part = round(losing_ton * float(p["amt"]) / (human_stake or 1), 2) if human_stake else 0.0
+            remaining = round(remaining - part, 2)
+        cash_shares[uid] = max(0.0, part)
+
+    # NFT bo'linmaydi: har bir yutqazgan NFT alohida, tikish ulushiga mutanosib
+    # deterministik tanlov bilan g'oliblardan biriga beriladi.
+    assigned = {int(p["uid"]): [] for p in winners}
+    if winners and human_stake > 0:
+        for gi, gift in enumerate(losing_gifts):
+            pick = int(hashlib.sha256(
+                f'{R["seed"]}:tvt-nft:{gi}:{gift.get("iid", gift.get("sh", ""))}'.encode()
+            ).hexdigest()[:13], 16) / float(16 ** 13) * human_stake
+            chosen = winners[-1]
+            for p in winners:
+                if pick < float(p["amt"]):
+                    chosen = p
+                    break
+                pick -= float(p["amt"])
+            assigned[int(chosen["uid"])].append(gift)
 
     for p in winners:
         uid = int(p["uid"])
-        own_value = sum(float(x.get("p", 0) or 0) for x in p.get("gifts", []))
-        share = (float(p["amt"]) / (human_stake or 1)) * tot if human_stake else 0
-        cash = round(max(0.0, share - own_value), 2)
-        gifts_to_give = [
-            {"id": x.get("iid"), "sh": x.get("sh", ""), "nm": x.get("n", ""),
+        # G'olib o'z tikkan NFT'sini qaytarib oladi.
+        own_gifts = [
+            {"iid": x.get("iid"), "sh": x.get("sh", ""), "nm": x.get("n", ""),
              "v": x.get("p", 0), "m": x.get("m"), "ms": x.get("ms")}
             for x in p.get("gifts", [])
         ]
-        gifts_to_give.extend(
+        # Mag'lub jamoadan tushgan NFT'lar ham shu odamga qo'shiladi.
+        won_gifts = [
             {"sh": x.get("sh", ""), "nm": x.get("n", ""), "v": x.get("p", 0),
              "m": x.get("m"), "ms": x.get("ms")}
             for x in assigned.get(uid, [])
-        )
+        ]
+        gifts_to_give = own_gifts + won_gifts
+        cash = round(float(p.get("ton", 0) or 0) + cash_shares.get(uid, 0.0), 2)
+
         try:
-            if gifts_to_give:
-                W.give_items(uid, gifts_to_give, "win", "TvT NFT payout", "tvt",
-                             idem=f'tvt:{R["id"]}:{uid}:gifts')
-                for x in gifts_to_give:
-                    reward(uid, {"kind": "gift", "from": "TvT", "win": True, "game": R["id"],
-                                 "sh": x.get("sh", ""), "n": x.get("nm", ""), "p": x.get("v", 0),
-                                 "m": x.get("m"), "ms": x.get("ms")}, 8)
-            if cash > 0:
-                W.credit(uid, cash, "win", "TvT team prize", "tvt",
-                         idem=f'tvt:{R["id"]}:{uid}:cash')
-                reward(uid, {"kind": "win", "p": cash, "from": "TvT", "tot": share, "game": R["id"]}, 8)
+            # reward() ichida push_reward wallet'ga bir marta yozadi va inbox xabarini navbatga qo'yadi.
+            # Alohida W.give_items/W.credit chaqirilmaydi — aks holda mukofot ikki marta tushardi.
             for x in gifts_to_give:
+                reward(uid, {"kind": "gift", "from": "TvT", "win": True, "game": R["id"],
+                             "iid": x.get("iid"), "sh": x.get("sh", ""), "n": x.get("nm", ""),
+                             "p": x.get("v", 0), "m": x.get("m"), "ms": x.get("ms")}, 8)
                 feed_add(uid, p["name"], "TvT", float(x.get("v", 0) or 0),
                          {"sh": x.get("sh", ""), "n": x.get("nm", ""), "p": x.get("v", 0),
                           "m": x.get("m"), "ms": x.get("ms")}, delay=8)
             if cash > 0:
+                reward(uid, {"kind": "win", "p": cash, "from": "TvT",
+                             "tot": round(float(p["amt"]) + cash_shares.get(uid, 0.0), 2),
+                             "game": R["id"]}, 8)
                 feed_add(uid, p["name"], "TvT", cash, delay=8)
         except (WalletError, ValueError, TypeError) as e:
             log.warning("TvT payout xato: round=%s uid=%s error=%s", R["id"], uid, e)
