@@ -159,7 +159,7 @@
    Avatarlar: robot botlar, anonim hayvonlar
    ===================================================================== */
 .av.rbav{background:none!important;padding:0;overflow:visible;position:relative}
-.av.rbav svg.rbt{width:100%;height:100%;display:block;border-radius:50%}
+.av.rbav .rbt{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
 .av.rbav.rb-gift{box-shadow:0 0 0 2px #8b5cf6!important}
 .av.anav{background:none!important;padding:0!important;position:relative;overflow:visible!important}
 .av.anav svg.anv{width:100%;height:100%;display:block;border-radius:50%}

@@ -28,6 +28,12 @@ ${o.top}
     ice: robot('ri', { bg: '#0f3346', h1: '#f2fdff', h2: '#8fd8ea', vis: '#0e4d63', eye: '#5ee0ff', top: ICEC }),
     fire: robot('rf', { bg: '#3a130b', h1: '#ff9d3c', h2: '#c2410c', vis: '#3d1208', eye: '#ffd166', top: FLM })
   };
+  // Bot avatarlari — o'yin bannerlaridan kesilgan rasmlar (PvP → PvP Hub banneri, Ice/Fire → TvT banneri)
+  const BANAV = {
+    gift: '<img class="rbt" src="assets/bots/ban_pvp.png" alt="">',
+    ice: '<img class="rbt" src="assets/bots/ban_ice.png" alt="">',
+    fire: '<img class="rbt" src="assets/bots/ban_fire.png" alt="">'
+  };
   const brand = () => (window.CFG && CFG.BRAND) || 'RIKI';
   function botKind(name) {
     if (name === brand() + ' Gift' || name === 'PvP') return 'gift';
@@ -71,7 +77,7 @@ ${o.top}
   window.AVHOOK = function (name, cls) {
     name = String(name || '');
     const k = botKind(name);
-    if (k) return `<span class="av bot rbav rb-${k} ${cls || ''}">${RB[k]}<i class="bb">BOT</i></span>`;
+    if (k) return `<span class="av bot rbav rb-${k} ${cls || ''}">${BANAV[k]}<i class="bb">BOT</i></span>`;
     const m = name.match(ANON_RE);
     if (m) return `<span class="av anav ${cls || ''}">${anonSvg(m[1], [...name].reduce((s, c) => s + c.charCodeAt(0), 0))}<i class="spy">${SPY}</i></span>`;
     return '';
