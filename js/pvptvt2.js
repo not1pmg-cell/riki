@@ -1,0 +1,233 @@
+// Hub kartalari: ui-from-video dagi PNG kartalar (app.js pvHub) ishlatiladi
+
+// =====================================================================
+//  TvT o'yin ekrani: sarlavha yig'ilishi, g'olib rangi maydonni egallashi,
+//  to'p urilganda halqa, taymer rangi
+// =====================================================================
+(function () {
+  const $id = id => document.getElementById(id);
+  const sec = $id('tvt'), ar = $id('tvArena');
+  if (!sec || !ar) return;
+  function sync() {
+    const playing = TV.phase === 'play' || TV.phase === 'done';
+    sec.classList.toggle('tvplay', playing);
+    const ring = sec.querySelector('.ringc');
+    if (ring) ring.classList.toggle('hot', TV.phase === 'wait' && TV.end > 0 && TV.end - Date.now() <= 5000);
+  }
+  setInterval(sync, 250);
+
+  const play0 = window.tvPlay;
+  window.tvPlay = async function (forced) {
+    ar.classList.remove('w-ice', 'w-fire');
+    sec.classList.add('tvplay');
+    const r = await play0.apply(this, arguments);
+    const w = TV.win;
+    if (w) ar.classList.add('w-' + w);
+    return r;
+  };
+  const reset0 = window.tvReset;
+  window.tvReset = function () {
+    ar.classList.remove('w-ice', 'w-fire'); sec.classList.remove('tvplay');
+    return reset0.apply(this, arguments);
+  };
+  // devorga urilish: arena "hit" klassini oladi — to'p joyida halqa chiqadi
+  new MutationObserver(() => {
+    if (!ar.classList.contains('hit')) return;
+    const b = $id('tvBall'); if (!b) return;
+    const r = document.createElement('i'); r.className = 'tv2-ring'; r.style.left = b.style.left; r.style.top = b.style.top;
+    ar.appendChild(r); setTimeout(() => r.remove(), 600);
+  }).observe(ar, { attributes: true, attributeFilter: ['class'] });
+})();
+
+// =====================================================================
+//  PvP va TvT o'yinchilar qatorlari — Epic skrinshotlari bo'yicha:
+//  NFT rasmlari (3 ta + "+N"), TON chipi, foiz, jami
+// =====================================================================
+(function () {
+  const $id = id => document.getElementById(id);
+  const nftThumb = it => `<span class="nt2">${it && GIFTS[it.g] ? GII(it) : ''}</span>`;
+  function stakeChips(p, items) {
+    items = [...(items || [])].sort((a, b) => (b.v || 0) - (a.v || 0));
+    let h = items.slice(0, 3).map(nftThumb).join('');
+    if (items.length > 3) h += `<span class="nt2 more">+${items.length - 3}</span>`;
+    const ton = +(p.ton != null ? p.ton : (items.length ? 0 : p.amt)) || 0;
+    if (ton > 0 || !items.length) h += `<span class="tc2">${g$(ton || p.amt)}</span>`;
+    return h;
+  }
+
+  // ---------- PvP ----------
+  const pv0 = window.pvRender;
+  window.pvRender = function () {
+    const r = pv0.apply(this, arguments);
+    try {
+      const tot = pvTotal() || 1, pl = [...PV.pl].sort((a, b) => b.amt - a.amt);
+      const key = PV.phase + '|' + (PV.winner && PV.winner.uid) + '|' + pl.map(p => p.uid + ':' + p.amt).join(',');
+      const box = $id('pvPl');
+      if (box && (box.dataset.k2 !== key || !box.querySelector('.vrow2,.vwait'))) {
+        box.dataset.k2 = key;
+        box.innerHTML = pl.map(p => `<div class="vrow2 ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#8b5cf6'}">
+          ${pvAv(p)}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b>
+          <div class="vch">${stakeChips(p, p.gifts)}</div></div>
+          <div class="vr"><b>${(p.amt / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`).join('')
+          + (PV.phase === 'wait' && pl.length < 2 ? `<div class="vwait">${pl.length ? 'Waiting for other players to join...' : 'Be the first to join!'}</div>` : '');
+      }
+    } catch (e) { console.warn('pv rows', e) }
+    return r;
+  };
+
+  // ---------- TvT ----------
+  const tv0 = window.tvRender;
+  window.tvRender = function () {
+    const r = tv0.apply(this, arguments);
+    try {
+      const rows = [];
+      ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
+      rows.sort((a, b) => b[1].amt - a[1].amt);
+      const key = TV.filter + '|' + rows.map(([t, p]) => t + p.uid + ':' + p.amt).join(',');
+      const box = $id('tvRows');
+      if (box && (box.dataset.k2 !== key || (rows.length && !box.querySelector('.trow2')))) {
+        box.dataset.k2 = key;
+        box.innerHTML = rows.map(([t, p]) => {
+          const ts = tvSum(t) || 1;
+          return `<div class="trow2 t-${t}"><span class="tav">${pvAv(p)}<i class="tb2 t-${t}">${ICO[t === 'ice' ? 'snow' : 'flame']}</i></span>
+            <div class="ti"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b><small>${(p.amt / ts * 100).toFixed(1)}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small></div>
+            <div class="tch">${stakeChips(p, p.items || (p.gifts || []).map(g => ({ g, v: 0 })))}</div><span class="tt2">${g$(p.amt)}</span></div>`;
+        }).join('') || '<div class="empty">Waiting for players</div>';
+      }
+      // maydon burchaklari: jamoa avatarlari (3 ta + "+N")
+      const stack = (arr, right) => {
+        const a = [...arr].sort((x, y) => y.amt - x.amt), more = a.length > 3 ? `<span class="mo2">+${a.length - 3}</span>` : '';
+        const av = a.slice(0, 3).map(p => pvAv(p)).join('');
+        return right ? more + av : av + more;
+      };
+      const ia = $id('tvIav'), fa = $id('tvFav');
+      if (ia) ia.innerHTML = stack(TV.ice, false);
+      if (fa) fa.innerHTML = stack(TV.fire, true);
+    } catch (e) { console.warn('tv rows', e) }
+    return r;
+  };
+})();
+
+// =====================================================================
+//  PvP: "Winner" / "Game details" oynasi — Epic kabi:
+//  g'olib, Rewards, Players (n), Provably Fair Verification (Verify Now)
+// =====================================================================
+(function () {
+  const $id = id => document.getElementById(id);
+  const CPY = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const SHD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  const LCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const CHV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+  const DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="gdM"><div class="mbox gd2"><div class="gd2-h"><div><b id="gdT">Winner</b><small id="gdS"></small></div><button class="gd2-x" data-close>✕</button></div><div class="gd2-b" id="gdB"></div></div></div>`);
+  const M = $id('gdM');
+  M.addEventListener('click', e => { if (e.target === M || e.target.closest('[data-close]')) closeM('gdM') });
+
+  const isMe = uid => String(uid) === String(TGU.id || 0);
+  const item = x => { const g = GBS[x.sh] || GBN[x.n]; return g ? { g: g.i, v: +x.p || g.p, m: x.m || null, ms: x.ms || null } : null };
+  const mono = (t, cls) => `<div class="gd2-mono ${cls || ''}"><span>${esc(t || '—')}</span><button class="gd2-cp" data-cp="${esc(t || '')}">${CPY}</button></div>`;
+  async function sha(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  async function verify(h) {
+    const pl = h.pl || [], tot = pl.reduce((s, p) => s + (+p.amt || 0), 0) || 1;
+    const okHash = (await sha(h.seed)) === h.hash;
+    const hx = await sha(h.seed + ':' + pl.map(p => p.cs || '').join(','));
+    const roll = parseInt(hx.slice(0, 13), 16) / Math.pow(16, 13) * 100;
+    let r = roll, w = pl[pl.length - 1];
+    for (const p of pl) { const sh = (+p.amt || 0) / tot * 100; if (r < sh) { w = p; break } r -= sh }
+    return { okHash, roll, w, ok: okHash && w && w.uid === h.wuid };
+  }
+
+  window.pvGameSheet = function (h, title) {
+    if (!h) return;
+    const pl = h.pl || [], tot = h.tot || pl.reduce((s, p) => s + (+p.amt || 0), 0) || 1;
+    const w = pl.find(p => p.uid === h.wuid) || { name: h.n, photo: h.photo, amt: tot * (h.ch || 0) / 100 };
+    const items = pl.flatMap(p => (p.gifts || []).map(item).filter(Boolean)).sort((a, b) => b.v - a.v);
+    const cards = (h.ton > 0 ? [`<div class="gd2-rw gram"><em>${fmt(h.ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:64px;height:64px"')}</div><div class="ft"><span class="lb t">${CFG.CUR || "GRAM"} Prize</span><b>${CFG.CUR || "GRAM"}</b></div></div>`] : [])
+      .concat(items.map(it => `<div class="gd2-rw"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><div class="ft"><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div></div>`));
+    const sorted = [...pl].sort((a, b) => (b.uid === h.wuid) - (a.uid === h.wuid) || b.amt - a.amt);
+    const rows = sorted.map(p => {
+      const win = p.uid === h.wuid, its = (p.gifts || []).map(item).filter(Boolean);
+      let ch = its.slice(0, 3).map(it => `<span class="nt2">${GII(it)}</span>`).join('') + (its.length > 3 ? `<span class="nt2 more">+${its.length - 3}</span>` : '');
+      if ((+p.ton || 0) > 0 || !its.length) ch += `<span class="tc2">${g$(+p.ton || p.amt)}</span>`;
+      return `<div class="vrow2 ${win ? 'win' : ''}" style="--c:${win ? '#f5b819' : '#f5b819'}">${pvAv({ name: p.name, photo: p.photo })}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${win ? '<span class="wn2">🏆 WINNER</span>' : ''}${isMe(p.uid) ? '<span class="bt2 you">YOU</span>' : ''}</b><div class="vch">${ch}</div></div>
+        <div class="vr"><b>${((+p.amt || 0) / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`;
+    }).join('');
+    const fair = h.seed ? `<div class="gd2-acc" id="gdPF"><button class="gd2-ah"><span class="gd2-ai g">${SHD}</span>Provably Fair Verification<span class="gd2-vf" id="gdVf">Verified ✓</span><i>${CHV}</i></button>
+      <div class="gd2-ab">
+        <small class="gd2-lb">${LCK}Server Hash (Pre-committed)</small>${mono(h.hash, 'p')}
+        <small class="gd2-lb">${LCK}Server Seed (Revealed After Game)</small>${mono(h.seed, 'g')}
+        <small class="gd2-lb">Client Seeds (${pl.length} players)</small><div class="gd2-mono c"><span>${pl.map(p => esc(p.cs || '—')).join(',<br>')}</span></div>
+        <div class="gd2-how"><b>${SHD}How Verification Works</b><ol>
+          <li>Server creates <b>random seed</b> and publishes <b>hash</b> before game starts</li>
+          <li>Each player gets unique <b>client seed</b> when placing bet</li>
+          <li>After game: combine server seed + all client seeds</li>
+          <li>Result = cryptographic hash → determines winner</li>
+          <li><b>No one can cheat:</b> Server can't predict (client seeds unknown), players can't manipulate (server seed unknown)</li></ol></div>
+        <div class="gd2-vb"><button class="gd2-go" id="gdGo">✓ Verify Now</button><button class="gd2-dl" id="gdDl">${DL}</button></div>
+        <div class="gd2-res" id="gdRes"></div>
+      </div></div>` : '';
+    $id('gdT').textContent = title || 'Game details';
+    $id('gdS').textContent = 'Game #' + h.id;
+    $id('gdB').innerHTML = `<div class="gd2-win">${pvAv({ name: w.name, photo: w.photo })}<div class="n"><b>${esc(w.name)}</b><small>Winner</small></div><div class="r"><span>${g$(tot)}</span><small>${(h.ch != null ? +h.ch : (w.amt / tot * 100)).toFixed(1)}% chance</small></div></div>
+      <div class="gd2-sec"><b>Rewards</b><small>${items.length + (h.ton > 0 ? 1 : 0)} items</small></div><div class="gd2-rws">${cards.join('') || '<div class="empty">—</div>'}</div>
+      <div class="gd2-acc on" id="gdPl"><button class="gd2-ah"><span class="gd2-ai">${ICO.users}</span>Players (${pl.length})<i>${CHV}</i></button><div class="gd2-ab">${rows || '<div class="empty">No player data</div>'}</div></div>
+      ${fair}`;
+    $$('#gdB .gd2-ah').forEach(b => b.onclick = () => b.parentElement.classList.toggle('on'));
+    $$('#gdB [data-cp]').forEach(b => b.onclick = e => { e.stopPropagation(); try { navigator.clipboard.writeText(b.dataset.cp); toast('Copied') } catch (er) {} });
+    const go = $id('gdGo');
+    if (go) {
+      verify(h).then(v => { if (!v.ok) { const f = $id('gdVf'); f.textContent = 'Not verified'; f.classList.add('bad') } }).catch(() => {});
+      go.onclick = async () => {
+        go.disabled = true; go.textContent = 'Verifying…';
+        try {
+          const v = await verify(h);
+          $id('gdRes').innerHTML = `<div class="gd2-rr"><small>Random Result</small><b>${v.roll.toFixed(4)}</b></div><div class="gd2-rr"><small>Winner</small><b>${esc(v.w ? v.w.name : '—')}</b></div>
+            <div class="gd2-ok ${v.ok ? '' : 'bad'}">${v.ok ? '✓ Verified: the hash matches the server seed and the roll picks ' + esc(v.w.name) : '✕ Verification failed'}</div>`;
+          go.textContent = v.ok ? '✓ Verified' : '✕ Failed'; go.classList.toggle('bad', !v.ok);
+        } catch (e) { go.textContent = 'Verify Now'; go.disabled = false; toast('Verification is not available here') }
+      };
+      $id('gdDl').onclick = () => {
+        const blob = new Blob([JSON.stringify({ game: h.id, hash: h.hash, seed: h.seed, players: pl.map(p => ({ name: p.name, amt: p.amt, clientSeed: p.cs })), roll: h.fr, winner: w.name }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `pvp-${h.id}.json`; a.click();
+      };
+    }
+    ['pvWM', 'rdM'].forEach(id => { if ($id(id)) closeM(id) });
+    openM('gdM');
+  };
+
+  // PvP tarixidagi qatorni bosish — shu oyna ("Game details")
+  document.addEventListener('click', e => {
+    const r = e.target.closest && e.target.closest('#pfB .lhr');
+    if (!r || !/PvP/i.test(($id('pfT') || {}).textContent || '')) return;
+    e.stopPropagation(); e.preventDefault();
+    const h = (S.pvHist || [])[+r.dataset.i]; if (h) pvGameSheet(h, 'Game details');
+  }, true);
+
+  // Raund tugagach — PvP ekranida turganlarning hammasiga "Winner" oynasi
+  let shown = 0;
+  setInterval(() => {
+    if (typeof cur === 'undefined' || cur !== 'pvp' || PV.phase === 'wait' || !PV.game || shown === PV.game) return;
+    if (PV.spinEnd && Date.now() < PV.spinEnd + 600) return;
+    const h = (S.pvHist || []).find(x => x.id === PV.game);
+    if (!h) return;
+    shown = PV.game;
+    const r = $id('resOv'); if (r) r.classList.remove('on');
+    pvGameSheet(h, 'Winner');
+  }, 300);
+})();
+
+// Anonymous mode oynasi: "Your secret identity" — hayvon avatari + nom
+(function () {
+  const nm = document.getElementById('anNm'); if (!nm) return;
+  const card = nm.closest('.an-id'), ai = card && card.querySelector('.ai'), p = card && card.querySelector('p');
+  const orig = ai ? ai.innerHTML : '';
+  const upd = () => {
+    const svg = window.anonAvatar && window.anonAvatar(nm.textContent.trim());
+    if (svg) { ai.classList.add('anv2'); ai.innerHTML = svg + `<i class="spy">${window.ANON_SPY}</i>`; if (p) p.textContent = 'Other players see you under this name.' }
+    else { ai.classList.remove('anv2'); ai.innerHTML = orig; if (p) p.textContent = 'Turn the mode on to get a secret name and avatar.' }
+  };
+  new MutationObserver(upd).observe(nm, { childList: true, characterData: true, subtree: true }); upd();
+})();

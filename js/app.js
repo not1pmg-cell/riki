@@ -211,6 +211,7 @@ const PAL = ['#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '
 const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
 const BOTN = ['degenov', 'ivoryelena', 'RO2k3', 'Golden Ape', 'xavier', 'mfdgsgsa', 'axmedov', 'nikipopus', 'thenune', 'sedist', 'rtpking', 'Sunny Viking', 'marivana', 'Germanyadagi', 'movsar_012', 'lucky_tom', 'pepe_hodler', 'tonwhale', 'asal_07', 'jasur.uz', 'kotik', 'crash_god', 'sardor', 'm1rzo', 'ilyos', 'diyor', 'neo', 'zarina', 'boss_tg', 'ton_kid'];
 const avHTML = (name, cls = '') => {
+  if (window.AVHOOK) { const r = window.AVHOOK(name, cls); if (r) return r }
   if (typeof BOTAV !== 'undefined' && BOTAV[name]) return `<span class="av bot ${cls}">${BOTAV[name]}<i class="bb">BOT</i></span>`;
   if (name === ME && TGU.photo_url) return `<span class="av ${cls}" style="background:#393939 url('${TGU.photo_url}') center/cover"></span>`;
   const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0); return `<span class="av ${cls}" style="background:${AVG[h % AVG.length]}">${esc(name[0] || '?')}</span>` };
@@ -578,10 +579,13 @@ function pvHub() {
   $('#phPot').textContent = fmt(tot);
   $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : 'Live';   // 408.mp4 6:04
   const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? 'Waiting for players' : 'Live';
-  let h = '';
-  if (PV.pl.length) h = [...PV.pl].sort((a, b) => b.amt - a.amt).map(p => `<div class="pchip" style="--c:${p.c}">${pvAv(p)}${p.bot ? '<span class="bt">BOT</span>' : ''}<b>${esc(p.name)}</b><em>${(p.amt / (tot || 1) * 100).toFixed(1)}%</em></div>`).join('');
-  else for (let i = 0; i < 5; i++) h += '<div class="slot e">+</div>';
-  $('#phSlots').innerHTML = h; $('#phSlots').classList.toggle('chips', PV.pl.length > 0);
+  // video: o'yinchi plitkalari (avatar, nom, %) + qolgan joylar "+" — jami kamida 6 ta
+  const pls = [...PV.pl].sort((a, b) => b.amt - a.amt);
+  let h = pls.map(p => { const pc = p.amt / (tot || 1) * 100; return `<div class="slot p" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${pc < 1 ? pc.toFixed(1) : Math.round(pc)}%</em></div>` }).join('');
+  for (let i = pls.length; i < 6; i++) h += '<div class="slot e">+</div>';
+  const sk = h + '|' + tot; const sb = $('#phSlots');
+  if (sb.dataset.k !== sk) { sb.dataset.k = sk; sb.innerHTML = h; sb.classList.remove('chips') }
+  const av = $('#phAvs'); if (av) { let a = pls.slice(0, 3).map(p => pvAv(p)).join(''); for (let i = pls.length; i < 3; i++) a += '<span class="av"></span>'; av.innerHTML = a }
   const it = tvSum('ice'), ft = tvSum('fire'), t = it + ft || 1;
   $('#thI').textContent = fmt(it); $('#thF').textContent = fmt(ft);
   $('#thIn').textContent = TV.ice.length; $('#thFn').textContent = TV.fire.length;
