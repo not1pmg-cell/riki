@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/style.css?v=20261126c">
+<link rel="stylesheet" href="css/pvptvt2.css?v=20261201c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -84,15 +85,35 @@
 
 <!-- PVP HUB -->
 <section class="screen" id="pvphub">
-  <div class="pvpcard" data-go="pvp">
-    <span class="tex"></span>
-    <div class="pch"><div><div class="pct"><span data-icon="swords"></span>PvP</div><small>Winner takes all</small></div><span class="starts" id="phStarts"></span></div>
-    <div class="slots" id="phSlots"></div>
-    <div class="pcf"><span>Total pot</span><b id="phPot"></b><button class="joinb">Join ›</button></div>
+  <div class="pvpcard ph2" data-go="pvp">
+    <span class="ph2-shine"></span><span class="ph2-sp s1"></span><span class="ph2-sp s2"></span><span class="ph2-sp s3"></span><span class="ph2-sp s4"></span><span class="ph2-sp s5"></span>
+    <div class="ph2-top"><div class="ph2-tt"><span class="ph2-sw"></span>PvP</div><span class="ph2-st" id="phStarts">Waiting</span></div>
+    <small class="ph2-sub">Winner takes all</small>
+    <div class="ph2-slots" id="phSlots"></div>
+    <div class="ph2-ft"><span class="ph2-tl">Total pot</span><b class="ph2-pot" id="phPot"></b><span class="ph2-avs" id="phAvs"></span><button class="ph2-join">Join<i></i></button></div>
   </div>
-  <div class="tvtcard" data-go="tvt">
-    <div class="tvl"><b class="t">🛡 TvT</b><small>Winning team splits the pot</small><div class="tm">❄ Ice <i id="thIn"></i> <i id="thIx"></i></div><div class="tp" id="thI"></div></div>
-    <div class="tvr"><span class="livep">Live</span><div class="tm"><i id="thFx"></i> <i id="thFn"></i> Fire</div><div class="tp" id="thF"></div><button class="joinw">Join ›</button></div>
+  <div class="tvtcard th2" data-go="tvt" id="thCard">
+    <svg class="th2-bg" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="th2Ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2b"/><stop offset=".45" stop-color="#11405a"/><stop offset="1" stop-color="#5fd6ec"/></linearGradient>
+        <linearGradient id="th2Fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f12"/><stop offset=".45" stop-color="#5b1d12"/><stop offset="1" stop-color="#d4501a"/></linearGradient>
+        <radialGradient id="th2Glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="140" fill="url(#th2Ice)"/>
+      <path id="thFirePath" fill="url(#th2Fire)" d=""/>
+      <path id="thSeam" fill="none" stroke="#eaf6ff" stroke-width="2.2" stroke-linejoin="bevel" d=""/>
+    </svg>
+    <span class="th2-glow" id="thGlow"></span>
+    <span class="th2-ice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="th2-fire"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="th2-spk"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="th2-top"><div class="th2-tt"><span class="th2-shd"></span>TvT</div><span class="th2-st livep" id="thSt"></span></div>
+    <small class="th2-sub">Winning team splits the pot</small>
+    <div class="th2-row">
+      <div class="th2-side l"><div class="th2-tm"><span class="th2-nm"><span data-icon="snow"></span>Ice</span><i class="th2-c" id="thIn"></i><i class="th2-c" id="thIx"></i></div><div class="th2-p" id="thI"></div></div>
+      <div class="th2-side r"><div class="th2-tm"><i class="th2-c" id="thFx"></i><i class="th2-c" id="thFn"></i><span class="th2-nm">Fire<span data-icon="flame"></span></span></div><div class="th2-p" id="thF"></div></div>
+    </div>
+    <button class="th2-join">Join<i></i></button>
   </div>
   <div class="lbcard">
     <div class="lbh"><span class="lbi" data-icon="swords"></span>PvP leaderboard<span class="ends" id="lbEnds"></span></div>
@@ -324,6 +345,8 @@
 
 <script src="js/i18n.js?v=20261126a"></script>
 <script src="js/vendor/lottie.min.js"></script>
-<script src="js/app.js?v=20261126c"></script>
-<script src="js/screens.js?v=20261126c"></script>
+<script src="js/avatars2.js?v=20261201c"></script>
+<script src="js/app.js?v=20261201c"></script>
+<script src="js/screens.js?v=20261201c"></script>
+<script src="js/pvptvt2.js?v=20261201c"></script>
 </body></html>
