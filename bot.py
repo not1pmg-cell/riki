@@ -1855,20 +1855,62 @@ def settle_pot(g: str, R: dict) -> None:
 
 
 def settle_tvt(R: dict) -> None:
+    """TvT: yutqazgan jamoaning NFT'lari NFT holida g'oliblarga beriladi.
+    NFT qiymati TON yutug'iga qo'shilmaydi; faqat TON tikishlari TON sifatida taqsimlanadi.
+    """
     it = sum(p["amt"] for p in R["ice"]); ft = sum(p["amt"] for p in R["fire"]); tot = it + ft
     r = int(hashlib.sha256(R["seed"].encode()).hexdigest()[:13], 16) / float(16 ** 13)
     win = "ice" if r < it / (tot or 1) else "fire"
+    lose = "fire" if win == "ice" else "ice"
     R["win"] = win
-    wt = it if win == "ice" else ft
-    for p in R[win]:
-        share = round(p["amt"] / (wt or 1) * tot, 2)
-        gv = round(sum(x["p"] for x in p["gifts"]), 2)
-        for x in p["gifts"]:
-            reward(p["uid"], {"kind": "gift", "from": "TvT", "win": True, "game": R["id"], **x}, 8)
-            feed_add(p["uid"], p["name"], "TvT", float(x.get("p", 0) or 0), x, delay=8)
-        if share - gv > 0:
-            reward(p["uid"], {"kind": "win", "p": round(share - gv, 2), "from": "TvT", "tot": share, "game": R["id"]}, 8)
-            feed_add(p["uid"], p["name"], "TvT", share - gv, delay=8)
+
+    # Faqat haqiqiy foydalanuvchilar mukofot oladi; botlar yutuq oluvchilar ro'yxatiga kirmaydi.
+    winners = [p for p in R[win] if int(p.get("uid", 0)) > 0 and not p.get("bot")]
+    losing_ton = round(sum(float(p.get("ton", 0) or 0) for p in R[lose]), 2)
+    human_weight = sum(float(p.get("amt", 0) or 0) for p in winners)
+
+    # Mag'lub jamoaning barcha NFT'larini yutgan haqiqiy o'yinchilar orasida
+    # tikish qiymatiga mutanosib taqsimlaymiz. NFT hech qachon TON'ga aylantirilmaydi.
+    assigned = {int(p["uid"]): [] for p in winners}
+    losing_gifts = [g for p in R[lose] for g in p.get("gifts", [])
+                    if float(g.get("p", 0) or 0) > 0]
+    if winners and human_weight > 0:
+        for gi, gift in enumerate(losing_gifts):
+            raw = hashlib.sha256(
+                f'{R["seed"]}:tvt-nft:{gi}:{gift.get("iid") or gift.get("sh", "")}'.encode()
+            ).hexdigest()[:13]
+            pick = int(raw, 16) / float(16 ** 13) * human_weight
+            chosen = winners[-1]
+            for p in winners:
+                weight = float(p.get("amt", 0) or 0)
+                if pick < weight:
+                    chosen = p
+                    break
+                pick -= weight
+            assigned[int(chosen["uid"])].append(gift)
+
+    for p in winners:
+        uid = int(p["uid"])
+        # G'olibning o'z NFT'lari qaytariladi, raqib jamoa NFT'lari esa ustiga qo'shiladi.
+        own_gifts = [g for g in p.get("gifts", []) if float(g.get("p", 0) or 0) > 0]
+        won_gifts = assigned.get(uid, [])
+        for gift in own_gifts + won_gifts:
+            item = {**gift, "iid": gift.get("iid") or ("tvt" + uuid.uuid4().hex[:12])}
+            reward(uid, {"kind": "gift", "from": "TvT", "win": True, "game": R["id"], **item}, 8)
+            feed_add(uid, p["name"], "TvT", float(item.get("p", 0) or 0), item, delay=8)
+
+        # TON hisobida faqat TON tikishlar qatnashadi; NFT narxi bu summaga qo'shilmaydi.
+        own_ton = round(float(p.get("ton", 0) or 0), 2)
+        share_losing_ton = round(
+            losing_ton * float(p.get("amt", 0) or 0) / human_weight, 2
+        ) if human_weight > 0 else 0.0
+        cash_reward = round(own_ton + share_losing_ton, 2)
+        if cash_reward > 0:
+            reward(uid, {"kind": "win", "p": cash_reward, "from": "TvT",
+                         "tot": cash_reward, "game": R["id"]}, 8)
+            if share_losing_ton > 0:
+                feed_add(uid, p["name"], "TvT", share_losing_ton, delay=8)
+
     LIVE_HIST["tvt"].insert(0, {"id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
                                 "uids": [p["uid"] for p in R["ice"] + R["fire"]],
                                 "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "team": tm,
