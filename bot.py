@@ -1462,23 +1462,10 @@ def bots_join(lst: list, want: int, chance: float) -> None:
         if b["amt"] < cfg("bot_max"):
             add_stake(lst, b, bot_amt(cfg("bot_max") - b["amt"]), [], True)
 # ---- Epic uslubidagi asosiy botlar: PvP'da 1 ta NFT, TvT'da Ice va Fire 3–4 tadan NFT (jamoalar teng-ma-teng)
-def _ico_av(kind: str) -> str:
-    import urllib.parse
-    if kind == "ice":
-        inner = ("<path d='M32 12v40M14 22l36 20M50 22 14 42M26 14l6 5 6-5M26 50l6-5 6 5' stroke='#e9fbff' stroke-width='4' "
-                 "stroke-linecap='round' fill='none'/>")
-        c1, c2 = "#39c6e6", "#0b4a66"
-    else:
-        inner = "<path d='M32 10c3 9 15 14 15 28a15 15 0 0 1-30 0c0-6 3-9 6-12 0 6 3 9 6 9 0-12-3-17 3-25z' fill='#ffe08a'/>"
-        c1, c2 = "#ff8a2a", "#7a1f0c"
-    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0' stop-color='{c1}'/>"
-           f"<stop offset='1' stop-color='{c2}'/></radialGradient></defs><circle cx='32' cy='32' r='32' fill='url(#g)'/>{inner}</svg>")
-    return "data:image/svg+xml," + urllib.parse.quote(svg)
-
-
-HOUSE_PVP = {"uid": -30, "name": BRAND, "photo": "icon.png"}
-HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": _ico_av("ice")}
-HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": _ico_av("fire")}
+# avatar ilovada chiziladi (robotlar, js/pvptvt2.js BOTAV) — shuning uchun photo bo'sh
+HOUSE_PVP = {"uid": -30, "name": f"{BRAND} Gift", "photo": ""}
+HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": ""}
+HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": ""}
 
 
 def bot_nft_cap() -> float:

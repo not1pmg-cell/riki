@@ -211,6 +211,7 @@ const PAL = ['#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '
 const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
 const BOTN = ['degenov', 'ivoryelena', 'RO2k3', 'Golden Ape', 'xavier', 'mfdgsgsa', 'axmedov', 'nikipopus', 'thenune', 'sedist', 'rtpking', 'Sunny Viking', 'marivana', 'Germanyadagi', 'movsar_012', 'lucky_tom', 'pepe_hodler', 'tonwhale', 'asal_07', 'jasur.uz', 'kotik', 'crash_god', 'sardor', 'm1rzo', 'ilyos', 'diyor', 'neo', 'zarina', 'boss_tg', 'ton_kid'];
 const avHTML = (name, cls = '') => {
+  if (window.AVHOOK) { const r = window.AVHOOK(name, cls); if (r) return r }
   if (typeof BOTAV !== 'undefined' && BOTAV[name]) return `<span class="av bot ${cls}">${BOTAV[name]}<i class="bb">BOT</i></span>`;
   if (name === ME && TGU.photo_url) return `<span class="av ${cls}" style="background:#393939 url('${TGU.photo_url}') center/cover"></span>`;
   const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0); return `<span class="av ${cls}" style="background:${AVG[h % AVG.length]}">${esc(name[0] || '?')}</span>` };

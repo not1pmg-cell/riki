@@ -1246,9 +1246,9 @@ renderTasks = function () { const n = [...T5.lim, ...T5.day].filter(t => { const
 // =====================================================================
 // ---- Anonymous mode (video: "Anonymous mode" oynasi)
 const ANONI = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M3 11h18M6 11l1.5-5h9L18 11M8 16a2 2 0 1 0 0 .01M16 16a2 2 0 1 0 0 .01M10 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-const ANON_A = ['Vivid', 'Dreamy', 'Chrome', 'Glowing', 'Fancy', 'Cosmic', 'Jolly', 'Velvet', 'Misty', 'Giddy', 'Spicy', 'Jazzy', 'Cobalt', 'Cozy', 'Sunny', 'Polar'];
-const ANON_B = ['Otter', 'Titan', 'Nomad', 'Griffin', 'Shark', 'Quasar', 'Zebra', 'Volcano', 'Galaxy', 'Pebble', 'Macaw', 'Pirate', 'Whale', 'Samurai', 'Magpie', 'Python'];
-const anonName = () => { const n = Math.abs(+(TGU.id || 7) * 2654435761 % 4294967296); return ANON_A[n % 16] + ' ' + ANON_B[(n >> 4) % 16] };
+const ANON_A = ['Royal', 'Vivid', 'Dreamy', 'Cosmic', 'Jolly', 'Velvet', 'Misty', 'Giddy', 'Spicy', 'Jazzy', 'Cobalt', 'Cozy', 'Sunny', 'Polar', 'Swift', 'Lucky'];
+const ANON_B = window.ANON_ANIMALS ? Object.keys(window.ANON_ANIMALS) : ['Gazelle', 'Otter', 'Fox', 'Panda', 'Koala', 'Tiger', 'Lion', 'Owl', 'Penguin', 'Dolphin', 'Wolf', 'Rabbit', 'Frog', 'Hamster', 'Raccoon', 'Flamingo'];
+const anonName = () => { const n = Math.abs(+(TGU.id || 7) * 2654435761 % 4294967296); return ANON_A[n % ANON_A.length] + ' ' + ANON_B[(n >> 4) % ANON_B.length] + ' ' + (100 + (n >> 9) % 900) };
 function pubName() { return S.anon ? anonName() : ME }
 function pubPhoto() { return S.anon ? '' : (TGU.photo_url || '') }
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="anM"><div class="mbox"><div class="mhead anh"><i>${ANONI}</i><div><b>Anonymous mode</b><small id="anSt"></small></div><button class="mx" data-close>✕</button></div><div class="mbody">
@@ -1735,7 +1735,7 @@ function lvPvTick() {
 
 // ---- TvT
 function lvTvt(d) {
-  const map = l => lvPlayers(l).map(p => Object.assign(p, { gifts: p.gifts.map(x => x.g) }));
+  const map = l => lvPlayers(l).map(p => Object.assign(p, { items: p.gifts, gifts: p.gifts.map(x => x.g) }));
   if (d.phase === 'wait') {
     if (d.id !== TV.game && TV.phase !== 'wait') tvReset();
     TV.phase = 'wait'; TV.game = d.id; TV.ice = map(d.ice); TV.fire = map(d.fire); TV.end = lvEnd(d.endAt, d.now);

@@ -153,3 +153,57 @@
 #pvp .arcring{animation:pv2spin 14s linear infinite!important}
 @keyframes pv2spin{to{transform:rotate(360deg)}}
 #pvp .livepill.l.wt{background:none!important;border:0!important;color:#8e8e96!important;font-size:13px!important;letter-spacing:3px!important;padding:2px 0!important}
+
+/* =====================================================================
+   Avatarlar: robot botlar, anonim hayvonlar
+   ===================================================================== */
+.av.rbav{background:none!important;padding:0;overflow:visible;position:relative}
+.av.rbav svg.rbt{width:100%;height:100%;display:block;border-radius:50%}
+.av.rbav.rb-gift{box-shadow:0 0 0 2px #8b5cf6!important}
+.av.anav{background:radial-gradient(circle at 35% 30%,#8fe3a8,#3aa36a 70%,#2b7d52)!important;display:grid!important;place-items:center;overflow:hidden}
+.av.anav i{font-style:normal;font-size:145%;line-height:1;filter:drop-shadow(0 1px 1px #0004)}
+#pvPl .bb,#tvRows .bb,.ph2 .bb,#tvIav .bb,#tvFav .bb{display:none!important}
+
+/* =====================================================================
+   PvP o'yinchilar qatori (Epic)
+   ===================================================================== */
+.vrow2{display:flex;align-items:center;gap:12px;background:#2c2c30;border-radius:14px;padding:11px 14px 11px 12px;margin-bottom:8px;border-left:4px solid var(--c)}
+.vrow2.w{background:linear-gradient(90deg,#3a2f12,#2c2c30);box-shadow:0 0 0 1px #f5b81955}
+.vrow2>.av{width:44px!important;height:44px!important;font-size:17px;flex:none;box-shadow:0 0 0 2px var(--c)}
+.vrow2 .vi{flex:1;min-width:0}
+.vrow2 .vi b,.trow2 .ti b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt2{font-size:9px;font-weight:800;letter-spacing:.3px;color:#a1a1aa;background:#3f3f46;border-radius:4px;padding:2px 5px;flex:none}
+.bt2.you{color:#c4b5fd;background:#4c1d95aa}
+.vch,.tch{display:flex;align-items:center;gap:5px;margin-top:6px}
+.tc2{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;background:#163441;border:1px solid #23607a;color:#fff;font-size:12.5px;font-weight:700}
+.tc2 .gem{width:13px!important;height:13px!important}
+.nt2{width:30px;height:30px;border-radius:8px;background:#38383e;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px #ffffff12}
+.nt2 .gi-wrap{width:84%;height:84%;display:block}.nt2 img{width:100%;height:100%;object-fit:contain}
+.nt2.more{font-size:11px;font-weight:800;color:#d4d4d8}
+.vrow2 .vr{text-align:right;flex:none}
+.vrow2 .vr b{display:block;font-size:17px;font-weight:700;color:#fff}
+.vrow2 .vr small{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:5px;font-size:13px;color:#a1a1aa;font-weight:600}
+.vrow2 .vr small .gem{width:12px!important;height:12px!important}
+.vwait{text-align:center;color:#8a8aa0;font-size:13px;margin:14px 0 4px}
+
+/* =====================================================================
+   TvT o'yinchilar qatori (Epic)
+   ===================================================================== */
+.trow2{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #ffffff0b}
+.trow2:last-child{border-bottom:0}
+.trow2 .tav{position:relative;flex:none}
+.trow2 .tav>.av{width:36px!important;height:36px!important;font-size:15px}
+.tb2{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #232327}
+.tb2.t-ice{background:#0e7490}.tb2.t-fire{background:#c2410c}
+.tb2 .ic{width:9px;height:9px;color:#fff}
+.trow2 .ti{flex:1;min-width:0}
+.trow2 .ti small{display:block;font-size:11.5px;font-weight:600;margin-top:2px}
+.trow2.t-ice .ti small{color:#5fd3f3}.trow2.t-fire .ti small{color:#f6a35c}
+.trow2 .tch{margin-top:0}
+.trow2 .tc2{background:#2f2f35;border:0;height:28px}
+.trow2 .tt2{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:#fff;min-width:64px;justify-content:flex-end}
+.trow2 .tt2 .gem{width:13px!important;height:13px!important}
+#tvIav,#tvFav{display:flex;align-items:center}
+#tvIav .av,#tvFav .av{width:28px!important;height:28px!important;margin-left:-8px;box-shadow:0 0 0 2px #0006}
+#tvIav .av:first-child,#tvFav>:first-child{margin-left:0}
+.mo2{height:22px;min-width:26px;padding:0 6px;border-radius:11px;background:#000a;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin:0 4px}

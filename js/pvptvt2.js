@@ -155,3 +155,72 @@
     ar.appendChild(r); setTimeout(() => r.remove(), 600);
   }).observe(ar, { attributes: true, attributeFilter: ['class'] });
 })();
+
+// =====================================================================
+//  PvP va TvT o'yinchilar qatorlari — Epic skrinshotlari bo'yicha:
+//  NFT rasmlari (3 ta + "+N"), TON chipi, foiz, jami
+// =====================================================================
+(function () {
+  const $id = id => document.getElementById(id);
+  const nftThumb = it => `<span class="nt2">${it && GIFTS[it.g] ? GII(it) : ''}</span>`;
+  function stakeChips(p, items) {
+    items = [...(items || [])].sort((a, b) => (b.v || 0) - (a.v || 0));
+    let h = items.slice(0, 3).map(nftThumb).join('');
+    if (items.length > 3) h += `<span class="nt2 more">+${items.length - 3}</span>`;
+    const ton = +(p.ton != null ? p.ton : (items.length ? 0 : p.amt)) || 0;
+    if (ton > 0 || !items.length) h += `<span class="tc2">${g$(ton || p.amt)}</span>`;
+    return h;
+  }
+
+  // ---------- PvP ----------
+  const pv0 = window.pvRender;
+  window.pvRender = function () {
+    const r = pv0.apply(this, arguments);
+    try {
+      const tot = pvTotal() || 1, pl = [...PV.pl].sort((a, b) => b.amt - a.amt);
+      const key = PV.phase + '|' + (PV.winner && PV.winner.uid) + '|' + pl.map(p => p.uid + ':' + p.amt).join(',');
+      const box = $id('pvPl');
+      if (box && (box.dataset.k2 !== key || !box.querySelector('.vrow2,.vwait'))) {
+        box.dataset.k2 = key;
+        box.innerHTML = pl.map(p => `<div class="vrow2 ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#8b5cf6'}">
+          ${pvAv(p)}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b>
+          <div class="vch">${stakeChips(p, p.gifts)}</div></div>
+          <div class="vr"><b>${(p.amt / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`).join('')
+          + (PV.phase === 'wait' && pl.length < 2 ? `<div class="vwait">${pl.length ? 'Waiting for other players to join...' : 'Be the first to join!'}</div>` : '');
+      }
+    } catch (e) { console.warn('pv rows', e) }
+    return r;
+  };
+
+  // ---------- TvT ----------
+  const tv0 = window.tvRender;
+  window.tvRender = function () {
+    const r = tv0.apply(this, arguments);
+    try {
+      const rows = [];
+      ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
+      rows.sort((a, b) => b[1].amt - a[1].amt);
+      const key = TV.filter + '|' + rows.map(([t, p]) => t + p.uid + ':' + p.amt).join(',');
+      const box = $id('tvRows');
+      if (box && (box.dataset.k2 !== key || (rows.length && !box.querySelector('.trow2')))) {
+        box.dataset.k2 = key;
+        box.innerHTML = rows.map(([t, p]) => {
+          const ts = tvSum(t) || 1;
+          return `<div class="trow2 t-${t}"><span class="tav">${pvAv(p)}<i class="tb2 t-${t}">${ICO[t === 'ice' ? 'snow' : 'flame']}</i></span>
+            <div class="ti"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b><small>${(p.amt / ts * 100).toFixed(1)}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small></div>
+            <div class="tch">${stakeChips(p, p.items || (p.gifts || []).map(g => ({ g, v: 0 })))}</div><span class="tt2">${g$(p.amt)}</span></div>`;
+        }).join('') || '<div class="empty">Waiting for players</div>';
+      }
+      // maydon burchaklari: jamoa avatarlari (3 ta + "+N")
+      const stack = (arr, right) => {
+        const a = [...arr].sort((x, y) => y.amt - x.amt), more = a.length > 3 ? `<span class="mo2">+${a.length - 3}</span>` : '';
+        const av = a.slice(0, 3).map(p => pvAv(p)).join('');
+        return right ? more + av : av + more;
+      };
+      const ia = $id('tvIav'), fa = $id('tvFav');
+      if (ia) ia.innerHTML = stack(TV.ice, false);
+      if (fa) fa.innerHTML = stack(TV.fire, true);
+    } catch (e) { console.warn('tv rows', e) }
+    return r;
+  };
+})();
