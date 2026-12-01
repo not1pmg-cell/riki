@@ -1551,6 +1551,20 @@ def pick_weighted(players: list, seed: str) -> dict:
         r -= p["amt"]
     return players[-1]
 
+def add_tvt_bot_stake(lst: list, who: dict) -> None:
+    """TvT bot ham katalogdagi NFT sovg'a va qolgan TON bilan tikadi."""
+    amount = bot_amt()
+    nf = CATALOG.nft_for(amount)
+    gifts = []
+    ton = amount
+    if nf and nf["p"] >= 0.1:
+        gifts.append({
+            "sh": nf["g"]["sh"], "n": nf["g"]["n"], "p": round(nf["p"], 2),
+            "m": nf.get("m"), "ms": nf.get("ms"), "iid": "bot" + uuid.uuid4().hex[:12],
+        })
+        ton = round(max(0.0, amount - nf["p"]), 2)
+    add_stake(lst, who, ton, gifts, True)
+
 
 WEEK0 = 4 * 86400 + 14 * 3600          # 1970-01-05 (dushanba) 14:00 UTC — haftalik reyting chegarasi
 LB_PRIZES = ["Heart Locket", "Durov's Cap", "Precious Peach", "Astral Shard", "Ion Gem", "Magic Potion", "Swiss Watch", "Kissed Frog", "Toy Bear", "Jolly Chimp"]
@@ -1645,24 +1659,76 @@ def settle_pot(g: str, R: dict) -> None:
 
 
 def settle_tvt(R: dict) -> None:
-    it = sum(p["amt"] for p in R["ice"]); ft = sum(p["amt"] for p in R["fire"]); tot = it + ft
+    """TvT mukofoti: g'olibning tikkan NFTsi qaytadi, mag'lub jamoa NFTlari g'oliblarga,
+    qolgan ulush esa TON balansiga beriladi. Wallet tranzaksiyalari idempotent."""
+    it = sum(p["amt"] for p in R["ice"])
+    ft = sum(p["amt"] for p in R["fire"])
+    tot = round(it + ft, 2)
     r = int(hashlib.sha256(R["seed"].encode()).hexdigest()[:13], 16) / float(16 ** 13)
     win = "ice" if r < it / (tot or 1) else "fire"
+    lose = "fire" if win == "ice" else "ice"
     R["win"] = win
+    winners = [p for p in R[win] if int(p["uid"]) > 0]
     wt = it if win == "ice" else ft
-    for p in R[win]:
-        share = round(p["amt"] / (wt or 1) * tot, 2)
-        gv = round(sum(x["p"] for x in p["gifts"]), 2)
-        for x in p["gifts"]:
-            reward(p["uid"], {"kind": "gift", "from": "TvT", "win": True, "game": R["id"], **x}, 8)
-            feed_add(p["uid"], p["name"], "TvT", float(x.get("p", 0) or 0), x, delay=8)
-        if share - gv > 0:
-            reward(p["uid"], {"kind": "win", "p": round(share - gv, 2), "from": "TvT", "tot": share, "game": R["id"]}, 8)
-            feed_add(p["uid"], p["name"], "TvT", share - gv, delay=8)
+
+    # Har bir haqiqiy g'olibga ajratilgan ulushdan o'z NFTsi qiymati ayiriladi.
+    # Mag'lub jamoa NFTlari shu qolgan ulush sig'adigan g'oliblarga biriktiriladi.
+    remaining = {}
+    for p in winners:
+        own_value = sum(float(x.get("p", 0) or 0) for x in p.get("gifts", []))
+        share = (float(p["amt"]) / (wt or 1)) * tot
+        remaining[int(p["uid"])] = max(0.0, round(share - own_value, 2))
+
+    assigned = {}
+    losing_gifts = [
+        (p, x) for p in R[lose] for x in p.get("gifts", [])
+        if float(x.get("p", 0) or 0) > 0
+    ]
+    # Qimmat sovg'alarni avval joylashtiramiz; sig'magan sovg'a qiymati TON sifatida to'lanadi.
+    losing_gifts.sort(key=lambda pair: float(pair[1].get("p", 0) or 0), reverse=True)
+    for idx, (loser, gift) in enumerate(losing_gifts):
+        value = round(float(gift.get("p", 0) or 0), 2)
+        eligible = [p for p in winners if remaining.get(int(p["uid"]), 0) + 0.001 >= value]
+        if not eligible:
+            continue
+        recipient = pick_weighted(eligible, f'{R["seed"]}:tvt-gift:{idx}')
+        uid = int(recipient["uid"])
+        assigned.setdefault(uid, []).append(gift)
+        remaining[uid] = round(max(0.0, remaining[uid] - value), 2)
+
+    for p in winners:
+        uid = int(p["uid"])
+        # G'olibning o'z sovg'alari qaytariladi; mag'lub tomondan tushgan NFTlar ham qo'shiladi.
+        gifts_to_give = []
+        for x in p.get("gifts", []):
+            gifts_to_give.append({"id": x.get("iid"), "sh": x.get("sh", ""), "nm": x.get("n", ""),
+                                  "v": x.get("p", 0), "m": x.get("m"), "ms": x.get("ms")})
+        for x in assigned.get(uid, []):
+            gifts_to_give.append({"sh": x.get("sh", ""), "nm": x.get("n", ""),
+                                  "v": x.get("p", 0), "m": x.get("m"), "ms": x.get("ms")})
+        try:
+            if gifts_to_give:
+                W.give_items(uid, gifts_to_give, "win", "TvT NFT payout", "tvt",
+                             idem=f'tvt:{R["id"]}:{uid}:gifts')
+            cash = round(remaining.get(uid, 0.0), 2)
+            if cash > 0:
+                W.credit(uid, cash, "win", "TvT team prize", "tvt",
+                         idem=f'tvt:{R["id"]}:{uid}:cash')
+            for x in gifts_to_give:
+                feed_add(uid, p["name"], "TvT", float(x.get("v", 0) or 0),
+                         {"sh": x.get("sh", ""), "n": x.get("nm", ""), "p": x.get("v", 0),
+                          "m": x.get("m"), "ms": x.get("ms")}, delay=8)
+            if cash > 0:
+                feed_add(uid, p["name"], "TvT", cash, delay=8)
+        except (WalletError, ValueError, TypeError) as e:
+            log.warning("TvT payout xato: round=%s uid=%s error=%s", R["id"], uid, e)
+
     LIVE_HIST["tvt"].insert(0, {"id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
                                 "uids": [p["uid"] for p in R["ice"] + R["fire"]],
                                 "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "team": tm,
-                                        "amt": round(p["amt"], 2)} for tm in ("ice", "fire") for p in R[tm]]})
+                                        "amt": round(p["amt"], 2),
+                                        "gifts": [{k: x.get(k) for k in ("n", "sh", "p", "m", "ms")} for x in p.get("gifts", [])]}
+                                       for tm in ("ice", "fire") for p in R[tm]]})
     del LIVE_HIST["tvt"][60:]
 
 
@@ -1697,7 +1763,7 @@ async def live_loop() -> None:
                             if sum(1 for p in lst if p["bot"]) < max(1, int(cfg("live_bots")) // 2) and random.random() < (.08 if not lst else .02):
                                 free = [b for uid, b in BOT_PROFILES.items() if uid not in taken and not any(p["uid"] == uid for p in lst)]
                                 if free:
-                                    add_stake(lst, dict(random.choice(free)), bot_amt(), [], True)
+                                    add_tvt_bot_stake(lst, dict(random.choice(free)))
                     if R["ice"] and R["fire"] and not R["endAt"]:
                         R["endAt"] = t + 20000
                     if R["endAt"] and t >= R["endAt"]:
