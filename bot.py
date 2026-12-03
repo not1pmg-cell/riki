@@ -1973,7 +1973,7 @@ async def live_loop() -> None:
                     if R["endAt"] and t >= R["endAt"]:
                         settle_tvt(R); R["phase"] = "play"; R["playAt"] = t
                         store.save()
-                elif R["phase"] == "play" and t >= R["playAt"] + 11700:   # 2026-12-03 yozuvi: o'yin 183.4→194.6 to'p to'xtaydi, 195.0 "Fire wins"
+                elif R["phase"] == "play" and t >= R["playAt"] + 8200:   # 210132.mp4: zaryad 1.5 s + uchish ~5.6 s + 0.7 s chaqnash ≈ 7.9 s, keyin "Fire wins"
                     R["phase"] = "done"; R["doneAt"] = t
                 elif R["phase"] == "done" and t >= R["doneAt"] + DONE_TIME * 1000:
                     LIVE["tvt"] = new_round("tvt", R["id"] + 1)
