@@ -246,3 +246,89 @@
   };
   new MutationObserver(upd).observe(nm, { childList: true, characterData: true, subtree: true }); upd();
 })();
+
+// g'ildirak masshtabi: 390 px = 1
+(function () { const f = () => document.documentElement.style.setProperty('--pvk', Math.max(1, Math.min(innerWidth, 600) / 390).toFixed(4)); f(); addEventListener('resize', f) })();
+
+// =====================================================================
+//  PvP g'ildiragi — 2026-12-03 yozuvi (72–94 s): 11 katak (32.7°), kutishda soat yo'nalishida 16.7°/s aylanadi,
+//  LIVE boshlanganda ~0.5 s da sekinlashib to'xtaydi. O'yinchilar katakka qo'shilish tartibida, keyingisi oldingisidan
+//  32.7° chapda (yuqoriroq); naqsh har max(6, N) katakda takrorlanadi (6 ta bo'sh/to'la katak, 78.0 → 80.0 s).
+// =====================================================================
+(function () {
+  const STEP = 360 / 11, W = 16.7, R = 134.2;
+  let th0 = 30, last = performance.now(), w = 0, sig = '';
+  const ring = document.getElementById('pvRing'); if (!ring) return;
+  const els = new Map();
+  const tileHTML = p => {
+    if (!p) return `<img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span>`;
+    const gf = p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
+    return `<img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b>`;
+  };
+  window.pvRingData = function () { sig = '' };   // app.js har chizishda ma'lumot yangilanganini bildiradi
+  function frame(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const target = (typeof PV !== 'undefined' && PV.phase === 'wait') ? W : 0;
+    w += (target - w) * Math.min(1, dt / .17);   // ≈0.5 s da to'xtaydi (89.5→90.0 s)
+    if (Math.abs(w) < .05 && !target) w = 0;
+    th0 -= w * dt;
+    const pl = (typeof PV !== 'undefined' ? PV.pl : []) || [], P = Math.max(6, pl.length);
+    // ko'rinadigan oraliq: θ ∈ [-60°, 240°]
+    const kMin = Math.ceil((-60 - th0) / STEP), kMax = Math.floor((240 - th0) / STEP);
+    const s2 = pl.map(p => p.name + ':' + p.amt + ':' + p.c).join('|');
+    if (s2 !== sig) { sig = s2; els.forEach(e => e.remove()); els.clear() }
+    for (const [k, e] of els) if (k < kMin || k > kMax) { e.remove(); els.delete(k) }
+    for (let k = kMin; k <= kMax; k++) {
+      let e = els.get(k);
+      const idx = ((k % P) + P) % P, p = pl[idx];
+      if (!e) { e = document.createElement('div'); e.className = 'atile ' + (p ? 'f' : 'e'); if (p) e.style.setProperty('--c', p.c); e.innerHTML = tileHTML(p); ring.appendChild(e); els.set(k, e) }
+      const th = th0 + k * STEP;
+      e.style.transform = `rotate(${(90 - th).toFixed(2)}deg) translateY(-${R}px)`;
+    }
+    ring.classList.remove('idle');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// =====================================================================
+//  PvP Hub kartasi: LIVE da o'yinchi plitkalari chapga oqadi — 2026-12-03 yozuvi 19.8–31.6 s:
+//  tezlik 335 kadr px/s = 265 css px/s, oxirgi ≈1.6 s da sekinlashib g'olib markazda to'xtaydi;
+//  32.6 s: qolganlar xiralashadi (≈0.3), yuqori o'ngda "🏆 <g'olib> won" (#1b1034).
+// =====================================================================
+(function () {
+  const V = 265, DEC = 1600;
+  let run = null;
+  const slot = p => { const tot = pvTotal() || 1, pc = p.amt / tot * 100; return `<div class="slot p" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${pc < 1 ? pc.toFixed(1) : Math.round(pc)}%</em></div>` };
+  const h0 = window.pvHub;
+  window.pvHub = function () {
+    const r = h0.apply(this, arguments);
+    try {
+      const sb = document.getElementById('phSlots'), st = document.getElementById('phStarts');
+      if (PV.phase === 'wait' || !PV.winner || !PV.pl.length) { if (run) { run = null; sb.classList.remove('mq') } return r }
+      if (!run || run.game !== PV.game) {
+        const pl = PV.pl, W = 46.6, G = 6.7, pitch = W + G, T = Math.max(2000, PV.spinEnd - Date.now() - (PV_SHEET_MS - PV_SPIN_MS));
+        const D = V * Math.max(0, T - DEC) / 1000 + V * DEC / 1000 / 3, mid = (sb.clientWidth || 300) / 2;
+        const k = Math.ceil((D + mid - W / 2) / pitch) + 1, s0 = k * pitch + W / 2 - D - mid;
+        const wi = pl.indexOf(PV.winner), list = []; for (let i = 0; i < k + 9; i++) list.push(pl[((i - k + wi) % pl.length + pl.length) % pl.length]);
+        sb.dataset.k = 'mq'; sb.classList.add('mq');
+        sb.innerHTML = `<div class="mqt">${list.map((p, i) => slot(p).replace('class="slot p"', `class="slot p${i === k ? ' win' : ''}"`)).join('')}</div>`;
+        run = { game: PV.game, t0: performance.now(), T, D, s0, k, tr: sb.firstChild };
+        const tr = run.tr;
+        (function step(now) {
+          if (!run || run.game !== PV.game) return;
+          const t = now - run.t0, tc = Math.max(0, run.T - DEC);
+          let x = t < tc ? V * t / 1000 : V * tc / 1000 + V * DEC / 1000 * (1 - Math.pow(1 - Math.min(1, (t - tc) / DEC), 3)) / 3;
+          tr.style.transform = `translateX(${(-run.s0 - x).toFixed(1)}px)`;
+          sb.classList.toggle('done', t >= run.T + 1000);
+          if (t < run.T + 1100) requestAnimationFrame(step);
+        })(run.t0);
+      }
+      if (sb.firstChild !== run.tr) { sb.innerHTML = ''; sb.appendChild(run.tr); sb.classList.add('mq'); sb.dataset.k = 'mq' }
+      if (st) st.innerHTML = sb.classList.contains('done') ? `<img src="assets/hub2/ic_trophy.png" alt="">${esc(PV.winner.name)} won` : 'Live';
+      st && st.classList.toggle('won', sb.classList.contains('done'));
+    } catch (e) { console.warn('hub mq', e) }
+    return r;
+  };
+  setInterval(() => { if (typeof cur !== 'undefined' && cur === 'pvphub' && run) window.pvHub() }, 250);
+})();

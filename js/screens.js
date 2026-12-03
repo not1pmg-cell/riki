@@ -377,7 +377,7 @@ function tvRound(h) {
 // =====================================================================
 //  PvP — yuqori statistika va hash
 // =====================================================================
-const PVS = { last: S.pvLast || null, top: (S.pvTop && S.pvTop.d === new Date().toDateString()) ? S.pvTop : null, hash: rndHex(20) };
+window.PVS_ = 1; const PVS = { last: S.pvLast || null, top: (S.pvTop && S.pvTop.d === new Date().toDateString()) ? S.pvTop : null, hash: rndHex(20) };
 $('#pvp .pvarc').insertAdjacentHTML('beforebegin', `<div class="pvst" id="pvSt"></div>`);
 $id('pvPl').insertAdjacentHTML('afterend', `<div class="pvhash" id="pvHash"></div>`);
 function pvStats() {
@@ -386,6 +386,7 @@ function pvStats() {
   $id('pvHash').innerHTML = `Hash: ${PVS.hash.slice(0, 5)}...${PVS.hash.slice(-5)} <button data-cp>${IC.copy}</button>`;
 }
 $id('pvHash').onclick = () => copyTxt(PVS.hash);
+window.PVS = PVS; window.pvStats = pvStats;
 const _pvReset = pvReset;
 pvReset = function () {
   if (PV.winner) { const tot = pvTotal(); const w = { n: PV.winner.name, w: tot, c: PV.winner.amt / (tot || 1) * 100, d: new Date().toDateString() }; PVS.last = w; if (!PVS.top || w.w > PVS.top.w) PVS.top = w; S.pvLast = PVS.last; S.pvTop = PVS.top; save() }
@@ -2273,7 +2274,7 @@ pvSpin = function (forced) {
   const pl = PV.pl.map(p => Object.assign({}, p)), game = PV.game;
   _pvSpin11(forced);
   const w = PV.winner;
-  if (pl.some(p => p.me)) setTimeout(() => { if (cur === 'pvp' && PV.game === game) { const o = $id('resOv'); if (o && w && w.me) o.classList.remove('on'); pvWinSheet() } }, 10100);
+  if (pl.some(p => p.me)) setTimeout(() => { if (cur === 'pvp' && PV.game === game) { const o = $id('resOv'); if (o && w && w.me) o.classList.remove('on'); pvWinSheet() } }, PV_SHEET_MS);
 };
 ['gp2M', 'trM', 'infoM', 'pfM'].forEach(id => { const m = $id(id); if (m) m.classList.add('sheet2') });
 

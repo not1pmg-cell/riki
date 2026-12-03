@@ -133,7 +133,7 @@
 #tvt .arena.w-fire .ice{flex-basis:0%!important}
 #tvt .arena.w-ice .ice{flex-basis:100%!important;margin-right:0!important}
 #tvt .arena.w-ice .fire,#tvt .arena.w-fire .ice{opacity:.0;transition:opacity .9s .3s}
-#tvt .arena.w-fire #tvIp,#tvt .arena.w-ice #tvFp{opacity:0}
+/* foizlar natijada ham ko'rinadi (2026-12-03, 195.5 s) */
 #tvt .arena.w-ice #tvWin,#tvt .arena.w-fire #tvWin{display:none!important}
 /* to'p devorga urilganda halqa */
 .tv2-ring{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #fff;z-index:4;pointer-events:none;animation:tv2Ring .55s ease-out forwards;box-shadow:0 0 10px #fff}
@@ -409,3 +409,34 @@
 #tvRows .trow2 .tc2{height:26px!important}
 #tvRows .bt2.you{background:#1f4b55!important;color:#74dbe9!important}
 #tvt .arena{margin-top:0!important}
+/* g'ildirak JS bilan aylanadi (CSS animatsiya o'chirildi) */
+#pvp .arcring,#pvp .arcring.idle{animation:none!important}
+/* to'la katak: tashqi chetida o'yinchi rangidagi chiziq (2026-12-03, 90 s kadri) */
+#pvp .atile.f::before{content:""!important;position:absolute!important;left:-131.55px!important;right:auto!important;top:-1.2px!important;bottom:auto!important;width:344px!important;height:344px!important;box-sizing:border-box;border:3.5px solid var(--c)!important;border-radius:50%!important;background:none!important;box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)!important;clip-path:inset(0 134px 334px 134px);z-index:0!important;pointer-events:none}
+/* pillar — 2026-12-03 (76 s / 96 s kadrlari): taymer fon #4e4e4e chegara #707070; LIVE fon #22332b chegara #406b5a, matn #e8f8f0 */
+#pvp #pvTimer:not(.l){background:#4e4e4e!important;border:1.3px solid #707070!important}
+#pvp #pvTimer.l:not(.wt){background:#22332b!important;border:1.3px solid #406b5a!important;color:#edfef6!important;font-size:15px!important;letter-spacing:3.5px!important;height:30px!important;padding:0 14px!important;display:inline-flex!important;align-items:center}
+#pvphub .e-pv .slots.mq{overflow:hidden!important;display:block!important;position:relative}
+#pvphub .e-pv .slots.mq .mqt{display:flex;gap:7.3px;will-change:transform}
+#pvphub .e-pv .slots.mq.done .slot:not(.win){opacity:.3;transition:opacity .3s}
+#pvphub .e-pv .st.won{color:#1b1034!important;font-weight:700}
+#pvphub .e-pv .st.won::before{display:none!important}
+#pvphub .e-pv .st.won img{width:13px;height:13px;margin-right:4px;vertical-align:-2px;filter:brightness(0)}
+/* Hub PvP plitkalari — 2026-12-03 yozuvi (25 s): 46.6×48 css, oraliq 6.7, fon #412d26 r9; avatar 20.5 + 2px o'yinchi rangi halqasi; nom 9/700, % 9.5/800 */
+#pvphub .e-pv .slots{gap:6.7px!important;height:48px!important}
+#pvphub .e-pv .slots.mq .mqt{gap:6.7px}
+#pvphub .e-pv .slot{width:46.6px!important;height:48px!important;border-radius:9px!important}
+#pvphub .e-pv .slot.p{background:#412d26!important;border:0!important;padding-bottom:3px!important}
+#pvphub .e-pv .slot.p .av{inset:auto!important;position:absolute!important;left:50%!important;top:5px!important;width:20.5px!important;height:20.5px!important;margin-left:-10.25px;box-shadow:0 0 0 1.8px var(--c)!important;font-size:9px!important}
+#pvphub .e-pv .slot.p b{font-size:9px!important;font-weight:700!important;max-width:44px}
+#pvphub .e-pv .slot.p em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;line-height:11px}
+#pvphub .e-pv .slot.p{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center}
+#pvphub .e-pv .st:not(.won)::before{content:""!important;display:inline-block!important;width:6px;height:6px;border-radius:50%;background:#e5262b;margin-right:5px;vertical-align:1px}
+/* TvT sanoq halqasi — 2026-12-03 yozuvi 175.8–183.0 s: oddiy #9372d9 (raqam oq), ≤5 s #ddb127 (raqam ham sariq); trek #2e2e33 */
+#tvt #tvRing{stroke:#9372d9!important}
+#tvt .ringc.hot #tvRing{stroke:#ddb127!important}
+#tvt .ringc.hot #tvTimer{color:#ddb127!important}
+/* arena natija yozuvi — 2026-12-03 yozuvi 196 s: qora shaffof pill (≈#1c0e13, 16 css baland, to'liq yumaloq), "Fire wins" #f0b070 12/800; ostida oq "Next round in Ns" */
+#tvRes b{display:inline-block!important;padding:0 10px!important;height:16px;line-height:16px!important;border-radius:8px;background:rgba(10,4,8,.72);font-size:12px!important;color:#f0b070!important;text-shadow:none!important}
+#tvRes.ice b{color:#8fe3f5!important}
+#tvRes small{display:block;margin-top:3px;color:#fff!important}

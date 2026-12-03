@@ -8,6 +8,9 @@ SC = json.load(open(os.path.join(R, 'tools/screens.json')))
 
 def orig(path):
     im = Image.open(os.path.join(R, path)).convert('RGB')
+    if im.width == 600 and im.height == 1056:   # 2026-12-03 desktop yozuvi: webapp x 16–596, y 100–986 (1.487 px/css)
+        im = im.crop((16, 100, 596, 986))
+        return im.resize((390, round(im.height * 390 / 580)), Image.LANCZOS)
     if im.width >= 586:                       # telefon kadri 588 → 390; Telegram sarlavhasi (src 0–122) kesiladi
         im = im.crop((0, 122, im.width, im.height - 3))
         return im.resize((390, round(im.height * 390 / im.width)), Image.LANCZOS)
@@ -38,7 +41,7 @@ async def main(names):
         res = {}
         for n in names:
             c = SC[n]; o = orig(c['frame'])
-            pg = await br.new_page(viewport={'width': 390, 'height': o.height}, device_scale_factor=1)
+            VW = c.get('vw', 390); pg = await br.new_page(viewport={'width': VW, 'height': round(o.height * VW / 390)}, device_scale_factor=1)
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e) + ' @ ' + (e.stack or '')[:300].replace(chr(10), ' | ')))
             await pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('http://localhost') else r.continue_())
             await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1200)
@@ -51,6 +54,7 @@ async def main(names):
                 await pg.wait_for_timeout(c.get('wait', 700))
             path = f'/tmp/mine_{n}.png'; await pg.screenshot(path=path); await pg.close()
             mine = Image.open(path).convert('RGB')
+            if VW != 390: mine = mine.resize((390, o.height), Image.LANCZOS)
             d, sc = score(o, mine, c.get('mask', []))
             hm = np.asarray(mine.convert('L').convert('RGB')).astype(float) * .35
             hm[d] = [255, 40, 40]

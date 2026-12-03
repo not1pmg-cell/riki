@@ -1549,7 +1549,7 @@ def rk_bot_auto() -> float:
     return round(random.choice([1.2, 1.3, 1.5, 1.8, 2.0, 2.5, 3.0, 5.0]) * random.uniform(.95, 1.1), 2)
 BET_TIME = 25.0   # 2+ o'yinchi bo'lgach kutish (s)
 SPIN_TIME = 8.0   # g'ildirak aylanishi (s)
-PVP_SPIN_TIME = 10.1   # PvP tasmasi: 409.mp4 10:03.2–10:12.0 aylanish 8.8 s, g'olib oltin 10:12.44, oyna 10:13.37
+PVP_SPIN_TIME = 14.1   # PvP tasmasi: 2026-12-03 yozuvi — aylanish 12.67 s, oltin +13.17, Winner oynasi +14.07
 DONE_TIME = 5.0   # natija ko'rsatish (s)
 RK_WAIT = 5.0     # rocket sanoq (s) — Epic: 5→1, har biri 1 s
 RK_AFTER = 3.8    # crashdan keyin (s) — Epic: portlash 0.83 s + yozuv 1.1–2.65 s + pauza
@@ -1972,7 +1972,7 @@ async def live_loop() -> None:
                     if R["endAt"] and t >= R["endAt"]:
                         settle_tvt(R); R["phase"] = "play"; R["playAt"] = t
                         store.save()
-                elif R["phase"] == "play" and t >= R["playAt"] + 7500:
+                elif R["phase"] == "play" and t >= R["playAt"] + 11700:   # 2026-12-03 yozuvi: o'yin 183.4→194.6 to'p to'xtaydi, 195.0 "Fire wins"
                     R["phase"] = "done"; R["doneAt"] = t
                 elif R["phase"] == "done" and t >= R["doneAt"] + DONE_TIME * 1000:
                     LIVE["tvt"] = new_round("tvt", R["id"] + 1)
@@ -2253,7 +2253,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203d"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203e"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 def webapp_url(start_param: str = "") -> str:

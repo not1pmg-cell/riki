@@ -162,3 +162,16 @@ UNCLEAR (TvT): originalda yutuq = mag'lub jamoa ulushi × 0.95 (5% komissiya) va
 serverimiz (sizning 1-dekabr o'zgarishingiz) komissiyasiz va faqat odamlarga beradi — o'zgartirmadim, qaror sizda.
 "Your result" (Bet/Won GRAM kartalari, 9:32) oynasi — "You" kartasidagi › bosilganda ochilishi taxmin; qurilmadi.
 Varaq faqat ishtirokchilarga ochiladi (tomoshabinlar uchun noma'lum).
+
+## PvP / TvT — 2026-12-03 desktop yozuvi (Screen_Recording_2026-12-03_104249.mp4) bo'yicha
+| Harakat | Original (o'lchov) | RIKI |
+|---|---|---|
+| PvP g'ildiragi kutishda | soat yo'nalishida 16.7°/s, LIVE boshlanganda ≈0.5 s da to'xtaydi; 11 katak, o'yinchilar navbat bilan, naqsh max(6,N) katakda takrorlanadi | JS bilan bir xil (oldin CSS 14 s/aylanish, statik joylashuv) |
+| To'la katak | tashqi yoyda o'yinchi rangidagi chiziq; ranglar #159881 #44c6f8 #8949ef #a37df5 #7a30b6 #e0631a | bir xil |
+| Taymer / LIVE pill | #4e4e4e chegara #707070 / #22332b chegara #406b5a | bir xil |
+| Tasma | 90.13→102.8 = 12.67 s, yo'l jadvali (har 0.2 s) o'lchandi, ≈4122 css px; oltin +13.17 s; Winner oynasi +14.07 s | jadval bo'yicha rAF (oldingi CSS qatorida xato bor edi — tasma umuman qimirlamasdi) |
+| Hub PvP kartasi LIVE | plitkalar 265 css px/s chapga oqadi, oxirgi 1.6 s sekinlashib g'olib markazda; keyin qolganlari 0.3 xira, "🏆 X won" | bir xil |
+| TvT sanoq halqasi | binafsha #9372d9, ≤5 s sariq #ddb127 (raqam ham) | bir xil (oldin doim sariq) |
+| TvT o'yin | 183.4→194.6 = 11.2 s; to'p ≈600 css px/s, oxirgi 3.3 s sekinlashadi; +0.4 s "Fire wins" pill (qora shaffof, #f0b070) | bir xil (oldin 7 s); server play 7.5→11.7 s |
+| TvT / PvP tikish paneli | nav ustida yopishgan, kenglik ekran bo'yicha | bir xil |
+UNCLEAR: 409.mp4 (telefon) da PvP tasmasi 8.8 s edi, yangi yozuvda 12.67 s — yangisi olindi. Desktop oynada g'ildirak radiusi telefondagidan boshqa — telefon o'lchovi saqlandi.

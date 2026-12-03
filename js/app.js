@@ -207,7 +207,8 @@ function showRes(win, g, title, sub) {
   hapN(win ? 'success' : 'error');
 }
 
-const PAL = ['#83ca12', '#4f42e2',   // 1–2: 409.mp4 9:42 (PvP kartalari chegarasi); qolganlari UNCLEAR
+const PAL = ['#159881', '#44c6f8', '#8949ef', '#a37df5', '#7a30b6', '#e0631a',   // 2026-12-03 yozuvi (90 s): 6 o'yinchi rangi qo'shilish tartibida
+  '#83ca12', '#4f42e2',   // 409.mp4 9:42
   '#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ef4444', '#8b5cf6', '#14b8a6'];
 const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
 const BOTN = ['degenov', 'ivoryelena', 'RO2k3', 'Golden Ape', 'xavier', 'mfdgsgsa', 'axmedov', 'nikipopus', 'thenune', 'sedist', 'rtpking', 'Sunny Viking', 'marivana', 'Germanyadagi', 'movsar_012', 'lucky_tom', 'pepe_hodler', 'tonwhale', 'asal_07', 'jasur.uz', 'kotik', 'crash_god', 'sardor', 'm1rzo', 'ilyos', 'diyor', 'neo', 'zarina', 'boss_tg', 'ton_kid'];
@@ -524,26 +525,35 @@ function pvTick() {
   }
   if (cur === 'pvp') pvRender(); if (cur === 'pvphub') pvHub();
 }
+// tasma harakati — 2026-12-03 yozuvi (90.13–102.8 s) dan o'lchangan yo'l jadvali (har 0.2 s, 0…1); jami ≈4122 css px (5219 kadr px / 1.266)
+const PV_PATH = [0.0000,0.0453,0.1077,0.1729,0.2317,0.2940,0.3555,0.4083,0.4540,0.4979,0.5415,0.5797,0.6116,0.6427,0.6711,0.6947,0.7180,0.7383,0.7567,0.7749,0.7903,0.8043,0.8176,0.8298,0.8407,0.8514,0.8615,0.8693,0.8776,0.8849,0.8913,0.8975,0.9036,0.9093,0.9143,0.9189,0.9237,0.9282,0.9328,0.9366,0.9403,0.9441,0.9476,0.9510,0.9543,0.9579,0.9614,0.9649,0.9683,0.9719,0.9754,0.9784,0.9808,0.9833,0.9858,0.9882,0.9906,0.9927,0.9947,0.9963,0.9975,0.9985,0.9995,1.0000];
+const PV_SPIN_MS = 12670, PV_GOLD_MS = 13170, PV_SHEET_MS = 14070;   // to'xtash 102.8, oltin 103.3, Winner oynasi 104.2
+function pvPathAt(t) { const f = Math.max(0, Math.min(1, t / PV_SPIN_MS)) * (PV_PATH.length - 1), i = Math.floor(f); return i >= PV_PATH.length - 1 ? 1 : PV_PATH[i] + (PV_PATH[i + 1] - PV_PATH[i]) * (f - i) }
 function pvSpin(forced) {
   PV.phase = 'spin';
   const tot = pvTotal(); let r = Math.random() * tot, w = PV.pl[0];
   for (const p of PV.pl) { if (r < p.amt) { w = p; break } r -= p.amt }
   if (forced) w = forced;
   PV.winner = w;
-  // tasma
-  const cards = []; for (let i = 0; i < 96; i++) { let rr = Math.random() * tot, c = PV.pl[0]; for (const p of PV.pl) { if (rr < p.amt) { c = p; break } rr -= p.amt } cards.push(c) }
-  cards[86] = w;   // uzun tasma: boshida tez, oxirida asta-sekin (7 s)
+  const pick = () => { let rr = Math.random() * tot, c = PV.pl[0]; for (const p of PV.pl) { if (rr < p.amt) { c = p; break } rr -= p.amt } return c };
   const tr = $('#pvTrack');
-  tr.innerHTML = cards.map((p, i) => `<div class="scard ${i === 86 ? 'wcard' : ''}" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${(p.amt / tot * 100).toFixed(1)}%</em></div>`).join('');
+  tr.innerHTML = `<div class="scard" style="--c:${PV.pl[0].c}"></div>`;
+  const pitch = (tr.children[0].offsetWidth || 62) + (parseFloat(getComputedStyle(tr).columnGap) || parseFloat(getComputedStyle(tr).gap) || 4);
+  const WI = Math.round(4122 / pitch) + 4, cards = []; for (let i = 0; i < WI + 8; i++) cards.push(i === WI ? w : pick());
+  tr.innerHTML = cards.map((p, i) => `<div class="scard ${i === WI ? 'wcard' : ''}" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${(p.amt / tot * 100).toFixed(1)}%</em></div>`).join('');
   tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   $('#pvStrip').classList.add('spinning');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const mid = $('#pvStrip').clientWidth / 2, c = tr.children[86];
-    const x = -(c.offsetLeft + c.offsetWidth / 2 - mid) + rnd(-c.offsetWidth * .35, c.offsetWidth * .35);
-    tr.style.transition = 'transform 8.8s cubic-bezier(.109,.141,.47,.875)';   // 409.mp4 10:03.2–10:12.0 tezlik egri chizig'idan (xato ≤0.7%) tr.style.transform = `translateX(${x}px)`;
-  }));
-  PV.spinEnd = Date.now() + 10100;   // g'olib oynasi 10:13.37 (aylanish boshidan +10.1 s)
-  setTimeout(() => { const c = tr.querySelector('.wcard'); c && c.classList.add('w') }, 9200);   // oltin ramka 10:12.44
+  const t0 = performance.now(), game = PV.game;
+  const jit = rnd(-.25, .25); let X = null;
+  (function step(now) {
+    if (PV.game !== game || PV.phase === 'wait') return;
+    const c = tr.querySelector('.wcard');
+    if (X === null && c && c.offsetWidth) { const mid = $('#pvStrip').clientWidth / 2; X = -(c.offsetLeft - tr.offsetLeft + c.offsetWidth / 2 - mid) + jit * c.offsetWidth }
+    const t = now - t0; if (X !== null) tr.style.transform = `translateX(${(X * pvPathAt(t)).toFixed(1)}px)`;
+    if (t < PV_SPIN_MS + 100) requestAnimationFrame(step);
+  })(t0);
+  PV.spinEnd = Date.now() + PV_SHEET_MS;
+  setTimeout(() => { const c = tr.querySelector('.wcard'); c && c.classList.add('w') }, PV_GOLD_MS);
 }
 let pvLast = 0;
 const pvAv = p => (p.bot && BOTAV[p.name]) ? avHTML(p.name) : p.photo ? `<span class="av" style="background:#393939 url('${esc(p.photo)}') center/cover"></span>` : avHTML(p.name);
@@ -559,6 +569,7 @@ function pvRender(force) {
   jb.className = 'bigbtn' + (ok ? ' y' : ''); jb.textContent = PV.phase === 'wait' ? 'Join the Battle' : PV.phase === 'spin' ? 'Spinning…' : 'Next round soon';
   if (!force && now - pvLast < 400) return; pvLast = now;
   // yoy (arc)
+  if (window.pvRingData) window.pvRingData(); else {
   const ring = $('#pvRing'); const N = 11, R = 134.2; let h = '';   // frames2/18: markaz (192.1, 251.7), R 134.2, qadam 32.2° (≈360/11)
   for (let i = 0; i < N; i++) {
     const a = -90 + (i - (N - 1) / 2) * (360 / N) - 180 / N; const p = PV.pl[PV_SLOT.indexOf(i)];   // frames2/18: tepada oraliq (±16.1°)
@@ -566,7 +577,7 @@ function pvRender(force) {
     const gf = p && p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
     h += p ? `<div class="atile f" style="${tr};--c:${p.c}"><img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b></div>` : `<div class="atile e" style="${tr}"><img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span></div>`;
   }
-  ring.innerHTML = h; ring.classList.toggle('idle', PV.phase === 'wait');
+  ring.innerHTML = h; ring.classList.toggle('idle', PV.phase === 'wait'); }
   if (PV.phase === 'wait') {
     const tr = $('#pvTrack'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
     tr.innerHTML = PV.pl.length ? PV.pl.map(p => `<div class="scard" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${(p.amt / tot * 100).toFixed(1)}%</em></div>`).join('') : '';
@@ -639,18 +650,19 @@ async function tvPlay(forced) {
   const border = () => tvEdge();
   let x = border(), y = H / 2, sp = rnd(13, 16), an = rnd(0, Math.PI * 2);
   let vx = Math.cos(an) * sp, vy = Math.sin(an) * sp;
-  const t0 = performance.now(), dur = 7000;
+  const t0 = performance.now(), dur = 11200;   // 2026-12-03 yozuvi: 183.4 → 194.6 (to'p to'xtashi)
   // nishon: g'olib tomon hududidagi nuqta (chegaradan uzoqroq)
   const tgt = () => { const b = border(); return win === 'ice' ? [rnd(R * 2.5, Math.max(R * 3, b - 34)), rnd(H * .3, H * .7)] : [rnd(Math.min(W - R * 3, b + 34), W - R * 2.5), rnd(H * .3, H * .7)] };
   const [tx, ty] = tgt();
-  const WANDER = .62; // vaqtning 62% — erkin kezish, keyin silliq sirpanib g'olib tomonda to'xtash (sakrash/teleport yo'q)
+  const WANDER = .705;   // oxirgi 3.3 s sekinlashish (191.3→194.6)
+  const _W0 = 0; // vaqtning 62% — erkin kezish, keyin silliq sirpanib g'olib tomonda to'xtash (sakrash/teleport yo'q)
   await new Promise(res => {
     let last = t0, gx = 0, gy = 0, g0 = null;
     const step = now => {
       const dt = Math.min(2, (now - last) / 16.7); last = now; const k = Math.min(1, (now - t0) / dur);
       if (k < WANDER) {
         if (Math.random() < .03) { vx += rnd(-2.5, 2.5); vy += rnd(-2.5, 2.5) }
-        const s2 = Math.hypot(vx, vy) || 1, want = 12 * (1 - k * .45); vx *= want / s2; vy *= want / s2;
+        const s2 = Math.hypot(vx, vy) || 1, want = 10;   // ≈600 css px/s (190.1–190.5) vx *= want / s2; vy *= want / s2;
         x += vx * dt; y += vy * dt;
         if (x < R) { x = R; vx = Math.abs(vx); hit() } if (x > W - R) { x = W - R; vx = -Math.abs(vx); hit() }
         if (y < R) { y = R; vy = Math.abs(vy); hit() } if (y > H - R) { y = H - R; vy = -Math.abs(vy); hit() }

@@ -42,7 +42,7 @@ nav button[data-go="home"]{flex:0 0 62.3px!important;background:#252525!importan
 #pvp.on{padding:0 0 0!important;display:flex!important;flex-direction:column}
 #pvp .pvst:empty,#pvp.pv-empty .pvst{display:none!important}
 #pvp .pvarc{height:202.3px!important;margin:0!important;border:0!important;background:radial-gradient(60% 55% at 50% 100%,#090909,#111111 100%)!important;overflow:hidden}
-#pvp .arcring{left:192.1px!important;top:186px!important}
+#pvp .arcring{left:calc(50% - 2.9px)!important;top:186px!important}
 #pvp .atile{left:-40.45px!important;top:-37.45px!important;width:80.9px!important;height:74.9px!important;transform-origin:40.45px 37.45px!important;background:none!important;box-shadow:none!important;border-radius:0!important}
 #pvp .atile .tbg{position:absolute;inset:0;width:100%;height:100%}
 #pvp .atile.e .ph{position:relative;transform:none!important;color:#4a4a4c!important;font-size:14.7px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.25!important;text-align:center}
@@ -83,7 +83,7 @@ nav .in{margin-top:-1.3px}
 #pvp .dock{margin-bottom:0!important}
 /* --- TvT (frames/06_tvt_countdown, 02, 03; frames2/22). Karta 542×261 src → 358.2×172.5 css --- */
 #tvt.on{padding:0 15.9px!important;display:flex!important;flex-direction:column}
-#tvt .tvcard{position:relative;margin-top:9.3px;width:358.2px;height:172.5px;border-radius:13.3px;overflow:hidden;flex:none;background:none!important;border:0!important;box-shadow:none!important}
+#tvt .tvcard{position:relative;margin-top:9.3px;width:calc(100% - 0px);height:172.5px;border-radius:13.3px;overflow:hidden;flex:none;background:none!important;border:0!important;box-shadow:none!important}
 #tvt .tvbase{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* muz: o'ng tomonda tishli chekka (ice_layer_edge, 112.4 px), chapda choksiz to'ldiruvchi tayl (ice_layer_fill, repeat-x) —
    har qanday foizda muz bitta yaxlit bo'lak bo'lib qoladi (avval 50% dan oshganda ikkinchi tishli chekka chiqib, muz "bo'linib" ketardi) */
@@ -435,7 +435,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #pvTimer:not(.l){display:inline-flex;align-items:center;justify-content:center;min-width:73px;height:30px;padding:0 10px;box-sizing:border-box;border:1.3px solid #4a4a4a;border-radius:15px;background:#2a2a2a;font-size:20px!important;font-weight:700!important;color:#fff!important;letter-spacing:0!important}
 #pvPl .vwait.pb{font-size:22px;font-weight:700;color:#5e5e5e;text-align:center;padding:14px 0 0}
 /* PvP tikish paneli pastda yopishgan (409.mp4 9:36: ro'yxat panel ostiga kirib ketadi) */
-#pvp .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:358.2px;margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
+#pvp .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:calc(min(100vw,480px) - 31.8px);margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
 #pvp{padding-bottom:140px!important}
 #pvJoin.dis{background:#292929!important;color:#5f5f5f!important;pointer-events:none;box-shadow:none!important}
 /* TvT ro'yxati — 409.mp4 9:19 (390 px): panel 15.9–374.1, tepa 277 (#1a1920, chegara #353437); tablar 24.5…×289.2–321.7 #26252c r10, faol #45444b; matn 14/700;
@@ -450,3 +450,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 /* Crafts: slot hisoblagich — frames2/43: fon #34323e, chegara #4a4560, matn #8b7fd0 (bo'shda ham qizil emas) */
 .cf3-sh span{color:#8b7fd0!important;background:#34323e!important;border:1px solid #4a4560!important}
 .cf3-sh span.ok{color:#8b7fd0!important}
+/* PvP g'ildiragi ekran eniga mutanosib (2026-12-03 desktop yozuvi: keng oynada g'ildirak ham kattalashadi; 390 da o'zgarmaydi) */
+/* (zoom olib tashlandi — o'lchov: g'ildirak radiusi ekran eniga bog'liq emas) */
+/* TvT tikish paneli ham nav ustida yopishgan (2026-12-03 yozuvi: ro'yxat panel ostidan o'tadi) */
+#tvt .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:calc(min(100vw,480px) - 31.8px);margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
+#tvt{padding-bottom:150px!important}
