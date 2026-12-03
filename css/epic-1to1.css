@@ -429,3 +429,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 #boxp .ocx>span.md.bk{background:#1d1d1d!important;color:#9b9b9b!important}
 #boxp .ocx>span.md:not(.bk){height:26px;top:197px;background:#3b2f63!important;color:#b9a8ff!important}
+/* PvP — 409.mp4 9:36–9:42: to'la plitka = bo'sh plitka foni + gem + summa, tashqi chetida o'yinchi rangi (3.5 px); taymer pilli 73×30 */
+#pvp .atile.f:before{top:1.5px!important;left:15px!important;right:15px!important;height:3.5px!important;box-shadow:none!important;z-index:2}
+#pvp .atile.f>*:not(.tbg){position:relative;z-index:1}
+#pvTimer:not(.l){display:inline-flex;align-items:center;justify-content:center;min-width:73px;height:30px;padding:0 10px;box-sizing:border-box;border:1.3px solid #4a4a4a;border-radius:15px;background:#2a2a2a;font-size:20px!important;font-weight:700!important;color:#fff!important;letter-spacing:0!important}
+#pvPl .vwait.pb{font-size:22px;font-weight:700;color:#5e5e5e;text-align:center;padding:14px 0 0}
+/* PvP tikish paneli pastda yopishgan (409.mp4 9:36: ro'yxat panel ostiga kirib ketadi) */
+#pvp .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:358.2px;margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
+#pvp{padding-bottom:140px!important}
+#pvJoin.dis{background:#292929!important;color:#5f5f5f!important;pointer-events:none;box-shadow:none!important}

@@ -70,7 +70,7 @@
           ${pvAv(p)}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b>
           <div class="vch">${stakeChips(p, p.gifts)}</div></div>
           <div class="vr"><b>${(p.amt / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`).join('')
-          + (PV.phase === 'wait' && pl.length < 2 ? `<div class="vwait">${pl.length ? 'Waiting for other players to join...' : 'Be the first to join!'}</div>` : '');
+          + (!pl.length ? `<div class="vwait pb">Place Bet</div>` : '');   // 409.mp4 10:18: bo'sh ro'yxatda faqat xira "Place Bet"; 1 o'yinchida qo'shimcha matn yo'q (9:36)
       }
     } catch (e) { console.warn('pv rows', e) }
     return r;
@@ -172,10 +172,12 @@
       </div></div>` : '';
     $id('gdT').textContent = title || 'Game details';
     $id('gdS').textContent = 'Game #' + h.id;
-    $id('gdB').innerHTML = `<div class="gd2-win">${pvAv({ name: w.name, photo: w.photo })}<div class="n"><b>${esc(w.name)}</b><small>Winner</small></div><div class="r"><span>${g$(tot)}</span><small>${(h.ch != null ? +h.ch : (w.amt / tot * 100)).toFixed(1)}% chance</small></div></div>
+    const wMe = (w.uid != null && isMe(w.uid)) || w.me, prize = (+h.ton || 0) + items.reduce((a, it) => a + (+it.v || 0), 0) || tot;   // 409.mp4 10:14: o'zi yutsa "You", summa = sovrin (403.58 → 402.92)
+    $id('gdB').innerHTML = `<div class="gd2-win">${pvAv({ name: w.name, photo: w.photo })}<div class="n"><b>${wMe ? 'You' : esc(w.name)}</b><small>Winner</small></div><div class="r"><span>${g$(prize)}</span><small>${(h.ch != null ? +h.ch : (w.amt / tot * 100)).toFixed(1)}% chance</small></div></div>
       <div class="gd2-sec"><b>Rewards</b><small>${items.length + (h.ton > 0 ? 1 : 0)} items</small></div><div class="gd2-rws">${cards.join('') || '<div class="empty">—</div>'}</div>
       <div class="gd2-acc on" id="gdPl"><button class="gd2-ah"><span class="gd2-ai">${ICO.users}</span>Players (${pl.length})<i>${CHV}</i></button><div class="gd2-ab">${rows || '<div class="empty">No player data</div>'}</div></div>
       ${fair}`;
+    $id('gdM').classList.toggle('wmode', title === 'Winner');   // 409.mp4 10:14: raund oxiridagi "Winner" oynasida faqat g'olib + Rewards
     $$('#gdB .gd2-ah').forEach(b => b.onclick = () => b.parentElement.classList.toggle('on'));
     $$('#gdB [data-cp]').forEach(b => b.onclick = e => { e.stopPropagation(); try { navigator.clipboard.writeText(b.dataset.cp); toast('Copied') } catch (er) {} });
     const go = $id('gdGo');
@@ -211,7 +213,7 @@
   let shown = 0;
   setInterval(() => {
     if (typeof cur === 'undefined' || cur !== 'pvp' || PV.phase === 'wait' || !PV.game || shown === PV.game) return;
-    if (PV.spinEnd && Date.now() < PV.spinEnd + 600) return;
+    if (PV.spinEnd && Date.now() < PV.spinEnd) return;   // 409.mp4: oyna aylanish boshidan +10.1 s da (spinEnd)
     const h = (S.pvHist || []).find(x => x.id === PV.game);
     if (!h) return;
     shown = PV.game;

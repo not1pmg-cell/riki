@@ -41,3 +41,16 @@ Tuzatilgan: tugma klassini app.js va epic-rocket.js navbatma-navbat o'zgartirard
 | 7 | Farm BOOST x3 → "Open for 0.3 TON" | ✅ |
 | 8 | Server: games.py BOXES ilovadagi qutilar bilan bir xil | ✅ (tuzatildi: heaven/hell/arm/heart/snoop/peach/vip serverda yo'q edi → ochishda xato) |
 | — | Konsol xatolari | 0 |
+
+## PvP (tools/test_pvp.py) — 2026-12-03
+| # | Test | Natija |
+|---|---|---|
+| 1 | Bo'sh: "Join the Battle", ro'yxatda "Place Bet", taymer WAITING | ✅ (tuzatildi: "Be the first to join!" / "Waiting for other players…" matnlari originalda yo'q) |
+| 2 | Tikish paneli nav ustida yopishgan, ro'yxat ostidan o'tadi | ✅ (tuzatildi: panel ro'yxat ostida qolib, ekrandan chiqib ketardi) |
+| 3 | Qo'shilish: balansdan yechiladi, tugma "Increase Your Bet", 00:20 pill | ✅ (tuzatildi: "Increase") |
+| 4 | Aylanish: tugma o'chirilgan (matn o'zgarmaydi), LIVE, 8.8 s egri | ✅ (tuzatildi: "Spinning…", 7 s) |
+| 5 | Winner oynasi +10.1 s da, ertaroq emas; o'zi yutsa "You", summa = sovrin | ✅ (tuzatildi: mahalliy rejimda oyna umuman chiqmasdi — #pvWM CSS da yashirilgan edi) |
+| 6 | To'lov (yutganda pot) | ✅ |
+| 7 | To'la plitka: fon PNG + rang chizig'i (oldin rang chizig'i havoda suzib yurardi) | ✅ |
+| — | Konsol xatolari | 0 |
+Server: PvP aylanish fazasi 8 s → 10.1 s (bot.py PVP_SPIN_TIME), aks holda keyingi raund animatsiya tugamasdan boshlanardi.

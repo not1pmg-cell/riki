@@ -207,7 +207,8 @@ function showRes(win, g, title, sub) {
   hapN(win ? 'success' : 'error');
 }
 
-const PAL = ['#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ef4444', '#8b5cf6', '#14b8a6'];
+const PAL = ['#83ca12', '#4f42e2',   // 1–2: 409.mp4 9:42 (PvP kartalari chegarasi); qolganlari UNCLEAR
+  '#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ef4444', '#8b5cf6', '#14b8a6'];
 const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
 const BOTN = ['degenov', 'ivoryelena', 'RO2k3', 'Golden Ape', 'xavier', 'mfdgsgsa', 'axmedov', 'nikipopus', 'thenune', 'sedist', 'rtpking', 'Sunny Viking', 'marivana', 'Germanyadagi', 'movsar_012', 'lucky_tom', 'pepe_hodler', 'tonwhale', 'asal_07', 'jasur.uz', 'kotik', 'crash_god', 'sardor', 'm1rzo', 'ilyos', 'diyor', 'neo', 'zarina', 'boss_tg', 'ton_kid'];
 const avHTML = (name, cls = '') => {
@@ -539,10 +540,10 @@ function pvSpin(forced) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const mid = $('#pvStrip').clientWidth / 2, c = tr.children[86];
     const x = -(c.offsetLeft + c.offsetWidth / 2 - mid) + rnd(-c.offsetWidth * .35, c.offsetWidth * .35);
-    tr.style.transition = 'transform 7s cubic-bezier(.12,.62,.06,1)'; tr.style.transform = `translateX(${x}px)`;
+    tr.style.transition = 'transform 8.8s cubic-bezier(.109,.141,.47,.875)';   // 409.mp4 10:03.2–10:12.0 tezlik egri chizig'idan (xato ≤0.7%) tr.style.transform = `translateX(${x}px)`;
   }));
-  PV.spinEnd = Date.now() + 7400;
-  setTimeout(() => { const c = tr.querySelector('.wcard'); c && c.classList.add('w') }, 7100);
+  PV.spinEnd = Date.now() + 10100;   // g'olib oynasi 10:13.37 (aylanish boshidan +10.1 s)
+  setTimeout(() => { const c = tr.querySelector('.wcard'); c && c.classList.add('w') }, 9200);   // oltin ramka 10:12.44
 }
 let pvLast = 0;
 const pvAv = p => (p.bot && BOTAV[p.name]) ? avHTML(p.name) : p.photo ? `<span class="av" style="background:#393939 url('${esc(p.photo)}') center/cover"></span>` : avHTML(p.name);
@@ -553,7 +554,7 @@ function pvRender(force) {
   $('#pvPool').textContent = fmt(tot); $('#pvGame').textContent = 'Game #' + PV.game;
   const tm = $('#pvTimer');
   if (PV.phase === 'wait') { if (PV.end) { const s = Math.max(0, Math.ceil((PV.end - now) / 1000)); tm.textContent = '00:' + String(s).padStart(2, '0'); tm.classList.remove('l', 'wt') } else { tm.textContent = 'WAITING'; tm.classList.add('l', 'wt') } }
-  else { tm.textContent = PV.phase === 'spin' ? 'LIVE' : 'WINNER'; tm.classList.add('l'); tm.classList.remove('wt') }
+  else { tm.textContent = 'LIVE'; tm.classList.add('l'); tm.classList.remove('wt') }   // 409.mp4 10:16: g'olib aniqlangandan keyin ham LIVE
   const jb = $('#pvJoin'); const ok = PV.phase === 'wait';
   jb.className = 'bigbtn' + (ok ? ' y' : ''); jb.textContent = PV.phase === 'wait' ? 'Join the Battle' : PV.phase === 'spin' ? 'Spinning…' : 'Next round soon';
   if (!force && now - pvLast < 400) return; pvLast = now;
@@ -563,7 +564,7 @@ function pvRender(force) {
     const a = -90 + (i - (N - 1) / 2) * (360 / N) - 180 / N; const p = PV.pl[PV_SLOT.indexOf(i)];   // frames2/18: tepada oraliq (±16.1°)
     const tr = `transform:rotate(${a + 90}deg) translateY(-${R}px)`;
     const gf = p && p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
-    h += p ? `<div class="atile f" style="${tr};--c:${p.c}">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b></div>` : `<div class="atile e" style="${tr}"><img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span></div>`;
+    h += p ? `<div class="atile f" style="${tr};--c:${p.c}"><img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b></div>` : `<div class="atile e" style="${tr}"><img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span></div>`;
   }
   ring.innerHTML = h; ring.classList.toggle('idle', PV.phase === 'wait');
   if (PV.phase === 'wait') {

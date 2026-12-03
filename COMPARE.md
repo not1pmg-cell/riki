@@ -130,3 +130,20 @@ TON tabida bo'sh miqdor bilan tugma matni ("Place 0.00 TON Bet" qilindi); Auto c
 | To'xtash → oyna | +80 ms | +80 ms |
 
 UNCLEAR (Cases): balans plitkasining lentadagi ko'rinishi; "Sell for" — 95% (orqa xalta bilan bir xil) yoki to'liq qiymat; daily box aylanish vaqti; Farm sahifasi originalda aylantirilgan holatda.
+
+## PvP — 409.mp4 9:36–10:18
+| Ekran | Kadr | Diff | Holat |
+|---|---|---|---|
+| Kutish, 1 bot | frames8/v_576 | see compare/pv_wait1.png | ✅ |
+| Sanoq 00:19, 2 o'yinchi | frames8/v_582 | compare/pv_cd.png | ✅ |
+| LIVE tasma | frames8/v_604 | compare/pv_spin.png | ⚠️ g'ildirak LIVE da aylanadi (bizda turg'un) |
+| Winner oynasi | frames8/v_614 | compare/pv_win.png | ✅ |
+| Bo'sh | frames8/v_618 | compare/pv_empty.png | ⚠️ originalda qo'lqoplar yo'q (oldingi desktop kadrida bor) |
+
+| Harakat | Original | RIKI |
+|---|---|---|
+| Tasma aylanishi | 10:03.2–10:12.0 = 8.8 s, tezlik 52→8 | 8.8 s cubic-bezier(.109,.141,.47,.875) (≤0.7%) |
+| G'olib oltin ramka | 10:12.44 (+9.2 s) | +9.2 s |
+| Winner oynasi | 10:13.37 (+10.1 s) | +10.1 s |
+
+UNCLEAR (PvP): 3+ o'yinchi ranglari (faqat #83ca12, #4f42e2 ko'rilgan); g'ildirakning LIVE dagi aylanish tezligi; "Increase Your Bet" bosilganda oyna ochiladimi yoki darhol qo'shadimi; bo'sh holatdagi qo'lqoplar.

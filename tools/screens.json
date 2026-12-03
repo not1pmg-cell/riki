@@ -470,5 +470,75 @@
   ],
   "js": "(()=>{S.bal=5;renderBal();RIKI.openBox('farm');setTimeout(()=>loseSheet(0.1),50)})()",
   "wait": 1200
+ },
+ "pv_wait1": {
+  "frame": "frames8/v_576.png",
+  "go": "pvp",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9490.28;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]}];PV.game='d5883b1c';pvRender(true)})()",
+  "wait": 800
+ },
+ "pv_cd": {
+  "frame": "frames8/v_582.png",
+  "go": "pvp",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.end=Date.now()+19000;PV.game='d5883b1c';pvRender(true)})()",
+  "wait": 800
+ },
+ "pv_empty": {
+  "frame": "frames8/v_618.png",
+  "go": "pvp",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.game='1da2fd6b';pvRender(true)})()",
+  "wait": 800
+ },
+ "pv_win": {
+  "frame": "frames8/v_614.png",
+  "go": "pvp",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.phase='done';PV.winner=PV.pl[1];pvRender(true);setTimeout(()=>pvGameSheet({id:'ffa6e4ce-abdd-45bb-9ae6-2aded5883b1c',n:'Amber Raven 974',tot:403.58,ch:99.2,ton:402.92,wuid:1,pl:[{uid:1,name:'Amber Raven 974',amt:400.28,me:true},{uid:2,name:'PvP',bot:true,amt:3.3}]},'Winner'),300)})()",
+  "wait": 2000
+ },
+ "pv_spin": {
+  "frame": "frames8/v_604.png",
+  "go": "pvp",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.game='d5883b1c';pvSpin(PV.pl[1])})()",
+  "wait": 1500
  }
 }

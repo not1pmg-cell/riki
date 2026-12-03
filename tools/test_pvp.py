@@ -1,0 +1,51 @@
+# PvP — Playwright testlari (mahalliy rejim): qo'shilish, tugma matnlari, taymer pilli, aylanish 8.8 s, Winner oynasi 10.1 s, to'lov
+import asyncio, json
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        pg=await b.new_page(viewport={'width':390,'height':766}, has_touch=True)
+        errs=[]; pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and 'net::' not in m.text and errs.append('console: '+m.text))
+        await pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('http://localhost') else r.continue_())
+        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1500)
+        E=pg.evaluate; bugs=[]
+        await E("document.getElementById('splash')&&document.getElementById('splash').remove();window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);document.head.insertAdjacentHTML('beforeend','<style>#offLv{display:none!important}</style>');S.bal=100;renderBal();go('pvp');pvReset()")
+        await pg.wait_for_timeout(500)
+        t=await E("document.getElementById('pvJoin').textContent"); print('empty btn',t)
+        if t!='Join the Battle': bugs.append('empty btn '+t)
+        if await E("document.querySelector('#pvPl .vwait.pb')?.textContent")!='Place Bet': bugs.append('empty list text')
+        if await E("document.getElementById('pvTimer').textContent")!='WAITING': bugs.append('timer not WAITING')
+        # dock pastda (nav ustida)
+        d=await E("[document.querySelector('#pvp .dock').getBoundingClientRect().bottom, document.querySelector('nav').getBoundingClientRect().top]")
+        if abs(d[0]-d[1])>3: bugs.append(f'dock not above nav {d}')
+        # qo'shilish
+        await E("PV.pl.push({name:'PvP',amt:3.3,bot:true,c:PAL[0]});pvRender(true)")
+        await E("BS.pv.mode='coin';BS.pv.inp.value='10';BS.pv.inp.dispatchEvent(new Event('input'))")
+        await pg.click('#pvJoin'); await pg.wait_for_timeout(400)
+        me=await E("PV.pl.find(p=>p.me)"); print('me',me, 'bal',await E("S.bal"))
+        if not me or abs(me['amt']-10)>1e-6: bugs.append('join failed '+str(me))
+        if abs(await E("S.bal")-90)>1e-6: bugs.append('bal not debited')
+        t=await E("document.getElementById('pvJoin').textContent")
+        if t!='Increase Your Bet': bugs.append('after join btn '+t)
+        tm=await E("document.getElementById('pvTimer').textContent"); print('timer',tm)
+        if not tm.startswith('00:'): bugs.append('no countdown '+tm)
+        # aylanish
+        await E("PV.end=Date.now()+50"); await pg.wait_for_timeout(1000)
+        ph=await E("PV.phase"); t=await E("[document.getElementById('pvJoin').textContent,document.getElementById('pvJoin').className,document.getElementById('pvTimer').textContent]"); print('spin',ph,t)
+        if ph!='spin': bugs.append('no spin')
+        if 'dis' not in t[1] or t[0]!='Increase Your Bet' or t[2]!='LIVE': bugs.append('spin state '+str(t))
+        tr=await E("document.getElementById('pvTrack').style.transition"); print(tr)
+        if '8.8s' not in tr: bugs.append('spin duration '+tr)
+        await pg.wait_for_timeout(8600)
+        if await E("document.getElementById('gdM').classList.contains('on')"): bugs.append('winner sheet too early')
+        await pg.wait_for_timeout(1200)
+        on=await E("document.getElementById('gdM').classList.contains('on')"); disp=await E("getComputedStyle(document.getElementById('gdM')).display"); print('winner sheet',on,disp)
+        if not on or disp=='none': bugs.append('winner sheet not shown')
+        w=await E("PV.winner&&PV.winner.me"); bal=await E("S.bal"); print('me won',w,'bal',bal)
+        if w and abs(bal-(90+13.3))>0.01: bugs.append(f'payout {bal}')
+        nm=await E("document.querySelector('#gdB .gd2-win .n b').textContent")
+        if w and nm!='You': bugs.append('winner name '+nm)
+        print('errors',errs); bugs+=errs
+        print('BUGS',json.dumps(bugs))
+        await b.close()
+asyncio.run(main())

@@ -1392,7 +1392,8 @@ const _pvRender7 = pvRender;
 pvRender = function (force) {
   _pvRender7(force);
   const mine = PV.pl.find(p => p.me), b = $id('pvJoin');
-  if (mine && PV.phase === 'wait') { b.className = 'bigbtn y'; b.textContent = 'Increase' }
+  if (mine && PV.phase === 'wait') { b.className = 'bigbtn y'; b.textContent = 'Increase Your Bet' }   // 409.mp4 9:42
+  if (PV.phase !== 'wait') { b.className = 'bigbtn dis'; b.textContent = mine ? 'Increase Your Bet' : 'Join the Battle' }   // 409.mp4 10:04: aylanishda o'chirilgan, matn o'zgarmaydi
   $$('#pvPl .vrow').forEach((r, i) => r.style.setProperty('--c', ([...PV.pl].sort((a, b) => b.amt - a.amt)[i] || {}).c || '#555'));
 };
 const _pvJoin7 = $id('pvJoin').onclick;
@@ -2259,7 +2260,7 @@ pvSpin = function (forced) {
   const pl = PV.pl.map(p => Object.assign({}, p)), game = PV.game;
   _pvSpin11(forced);
   const w = PV.winner;
-  if (pl.some(p => p.me)) setTimeout(() => { if (cur === 'pvp') { const o = $id('resOv'); if (o && w && w.me) o.classList.remove('on'); pvWinner(w, pl, game) } }, 7700);
+  if (pl.some(p => p.me)) setTimeout(() => { if (cur === 'pvp' && PV.game === game) { const o = $id('resOv'); if (o && w && w.me) o.classList.remove('on'); pvWinSheet() } }, 10100);
 };
 ['gp2M', 'trM', 'infoM', 'pfM'].forEach(id => { const m = $id(id); if (m) m.classList.add('sheet2') });
 
@@ -2762,7 +2763,16 @@ Object.assign(window, { wSkip, RIKI_STAKE: (g, ton, items, ex) => liveStake(g, t
 // =====================================================================
 //  PvP — g'olib oynasi (hamma ko'radi): Winner · Game # · chance · Rewards
 // =====================================================================
-function pvWinSheet() { if (PV.winner) pvWinner(PV.winner, PV.pl.map(p => Object.assign({}, p)), PV.game) }   // bitta umumiy g'olib oynasi (pvWinner)
+window.pvWinner = pvWinner;
+function pvWinSheet() {
+  if (!PV.winner) return;
+  if (window.pvGameSheet) {   // pvptvt2.js "Winner" oynasi (pvWM CSS da yashirilgan) — mahalliy rejimda ham shu oyna
+    const pl = PV.pl.map((p, i) => Object.assign({}, p, { uid: p.uid != null ? p.uid : 'l' + i })), w = pl[PV.pl.indexOf(PV.winner)];
+    const tot = pl.reduce((s, p) => s + (+p.amt || 0), 0);
+    return pvGameSheet({ id: PV.game, n: w.name, photo: w.photo, tot, ch: w.amt / (tot || 1) * 100, ton: tot, wuid: w.uid, pl: pl.map(p => Object.assign(p, { me: !!p.me })) }, 'Winner');
+  }
+  pvWinner(PV.winner, PV.pl.map(p => Object.assign({}, p)), PV.game);
+}   // bitta umumiy g'olib oynasi (pvWinner)
 window.pvWinSheet = pvWinSheet;
 // ROCKET banneri: katta chip — joriy uchish (yoki oxirgi crash), kichiklari — oldingi raundlar
 (function rkBanner() {

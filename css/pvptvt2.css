@@ -319,3 +319,7 @@
 .pwr .ic{background:none}
 .pwr:has(.lb){background:linear-gradient(180deg,#3b3a48 0,#2a2a33 150px,#1b1b21 150px)!important}
 .pwr>em,#pvWM .pwr>em,#rdM .pwr>em{position:absolute!important;left:auto!important;right:10px!important;width:auto}
+/* Winner (raund oxiri) — 409.mp4 10:14: faqat g'olib kartasi va Rewards; karta 111×175 */
+#gdM.wmode .gd2-sec small,#gdM.wmode #gdPl,#gdM.wmode #gdPF{display:none!important}
+#gdM.wmode .gd2-rw{width:111px!important;height:175px!important;flex:none}
+#gdM{background:rgba(0,0,0,.72)!important}
