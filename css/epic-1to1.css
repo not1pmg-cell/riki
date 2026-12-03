@@ -455,3 +455,17 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 /* TvT tikish paneli ham nav ustida yopishgan (2026-12-03 yozuvi: ro'yxat panel ostidan o'tadi) */
 #tvt .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:calc(min(100vw,480px) - 31.8px);margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
 #tvt{padding-bottom:150px!important}
+/* ===== HOME bannerlari — 2026-12-03 11:14 yozuvi: 535×132 kadr px (nisbat 4.053), burchak ≈22 kadr px.
+   PvP Hub (10.4 s sikl) va Play Hub (5.2 s sikl) — originaldagi harakat videodan kesilgan uzluksiz MP4;
+   Rocket — fon PNG (raqamlar o'chirilgan) + jonli raqamlar (originalda faqat raqamlar o'zgaradi, raketa qimirlamaydi) ===== */
+.epic-ban{aspect-ratio:535/132!important;border-radius:4.1%/16.7%!important;background:#161518!important}
+.epic-ban video.bv{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.epic-ban .rkx{background:none!important;color:#fff!important;font-weight:900!important;min-width:0!important;height:auto!important;padding:0!important;letter-spacing:.02em;white-space:nowrap}
+.epic-ban .rkx.a{left:60.1%!important;top:15.2%!important;transform:translate(-50%,-50%) rotate(25deg)!important;font-size:3.4cqw!important}
+.epic-ban .rkx.b{left:92.5%!important;top:59.1%!important;transform:translate(-50%,-50%) rotate(25deg)!important;font-size:2.25cqw!important;opacity:.8}
+.epic-ban .rkx.c{left:60.1%!important;top:71.2%!important;transform:translate(-50%,-50%) rotate(25deg)!important;font-size:2.25cqw!important;opacity:.8}
+.epic-ban .rkx.d{left:83.5%!important;top:94%!important;transform:translate(-50%,-50%) rotate(24deg)!important;font-size:1.8cqw!important;opacity:.65}
+/* FREE kartasi yorug'lik pulsi — 11:14 yozuvi: har 3.0 s, 0.4 s dan ko'tariladi, 1.1 s da cho'qqi (+16 yorqinlik ≈ oq 9%), 1.8 s da tugaydi */
+#home .bx.fre .art{position:relative}
+#home .bx.fre .art::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:freP 3s linear infinite;border-radius:inherit}
+@keyframes freP{0%,13%{opacity:0}37%{opacity:.09}45%{opacity:.09}60%,100%{opacity:0}}

@@ -673,5 +673,13 @@
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=0.02;renderBal();TV.ice=[{name:'Ice',bot:true,amt:7.39},{name:'khqjfdug',amt:0.1}];TV.fire=[{name:'Fire',bot:true,amt:78.19},{name:'Steel Rookie',amt:10},{name:'loseludka',amt:10}];tvRender(true);tvPlay('fire')})()",
   "wait": 9000
+ },
+ "home10": {
+  "frame": "frames10/h_2.png",
+  "go": "home",
+  "vw": 440,
+  "mask": [],
+  "js": "S.bal=0.029;renderBal()",
+  "wait": 900
  }
 }
