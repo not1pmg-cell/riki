@@ -39,9 +39,9 @@ MAKER_TOKEN = os.getenv("MAKER_TOKEN", "")
 SUPER = {int(x) for x in os.getenv("SUPER_ADMINS", "").replace(" ", "").split(",") if x.isdigit()}
 BASE = os.getenv("BOTS_DIR", "/opt/riki-bots")
 CODE = os.getenv("CODE_DIR", "/opt/riki")
-PROXY_PORT = int(os.getenv("PROXY_PORT", "8090"))
+PROXY_PORT = int(os.getenv("PROXY_PORT", "8190"))
 CF_METRICS = os.getenv("CF_METRICS", "127.0.0.1:45679")
-PORT_START = int(os.getenv("PORT_START", "8101"))
+PORT_START = int(os.getenv("PORT_START", "8201"))
 MAX_PER_USER = int(os.getenv("MAX_PER_USER", "3"))
 RUN_USER = os.getenv("RUN_USER", "riki")
 PUBLIC_URL = os.getenv("PUBLIC_URL", "").strip().rstrip("/")   # doimiy domen bo'lsa (tunnel o'rniga)
@@ -55,6 +55,12 @@ TON_RE = re.compile(r"^(EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}$")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("maker")
+
+
+def busy(port: int) -> bool:
+    import socket
+    with socket.socket() as s:
+        return s.connect_ex(("127.0.0.1", port)) == 0
 
 
 # ================================================================ baza
@@ -79,7 +85,7 @@ class DB:
     def free_port(self) -> int:
         used = {b["port"] for b in self.bots.values()}
         p = PORT_START
-        while p in used:
+        while p in used or busy(p):
             p += 1
         return p
 

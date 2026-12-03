@@ -56,11 +56,11 @@ EOF
 CF=$(command -v cloudflared || echo /usr/local/bin/cloudflared)
 cat > /etc/systemd/system/riki-maker-tunnel.service <<EOF
 [Unit]
-Description=RIKI Maker cloudflared tunnel (:8090)
+Description=RIKI Maker cloudflared tunnel (:8190)
 After=network-online.target riki-maker.service
 [Service]
 User=riki
-ExecStart=$CF tunnel --no-autoupdate --url http://localhost:8090 --metrics 127.0.0.1:45679
+ExecStart=$CF tunnel --no-autoupdate --url http://localhost:8190 --metrics 127.0.0.1:45679
 Restart=always
 RestartSec=5
 [Install]
