@@ -50,6 +50,15 @@ async def main():
         if w and abs(bal-(90+13.3))>0.01: bugs.append(f'payout {bal}')
         nm=await E("document.querySelector('#gdB .gd2-win .n b').textContent")
         if w and nm!='You': bugs.append('winner name '+nm)
+        # History: raund tarixga tushadi, qator bosilganda Game details
+        await E("closeM('gdM');pvReset()"); await pg.wait_for_timeout(200)
+        await pg.click('#hHist'); await pg.wait_for_timeout(400)
+        n=await E("document.querySelectorAll('#pfB .ph2r').length"); print('hist rows',n)
+        if n<1: bugs.append('pvp history empty')
+        else:
+            await pg.click('#pfB .ph2r >> nth=0'); await pg.wait_for_timeout(500)
+            if not await E("document.getElementById('gdM').classList.contains('on')"): bugs.append('game details not opened')
+        await E("document.querySelector('#pvhSeg [data-f=mine]')&&document.querySelector('#pvhSeg [data-f=mine]').click()")
         print('errors',errs); bugs+=errs
         print('BUGS',json.dumps(bugs))
         await b.close()

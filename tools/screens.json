@@ -689,5 +689,28 @@
   "mask": [],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);S.tvh=[{id:84100,win:'fire',i:11.12,f:109.24,me:false,pl:[{name:'Fire',bot:true,team:'fire',amt:1.53},{name:'Dreamy Titan',team:'fire',amt:1.81},{name:'zef4irchik',team:'fire',amt:0.01},{name:'GGPedram2',team:'fire',amt:0.01},{name:'Liliumshunam',team:'fire',amt:0.0},{name:'x',team:'ice',amt:11.12}]}];tvHist('all');setTimeout(()=>tvRound(S.tvh[0]),200)})()",
   "wait": 900
+ },
+ "ph10": {
+  "frame": "frames10/ph_327.png",
+  "go": "playhub",
+  "vw": 450,
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    90
+   ]
+  ],
+  "js": "S.bal=0.029;renderBal()",
+  "wait": 1500
+ },
+ "pv10_hist": {
+  "frame": "frames10/pvh_208.png",
+  "go": "pvp",
+  "vw": 450,
+  "mask": [],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);S.pvh=[{\"id\": 530820, \"n\": \"Morgeloww\", \"tot\": 8.1, \"ch\": 37.0, \"np\": 6, \"bot\": false, \"pl\": [{\"name\": \"Morgeloww\", \"amt\": 2.997}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}]}, {\"id\": 530819, \"n\": \"MMDV2RAY1\", \"tot\": 8.0, \"ch\": 12.5, \"np\": 7, \"bot\": false, \"pl\": [{\"name\": \"MMDV2RAY1\", \"amt\": 1.0}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}, {\"name\": \"x5\", \"amt\": 0.1}]}, {\"id\": 530818, \"n\": \"\", \"tot\": 4.36, \"ch\": 2.3, \"np\": 6, \"bot\": false, \"pl\": [{\"name\": \"\", \"amt\": 0.10028000000000001}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}]}, {\"id\": 530817, \"n\": \"GORBAHUSSAIN\", \"tot\": 0.9, \"ch\": 55.6, \"np\": 5, \"bot\": false, \"pl\": [{\"name\": \"GORBAHUSSAIN\", \"amt\": 0.5004}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}]}, {\"id\": 530816, \"n\": \"PvP\", \"tot\": 10.77, \"ch\": 87.7, \"np\": 5, \"bot\": true, \"pl\": [{\"name\": \"PvP\", \"amt\": 9.44529}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}]}, {\"id\": 530815, \"n\": \"Coral Sphinx\", \"tot\": 4.2, \"ch\": 23.8, \"np\": 4, \"bot\": false, \"pl\": [{\"name\": \"Coral Sphinx\", \"amt\": 0.9996}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}]}];S.pvHist=S.pvh.map(h=>Object.assign(h,{photo:'',me:false}));pvHistory('all')})()",
+  "wait": 1000
  }
 }

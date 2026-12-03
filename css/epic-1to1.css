@@ -469,3 +469,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #home .bx.fre .art{position:relative}
 #home .bx.fre .art::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:freP 3s linear infinite;border-radius:inherit}
 @keyframes freP{0%,13%{opacity:0}37%{opacity:.09}45%{opacity:.09}60%,100%{opacity:0}}
+/* PLAY HUB kartalari — 11:14 yozuvi: Upgrade 535×206, kichik kartalar 262×228 kadr px (oraliq 11/9-11), har biri harakatli MP4 */
+#playhub .hubimg.hv{aspect-ratio:262/228;border-radius:20px;overflow:hidden;padding:0;background:#181818}
+#playhub .hubimg.hv.wide{aspect-ratio:535/206;border-radius:22px}
+#playhub .hubimg.hv video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#playhub .hubg{grid-template-columns:1fr 1fr!important}
+/* yuklanish — 11:14 yozuvi 2:07.4: fon #131313, binafsha yoy (~100°, 50 px, 4 px) markaz y≈48%, aylanish ≈0.9 s soat yo'nalishida; "Checking system status..." 15px #a5a5aa, yoydan 27 px pastda */
+#splash{background:#131313!important;gap:24px!important;justify-content:flex-start!important;padding-top:calc(48vh - 25px)!important;transition:opacity .25s linear}
+#splash .spin2{width:50px;height:50px;border-radius:50%;border:4px solid transparent;border-top-color:#8b7cf0;border-right-color:#8b7cf0;box-sizing:border-box;transform:rotate(-20deg);animation:spl2 .9s linear infinite}
+@keyframes spl2{to{transform:rotate(340deg)}}
+#splash small{font-size:15px!important;color:#a5a5aa!important;font-weight:400!important}

@@ -108,7 +108,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <div class="modal pfm" id="pfM"><div class="mbox"><div class="mhead"><span id="pfT">History</span><button class="mx" data-close>✕</button></div><div class="mbody" id="pfB"></div></div></div>
 <div class="modal" id="balM"><div class="mbox balm" id="balB"></div></div>
 <div class="toastg" id="toastg"><i>✓</i><span></span></div>
-<div id="splash"><div class="lg">${IC.rocket}</div><div class="spin"></div><small>Checking system status...</small></div>`);
+<div id="splash"><div class="spin2"></div><small>Checking system status...</small></div>`);
 function toastG(t) { const e = $id('toastg'); e.querySelector('span').textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200) }
 function howModal(title, steps, extra) {
   $id('howTt').textContent = title;
@@ -395,6 +395,10 @@ $id('pvHash').onclick = () => copyTxt(PVS.hash);
 window.PVS = PVS; window.pvStats = pvStats;
 const _pvReset = pvReset;
 pvReset = function () {
+  if (PV.winner && !NET.on) {   // mahalliy tarix (History sheet uchun)
+    const tot = pvTotal(), pl = PV.pl.map((p, i) => ({ uid: 'l' + i, name: p.name, amt: p.amt, me: !!p.me, bot: !!p.bot && !p.me, photo: p.photo || '' })), wi = PV.pl.indexOf(PV.winner);
+    S.pvHist = [{ id: PV.game, n: PV.winner.name, photo: PV.winner.photo || '', tot, ch: Math.round(PV.winner.amt / (tot || 1) * 1000) / 10, ton: tot, wuid: 'l' + wi, won: !!PV.winner.me, me: pl.some(p => p.me), my: (pl.find(p => p.me) || {}).amt || 0, pl }].concat(S.pvHist || []).slice(0, 50);
+  }
   if (PV.winner) { const tot = pvTotal(); const w = { n: PV.winner.name, w: tot, c: PV.winner.amt / (tot || 1) * 100, d: new Date().toDateString() }; PVS.last = w; if (!PVS.top || w.w > PVS.top.w) PVS.top = w; S.pvLast = PVS.last; S.pvTop = PVS.top; save() }
   PVS.hash = rndHex(20); _pvReset(); pvStats();
 };
@@ -1343,7 +1347,7 @@ ENTER.profile = () => {
 $id('hHist').onclick = () => {
   if (cur === 'mines') return pfHistory();
   if (cur === 'tvt') return tvHist('all');
-  if (cur === 'pvp' && NET.on) return liveHist('pvp');
+  if (cur === 'pvp') return pvHistory('all');
   const map = { rocket: 'Rocket', pvp: 'PvP', mines: 'Mines', spins: 'Spins', plinko: 'Plinko', dice: 'Dice' };
   const l = S.hist.filter(h => !map[cur] || h.game.startsWith(map[cur]));
   $id('pfT').textContent = 'History';
@@ -2359,6 +2363,20 @@ window.payWin = payWin;
 // ---- Onlayn o'yinlar tarixi: har raundda kim qancha tikkan, kim nima yutgan
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="rdM"><div class="mbox"><div class="mhead"><div><b id="rdT"></b><small id="rdS"></small></div><button class="mx" data-close>✕</button></div><div class="mbody" id="rdB"></div></div></div>`);
 const giftIt = x => { const g = GBS[x.sh] || GBN[x.n]; return g ? { g: g.i, v: +x.p || g.p, m: x.m || null, ms: x.ms || null } : null };
+// PvP History — 11:14 yozuvi 3:20–3:28: All | Mine (sariq tab), qator: avatar, nom #o'yin, "👥 N · 💎 pool · X% chance", qalqon tugmasi;
+// Mine: o'ng tomonda yutuq (yashil) / yo'qotish (qizil), sovg'alar soni
+function pvHistory(f) {
+  f = f || 'all'; const all = S.pvHist || [], l = all.filter(h => f === 'all' || h.me);
+  $id('pfT').textContent = 'History';
+  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="pvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div>` +
+    (l.length ? l.map(h => { const i = all.indexOf(h), ng = (h.pl || []).reduce((a, p) => a + ((p.gifts || []).length), 0);
+      const r = f !== 'none' ? `${ng ? `<span class="ng"><img src="assets/ui/ic_gift_tog.png" alt="">${ng}</span>` : ''}${f === 'mine' ? `<b class="mv ${h.won ? 'p' : 'm'}">${fmt(h.won ? h.tot : h.my)}</b>` : ''}` : '';
+      return `<div class="ph2r" data-i="${i}">${avP(h.n, h.photo)}<div class="n"><b>${esc(h.n || '')}${(h.pl || []).some(p => p.bot && p.name === h.n) ? ' <span class="bt">BOT</span>' : ''} <em>#${h.id}</em></b><small><img class="pi" src="assets/ui/ic_players.png" alt="">${(h.pl || []).length} · ${fmt(h.tot)}${GEM} · ${(+h.ch).toFixed(1)}% chance</small></div>${r}<i class="sh"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>` }).join('') : '<div class="empty">No games yet</div>');
+  $id('pvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) pvHistory(b.dataset.f) };
+  $$('#pfB .ph2r').forEach(r => r.onclick = () => { const h = all[+r.dataset.i]; window.pvGameSheet ? pvGameSheet(h, 'Game details') : roundSheet('pvp', h) });
+  openM('pfM');
+}
+window.pvHistory = pvHistory;
 function liveHist(game) {
   const l = (game === 'pvp' ? S.pvHist : S.rlHist) || [];
   $id('pfT').textContent = game === 'pvp' ? 'PvP history' : 'Roulette history';
