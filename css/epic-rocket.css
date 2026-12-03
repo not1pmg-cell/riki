@@ -231,3 +231,11 @@ body.e-rk #hPill .pill{background:#282828!important;border:1px solid #333!import
 #betM.bm2 #btCoin{padding-bottom:16px!important;margin-bottom:29px!important}
 #betM.bm2 #btCoin .mrow>b,#betM.bm2 #btCoin .mrow>b .balv{font-size:18px!important;font-weight:700!important}
 #betM.bm2 #btTabs button{transition:none!important}   /* 409.mp4 10:48.6: tab almashishi 1 kadrda (≈45 ms) */
+#erkG .lot,#erkG .lot svg{width:100%!important;height:100%!important;display:block}
+/* GRAPHICS menyusi — 11:14 yozuvi 93.5 s (css≈450 kenglik): 140.6×139, fon #262626 r12, tanlangan qator #3c3c3c h36.7 (chetgacha),
+   "GRAPHICS" 12/800 #969696, band 15/500 #c9c9c9, belgi ✓ #44d793 */
+#gfxD.gdd{background:#262626!important;border:1px solid #303030!important;border-radius:12px!important;padding:6px 0 4px!important;min-width:140.6px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;overflow:hidden}
+#gfxD.gdd small{font-size:12px!important;color:#969696!important;padding:10px 13px 6px!important;letter-spacing:.04em}
+#gfxD.gdd button{height:36.7px;padding:0 13px!important;border-radius:0!important;align-items:center;font-size:15px!important;font-weight:500!important;color:#c9c9c9!important}
+#gfxD.gdd button.on{background:#3c3c3c!important;color:#fff!important}
+#gfxD.gdd button.on:after{color:#44d793!important;font-size:17px}

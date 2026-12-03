@@ -4,3 +4,5 @@
 - Rocket banneri: videoda faqat raqamlar o'zgaradi, raketa qimirlamaydi — fon PNG (raqamlar inpaint bilan o'chirilgan) + jonli raqamlar.
 - Desktop yozuvlari uchun css kengligi ≈450 deb olindi (banner eni 535/576 kadr px dan); telefon (390) o'lchovlari asosiy.
 - 104249_1.mp4 fayli 104249.mp4 bilan bir xil (cmp).
+- Rocket modellari: Lottie manbasi nft.fragment.com/gift/stellarrocket-<N>.lottie.json (tekshirildi: 512×512, 60 fps). Videodagi aniq NFT raqamlari noma'lum — N raund raqamidan hosil qilinadi, shuning uchun har raundda boshqa model chiqadi (originaldagi kabi). Fragment yuklanmasa oddiy Stellar Rocket rasmi.
+- Rocket burilishi: 11:14 yozuvi 114.6–124 s o'lchovi — chiziqli ≈6.7°/s, 0.5 s kechikish, ≈70° cheklov.

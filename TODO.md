@@ -7,7 +7,7 @@
 | 2 | PvP ranglari qayta o'lchandi (sarlavha/g'ildirak #181818, tasma #262626→#1c1c1c, tugma #fbad0f→#fecd3a, tasma kartalari 73/3.8) | ✅ |
 | 2b | PvP: sarlavhada "?" yo'q, Last Game ichki chiziq/chekka | ✅ |
 | 2c | PvP: tarix varag'i (All/Mine), Game details — qayta tekshirish | ⏳ |
-| 3 | ROCKET: Stellar Rocket modellari + parvozdagi burilish | ⏳ |
+| 3 | ROCKET: har raund boshqa Stellar Rocket modeli (Fragment Lottie), parvozda 6.7°/s burilish (≤70°), GRAPHICS menyusi o'lchami va High/Medium/Low ta'siri | ✅ |
 | 4 | TvT: xatolar → 1:1, winner + tarix | ⏳ (asosiy qism 03-12 da qilingan) |
 | 5 | PLAY HUB: kirish animatsiyalari | ⏳ |
 | 6 | Ikki yangi video: 104249_1 = 104249 bilan bir xil; 111454 — Home qo'llandi, qolgani ⏳ | ⏳ |

@@ -43,7 +43,24 @@ const stars = Array.from({ length: 12 }, () => ({ x: Math.random() * W, y: Math.
 
 let roundGift = null, lastRound = -1, lastPhase = '', boomAt = 0, tipX = 200, tipY = 144;
 function pickGift() { const pool = (typeof GIFTS !== 'undefined' ? GIFTS : []).filter(g => g && g.p > 3); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null }
-function setGift(g) { if (!g || G._g === g) return; G._g = g; G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
+function setGift(g) { if (!g || G._g === g) return; G._g = g; G._lot && G._lot.destroy(); G._lot = null; G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
+// 2026-12-03 11:14 yozuvi: har raundda boshqa Stellar Rocket MODELI uchadi (ko'k raketa, kristall kema, NLO, haydovchili, oltin…).
+// Manba — Telegram/Fragment NFT animatsiyasi (Lottie): nft.fragment.com/gift/stellarrocket-<N>.lottie.json; N raund raqamidan.
+// Yuklanmasa — oddiy Stellar Rocket rasmi qoladi.
+function setRocketModel(round) {
+  const n = 1 + (Math.abs(Math.imul((round | 0) + 7, 2654435761)) % 9000);
+  if (G._n === n) return; G._n = n; G._g = 'lottie';
+  const g = typeof byName === 'function' ? byName('Stellar Rocket') : null;
+  G._lot && G._lot.destroy(); G._lot = null;
+  G.innerHTML = g ? GI(g).replace(/loading="lazy"/g, '') : '';
+  if (!window.lottie) return;
+  fetch(`https://nft.fragment.com/gift/stellarrocket-${n}.lottie.json`).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    if (G._n !== n) return;
+    const box = document.createElement('div'); box.className = 'lot';
+    const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data });
+    a.addEventListener('DOMLoaded', () => { if (G._n !== n) { a.destroy(); return } G.innerHTML = ''; G.appendChild(box); G._lot = a });
+  }).catch(() => {});
+}
 
 function draw(now) {
   if (cur !== 'rocket') return;
@@ -54,7 +71,8 @@ function draw(now) {
   cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
   // yulduzlar: uchishda chapga suriladi
   const sp = ph === 'fly' ? 1.1 : .15;
-  stars.forEach(s => { s.x -= sp; if (s.x < -6) { s.x = W + 6; s.y = Math.random() * (H - 50) } cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * .75, s.r * (ph === 'fly' ? 1.5 : 1), 0, 0, 7); cx.fill() });
+  const nst = S.gfx === 'low' ? 0 : S.gfx === 'high' ? stars.length : 8;   // GRAPHICS: High 12 / Medium 8 / Low 0 yulduz
+  stars.slice(0, nst).forEach(s => { s.x -= sp; if (s.x < -6) { s.x = W + 6; s.y = Math.random() * (H - 50) } cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * .75, s.r * (ph === 'fly' ? 1.5 : 1), 0, 0, 7); cx.fill() });
   cx.globalAlpha = 1;
   // sanoq
   if (ph === 'wait') {
@@ -71,7 +89,7 @@ function draw(now) {
   const tf = Math.max(0, ((crashed ? RK.crashAt : now) - RK.t0) / 1000);
   const tx = Math.min(W - 6, 21.6 + 18.3 * Math.pow(Math.max(0, tf - 1.38), 1.0424));   // 408.mp4 5:37–5:47 + 409.mp4 10:39–10:43, xato ≈1.7 px
   const yAt = x => Y0 - 4.61e-9 * Math.pow(Math.max(0, x - 60), 4.55);
-  cx.lineCap = 'round'; cx.strokeStyle = col; cx.lineWidth = 7.3; cx.shadowColor = col; cx.shadowBlur = 9;
+  cx.lineCap = 'round'; cx.strokeStyle = col; cx.lineWidth = 7.3; cx.shadowColor = col; cx.shadowBlur = S.gfx === 'low' ? 0 : 9;   // GRAPHICS: Low — nursiz
   cx.beginPath(); cx.moveTo(17, yAt(17)); for (let x = 20; x <= tx; x += 3) cx.lineTo(x, yAt(x)); cx.lineTo(tx, yAt(tx)); cx.stroke();
   if (!crashed) { cx.shadowColor = '#fff'; cx.shadowBlur = 12; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, yAt(tx), 5, 0, 7); cx.fill() }
   cx.shadowBlur = 0;
@@ -79,10 +97,12 @@ function draw(now) {
   if (!crashed) {
     // 408.mp4 4:42 (tikishsiz): markazda Stellar Rocket sovg'asi; 4:56 (tikish bilan): mening yutug'imga mos sovg'a
     const mine = RK.my && !RK.my.out && typeof giftFor === 'function' ? (giftFor(RK.my.amt * RK.m) || {}).g : null;
-    const g = mine || (typeof byName === 'function' ? byName('Stellar Rocket') : roundGift) || roundGift;
-    setGift(g); G.classList.remove('off'); G.classList.toggle('rkt', !mine);
+    if (mine) setGift(mine); else setRocketModel(RK.round);
+    G.classList.remove('off'); G.classList.toggle('rkt', !mine);
     const bob = Math.sin(now / 230) * 3;
-    G.style.transform = `translate(${tipX - 56}px,${tipY - 56 + bob}px)`;
+    // burilish — 11:14 yozuvi 114.6–124.0 s: ≈6.7°/s chiziqli, uchishdan 0.5 s keyin boshlanadi, ≈70° da to'xtaydi
+    const rot = Math.min(70, Math.max(0, (tf - .5) * 6.7));
+    G.style.transform = `translate(${tipX - 56}px,${tipY - 56 + bob}px) rotate(${(-rot).toFixed(2)}deg)`;
     TX.classList.remove('on');
   } else {
     G.classList.add('off');
