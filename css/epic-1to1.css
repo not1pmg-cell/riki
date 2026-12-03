@@ -447,3 +447,6 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #tvt .tabs3 button img{width:12px!important;height:12px!important}
 #tvt .tabs3 button span{color:#8b8a91!important;font-size:14px!important}
 #tvRows .trow2{min-height:44.5px!important}
+/* Crafts: slot hisoblagich — frames2/43: fon #34323e, chegara #4a4560, matn #8b7fd0 (bo'shda ham qizil emas) */
+.cf3-sh span{color:#8b7fd0!important;background:#34323e!important;border:1px solid #4a4560!important}
+.cf3-sh span.ok{color:#8b7fd0!important}

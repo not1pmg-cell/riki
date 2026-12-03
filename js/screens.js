@@ -1929,7 +1929,7 @@ const d2Ch = () => D2.over ? 100 - D2.t : D2.t;
 function d2Sync(from) {
   D2.t = Math.round(clamp(D2.t, 2, 98) * 100) / 100; const ch = Math.round(d2Ch() * 100) / 100, m = RTP('dice') * 100 / ch;
   if (from !== 'r') $id('d2R').value = D2.t;
-  if (from !== 'm') $id('d2M').value = m.toFixed(2);
+  if (from !== 'm') $id('d2M').value = m.toFixed(4);
   if (from !== 'c') $id('d2C').value = ch.toFixed(2);
   if (from !== 't') $id('d2T').value = D2.t.toFixed(2);
   $id('d2HL').textContent = D2.over ? 'Higher' : 'Lower';
