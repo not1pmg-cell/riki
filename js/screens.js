@@ -658,20 +658,25 @@ function boxRender() {
   sec('boxp', `<div class="bxh">${esc(bx.n)} Box</div>
   <div class="reel2 ${bx.id === 'black' ? 'bk' : ''}"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(rollOut(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
   ${!canBoost ? '' : `<div class="boost"><small>BOOST</small><div class="row"><button id="bsM">−</button><div class="bar">${BST_TK.map(f => `<i style="left:${f * 100}%"></i>`).join('')}<b style="width:${BST_F[bi] * 100}%"></b></div><button id="bsP">+</button></div><div class="lb">${BOOSTS.map((b, j) => `<span class="${b === BX.boost ? 'on' : ''}" style="left:${BST_F[j] * 100}%">x${b}</span>`).join('')}</div><p>Higher boost — better drops</p></div>`}
-  <div style="margin-top:12px">${free ? (BX.promo ? `<div class="pcok">${IC.gift}Code <b>${esc(BX.promo)}</b> activated</div><button class="btn-y" id="bxGo">${IC.gift}Open Free Box</button>` : `<div class="pc2"><div class="pch"><i>${IC.gift}</i><div><b>Free Box</b><small>Enter a promo code to open this box</small></div></div><div class="pcr"><input id="pcIn" placeholder="Promo code" autocomplete="off" maxlength="32"><button id="pcGo">Activate</button></div><small class="pcn">Promo codes are posted in our channel and giveaways.</small></div>`) : cost > S.bal ? `<button class="btn-o" id="bxTop">${IC.wallet}Top Up Balance</button>` : `<button class="bxopen ${canBoost ? 'g' : ''}" id="bxGo">Open for ${+cost.toFixed(2)} ${CUR} ${GEM}</button>`}</div>
-  <div class="boxsec">${free || canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
+  <div style="margin-top:12px">${free ? `<div class="pc3"><label class="pcin"><input id="pcIn" placeholder="Enter promo code to open the box" autocomplete="off" maxlength="32" value="${BX.promo && BX.promo !== 'server' ? esc(BX.promo) : ''}"><i>${IC.gift}</i></label></div><p class="pcn3">Check our community for new codes</p><button class="pcgo" id="pcGo">${IC.gift}Open Free Box</button>`: cost > S.bal ? `<button class="btn-o" id="bxTop">${IC.wallet}Top Up Balance</button>` : `<button class="bxopen ${canBoost ? 'g' : ''}" id="bxGo">Open for ${+cost.toFixed(2)} ${CUR} ${GEM}</button>`}</div>
+  <div class="boxsec">${canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
   <div class="oc">${gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md ${bx.id === 'black' || (o.g.n === 'Plush Pepe' && bx.id === 'onyx') ? 'bk' : ''}">${bx.id === 'black' ? '<i></i>Black' : o.g.n === 'Plush Pepe' && bx.id === 'onyx' ? '<i></i>Onyx Black' : 'Random'}</span><small>${(o.w * 100 < .01 ? '<0.01' : (o.w * 100).toFixed(o.w < .01 ? 3 : 2))}%</small></div>`).join('')}
   ${outs.some(o => o.bal) ? `<div class="ocx bl"><div class="im">${GEM.replace('class="gem"', 'class="gem" style="width:60%;height:60%"')}<em>${fmt(outs.filter(o => o.bal)[0].v)}+</em></div><b>${CUR} Balance</b><span>${(outs.filter(o => o.bal).reduce((s, o) => s + o.w, 0) * 100).toFixed(1)}%</span></div>` : ''}</div>`);
   const m = $id('bsM'), p = $id('bsP');
   if (m) { m.onclick = () => { BX.boost = BOOSTS[Math.max(0, bi - 1)]; boxRender() }; p.onclick = () => { BX.boost = BOOSTS[Math.min(BOOSTS.length - 1, bi + 1)]; boxRender() } }
   const tp = $id('bxTop'); if (tp) tp.onclick = () => go('topup');
   const gb = $id('bxGo'); if (gb) gb.onclick = () => boxOpen(outs, cost, free);
+  // Free Box (jonli skrinshot): kod maydoni + "Open Free Box" — kod tekshiriladi va quti darhol ochiladi
   const pg = $id('pcGo'); if (pg) pg.onclick = async () => {
-    const code = ($id('pcIn').value || '').trim(); if (!code) { toast('Enter a promo code'); return }
-    if (!NET.on) { offSync(); return }
-    pg.disabled = true;
-    try { await api('/api/promo', { method: 'POST', body: { code } }); BX.promo = code; hapN('success'); boxRender() } catch (e) { toast(esc(e.message)); hapN('error') }
-    pg.disabled = false;
+    if (BX.busy || pg.disabled) return;
+    const code = ($id('pcIn').value || '').trim();
+    if (!BX.promo) {
+      if (!code) { toast('Enter a promo code'); $id('pcIn').focus(); hapN('error'); return }
+      if (!NET.on) { offSync(); return }
+      pg.disabled = true; pg.classList.add('ld');
+      try { await api('/api/promo', { method: 'POST', body: { code } }); BX.promo = code; hapN('success') } catch (e) { toast(esc(e.message)); hapN('error'); pg.disabled = false; pg.classList.remove('ld'); return }
+    }
+    boxOpen(outs, cost, true);
   };
 }
 async function boxOpen(outs, cost, free) {

@@ -633,6 +633,17 @@ class Games:
                     raise WalletError("promo", "Enter a promo code to open the Free box")
                 self.W.db.execute("DELETE FROM gstate WHERE uid=? AND game='freebox'", (uid,))
                 stake = 0
+                try:
+                    prize = float(json.loads(r[0] or "{}").get("prize", 0) or 0)
+                except Exception:
+                    prize = 0.0
+                if prize > 0:   # admin belgilagan promo summasi
+                    bal_after = self.W._user(uid)["bal"]
+                    seed, client, nonce, h = self._next(uid)
+                    o = {"bal": True, "v": prize, "w": 1}
+                    got, cash = self._box_pay(uid, o, 0.0, "cases")
+                    self._log(uid, "cases", 0, to_u(prize), 0, {"box": "free", "promo": prize}, h, client, nonce)
+                    return {"out": -1, "o": o, "items": got, "cash": cash, "bal0": to_t(bal_after)}
             else:
                 stake, _ = self._stake(uid, rnd2(p * boost), [], "cases", min_bet=0.01)
             bal_after = self.W._user(uid)["bal"]
@@ -679,9 +690,11 @@ class Games:
             r = self.W.db.execute("SELECT ts FROM plays WHERE uid=? AND game='daily' ORDER BY ts DESC LIMIT 1", (int(uid),)).fetchone()
         return (r["ts"] + DAY * 1000) if r else 0
 
-    def grant_freebox(self, uid: int) -> None:
+    def grant_freebox(self, uid: int, prize: float = 0) -> None:
+        """prize > 0 — promo-kod admin belgilagan aniq summani beradi (quti shu summada to'xtaydi)."""
         with self.W.lock:
-            self.W.db.execute("INSERT OR REPLACE INTO gstate(uid, game, state, ts) VALUES (?,?,?,?)", (int(uid), "freebox", "{}", int(time.time())))
+            self.W.db.execute("INSERT OR REPLACE INTO gstate(uid, game, state, ts) VALUES (?,?,?,?)",
+                              (int(uid), "freebox", json.dumps({"prize": float(prize or 0)}), int(time.time())))
 
     def case_drops(self, cid: str) -> list:
         p, _, lo_v, hi_v = CASES[cid]

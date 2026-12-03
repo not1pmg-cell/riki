@@ -160,7 +160,7 @@ def check_init_data(init_data: str) -> dict | None:
 # ================================================================ SOZLAMALAR (admin paneldan o'zgaradi)
 RTP_DEF = {"mines": 97.5, "dice": 98, "upgrade": 95, "cases": 92, "plinko": 100, "spins": 100}
 RK_PEPE_MIN0 = float(os.getenv("RK_PEPE_MIN", "10000"))   # Rocket: shu tikishdan Pepe beriladi
-DEF_CFG = {"rk_pepe_min": RK_PEPE_MIN0, "ch_id": "", "ch_url": "", "dep_addr": "", "tix_per_ton": 5000.0, "ref_tix": 5.0, "ref_tix_day": 50.0, "ref_pct": 10.0, "ton_rate": TON_RATE, "stars_rate": STARS_RATE, "bot_max": 1000.0, "bot_min": 0.1, "rk_min": 3, "rk_max": 4,
+DEF_CFG = {"rk_pepe_min": RK_PEPE_MIN0, "ch_id": "", "ch_url": "", "dep_addr": "", "tix_per_ton": 5000.0, "ref_tix": 5.0, "ref_tix_day": 50.0, "ref_pct": 10.0, "ref_ton": 0.0, "ref_ton_day": 20.0, "welcome_bonus": 0.0, "ton_rate": TON_RATE, "stars_rate": STARS_RATE, "bot_max": 1000.0, "bot_min": 0.1, "rk_min": 3, "rk_max": 4,
            "off": [], "maint": False, "rtp": RTP_DEF, "post_on": bool(CHANNEL_ID), "post_min": 1000.0,
            "ab_on": False, "ab_hours": 1.0, "ab_amount": 1000.0, "ab_uses": 500.0,      # avto bonus link
            "ds_on": False, "ds_hour": 21.0,                                                  # kunlik natijalar posti (Toshkent vaqti)
@@ -1167,8 +1167,8 @@ async def h_promo(request: web.Request) -> web.Response:
         p["claimed"].append(uid)
         store.save()
     wallet_user(user, uid)
-    G.grant_freebox(int(uid))   # bepul quti — server o'zi ochadi
-    return ok({"ok": True, "kind": p.get("kind", "freebox")})
+    G.grant_freebox(int(uid), float(p.get("prize", 0) or 0))   # bepul quti — server o'zi ochadi (prize>0 — admin belgilagan summa)
+    return ok({"ok": True, "kind": p.get("kind", "freebox"), "prize": float(p.get("prize", 0) or 0)})
 
 
 async def h_dep_info(request: web.Request) -> web.Response:
@@ -2254,7 +2254,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203j"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203k"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 def webapp_url(start_param: str = "") -> str:
@@ -2377,6 +2377,19 @@ async def start_flow(message: Message, user, param: str) -> None:
             log.warning("start user: %s", e)
     lg = ulang(user)
     text = ut("hi", lg, name=name)
+    wb = float(cfg("welcome_bonus") or 0)
+    if wb > 0 and user:
+        try:
+            row = W.db.execute("SELECT created FROM users WHERE id=?", (int(user.id),)).fetchone()
+            if row and time.time() - int(row[0] or 0) > 900:   # faqat YANGI o'yinchilar (bonus yoqilishidan oldingi eski foydalanuvchilarga emas)
+                raise StopIteration
+            r = W.credit(int(user.id), wb, "welcome", "Welcome bonus", idem=f"welcome:{user.id}")   # har foydalanuvchiga bir marta
+            if not r.get("dup"):
+                await message.answer(f"🎁 Welcome bonus: <b>+{wb:g} {CUR_NAME}</b>")
+        except StopIteration:
+            pass
+        except Exception as e:  # noqa: BLE001
+            log.warning("welcome: %s", e)
     if param.startswith("bonus_") and user:
         await redeem_bonus(message, param[6:], user)
         return
@@ -2392,6 +2405,15 @@ async def start_flow(message: Message, user, param: str) -> None:
                 if give:
                     TK.tix_add(int(ref_id), give, "ref:" + me_id, idem="ref:" + me_id)
                 store.d["rewards"].setdefault(ref_id, []).append({"id": uuid.uuid4().hex[:10], "kind": "ref", "n": "ref", "p": 0, "tix": give, "from": name, "srv": 1})
+                # do'st uchun TON (admin paneldan: ref_ton, kunlik cheklov ref_ton_day; har do'st uchun bir marta — idem)
+                rt = float(cfg("ref_ton") or 0)
+                if rt > 0 and refs_today(ref_id) <= int(cfg("ref_ton_day") or 0):
+                    try:
+                        W.credit(int(ref_id), rt, "ref_bonus", f"Referral: {name}"[:120], idem="refton:" + me_id)
+                        store.d.setdefault("ref_paid", []).append({"ref": ref_id, "uid": me_id, "amt": rt, "t": int(time.time())})
+                        del store.d["ref_paid"][:-5000]
+                    except Exception as e:  # noqa: BLE001
+                        log.warning("ref_ton: %s", e)
                 store.save()
                 log.info("referal: %s -> %s", ref_id, me_id)
     await message.answer(text, reply_markup=main_kb(param, lg))
@@ -2534,6 +2556,27 @@ def find_user_any(q: str):
     if q.isdigit():
         return q, store.d["users"].setdefault(q, {"points": 0, "pvp": 0, "name": q})
     return None
+
+
+CUR_NAME = os.getenv("CUR_NAME", "GRAM")   # ilovadagi valyuta nomi (admin xabarlarida)
+PROMO_PRESETS = [10_000, 100_000, 1_000_000, 10_000_000, 20_000_000, 30_000_000, 40_000_000, 50_000_000]
+
+
+def fmt_amt(v) -> str:
+    v = float(v or 0)
+    for d, suf in ((1e6, "M"), (1e3, "K")):
+        if v >= d and (v / d) == int(v / d):
+            return f"{int(v / d)}{suf}"
+    return f"{v:,.2f}".rstrip("0").rstrip(".")
+
+
+def promo_prize_kb(code: str) -> InlineKeyboardMarkup:
+    btns = [InlineKeyboardButton(text=fmt_amt(v), callback_data=f"ad:pcset:{code}:{v}") for v in PROMO_PRESETS]
+    rows = [btns[i:i + 4] for i in range(0, len(btns), 4)]
+    rows.append([InlineKeyboardButton(text="✏️ Custom", callback_data=f"ad:pcset:{code}:custom"),
+                 InlineKeyboardButton(text="🎁 Random gift", callback_data=f"ad:pcset:{code}:0")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
 
 
 def parse_amount(x: str) -> float | None:
@@ -2769,6 +2812,8 @@ def set_kb() -> InlineKeyboardMarkup:
             [ B(text=f"🚀 Rocket bots: {cfg('rk_min')}–{cfg('rk_max')}", callback_data="ad:sv:rk")],
             [B(text=(f"🐸 Rocket Pepe from {cfg('rk_pepe_min'):g} TON" if cfg("rk_pepe_min") else "🐸 Rocket Pepe: OFF (TON)"), callback_data="ad:sv:rk_pepe_min")],
             [B(text=f"🤝 Referral: {cfg('ref_pct'):g}% of deposits", callback_data="ad:sv:ref_pct")],
+            [B(text=f"👥 Per friend: {cfg('ref_ton'):g} {CUR_NAME}", callback_data="ad:sv:ref_ton"), B(text=f"📅 Paid friends/day: {cfg('ref_ton_day'):g}", callback_data="ad:sv:ref_ton_day")],
+            [B(text=(f"🎁 Welcome bonus: {cfg('welcome_bonus'):g} {CUR_NAME}" if cfg("welcome_bonus") else "🎁 Welcome bonus: OFF"), callback_data="ad:sv:welcome_bonus")],
             [B(text=f"🏁 Race: {' '.join(f'{k:g}x' for k in race_cfg()['coefficients'])} · bet {race_cfg()['minBet']:g}–{race_cfg()['maxBet']:g}", callback_data="ad:sv:race"),
              B(text=f"🏁 Race bots: {cfg('race_bots'):g}", callback_data="ad:sv:race_bots")],
             [B(text=f"🎟 Ref tickets: {cfg('ref_tix'):g}", callback_data="ad:sv:ref_tix"), B(text=f"📅 Max/day: {cfg('ref_tix_day'):g}", callback_data="ad:sv:ref_tix_day")],
@@ -3065,6 +3110,9 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
                 "ab_hours": "auto bonus interval in hours, e.g. <code>1</code> or <code>0.5</code>", "ab_amount": "TON per player, e.g. <code>1000</code>",
                 "ab_uses": "how many people, e.g. <code>500</code>",
                 "ref_pct": "referral reward in % of each deposit made by invited friends, e.g. <code>10</code> (0–50). <code>0</code> = off",
+                "ref_ton": f"{CUR_NAME} paid to the inviter for each NEW friend who opens the app, e.g. <code>1000</code>. <code>0</code> = off",
+                "ref_ton_day": "max paid friends per inviter per day (anti-abuse), e.g. <code>20</code>",
+                "welcome_bonus": f"{CUR_NAME} every NEW player gets once on first start, e.g. <code>5000</code>. <code>0</code> = off",
                 "ref_tix": "tickets per invited friend, e.g. <code>5</code>", "ref_tix_day": "max referral tickets per day, e.g. <code>50</code>", "rk_pepe_min": "Rocket: from this bet the win is given as a Plush Pepe gift, e.g. <code>10000</code>. <code>0</code> = off (always TON)", "ds_hour": "hour 0–23 (Tashkent), e.g. <code>21</code>",
                 "top_hour": "hour 0–23 (Tashkent), e.g. <code>21</code>",
                 "top_dow": "<code>1</code>–<code>7</code> (1 = Du/Пн … 7 = Ya/Вс)",
@@ -3074,10 +3122,19 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         ADMIN_WAIT[uid] = "pc"
         await edit("🎟 <b>Free Box promo code</b>\nSend: <code>CODE uses</code> — e.g. <code>RIKI2026 100</code>\nOr just <code>100</code> for a random code.\n"
                    "Players type the code on the FREE box to open it once.", reply_markup=back_kb())
+    elif act.startswith("pcset:"):
+        _, code, v = act.split(":", 2)
+        if v == "custom":
+            ADMIN_WAIT[uid] = "pcp:" + code
+            await edit(f"✏️ Send the prize amount for <code>{code}</code>:", reply_markup=back_kb()); return
+        async with store.lock:
+            if code in store.d.get("promo", {}):
+                store.d["promo"][code]["prize"] = float(v); store.save()
+        await edit(f"✅ <code>{code}</code> → prize <b>{fmt_amt(float(v)) if float(v) else 'random gift'}</b>" + (f" {CUR_NAME}" if float(v) else ""), reply_markup=admin_kb())
     elif act == "pclist":
         ps = list(store.d.get("promo", {}).items())[-15:]
         rows = [[InlineKeyboardButton(text=f"🗑 {c} ({p['left']}/{p['uses']})", callback_data=f"ad:pcdel:{c}")] for c, p in ps]
-        txt = "\n".join(f"<code>{c}</code> — left <b>{p['left']}</b>/{p['uses']}" for c, p in ps) or "No codes yet."
+        txt = "\n".join(f"<code>{c}</code> — left <b>{p['left']}</b>/{p['uses']} · prize <b>{fmt_amt(p.get('prize', 0)) if p.get('prize') else 'random gift'}</b>" for c, p in ps) or "No codes yet."
         await edit("<b>📋 Free box codes</b>\n\n" + txt, reply_markup=InlineKeyboardMarkup(inline_keyboard=rows + back_kb().inline_keyboard))
     elif act.startswith("pcdel:"):
         async with store.lock:
@@ -3325,9 +3382,20 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
             await message.answer("Format: <code>CODE uses</code> or <code>uses</code>", reply_markup=back_kb())
             return
         async with store.lock:
-            store.d.setdefault("promo", {})[code] = {"uses": int(n), "left": int(n), "claimed": [], "kind": "freebox", "t": int(time.time())}
+            store.d.setdefault("promo", {})[code] = {"uses": int(n), "left": int(n), "claimed": [], "kind": "freebox", "prize": 0, "t": int(time.time())}
             store.save()
-        await message.answer(f"✅ Code <code>{code}</code> created · {int(n)} uses\nPlayers enter it on the FREE box.", reply_markup=admin_kb())
+        await message.answer(f"✅ Code <code>{code}</code> created · {int(n)} uses\n\n💰 <b>Choose the prize</b> for this code (how much {CUR_NAME} the Free Box gives):",
+                             reply_markup=promo_prize_kb(code))
+    elif act.startswith("pcp:"):
+        code = act[4:]
+        v = parse_amount(parts[0]) if parts else None
+        if not v or v <= 0:
+            ADMIN_WAIT[uid] = act
+            await message.answer("Send a positive amount, e.g. <code>250000</code>", reply_markup=back_kb()); return
+        async with store.lock:
+            if code in store.d.get("promo", {}):
+                store.d["promo"][code]["prize"] = float(v); store.save()
+        await message.answer(f"✅ <code>{code}</code> → prize <b>{fmt_amt(v)}</b> {CUR_NAME}", reply_markup=admin_kb())
     elif act.startswith("sv:"):
         k = act[3:]
         try:
@@ -3381,7 +3449,7 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
                 if v is None or v < 0 or v > 1:
                     raise ValueError
                 upd = {"live_bots": float(int(v))}
-            elif k in ("ref_pct", "ref_tix", "ref_tix_day"):
+            elif k in ("ref_pct", "ref_tix", "ref_tix_day", "ref_ton", "ref_ton_day", "welcome_bonus"):
                 v = parse_amount(parts[0]) if parts else None
                 if v is None or v < 0 or (k == "ref_pct" and v > 50):
                     raise ValueError

@@ -10,3 +10,9 @@
 - Play Hub kartalari: Lottie manbasi yo'q (bular ilova ichki animatsiyalari) — videodan kesilgan uzluksiz sikllar. Upgrade siklining birinchi ~2 s da sichqoncha kursori videoda bor (boshqa toza oyna yo'q edi).
 - Dice sikli to'liq takrorlanmaydi (4 s oynada aylanish yopilmaydi) — tutashuvda kichik sakrash bor.
 - Yuklanish ekranida logotip yo'q (originalda faqat yoy va matn).
+- 16:28 yozuvi: Rocket banneri ham harakatli (raqamlar suzadi) — 111454 yozuvidan 18.0 s uzluksiz sikl.
+- Barcha banner/karta videolari o'tkirlab qayta kodlandi (2×, unsharp, CRF 15). Sifat chegarasi — yozuv o'lchami (≈1.28 kadr px / css px); undan o'tkirroq manba bo'lsa almashtiriladi.
+- GRAM belgisi: 42×34 PNG o'rniga shu PNG dan o'lchab chizilgan vektor (shakl va rang #30a1f5 bir xil) — har o'lchamda o'tkir.
+- Rocket Lottie: Fragment faylidagi Pattern / Color Icon / Background qatlamlari olib tashlanadi, faqat raketa; maydon 160 px.
+- Promo kod: admin kod yaratgach mukofot summasini tanlaydi (10K…50M yoki o'zi yozadi, yoki "Random gift"); Free Box shu summada ochiladi.
+- Welcome bonus va do'st uchun mukofot admin paneldan (Settings): welcome_bonus, ref_ton, ref_ton_day. Welcome faqat yangi o'yinchilarga (ro'yxatdan o'tganiga ≤15 min), har biriga bir marta.

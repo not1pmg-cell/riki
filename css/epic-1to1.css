@@ -479,3 +479,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #splash .spin2{width:50px;height:50px;border-radius:50%;border:4px solid transparent;border-top-color:#8b7cf0;border-right-color:#8b7cf0;box-sizing:border-box;transform:rotate(-20deg);animation:spl2 .9s linear infinite}
 @keyframes spl2{to{transform:rotate(340deg)}}
 #splash small{font-size:15px!important;color:#a5a5aa!important;font-weight:400!important}
+/* Free Box promo — jonli skrinshot (Epic): karta #272727 r16, maydon 46 baland #333 chegara #3d3d3d r12, matn 15 #8a8a8a, o'ngda sovg'a belgisi;
+   izoh 13 #e6e6e6 markazda; tugma 52 baland #383838 r14 oq matn 16/600 + belgi */
+#boxp .pc3{margin:0 15.9px;padding:16px 16px;background:#272727;border-radius:16px}
+#boxp .pcin{display:flex;align-items:center;height:46px;padding:0 14px;background:#333;border:1px solid #3d3d3d;border-radius:12px}
+#boxp .pcin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:15px;font-family:inherit}
+#boxp .pcin input::placeholder{color:#8a8a8a}
+#boxp .pcin i{width:20px;height:20px;color:#8a8a8a;display:grid;place-items:center}
+#boxp .pcin i svg{width:20px;height:20px}
+#boxp .pcn3{text-align:center;font-size:13px;color:#e6e6e6;margin:16px 0 0}
+#boxp .pcgo{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 15.9px 0;width:calc(100% - 31.8px);height:52px;border:0;border-radius:14px;background:#383838;color:#fff;font-size:16px;font-weight:600;font-family:inherit;transition:transform .1s,filter .1s}
+#boxp .pcgo svg{width:20px;height:20px}
+#boxp .pcgo:active{transform:scale(.97);filter:brightness(1.1)}
+#boxp .pcgo.ld{opacity:.6}
