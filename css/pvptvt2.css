@@ -323,3 +323,89 @@
 #gdM.wmode .gd2-sec small,#gdM.wmode #gdPl,#gdM.wmode #gdPF{display:none!important}
 #gdM.wmode .gd2-rw{width:111px!important;height:175px!important;flex:none}
 #gdM{background:rgba(0,0,0,.72)!important}
+/* TvT: o'z qatori — 409.mp4 9:19: fon #26252c, chegara #445e64 */
+#tvRows .trow2.me{background:#26252c!important;border:1.3px solid #445e64!important;border-radius:12px!important}
+#tvRows .trow2 .ti b{overflow:visible!important;white-space:nowrap}
+/* ===== TvT raund natijasi — 409.mp4 9:29 (390 px): varaq tepasi 346, fon #1a1920, yuqori chiziq #5a595e; ikonka 52 (markaz 42,383);
+   sarlavha 22/800 markaz 383, izoh 13 #8b8a91 markaz 400; kartalar 20–191 / 199–370 × 420–474 (yutgan #292735 chegara #2d4b5c, yutqazgan #1f1d29);
+   WON #32cf97, LOST #93494f; "You" kartasi 486.8–595 #211f2b; chiplar #33313d h26 r8; Payouts 16/800 markaz 612, "2 winners" #828188; ro'yxat #211f2b r14, qator 54 ===== */
+#tvRM.tr3 .mbox{background:#1a1920!important;border-top:1px solid #5a595e!important;border-radius:22px 22px 0 0!important;padding:0 20px 24px!important;box-sizing:border-box}
+#tvRM.tr3 .mhead{height:72px!important;padding:0!important;margin:0!important;border:0!important;display:flex;align-items:center;justify-content:space-between;background:none!important}
+#tvRM.tr3 #tvRT{display:flex;align-items:center;gap:14px}
+#tvRM.tr3 .tr3-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:-4px}
+#tvRM.tr3 .tr3-ic.t-ice{background:radial-gradient(circle at 50% 35%,#16a7c1,#0b5f7e);box-shadow:0 0 0 3px #25313a,0 0 18px #16a7c166}
+#tvRM.tr3 .tr3-ic.t-fire{background:radial-gradient(circle at 50% 35%,#f08a2a,#a8401a);box-shadow:0 0 0 3px #3a2a25,0 0 18px #f08a2a66}
+#tvRM.tr3 .tr3-ic svg{width:26px;height:26px;color:#fff;stroke:#fff}
+#tvRM.tr3 #tvRT b{display:block;font-size:22px;line-height:26px;font-weight:800;color:#fff}
+#tvRM.tr3 #tvRT small{display:block;font-size:13px;line-height:16px;color:#8b8a91;margin-top:1px}
+#tvRM.tr3 .mx{width:33px!important;height:33px!important;border-radius:50%!important;background:#2a2930!important;border:0!important;color:#cfcfd4!important;font-size:15px!important}
+#tvRM.tr3 .mbody{padding:0!important}
+#tvRM .tr3-cs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+#tvRM .tr3-c{height:54px;border-radius:14px;display:flex;align-items:center;gap:9px;padding:0 13px;box-sizing:border-box;background:#1f1d29;border:1.3px solid transparent}
+#tvRM .tr3-c.w{background:#292735;border-color:#2d4b5c}
+#tvRM .tr3-c.t-fire.w{border-color:#5c3d2d}
+#tvRM .tr3-c .i svg{width:18px;height:18px}
+#tvRM .tr3-c.t-ice .i{color:#6fd3ea}#tvRM .tr3-c.t-fire .i{color:#e0904f}
+#tvRM .tr3-c div{flex:1;min-width:0}
+#tvRM .tr3-c small{display:block;font-size:14px;line-height:16px;color:#c3c3d3;font-weight:500}
+#tvRM .tr3-c.l small{color:#9f7551}
+#tvRM .tr3-c.l.t-ice small{color:#6f8b99}
+#tvRM .tr3-c em{display:block;font-style:normal;font-size:11px;line-height:13px;font-weight:700;letter-spacing:.02em}
+#tvRM .tr3-c.w em{color:#32cf97}#tvRM .tr3-c.l em{color:#93494f}
+#tvRM .tr3-c>b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;color:#fff}
+#tvRM .tr3-c.l>b{color:#a3a2ab}
+#tvRM .tr3-c>b .gem{width:14px;height:14px}
+#tvRM .tr3-you{margin-top:12.8px;border-radius:16px;background:#211f2b;border:1.3px solid #2b5868;padding:12px 14px 10px;box-sizing:border-box}
+#tvRM .tr3-you.t-fire{border-color:#68472f}
+#tvRM .tr3-you.l{border-color:#5a3438}
+#tvRM .tr3-you .hd{display:flex;align-items:center;gap:11px;height:48px}
+#tvRM .tr3-you .hd .av{width:44px;height:44px;flex:none}
+#tvRM .tr3-you .n{flex:1}
+#tvRM .tr3-you .n b{display:block;font-size:17px;font-weight:700;color:#fff}
+#tvRM .tr3-you .n small{display:block;font-size:13px;color:#4fc3dc;margin-top:1px}
+#tvRM .tr3-you.t-fire .n small{color:#e8975a}
+#tvRM .tr3-you .g{display:flex;align-items:center;gap:6px;font-size:26px;font-weight:800;color:#33d49b}
+#tvRM .tr3-you.l .g{color:#ef5e5e}
+#tvRM .tr3-you .g .gem{width:20px;height:20px}
+#tvRM .tr3-you .ar{font-style:normal;font-size:22px;color:#8b8a91;margin-left:6px}
+#tvRM .tr3-you .ln{display:flex;align-items:center;height:33px;margin-top:2px}
+#tvRM .tr3-you .ln>span{width:76px;font-size:14px;color:#8b8a91}
+#tvRM .tr3-you .ln>b{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:16px;font-weight:700;color:#fff}
+#tvRM .tr3-you .ln>b.p,#tvRM .tr3-r .v.p{color:#33d49b}
+#tvRM .tr3-you .ln>b.m,#tvRM .tr3-r .v.m{color:#ef5e5e}
+#tvRM .tr3-you .ln>b .gem{width:13px;height:13px}
+#tvRM .tr3-ch{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;background:#33313d;font-size:14px;font-weight:700;color:#fff;box-sizing:border-box}
+#tvRM .tr3-ch .gem{width:12px;height:12px}
+#tvRM .tr3-sh{display:flex;align-items:center;justify-content:space-between;margin-top:17px;height:22px}
+#tvRM .tr3-sh b{font-size:16px;font-weight:800;color:#fff}
+#tvRM .tr3-sh small{font-size:13px;color:#828188}
+#tvRM .tr3-l{margin-top:10px;border-radius:14px;background:#211f2b;overflow:hidden}
+#tvRM .tr3-r{display:flex;align-items:center;gap:10px;height:54px;padding:0 12px 0 14px;box-sizing:border-box;border-top:1px solid #2a2834}
+#tvRM .tr3-r:first-child{border-top:0}
+#tvRM .tr3-r .av{width:36px;height:36px;flex:none}
+#tvRM .tr3-r .n{flex:1;min-width:0}
+#tvRM .tr3-r .n b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#fff;white-space:nowrap}
+#tvRM .tr3-r.me .n b{color:#55c5d5}
+#tvRM .tr3-r.me.t-fire .n b{color:#e8975a}
+#tvRM .tr3-r .n small{display:block;font-size:13px;color:#8b8a91}
+#tvRM .tr3-r .v{display:flex;align-items:center;gap:4px;min-width:66px;justify-content:flex-end;font-size:15px;font-weight:700}
+#tvRM .tr3-r .v .gem{width:12px;height:12px}
+#tvRM .tr3-r .cv{font-style:normal;color:#6c6b73;font-size:15px;width:14px;text-align:center}
+#tvRM.tr3 .mbox{height:55%!important;max-height:55%!important;overflow-y:auto!important}
+#tvRM .tr3-r,#tvRM .tr3-c,#tvRM .tr3-you{background-image:none!important}
+#tvRM .tr3-you{padding:8px 14px 11px!important}
+#tvRM .tr3-you .hd{height:30px!important}
+#tvRM .tr3-you .hd .av{width:40px!important;height:40px!important}
+#tvRM .tr3-you .ln{height:26px!important;margin-top:0!important}
+#tvRM .tr3-you .ln+.ln{margin-top:6px!important}
+#tvRM .tr3-sh{margin-top:11px!important}
+#tvRM .tr3-l{margin-top:5px!important}
+#tvRM .tr3-r{height:50px!important}
+/* 409.mp4 9:19: qator qadami 46, avatar 32, nom 13/700, ulush 11/600, YOU pill #1f4b55 / #74dbe9 */
+#tvRows .trow2{padding:5px 6px!important;gap:8px!important;min-height:44.5px!important;box-sizing:border-box}
+#tvRows .trow2 .tav>.av{width:32px!important;height:32px!important}
+#tvRows .trow2 .ti b{font-size:13px!important;font-weight:700!important}
+#tvRows .trow2 .ti small{font-size:11px!important;margin-top:1px!important}
+#tvRows .trow2 .tc2{height:26px!important}
+#tvRows .bt2.you{background:#1f4b55!important;color:#74dbe9!important}
+#tvt .arena{margin-top:0!important}

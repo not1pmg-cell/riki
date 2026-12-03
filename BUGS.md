@@ -54,3 +54,15 @@ Tuzatilgan: tugma klassini app.js va epic-rocket.js navbatma-navbat o'zgartirard
 | 7 | To'la plitka: fon PNG + rang chizig'i (oldin rang chizig'i havoda suzib yurardi) | ✅ |
 | — | Konsol xatolari | 0 |
 Server: PvP aylanish fazasi 8 s → 10.1 s (bot.py PVP_SPIN_TIME), aks holda keyingi raund animatsiya tugamasdan boshlanardi.
+
+## TvT (tools/test_tvt.py) — 2026-12-03
+| # | Test | Natija |
+|---|---|---|
+| 1 | Bo'sh: "Join Ice" / "Join Fire" | ✅ |
+| 2 | Qo'shilish: balansdan yechiladi, "Add to Ice" | ✅ |
+| 3 | O'z qatori ro'yxatda birinchi, ajratilgan (409.mp4 9:19) | ✅ (tuzatildi: summa bo'yicha saralanardi) |
+| 4 | Raund oxirida overlay/toast yo'q | ✅ (tuzatildi: "Your team won! 🏆" overlay va "Your team lost" toast originalda yo'q) |
+| 5 | Natija varag'i arenadagi "… wins" dan +1.57 s keyin (409.mp4 9:25.42 → 9:26.99) | ✅ (tuzatildi: umuman ochilmasdi) |
+| 6 | Varaq: "Ice/Fire wins!", "You" kartasi (+/−), Payouts / Losses | ✅ |
+| 7 | To'lov (yutsa ikki baravar, yutqazsa 0) | ✅ (ikkala natija sinaldi) |
+| — | Konsol xatolari | 0 |

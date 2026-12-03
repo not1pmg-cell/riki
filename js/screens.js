@@ -346,18 +346,31 @@ function tvHist(f) {
 }
 // raund natijasi (video: "Fire wins! Round #25855 · 68%" + Payouts / Losses)
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="tvRM"><div class="mbox"><div class="mhead tvrh"><span id="tvRT"></span><button class="mx" data-close>✕</button></div><div class="mbody" id="tvRB"></div></div></div>`);
+window.tvRound = h => tvRound(h);
 function tvRound(h) {
+  // 409.mp4 9:27–9:31 ("Ice wins!" varag'i): sarlavha, Ice/Fire kartalari, "You" kartasi (Bet/Won), Payouts / Losses
   if (!h) return;
-  const tot = (h.i + h.f) || 1, wt = h.win === 'ice' ? h.i : h.f, pct = Math.round(wt / tot * 100);
-  const me = (h.pl || []).find(p => p.me), mine = me ? me.team === h.win ? 'pay' : 'loss' : 'pay';
-  const ic = t => `<span class="tvhic ${t}">${t === 'ice' ? ICO.snow : ICO.flame}</span>`;
-  $id('tvRT').innerHTML = `${ic(h.win)}<div><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins!</b><small>Round #${h.id} · ${pct}%</small></div>`;
-  const card = t => { const w = t === h.win; return `<div class="tvrc ${t} ${w ? 'w' : 'l'}"><div><small>${t === 'ice' ? 'Ice' : 'Fire'}</small><em>${w ? 'WON' : 'LOST'}</em></div><b>${GEM}${fmt(t === 'ice' ? h.i : h.f)}</b></div>` };
-  const pl = (h.pl || []).slice().sort((a, b) => (b.team === h.win) - (a.team === h.win) || b.amt - a.amt);
+  const tot = (h.i + h.f) || 1, wt = h.win === 'ice' ? h.i : h.f, lt = tot - wt, pct = Math.round(wt / tot * 100);
+  const TN = t => t === 'ice' ? 'Ice' : 'Fire', ic = t => t === 'ice' ? ICO.snow : ICO.flame;
+  const gain = p => p.team === h.win ? r2(p.amt / (wt || 1) * lt) : -p.amt;   // sof natija (tikish qaytadi + mag'lub jamoa ulushi)
+  const me = (h.pl || []).find(p => p.me);
+  $id('tvRT').innerHTML = `<span class="tr3-ic t-${h.win}">${ic(h.win)}</span><div><b>${TN(h.win)} wins!</b><small>Round #${h.id} · ${pct}%</small></div>`;
+  const card = t => { const w = t === h.win; return `<div class="tr3-c t-${t} ${w ? 'w' : 'l'}"><span class="i">${ic(t)}</span><div><small>${TN(t)}</small><em>${w ? 'WON' : 'LOST'}</em></div><b>${GEM}${fmt(t === 'ice' ? h.i : h.f)}</b></div>` };
+  const chip = v => `<span class="tr3-ch">${GEM}${fmt(Math.abs(v))}</span>`;
+  const sgn = v => v > 0 ? '+' + fmt(v) : fmt(Math.abs(v));
   const teamSum = t => (h.pl || []).filter(p => p.team === t).reduce((s, p) => s + p.amt, 0) || 1;
-  const rows = pl.map(p => { const share = p.amt / teamSum(p.team) * 100, win = p.team === h.win, res = win ? p.amt / (wt || 1) * tot : -p.amt; return `<div class="tvrr ${p.me ? "me" : ""}">${avP(p.name, p.photo)}<div class="n"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}</b><small>${share.toFixed(1)}%</small></div><span class="bt2">${GEM}${fmt(p.amt)}</span><span class="rs ${win ? 'g' : 'r'}">${win ? '+' : '−'}${fmt(Math.abs(win ? res - p.amt : res))}</span></div><!--r-->` }).join('');
-  const sect = t => { const r = pl.filter(p => p.team === t); const w = t === h.win; return `<div class="tvrl tvs-${t}"><b>${t === 'ice' ? '❄ Ice' : '🔥 Fire'} · ${w ? 'Payouts' : 'Losses'}</b><small>${r.length} ${w ? 'winners' : 'losers'} · ${GEM}${fmt(t === 'ice' ? h.i : h.f)}</small></div>` + (rows.split('<!--r-->').filter((x, k) => pl[k] && pl[k].team === t).join('') || '<div class="empty">—</div>') };
-  $id('tvRB').innerHTML = `<div class="tvrcs">${card('ice')}${card('fire')}</div>${sect(h.win)}${sect(h.win === 'ice' ? 'fire' : 'ice')}`;
+  let you = '';
+  if (me) { const g = gain(me), w = me.team === h.win; you = `<div class="tr3-you t-${me.team} ${w ? 'w' : 'l'}"><div class="hd">${avP(me.name, me.photo)}<div class="n"><b>You</b><small>${(me.amt / teamSum(me.team) * 100).toFixed(1)}% of ${TN(me.team)}</small></div><b class="g">${GEM}${sgn(g)}</b><i class="ar">›</i></div>
+    <div class="ln"><span>Bet</span>${chip(me.amt)}<b>${GEM}${fmt(me.amt)}</b></div><div class="ln"><span>${w ? 'Won' : 'Lost'}</span>${chip(w ? g : me.amt)}<b class="${w ? 'p' : 'm'}">${GEM}${sgn(w ? g : -me.amt)}</b></div></div>` }
+  const pl = (h.pl || []).slice();
+  const sect = t => {
+    const r = pl.filter(p => p.team === t).sort((a, b) => (!!b.me - !!a.me) || b.amt - a.amt), w = t === h.win; if (!r.length) return '';
+    return `<div class="tr3-sh"><b>${w ? 'Payouts' : 'Losses'}</b><small>${r.length} ${w ? (r.length === 1 ? 'winner' : 'winners') : (r.length === 1 ? 'loser' : 'losers')}</small></div><div class="tr3-l">${r.map(p => { const g = gain(p); return `<div class="tr3-r ${p.me ? 'me' : ''} t-${t}">${avP(p.name, p.photo)}<div class="n"><b>${p.me ? 'You' : esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}</b><small>${(p.amt / teamSum(t) * 100).toFixed(1)}%</small></div>${chip(w ? g : p.amt)}<b class="v ${w ? 'p' : 'm'}">${GEM}${w ? sgn(g) : fmt(p.amt)}</b><i class="cv">⌄</i></div>` }).join('')}</div>`;
+  };
+  // o'zi yutqazgan bo'lsa birinchi "Losses" (409.mp4 9:30.5 varianti), aks holda "Payouts"
+  const first = me && me.team !== h.win ? (h.win === 'ice' ? 'fire' : 'ice') : h.win;
+  $id('tvRB').innerHTML = `<div class="tr3-cs">${card('ice')}${card('fire')}</div>${you}${sect(first)}${sect(first === 'ice' ? 'fire' : 'ice')}`;
+  $id('tvRM').classList.add('tr3');
   openM('tvRM');
 }
 

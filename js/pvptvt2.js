@@ -15,6 +15,17 @@
     if (ring) ring.classList.toggle('hot', TV.phase === 'wait' && TV.end > 0 && TV.end - Date.now() <= 5000);
   }
   setInterval(sync, 250);
+  // 409.mp4 9:25.42 arenada "Ice wins" → 9:26.99 natija varag'i (+1.57 s, bir kadrda); faqat ishtirok etgan bo'lsa (UNCLEAR: tomoshabinlar uchun)
+  let rShown = null;
+  setInterval(() => {
+    if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 1570) return;
+    const all = TV.ice.map(p => ['ice', p]).concat(TV.fire.map(p => ['fire', p]));
+    if (!all.some(([, p]) => p.me)) return;
+    rShown = TV.game;
+    if (typeof cur !== 'undefined' && cur !== 'tvt') return;
+    const sum = t => TV[t].reduce((a, p) => a + (+p.amt || 0), 0);
+    window.tvRound && window.tvRound({ id: TV.game, win: TV.win, i: Math.round(sum('ice') * 100) / 100, f: Math.round(sum('fire') * 100) / 100, pl: all.map(([team, p]) => ({ name: p.name, photo: p.photo, bot: p.bot, me: !!p.me, team, amt: +p.amt || 0 })) });
+  }, 100);
 
   const play0 = window.tvPlay;
   window.tvPlay = async function (forced) {
@@ -83,17 +94,18 @@
     try {
       const rows = [];
       ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
-      rows.sort((a, b) => b[1].amt - a[1].amt);
+      rows.sort((a, b) => (!!b[1].me - !!a[1].me) || b[1].amt - a[1].amt);   // 409.mp4 9:19: o'z qatori tepada, keyin summa bo'yicha
       const key = TV.filter + '|' + rows.map(([t, p]) => t + p.uid + ':' + p.amt).join(',');
       const box = $id('tvRows');
       if (box && (box.dataset.k2 !== key || (rows.length && !box.querySelector('.trow2')))) {
         box.dataset.k2 = key;
         box.innerHTML = rows.map(([t, p]) => {
           const ts = tvSum(t) || 1;
-          return `<div class="trow2 t-${t}"><span class="tav">${pvAv(p)}<i class="tb2 t-${t}">${ICO[t === 'ice' ? 'snow' : 'flame']}</i></span>
-            <div class="ti"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b><small>${(p.amt / ts * 100).toFixed(1)}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small></div>
+          return `<div class="trow2 t-${t} ${p.me ? 'me' : ''}"><span class="tav">${pvAv(p)}<i class="tb2 t-${t}">${ICO[t === 'ice' ? 'snow' : 'flame']}</i></span>
+            <div class="ti"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b><small>${+(p.amt / ts * 100).toFixed(1)}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small></div>
             <div class="tch">${stakeChips(p, p.items || (p.gifts || []).map(g => ({ g, v: 0 })))}</div><span class="tt2">${g$(p.amt)}</span></div>`;
         }).join('') || '<div class="empty">Waiting for players</div>';
+        box.classList.toggle('none', !rows.length);
       }
       // maydon burchaklari: jamoa avatarlari (3 ta + "+N")
       const stack = (arr, right) => {

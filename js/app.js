@@ -675,11 +675,11 @@ async function tvPlay(forced) {
   $(win === 'ice' ? '#tvFire' : '#tvIce').classList.add('lose');
   const wt = win === 'ice' ? it : ft;
   $('#tvWin').classList.remove('on');
-  if (forced) { const mine = TV.ice.concat(TV.fire).find(p => p.me); if (mine) { if (TV[win].includes(mine)) { if (cur === 'tvt') toast('Your team won! 🏆'); window.LIVE_HOOK && window.LIVE_HOOK.rewards() } else if (cur === 'tvt') toast('Your team lost') } TV.phase = 'done'; return }
+  if (forced) { const mine = TV.ice.concat(TV.fire).find(p => p.me); if (mine) { if (TV[win].includes(mine)) { window.LIVE_HOOK && window.LIVE_HOOK.rewards() } } TV.phase = 'done'; return }
   ['ice', 'fire'].forEach(t => TV[t].forEach(p => {
     if (!p.me) return;
-    if (t === win) { const pay = Math.round(p.amt / wt * tot * 100) / 100; setBal(pay); logGame('TvT', p.amt, pay, t); S.pvpScore += pay; if (cur === 'tvt') showRes(true, null, 'Your team won! 🏆', `+${g$(pay)}`) }
-    else { logGame('TvT', p.amt, 0, t); if (cur === 'tvt') toast('Your team lost') }
+    if (t === win) { const pay = Math.round(p.amt / wt * tot * 100) / 100; setBal(pay); logGame('TvT', p.amt, pay, t); S.pvpScore += pay }   // 409.mp4 9:25–9:27: overlay/toast yo'q — natija varag'i ochiladi (pvptvt2.js)
+    else { logGame('TvT', p.amt, 0, t) }
   }));
   TV.phase = 'done'; save();
   setTimeout(tvReset, 5000);

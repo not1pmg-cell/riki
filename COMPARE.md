@@ -147,3 +147,18 @@ UNCLEAR (Cases): balans plitkasining lentadagi ko'rinishi; "Sell for" — 95% (o
 | Winner oynasi | 10:13.37 (+10.1 s) | +10.1 s |
 
 UNCLEAR (PvP): 3+ o'yinchi ranglari (faqat #83ca12, #4f42e2 ko'rilgan); g'ildirakning LIVE dagi aylanish tezligi; "Increase Your Bet" bosilganda oyna ochiladimi yoki darhol qo'shadimi; bo'sh holatdagi qo'lqoplar.
+
+## TvT — 409.mp4 9:19–9:32
+| Ekran | Kadr | Diff | Holat |
+|---|---|---|---|
+| O'yin (to'p), 3 o'yinchi | frames8/t_559 | 18.0% | ✅ |
+| "Ice wins!" natija varag'i | frames8/t_569 | 27.5% | ⚠️ orqa fon holati (arena "Next round in 3s") bir xil emas |
+
+| Harakat | Original | RIKI |
+|---|---|---|
+| Arena "Ice wins" → natija varag'i | +1.57 s, bir kadrda (slayd yo'q) | +1.57 s |
+
+UNCLEAR (TvT): originalda yutuq = mag'lub jamoa ulushi × 0.95 (5% komissiya) va botlar ham ulush oladi (You 30.28, Ice bot 34.66 dan 68.36 → 64.94);
+serverimiz (sizning 1-dekabr o'zgarishingiz) komissiyasiz va faqat odamlarga beradi — o'zgartirmadim, qaror sizda.
+"Your result" (Bet/Won GRAM kartalari, 9:32) oynasi — "You" kartasidagi › bosilganda ochilishi taxmin; qurilmadi.
+Varaq faqat ishtirokchilarga ochiladi (tomoshabinlar uchun noma'lum).

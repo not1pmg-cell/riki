@@ -540,5 +540,33 @@
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.game='d5883b1c';pvSpin(PV.pl[1])})()",
   "wait": 1500
+ },
+ "tv_res": {
+  "frame": "frames8/t_569.png",
+  "go": "tvt",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=9400;renderBal();setTimeout(()=>tvRound({id:38597,win:'ice',i:128.68,f:68.36,pl:[{name:'Amber Raven 974',me:true,team:'ice',amt:60},{name:'Ice',bot:true,team:'ice',amt:68.68},{name:'Fire',bot:true,team:'fire',amt:68.36}]}),300)})()",
+  "wait": 1500
+ },
+ "tv_wait": {
+  "frame": "frames8/t_559.png",
+  "go": "tvt",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=9400;renderBal();TV.ice=[{name:'Amber Raven 974',me:true,amt:60},{name:'Ice',bot:true,amt:68.68}];TV.fire=[{name:'Fire',bot:true,amt:68.36}];BS.tv&&(BS.tv.inp.value='60');tvRender(true);tvPlay('ice')})()",
+  "wait": 1500
  }
 }
