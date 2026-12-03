@@ -1051,23 +1051,24 @@ const LOCAL_G = ['Mines', 'Dice', 'Plinko', 'Spins'];
 logGame = function (game, bet, win, note) { _logGame5(game, bet, win, note); (NET.gl = NET.gl || []).push([game.split(' ')[0], r2(+bet || 0), r2(+win || 0)]); if (NET.gl.length > 200) NET.gl.shift(); pushStats(); if (LOCAL_G.includes(game) && win >= .5 && win >= bet * 2 && !(NET.on && API)) feedPushTon(win, game) }   // onlayn: lentaga server o'zi yozadi;
 
 // ---------------- Leaderboard (faqat real o'yinchilar) ----------------
-const LB_PRIZE = ['Heart Locket', "Durov's Cap", 'Precious Peach', 'Astral Shard', 'Ion Gem', 'Magic Potion', 'Swiss Watch', 'Kissed Frog', 'Toy Bear', 'Jolly Chimp'];
-const prizeFor = i => byName(LB_PRIZE[Math.min(i, LB_PRIZE.length - 1)]);
+const LB_PRIZE = ['Plush Pepe', 'Heart Locket', 'Ghostface', "Durov's Cap", "Durov's Cap", 'Trojan Horse', 'Precious Peach', 'Astral Shard', 'Ion Gem', 'Magic Potion'];   // bot.py LB_PRIZES bilan bir xil
+const prizeFor = i => byName(LB_PRIZE[Math.min(i, LB_PRIZE.length - 1)]) || byName('Precious Peach');
 function lbData(kind) {
   // asosiy reyting — serverdagi HAQIQIY balans; PvP — haftalik PvP ballari
   if (kind === 'pvp') {
     let l = NET.on ? (NET.lbPvp || []).map(x => ({ id: x.id, name: x.name, photo: x.photo, s: x.pvp || 0 })) : [];
-    if (!NET.on && myPvp() > 0) l = [{ id: TGU.id, name: ME, photo: TGU.photo_url, s: myPvp(), me: 1 }];
+    if (!NET.on && myPvp() > 0) l = [{ id: TGU.id, name: pubName(), photo: pubPhoto(), s: myPvp(), me: 1 }];
     l = l.filter(x => x.s > 0).sort((a, b) => b.s - a.s);
     const mi = l.findIndex(x => String(x.id) === String(TGU.id || 0));
     return { l, rank: mi >= 0 ? mi + 1 : 0, mine: myPvp() };
   }
-  let l = NET.on ? NET.lb.map(x => ({ id: x.id, name: x.name, photo: x.photo, s: +x.bal || 0 })) : (S.bal > 0 ? [{ id: TGU.id, name: ME, photo: TGU.photo_url, s: S.bal, me: 1 }] : []);
+  let l = NET.on ? NET.lb.map(x => ({ id: x.id, name: x.name, photo: x.photo, s: +x.bal || 0 })) : (S.bal > 0 ? [{ id: TGU.id, name: pubName(), photo: pubPhoto(), s: S.bal, me: 1 }] : []);
   l = l.filter(x => x.s > 0);   // server tartibi: balans ↓, tenglikda — ertaroq erishgan
   const mi = l.findIndex(x => String(x.id) === String(TGU.id || 0));
   return { l, rank: NET.lbMe && NET.lbMe.rank ? NET.lbMe.rank : mi >= 0 ? mi + 1 : 0, mine: S.bal };
 }
-const avP = (name, photo) => photo ? `<span class="av" style="background:#393939 url('${esc(photo)}') center/cover"></span>` : avHTML(name);
+// yashirin nom bo'lsa — rasm berilgan bo'lsa ham anonim avatar (Telegram rasmi ko'rinmaydi)
+const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ? `<span class="av" style="background:#393939 url('${esc(photo)}') center/cover"></span>` : avHTML(name);
 // boshqa o'yinchilarning ismi yashiriladi (Epic'dagidek: nn***z4); o'zingizniki to'liq
 const lbMask = (n, me) => { n = String(n || ''); if (me || n.length <= 5) return n; return n.slice(0, 2) + '***' + n.slice(-2) };
 function lbRows(d, max) {
@@ -1078,7 +1079,7 @@ ENTER.leader = async () => {
   const draw = () => {
     const d = lbData('points');
     $id('leader').innerHTML = `<div class="lbc"><div class="t"><img class="lbti" src="assets/lb/tile_trophy.png" alt="">Leaderboard<button id="lbQ"><img src="assets/lb/btn_help.png" alt=""></button></div><div class="r"><div><small>Ends in</small><div class="ends" id="lbE"><img src="assets/lb/ic_clock.png" alt="">${dur((NET.lbEnd || LBEND) - Date.now())}</div></div><div class="pw"><small>Prizes &amp; Winners</small><b><img src="assets/lb/ic_users.png" alt="">${Math.max(d.l.length, 1)}</b></div></div><p>Compete with others and win amazing prizes!</p></div>
-    <div class="tph"><img class="tpi" src="assets/lb/ic_trophy_sm.png" alt="">Top Players <button class="rf" id="lbR"><img src="assets/lb/ic_refresh.png" alt=""></button><span><em style="font-style:normal">Prize</em><em style="font-style:normal">Wealth</em></span></div>
+    <div class="tph"><img class="tpi" src="assets/lb/ic_trophy_sm.png" alt="">Top Players <button class="rf" id="lbR"><img src="assets/lb/ic_refresh.png" alt=""></button><span><em style="font-style:normal">Prize</em><em style="font-style:normal">Points</em></span></div>
     <div id="lbRows">${NET.on && !NET.lbTs ? `<div class="lbload"><span class="spin"></span>Loading leaderboard...</div>` : NET.lbErr && !NET.lb.length ? `<div class="empty">Couldn't load the leaderboard. Pull to refresh.</div>` : lbRows(d, 250)}</div>
     <div class="lbme"><span class="r9">${d.rank ? d.rank : '999+'}</span>${avP(pubName(), pubPhoto())}<span class="you">YOU</span><span class="x"><img src="assets/hub2/ic_x.png" alt=""></span><span class="lpt">${fmtK(d.mine || 0)}</span></div>`;
     $id('lbR').onclick = async () => { await pullLb(true); draw(); toast('Updated') };
@@ -1326,6 +1327,7 @@ const ANON_B = window.ANON_ANIMALS ? Object.keys(window.ANON_ANIMALS) : ['Gazell
 const anonName = () => window.anonNameFor ? anonNameFor(TGU.id || 7) : (() => { const n = Math.abs(+(TGU.id || 7) * 2654435761 % 4294967296); return ANON_A[n % ANON_A.length] + ' ' + ANON_B[(n >> 4) % ANON_B.length] + ' ' + (100 + (n >> 9) % 900) })();
 function pubName() { return S.anon ? anonName() : ME }
 function pubPhoto() { return S.anon ? '' : (TGU.photo_url || '') }
+window.pubName = pubName; window.pubPhoto = pubPhoto; if (S.anon) setTimeout(fillStatic, 0);   // yuklanganda header avatari ham anonim
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="anM"><div class="mbox"><div class="mhead anh"><i>${ANONI}</i><div><b>Anonymous mode</b><small id="anSt"></small></div><button class="mx" data-close>✕</button></div><div class="mbody">
   <div class="an-id"><span class="ai">${ANONI}</span><div><small>Your secret identity</small><b id="anNm"></b><p>Turn the mode on to get a secret name and avatar.</p></div></div>
   <label class="an-sw"><span>Hide my name and photo</span><span class="sw"><input type="checkbox" id="anCb"><i></i></span></label>
@@ -1333,7 +1335,7 @@ document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="anM
 </div></div></div>`);
 function anonDraw() { $id('anSt').textContent = S.anon ? 'On' : 'Off'; $id('anSt').className = S.anon ? 'on' : ''; $id('anNm').textContent = S.anon ? anonName() : 'Hidden until enabled'; $id('anCb').checked = !!S.anon }
 function anonOpen() { anonDraw(); openM('anM') }
-$id('anCb').onchange = () => { const live = (PV.pl || []).some(p => p.me) || (TV.ice || []).concat(TV.fire || []).some(p => p.me); if (live && PV.phase !== 'wait') { $id('anCb').checked = !!S.anon; toast("Can't change during a live round"); return } S.anon = $id('anCb').checked; save(); anonDraw(); if (cur === 'profile') ENTER.profile(); if (typeof pushStats === 'function') pushStats(true) };
+$id('anCb').onchange = () => { const live = (PV.pl || []).some(p => p.me) || (TV.ice || []).concat(TV.fire || []).some(p => p.me); if (live && PV.phase !== 'wait') { $id('anCb').checked = !!S.anon; toast("Can't change during a live round"); return } S.anon = $id('anCb').checked; save(); anonDraw(); fillStatic(); if (cur === 'profile') ENTER.profile(); if (typeof pushStats === 'function') pushStats(true) };
 const CHK = '<svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10" fill="#8b8b94"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // videodagi (176719, 0:22–0:34) ro'yxatlar — barcha 7 daraja kadrlardan tekshirilgan
 const VIP_PERKS = {

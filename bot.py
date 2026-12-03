@@ -475,7 +475,7 @@ TOP_COLORS = ["#fbbf24", "#cbd5e1", "#d97706"]
 def top_rows(n: int = 10) -> list:
     users = store.d["users"]
     return [{"rank": i + 1, "name": r["name"] or users.get(str(r["id"]), {}).get("name", "Player"), "bal": r["bal"],
-             "prize": LB_PRIZES[i] if i < len(LB_PRIZES) else ""} for i, r in enumerate(W.leaderboard(n))]
+             "prize": lb_prize(i) if i < len(LB_PRIZES) else ""} for i, r in enumerate(W.leaderboard(n))]
 
 
 def top_card_png(rows: list, period: str) -> bytes | None:
@@ -1413,7 +1413,7 @@ async def payout_week() -> None:
                 rows.sort(key=lambda x: x[1], reverse=True)
             winners = []
             for i, (uid, sc) in enumerate(rows[:len(LB_PRIZES)]):
-                push_reward(uid, {"kind": "gift", "n": LB_PRIZES[i], "from": title, "ga": "lb"})
+                push_reward(uid, {"kind": "gift", "n": lb_prize(i), "from": title, "ga": "lb"})
                 winners.append({"uid": int(uid), "name": store.d["users"].get(uid, {}).get("name", uid), "rank": i + 1, "s": sc})
             store.d.setdefault("lb_last", {})[key] = {"week": prev, "winners": winners}
         store.d["lb_paid_wk"] = prev
@@ -1762,7 +1762,14 @@ def pick_weighted(players: list, seed: str) -> dict:
 
 
 WEEK0 = 4 * 86400 + 14 * 3600          # 1970-01-05 (dushanba) 14:00 UTC — haftalik reyting chegarasi
-LB_PRIZES = ["Heart Locket", "Durov's Cap", "Precious Peach", "Astral Shard", "Ion Gem", "Magic Potion", "Swiss Watch", "Kissed Frog", "Toy Bear", "Jolly Chimp"]
+# Epic reytingi (foydalanuvchi skrinshoti 2026-12-03): 1 Plush Pepe, 2 Heart Locket, 3 Ghostface, 4–5 Durov's Cap, 6 Trojan Horse
+LB_PRIZES = ["Plush Pepe", "Heart Locket", "Ghostface", "Durov's Cap", "Durov's Cap", "Trojan Horse", "Precious Peach", "Astral Shard", "Ion Gem", "Magic Potion"]
+LB_PRIZE_FALLBACK = "Precious Peach"   # katalogda narxi yo'q sovg'a o'rniga
+
+
+def lb_prize(i: int) -> str:
+    n = LB_PRIZES[i]
+    return n if CATALOG.name(n) else LB_PRIZE_FALLBACK
 
 
 def week_id(t: float | None = None) -> int:
@@ -2253,7 +2260,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203v"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203w"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:
