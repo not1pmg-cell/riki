@@ -80,3 +80,9 @@
 #hPill .pill .balv{font-size:15px;font-weight:700}
 #hPill .pill .plus{width:27px;height:27px;border-radius:50%;background:#3a3a3a!important}
 .e-tv .livep::before,.e-tv .livep::after{display:none!important}
+/* TvT kartasi: bir jamoa bo'sh bo'lsa (16:28 yozuvi 0:54) — deyarli butunlay olov foni, Ice qiymati xira, "Waiting for Ice" */
+.e-tv.noice{background-image:url(../assets/hub2/card_tvt_fire.png)!important}
+.e-tv.noice .v b:first-child{opacity:.35}
+.e-tv.noice #thIx,.e-tv.noice .l .c{display:none}
+.e-tv.nofire .v b:last-child{opacity:.35}
+.e-tv.nofire #thFx,.e-tv.nofire .rr .c{display:none}

@@ -589,11 +589,12 @@ function pvRender(force) {
 function pvHub() {
   const tot = pvTotal();
   $('#phPot').textContent = fmt(tot);
-  $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : 'Live';   // 408.mp4 6:04
-  const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? 'Waiting for players' : 'Live';
+  $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : '<i class="ld"></i>Live';   // 408.mp4 6:04
+  const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? (!TV.ice.length && !TV.fire.length ? 'Waiting for players' : !TV.ice.length ? 'Waiting for Ice' : 'Waiting for Fire') : 'Live';
+  { const c = $('.e-tv'); if (c) { c.classList.toggle('noice', !TV.ice.length && !!TV.fire.length); c.classList.toggle('nofire', !TV.fire.length && !!TV.ice.length) } }
   // video: o'yinchi plitkalari (avatar, nom, %) + qolgan joylar "+" — jami kamida 6 ta
   const pls = [...PV.pl].sort((a, b) => b.amt - a.amt);
-  let h = pls.map(p => { const pc = p.amt / (tot || 1) * 100; return `<div class="slot p" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${pc < 1 ? pc.toFixed(1) : Math.round(pc)}%</em></div>` }).join('');
+  let h = pls.map(p => { const pc = p.amt / (tot || 1) * 100; return `<div class="slot p" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${pc < 10 ? +pc.toFixed(1) : Math.round(pc)}%</em></div>` }).join('');   // 16:28 yozuvi: 31%, 27%, 9.9%, 0.5%
   for (let i = pls.length; i < 6; i++) h += '<div class="slot e">+</div>';
   const sk = h + '|' + tot; const sb = $('#phSlots');
   if (sb.dataset.k !== sk) { sb.dataset.k = sk; sb.innerHTML = h; sb.classList.remove('chips') }

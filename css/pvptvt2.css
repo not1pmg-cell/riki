@@ -431,7 +431,7 @@
 #pvphub .e-pv .slot.p b{font-size:9px!important;font-weight:700!important;max-width:44px}
 #pvphub .e-pv .slot.p em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;line-height:11px}
 #pvphub .e-pv .slot.p{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center}
-#pvphub .e-pv .st:not(.won)::before{content:""!important;display:inline-block!important;width:6px;height:6px;border-radius:50%;background:#e5262b;margin-right:5px;vertical-align:1px}
+#pvphub .e-pv .st .ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e5262b;margin-right:5px;vertical-align:1px}
 /* TvT sanoq halqasi — 2026-12-03 yozuvi 175.8–183.0 s: oddiy #9372d9 (raqam oq), ≤5 s #ddb127 (raqam ham sariq); trek #2e2e33 */
 #tvt #tvRing{stroke:#9372d9!important}
 #tvt .ringc.hot #tvRing{stroke:#ddb127!important}
@@ -453,7 +453,7 @@
 #pvp .strack{padding-top:11.4px!important}
 #pvp .strip{background:#262626!important}
 /* PvP sarlavhasi — 2026-12-03 yozuvi: faqat avatar, tarix, kubok ("?" yo'q) */
-body[data-cur="pvp"] #hHelp,body[data-cur="tvt"] #hHelp,body[data-cur="pvphub"] #hHelp{display:none!important}
+body[data-cur="pvp"] #hHelp,body[data-cur="tvt"] #hHelp{display:none!important}
 #pvp .scard b{font-size:12.5px!important;font-weight:700!important}
 #pvp .scard em{font-size:14px!important}
 /* Last Game / Top of the Day — 2026-12-03: chetlardan 16px, ostida ingichka chiziq #2b2b2b */
@@ -536,3 +536,4 @@ body[data-cur="pvp"] #hPill{background:#181818!important}
 #pfB .tf-ok.no{background:#33201f;border-color:#5a2a2a;color:#ef8b8b}
 #pfB .tf-ok i{width:8px;height:8px;border-radius:50%;background:#f3a76a}#pfB .tf-ok i.ice{background:#5fe3f2}
 #pfB .tf-p{font-size:11.5px;color:#7d7d84;margin-top:12px;line-height:1.45}
+#pvphub .e-pv .st::before,#pvphub .e-tv .st::before{display:none!important}

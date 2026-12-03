@@ -8,6 +8,9 @@ SC = json.load(open(os.path.join(R, 'tools/screens.json')))
 
 def orig(path):
     im = Image.open(os.path.join(R, path)).convert('RGB')
+    if im.width == 582 and im.height == 1044:   # 2026-12-03 16:28 yozuvi: webapp x 6–582, y 97–
+        im = im.crop((6, 97, 582, 1000))
+        return im.resize((390, round(im.height * 390 / 576)), Image.LANCZOS)
     if im.width == 596 and im.height == 1054:   # 2026-12-03 11:14 yozuvi: webapp x 8–584, y 100–1002
         im = im.crop((8, 100, 584, 1002))
         return im.resize((390, round(im.height * 390 / 576)), Image.LANCZOS)

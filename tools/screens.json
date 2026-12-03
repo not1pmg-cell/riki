@@ -712,5 +712,13 @@
   "mask": [],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);S.pvh=[{\"id\": 530820, \"n\": \"Morgeloww\", \"tot\": 8.1, \"ch\": 37.0, \"np\": 6, \"bot\": false, \"pl\": [{\"name\": \"Morgeloww\", \"amt\": 2.997}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}]}, {\"id\": 530819, \"n\": \"MMDV2RAY1\", \"tot\": 8.0, \"ch\": 12.5, \"np\": 7, \"bot\": false, \"pl\": [{\"name\": \"MMDV2RAY1\", \"amt\": 1.0}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}, {\"name\": \"x5\", \"amt\": 0.1}]}, {\"id\": 530818, \"n\": \"\", \"tot\": 4.36, \"ch\": 2.3, \"np\": 6, \"bot\": false, \"pl\": [{\"name\": \"\", \"amt\": 0.10028000000000001}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}, {\"name\": \"x4\", \"amt\": 0.1}]}, {\"id\": 530817, \"n\": \"GORBAHUSSAIN\", \"tot\": 0.9, \"ch\": 55.6, \"np\": 5, \"bot\": false, \"pl\": [{\"name\": \"GORBAHUSSAIN\", \"amt\": 0.5004}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}]}, {\"id\": 530816, \"n\": \"PvP\", \"tot\": 10.77, \"ch\": 87.7, \"np\": 5, \"bot\": true, \"pl\": [{\"name\": \"PvP\", \"amt\": 9.44529}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}, {\"name\": \"x3\", \"amt\": 0.1}]}, {\"id\": 530815, \"n\": \"Coral Sphinx\", \"tot\": 4.2, \"ch\": 23.8, \"np\": 4, \"bot\": false, \"pl\": [{\"name\": \"Coral Sphinx\", \"amt\": 0.9996}, {\"name\": \"x0\", \"amt\": 0.1}, {\"name\": \"x1\", \"amt\": 0.1}, {\"name\": \"x2\", \"amt\": 0.1}]}];S.pvHist=S.pvh.map(h=>Object.assign(h,{photo:'',me:false}));pvHistory('all')})()",
   "wait": 1000
+ },
+ "hub11": {
+  "frame": "frames10/hub_54.png",
+  "go": "pvphub",
+  "vw": 450,
+  "mask": [],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();tvReset();S.bal=0.02;renderBal();PV.pl=[['PvP',6.2,1],['Leveworldd',6.2,0],['Misty G..',5.4,0],['ummnne',1.9,0],['yesimbi',1.7,0]].map((x,i)=>({name:x[0],amt:x[1],bot:!!x[2],c:PAL[i]}));PV.end=Date.now()+9000;TV.fire=[{name:'Fire',bot:true,amt:55.34},{name:'a',amt:0}];pvHub()})()",
+  "wait": 1200
  }
 }

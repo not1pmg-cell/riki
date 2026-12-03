@@ -331,7 +331,7 @@
         })(run.t0);
       }
       if (sb.firstChild !== run.tr) { sb.innerHTML = ''; sb.appendChild(run.tr); sb.classList.add('mq'); sb.dataset.k = 'mq' }
-      if (st) st.innerHTML = sb.classList.contains('done') ? `<img src="assets/hub2/ic_trophy.png" alt="">${esc(PV.winner.name)} won` : 'Live';
+      if (st) st.innerHTML = sb.classList.contains('done') ? `<img src="assets/hub2/ic_trophy.png" alt="">${esc(PV.winner.name)} won` : '<i class="ld"></i>Live';
       st && st.classList.toggle('won', sb.classList.contains('done'));
     } catch (e) { console.warn('hub mq', e) }
     return r;
