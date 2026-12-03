@@ -3223,3 +3223,5 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
     return r;
   };
 })();
+// 210132.mp4: Mines — Cash Out tugmasi va tikish qatori bitta qorong'i karta ichida, pastga yopishgan
+(function () { const go = document.getElementById('m2Go'), row = document.getElementById('bb_mn'); if (!go || !row || go.parentElement.classList.contains('mx-dock')) return; const d = document.createElement('div'); d.className = 'mx-dock'; go.before(d); d.append(go, row) })();
