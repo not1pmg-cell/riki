@@ -48,7 +48,7 @@ CF_METRICS = os.getenv("CF_METRICS", "127.0.0.1:45679")
 PORT_START = int(os.getenv("PORT_START", "8201"))
 RUN_USER = os.getenv("RUN_USER", "riki")
 PUBLIC_URL = os.getenv("PUBLIC_URL", "").strip().rstrip("/")
-FACTORY = os.getenv("FACTORY_NAME", "RIKI Bot Factory")
+FACTORY = os.getenv("FACTORY_NAME", "Gift Bot Factory")
 COPY_KEYS = ["WEBAPP_URL", "TON_RATE", "STARS_RATE", "CUR_NAME", "TONCENTER_URL"]
 
 DB_PATH = os.path.join(BASE, "bots.json")
@@ -70,7 +70,7 @@ def busy(port: int) -> bool:
 # ================================================================ baza
 DEF_CFG = {
     "packs": [[7, 50], [30, 150], [90, 400], [365, 1400]],   # [ball, Stars]
-    "trial": 0,          # yangi foydalanuvchiga bepul ball
+    "trial": 1,          # yangi foydalanuvchiga bepul ball (1 bot × 1 kun sinov)
     "min_create": 1,     # bot yaratish uchun kamida shuncha ball
     "max_bots": 3,       # bir foydalanuvchiga maks. bot
     "support": "",       # support username
@@ -89,6 +89,8 @@ class DB:
             self.d.setdefault(k, v)
         for k, v in DEF_CFG.items():
             self.d["cfg"].setdefault(k, v)
+        if not self.d["cfg"].get("trial_set"):   # admin o'zgartirmagan bo'lsa — sinov 1 ball
+            self.d["cfg"]["trial"] = DEF_CFG["trial"]
         for b in self.bots.values():   # eski yozuvlar
             b.setdefault("paid_until", int(time.time()) + DAY)
 
@@ -137,7 +139,7 @@ pend: dict[int, tuple[str, str]] = {}   # uid -> (amal, arg)
 # ================================================================ matnlar
 T = {
     "en": {
-        "intro": "Your own independent copy of the RIKI gift games bot, under your bot's name:\n"
+        "intro": "Your own independent copy of the gift games bot, under your bot's name:\n"
                  "• Every game: Rocket, PvP, TvT, Play Hub, cases\n• Your own database and TON wallet\n"
                  "• You are the developer, the admin panel is yours\n\nSubscription in points: 1 point = 1 day.",
         "buy": "🛒 Buy a bot", "my": "🤖 My bots", "pts": "💎 My points", "how": "❓ How it works?", "lang": "🌐 Language",
@@ -157,11 +159,12 @@ T = {
         "pts_txt": "💎 Points: <b>{p}</b>\nRunning bots: {n}\nEnough for: <b>{d}</b> day(s)\n\nBuy points:",
         "pack": "{p} points — {s} ⭐", "paid": "✅ +{p} points. Balance: {b}",
         "stopped_nopts": "⏸ @{u} was paused: points ran out. Top up in «My points» and press ▶️.",
+        "xfer": "🔁 Send points", "xfer_ask": "Send: <code>ID AMOUNT</code>\nExample: <code>7691140042 5</code>", "xfer_ok": "✅ Sent {n} points to {to}. Your balance: {b}", "xfer_bad": "❌ Wrong ID or not enough points.", "xfer_in": "💎 +{n} points from {fr}",
         "send_token": "Send the bot token or press /start", "no_access": "No access",
         "saved": "✅ Saved, bot restarted.", "cancel": "Cancel: /start", "banned": "Access blocked.",
     },
     "uz": {
-        "intro": "RIKI sovg'a o'yinlari botining o'zingizga tegishli mustaqil nusxasi, sizning bot nomingiz bilan:\n"
+        "intro": "Sovg'a o'yinlari botining o'zingizga tegishli mustaqil nusxasi, sizning bot nomingiz bilan:\n"
                  "• Barcha o'yinlar: Rocket, PvP, TvT, Play Hub, qutilar\n• O'z bazangiz va TON hamyoningiz\n"
                  "• Dasturchi — siz, admin panel sizniki\n\nObuna ballarda: 1 ball = 1 kun.",
         "buy": "🛒 Bot sotib olish", "my": "🤖 Botlarim", "pts": "💎 Ballarim", "how": "❓ Qanday ishlaydi?", "lang": "🌐 Til",
@@ -181,11 +184,12 @@ T = {
         "pts_txt": "💎 Ballar: <b>{p}</b>\nYoqilgan botlar: {n}\nYetadi: <b>{d}</b> kun\n\nBall sotib olish:",
         "pack": "{p} ball — {s} ⭐", "paid": "✅ +{p} ball. Balans: {b}",
         "stopped_nopts": "⏸ @{u} to'xtatildi: ball tugadi. «Ballarim» da to'ldiring va ▶️ ni bosing.",
+        "xfer": "🔁 Ball o'tkazish", "xfer_ask": "Yuboring: <code>ID SON</code>\nMasalan: <code>7691140042 5</code>", "xfer_ok": "✅ {to} ga {n} ball o'tkazildi. Balansingiz: {b}", "xfer_bad": "❌ ID noto'g'ri yoki ball yetarli emas.", "xfer_in": "💎 +{n} points from {fr}",
         "send_token": "Bot tokenini yuboring yoki /start", "no_access": "Ruxsat yo'q",
         "saved": "✅ Saqlandi, bot qayta ishga tushdi.", "cancel": "Bekor qilish: /start", "banned": "Kirish bloklangan.",
     },
     "ru": {
-        "intro": "Ваша собственная независимая копия бота подарочных игр RIKI под именем вашего бота:\n"
+        "intro": "Ваша собственная независимая копия бота подарочных игр под именем вашего бота:\n"
                  "• Все игры: Rocket, PvP, TvT, Play Hub, кейсы\n• Своя база данных и TON-кошелёк\n"
                  "• Разработчик — вы, админ-панель ваша\n\nПодписка в баллах: 1 балл = 1 день.",
         "buy": "🛒 Купить бота", "my": "🤖 Мои боты", "pts": "💎 Мои баллы", "how": "❓ Как это работает?", "lang": "🌐 Язык",
@@ -205,6 +209,7 @@ T = {
         "pts_txt": "💎 Баллы: <b>{p}</b>\nЗапущено ботов: {n}\nХватит на: <b>{d}</b> дн.\n\nКупить баллы:",
         "pack": "{p} баллов — {s} ⭐", "paid": "✅ +{p} баллов. Баланс: {b}",
         "stopped_nopts": "⏸ @{u} приостановлен: закончились баллы. Пополните в «Мои баллы» и нажмите ▶️.",
+        "xfer": "🔁 Перевести баллы", "xfer_ask": "Отправьте: <code>ID КОЛ-ВО</code>\nПример: <code>7691140042 5</code>", "xfer_ok": "✅ {to} получил {n} баллов. Ваш баланс: {b}", "xfer_bad": "❌ Неверный ID или недостаточно баллов.", "xfer_in": "💎 +{n} points from {fr}",
         "send_token": "Отправьте токен бота или /start", "no_access": "Нет доступа",
         "saved": "✅ Сохранено, бот перезапущен.", "cancel": "Отмена: /start", "banned": "Доступ заблокирован.",
     },
@@ -276,7 +281,7 @@ def write_env(bid: str) -> None:
     lines += [
         f"BOT_TOKEN={b['token']}",
         f"ADMIN_IDS={','.join(str(x) for x in [b['owner'], *b.get('admins', [])])}",
-        f"BRAND={b.get('brand') or 'RIKI'}",
+        f"BRAND={b.get('brand') or ''}",   # bo'sh — bot o'z nomini ishlatadi
         "API_HOST=127.0.0.1",
         f"API_PORT={b['port']}",
         f"API_URL_FILE={URL_FILE}",
@@ -497,7 +502,14 @@ async def cb_pts(c: CallbackQuery) -> None:
     n = sum(1 for _, b in db.of(uid) if b.get("enabled"))
     days = u["points"] // n if n else u["points"]
     rows = [[(tr(uid, "pack", p=p, s=s), f"pk:{i}")] for i, (p, s) in enumerate(db.cfg["packs"])]
-    await c.message.answer(tr(uid, "pts_txt", p=u["points"], n=n, d=days), reply_markup=ukb(uid, rows + [[("back", "home")]]))
+    await c.message.answer(tr(uid, "pts_txt", p=u["points"], n=n, d=days), reply_markup=ukb(uid, rows + [[("xfer", "xfer")], [("back", "home")]]))
+    await c.answer()
+
+
+@dp.callback_query(F.data == "xfer")
+async def cb_xfer(c: CallbackQuery) -> None:
+    pend[c.from_user.id] = ("xfer", "")
+    await c.message.answer(tr(c.from_user.id, "xfer_ask") + "\n" + tr(c.from_user.id, "cancel"))
     await c.answer()
 
 
@@ -899,6 +911,8 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
             db.cfg["support"] = "" if txt == "-" else txt.lstrip("@")[:32]
         elif txt.isdigit():
             db.cfg[arg] = int(txt)
+            if arg == "trial":
+                db.cfg["trial_set"] = True
         else:
             return False
         db.save()
@@ -945,7 +959,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
     return True
 
 
-USER_ACTS = ("token", "ton", "tck", "adm", "brand")
+USER_ACTS = ("token", "ton", "tck", "adm", "brand", "xfer")
 
 
 # ---------------- matn / rasm: token yoki kutilayotgan qiymat
@@ -967,6 +981,23 @@ async def on_text(m: Message) -> None:
         return await create_bot(m, txt)
     if not st or st[0] == "token":
         return await m.answer(tr(uid, "send_token"), reply_markup=home_kb(uid))
+    if st[0] == "xfer":   # foydalanuvchi ballni boshqaga o'tkazadi
+        pend.pop(uid, None)
+        p = txt.split()
+        me = db.user(m.from_user)
+        if len(p) != 2 or not p[0].isdigit() or not p[1].isdigit() or int(p[1]) <= 0 or int(p[0]) == uid or me["points"] < int(p[1]) or p[0] not in db.d["users"]:
+            return await m.answer(tr(uid, "xfer_bad"), reply_markup=ukb(uid, [[("pts", "pts")]]))
+        n, to = int(p[1]), int(p[0])
+        me["points"] -= n
+        db.user(to)["points"] += n
+        db.d.setdefault("xfers", []).append({"fr": uid, "to": to, "n": n, "t": int(time.time())})
+        db.save()
+        await m.answer(tr(uid, "xfer_ok", n=n, to=to, b=me["points"]), reply_markup=home_kb(uid))
+        try:
+            await m.bot.send_message(to, tr(to, "xfer_in", n=n, fr=m.from_user.full_name))
+        except Exception:  # noqa: BLE001
+            pass
+        return
     act, bid = pend.pop(uid)
     if not can(uid, bid):
         return

@@ -1895,10 +1895,15 @@ function m2Render() {
 function byPriceGift(v) { let best = null; for (const g of GIFTS) if (g.p <= v && (!best || g.p > best.p)) best = g; return best }
 function m2Flip(i, kind, dim) {
   const t = $(`#m2Board .mx-t[data-i="${i}"]`); if (!t || t.classList.contains('rv')) return;
-  t.querySelector('.o').src = kind === 'gem' ? 'assets/mines2/tile_gem.png' : 'assets/mines2/tile_mine.png';
+  // 210132.mp4 8.5–9.6 s (30 fps): fon darhol binafsha; tosh markazdagi nuqtadan kattalashib (+33 ms 85%, +66 ms 108%) yorqin nur bilan chiqadi, ~0.4 s da joyiga o'tiradi
+  if (kind === 'gem') {
+    t.querySelector('.o').src = 'assets/mines2/tile_gem_bg.png';
+    let g = t.querySelector('.gm'); if (!g) { g = document.createElement('img'); g.className = 'gm'; g.alt = ''; g.draggable = false; t.appendChild(g) }
+    g.src = 'assets/mines2/tile_gem.png'; g.classList.remove('pop'); void g.offsetWidth; if (!dim) g.classList.add('pop');
+  } else t.querySelector('.o').src = 'assets/mines2/tile_mine.png';
   t.classList.add('rv', kind); if (dim) t.classList.add('dim');
 }
-function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').removeAttribute('src') }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
+function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').removeAttribute('src'); const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
 function m2End(pay, mult) {
   M2.on = false; M2.done = true; M2.endAt = Date.now();
   if (pay > 0) { for (const j of M2.mines) m2Flip(j, 'bomb'); M2.boom = true; setTimeout(() => { M2.boom = false; m2Render() }, 920) }   // frames/55: faqat minalar ochiladi, tugma bo'sh (UNCLEAR: davomiyligi — mina holatidagi 0.92 s olindi)
@@ -1909,12 +1914,11 @@ function m2End(pay, mult) {
 // chaqnash +0.35 s gacha so'nadi; nur 2 to'lqin (cho'qqi .155, past .324, .47) va +0.92 s da o'chadi — taxta yopiladi
 function m2Boom(i) {
   M2.boom = true; const t = $(`#m2Board .mx-t[data-i="${i}"]`);
-  t.querySelector('.o').src = 'assets/mines2/tile_hit0.png'; t.classList.add('rv', 'hit');
+  // 210132.mp4 4.4–4.8 s: urilgan mina — oq qatlam (~75%) bilan darhol ochiladi va ~0.35 s da silliq so'nadi
+  t.querySelector('.o').src = 'assets/mines2/tile_hit.png'; t.classList.add('rv', 'hit', 'flash');
   for (const j of M2.mines) if (j !== i) m2Flip(j, 'bomb');
   hapN('error'); m2Render();
   const card = $id('m2Card'); card.classList.remove('lose'); void card.offsetWidth; card.classList.add('lose');
-  setTimeout(() => { t.querySelector('.o').src = 'assets/mines2/tile_hit_flash.png' }, 118);   // 76.62: oq chaqnash
-  setTimeout(() => { t.querySelector('.o').src = 'assets/mines2/tile_hit.png' }, 230);           // 76.73: so'ngan
   setTimeout(() => { M2.boom = false; m2Reset(); m2Render() }, 920);
 }
 function m2Start() {
@@ -1984,7 +1988,7 @@ function d2Sync(from) {
   if (from !== 't') $id('d2T').value = D2.t.toFixed(2);
   $id('d2HL').textContent = D2.over ? 'Higher' : 'Lower';
   $id('d2K').style.left = D2.t + '%';
-  const r = 'repeating-linear-gradient(120deg,#ff3b5c 0 6px,#e0153f 6px 12px)', g = 'repeating-linear-gradient(120deg,#22e06b 0 6px,#12b955 6px 12px)';
+  const r = 'repeating-linear-gradient(120deg,#f0234f 0 6px,#d3123d 6px 12px)', g = 'repeating-linear-gradient(120deg,#2ee36c 0 6px,#1dc85a 6px 12px)';   // 210132.mp4 128 s
   $id('d2Bar').style.background = D2.over ? `${r} 0 0/${D2.t}% 100% no-repeat,${g}` : `${g} 0 0/${D2.t}% 100% no-repeat,${r}`;
   $id('d2Bar').style.setProperty('--gl', D2.over ? '#22c55e' : '#f43f5e');
   const v = bbVal('dc'), G = $id('d2Go'); if (!D2.busy) { G.className = 'go3' + (v > 0 ? ' pur' : ''); G.textContent = 'Place Bet' }
@@ -2001,7 +2005,7 @@ $id('d2Go').onclick = async () => {
   P.className = 'dc3-pin on roll'; const t0 = performance.now();
   await new Promise(res => { const st = now => { const k = Math.min(1, (now - t0) / 800), e = 1 - Math.pow(1 - k, 3), x = k < 1 ? (Math.random() * 100 * (1 - e) + r * e) : r; P.style.left = x + '%'; V.textContent = x.toFixed(2); if (k < 1) requestAnimationFrame(st); else res() }; requestAnimationFrame(st) });
   P.className = 'dc3-pin on ' + (win ? 'w' : 'l');
-  const w = win ? r2(a * m) : 0;
+  const w = win ? r2(a * m) : 0; d2GiftPill(win ? w : 0);
   if (win) { payWin(w, 'Dice'); hapN('success'); burst(P, ['#22c55e', '#86efac'], 14) } else { hapN('error'); toast(`Rolled ${r.toFixed(2)} — no luck`) }
   logGame('Dice', a, w, r.toFixed(2));
   D2.hist.unshift({ r, win }); D2.hist = D2.hist.slice(0, 12);
@@ -2656,7 +2660,7 @@ $id('d2Go').onclick = async () => {
   gStake(r); bbClear('dc');
   P.className = 'dc3-pin on roll'; const t0 = performance.now(), R = r.r;
   await new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / 800), e = 1 - Math.pow(1 - k, 3), x = k < 1 ? (Math.random() * 100 * (1 - e) + R * e) : R; P.style.left = x + '%'; V.textContent = x.toFixed(2); if (k < 1) requestAnimationFrame(step); else res() }; requestAnimationFrame(step) });
-  P.className = 'dc3-pin on ' + (r.win ? 'w' : 'l');
+  P.className = 'dc3-pin on ' + (r.win ? 'w' : 'l'); d2GiftPill(r.win ? r.pay || 0 : 0);
   const dIts = gFinish(r, 'Dice', true);
   if (r.win) { hapN('success'); burst(P, ['#22c55e', '#86efac'], 14); if (dIts.length || r.pay >= st.v * 2) winFx('Dice', r.cash, dIts); else toastG(`+${fmt(r.pay)} ${CUR}`) } else { hapN('error'); toast(`Rolled ${R.toFixed(2)} — no luck`) }
   logGame('Dice', st.v, r.pay, R.toFixed(2));
@@ -2691,7 +2695,7 @@ async function spSpinS() {
   SP.busy = true; $('#spBtn').classList.add('busy');
   const r = await gPlay('spins', { bet, dc: SP.dc });
   if (!r) { SP.busy = false; $('#spBtn').classList.remove('busy'); $('#spAuto').checked = false; return }
-  gStake(r); SP.grid = r.grid; await spPresent(r.grid, r.wins, r.pay);
+  gStake(r); SP.grid = r.grid; await spPresent(r.grid, r.wins, r.pay, r);
   const win = r.pay, sIts = gFinish(r, 'Spins', true);
   if (win > 0) { hapN('success'); if (win >= r.bet * 10 || sIts.length) winFx('Spins', r.cash, sIts); else toast(`+${g$(win)}`) }
   logGame('Spins', cost, win, free ? 'free' : '');
@@ -3182,12 +3186,22 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
       grid.appendChild(p); setTimeout(() => p.remove(), 700);
     }
   }
-  window.spPresent = async function (g, wins, pay) {
+  const gemTok = v => `<div class="tok mg" data-k="-1"><img src="assets/mines2/tile_gem.png" alt=""><b>${v}x</b></div>`;
+  const scTok = () => `<div class="tok sc" data-k="-2">${GI(byName('Plush Pepe'))}</div>`;
+  function deco(ex) {   // ko'paytiruvchi toshlar va Pepe (scatter) — yutuq belgilarini almashtirmaydi
+    if (!ex) return; const ch = grid.children;
+    (ex.gems || []).forEach(gm => { const t = ch[gm.i]; if (t) t.outerHTML = gemTok(gm.v).replace('class="tok mg"', `class="tok mg ${t.classList.contains('drop') ? 'drop' : ''}" style="${t.getAttribute('style') || ''}"`) });
+    (ex.sc || []).forEach(i => { const t = ch[i]; if (t) t.outerHTML = scTok().replace('class="tok sc"', `class="tok sc ${t.classList.contains('drop') ? 'drop' : ''}" style="${t.getAttribute('style') || ''}"`) });
+  }
+  window.spPresent = async function (g, wins, pay, ex) {
+    const mulSum = ex && ex.gems && ex.gems.length ? ex.gems.reduce((a, b) => a + b.v, 0) : 1;
     grid.style.position = 'relative';
     $id('spTw').classList.remove('on');
     // 1) ustunlar bo'yicha tushish (chapdan o'ngga ketma-ket)
     grid.innerHTML = g.map((k, i) => tok(k, 'drop', `--sd:${.32 * sp()}s;animation-delay:${((i % 5) * .06 + Math.floor(i / 5) * .03) * sp()}s`)).join('');
+    deco(ex);
     hap(); await sl(750);
+    if (ex && ex.add) { $$('#sGrid .tok.sc').forEach(t => t.classList.add('win')); await sl(500); spToast(`+${ex.add} free spins!`); hapN('success') }
     if (!wins || !wins.length || !(pay > 0)) { if (SP.free > 0 || box.classList.contains('gold')) gold(); return }
     // 2) yutgan belgilar yonadi
     const ts = [...grid.children];
@@ -3195,8 +3209,9 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
     W.forEach(t => t.classList.add('win')); await sl(650);
     // markazda "+X" va tepada "Tumble Win"
     const gr = grid.getBoundingClientRect(); let cx = 0, cy = 0; W.forEach(t => { const r = t.getBoundingClientRect(); cx += r.left + r.width / 2 - gr.left; cy += r.top + r.height / 2 - gr.top });
-    const pl = document.createElement('div'); pl.className = 'sp-plus'; pl.innerHTML = `${GEM}+${fmt(pay)}`; pl.style.left = cx / W.length + 'px'; pl.style.top = cy / W.length + 'px'; grid.appendChild(pl); setTimeout(() => pl.remove(), 1500);
-    $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(pay)}`; $id('spTw').classList.add('on');
+    const base = r2(pay / mulSum);
+    const pl = document.createElement('div'); pl.className = 'sp-plus'; pl.innerHTML = `${GEM}+${fmt(base)}`; pl.style.left = cx / W.length + 'px'; pl.style.top = cy / W.length + 'px'; grid.appendChild(pl); setTimeout(() => pl.remove(), 1500);
+    $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(base)}`; $id('spTw').classList.add('on');
     // 3) yorilish
     W.forEach(t => { burst(t); t.classList.add('pop') }); hapN('success');
     await sl(380);
@@ -3209,10 +3224,20 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
       let r = 4; keep.forEach(([k, r0]) => { ng[r * 5 + c] = k; fall[r * 5 + c] = r - r0; r-- });
       const n = r + 1; for (; r >= 0; r--) { ng[r * 5 + c] = pick(); fall[r * 5 + c] = n; fresh[r * 5 + c] = true }
     }
+    const keepEx = { gems: (ex && ex.gems || []).map(gm => ({ i: gm.i, v: gm.v })), sc: [] };
     grid.innerHTML = ng.map((k, i) => fall[i] ? tok(k, 'fall', `--fy:${fall[i]};--sd:${(.22 + fall[i] * .05) * sp()}s;animation-delay:${(i % 5) * .03 * sp()}s`) : tok(k)).join('');
-    SP.grid = ng; tot = r2(tot + pay); if (SP.free > 0 || box.classList.contains('gold')) gold();
-    await sl(700);
+    // toshlar joyida qoladi (ular yutuq belgisi emas, o'z ustunida pastga tushmaydi — soddalashtirilgan)
+    keepEx.gems.forEach(gm => { const t = grid.children[gm.i]; if (t) t.outerHTML = gemTok(gm.v) });
+    SP.grid = ng; await sl(650);
+    if (mulSum > 1) {   // toshlar yonadi, banner: base → base × N
+      $$('#sGrid .tok.mg').forEach(t => t.classList.add('win')); hapN('success'); await sl(550);
+      $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(pay)} <i>x${mulSum}</i>`; $id('spTw').classList.add('on', 'bump'); setTimeout(() => $id('spTw').classList.remove('bump'), 400);
+      await sl(500);
+    }
+    tot = r2(tot + pay); if (SP.free > 0 || box.classList.contains('gold')) gold();
+    await sl(200);
   };
+  window.spToast = msg => { const e = document.createElement('div'); e.className = 'sp-toast'; e.innerHTML = `<i></i>${msg}`; document.getElementById('spins').appendChild(e); setTimeout(() => e.remove(), 2200) };
   window.spBonus = function (n, go) {
     $id('spBonN').textContent = n; $id('spBonGo').textContent = `Get ${n} Free Spins`;
     openM('spBonM'); hapN('success');
@@ -3265,3 +3290,16 @@ async function cfFly(F, G) {
   await sleep(500);
   orb.classList.add('out'); ov.classList.add('out'); setTimeout(() => { orb.remove(); ov.remove() }, 400);
 }
+
+// 210132.mp4 127–131 s: Dice — natijalar tarixi (chiplar) slayder kartasining tepasida ("0 – 100" o'rnida),
+// yutganda raqam pilli ustida yashil sovg'a pilli (yutuq qiymatidagi sovg'a nomi)
+(function () {
+  const h = document.getElementById('d2Hist'), rg = document.querySelector('#dice .dc3-rg');
+  if (h && rg) { rg.replaceWith(h) }
+  const P = document.getElementById('d2Pin'); if (P && !P.querySelector('.gf')) P.insertAdjacentHTML('afterbegin', '<em class="gf"></em>');
+  window.d2GiftPill = v => {
+    const e = document.querySelector('#d2Pin .gf'); if (!e) return;
+    const g = v > 0 && typeof byPriceGift === 'function' ? byPriceGift(v) : null;
+    e.innerHTML = g ? `${GI(g)}${esc(g.n)}` : ''; e.style.display = g ? '' : 'none';
+  };
+})();

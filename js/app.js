@@ -9,7 +9,7 @@ const CFG = {
   DAILY_BONUS: 10,                          // kunlik bonus (demo TON)
   STORAGE_KEY: 'riki_v5',
   CUR: 'TON',                              // valyuta nomi (demo)
-  BRAND: 'RIKI',                           // ilova nomi
+  BRAND: (new URLSearchParams(location.search).get('brand') || 'RIKI').slice(0, 24),                           // ilova nomi
   GIFT_BOT: 'Sewentyzz_riki',              // NFT sovg'a depoziti — o'yinchilar sovg'ani shu akkauntga yuboradi (@ belgisisiz)
   API_URL: '',                             // bot.py server manzili, masalan 'https://xxxx.trycloudflare.com' (bo'sh = offline)
   ADMIN_IDS: [],                           // admin Telegram ID'lari, masalan [123456789] (offline rejim uchun)
@@ -124,10 +124,12 @@ function gfb(img) { // keyingi manbaga o'tadi; hammasi tugasa — sovg'a qutisi 
   const w = img.parentElement; const s = document.createElement('span'); s.className = 'gfb'; s.title = img.alt || ''; s.innerHTML = GBOXSVG; img.replaceWith(s); if (w) w.classList.remove('ld');
   if (window.RIKI_IMGFAIL) window.RIKI_IMGFAIL(img.alt);
 }
-function gld(img) { const w = img.parentElement; if (w) w.classList.remove('ld') }
+// yuklangan rasmlar keshi: qayta chizilganda (har soniya ro'yxat yangilanganda) rasm "o'chib-yonmaydi" — darhol ko'rinadi
+const IMGOK = new Set();
+function gld(img) { IMGOK.add(img.getAttribute('src')); const w = img.parentElement; if (w) w.classList.remove('ld') }
 window.gfb = gfb; window.gld = gld;
-const GI = (g, cls = '') => `<span class="gi-wrap ld ${cls}"><img class="gim" src="${thumbURL(g)}" data-u="${thumbRAW(g)}|${fragURL(g)}" loading="lazy" alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>`;
-const GIM = (g, ms, cls = '') => ms ? `<span class="gi-wrap ld ${cls}"><img class="gim" src="${modelURL(g, ms)}" data-u="${modelRAW(g, ms)}|${thumbURL(g)}|${thumbRAW(g)}" loading="lazy" alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` : GI(g, cls);
+const GI = (g, cls = '') => { if (g && typeof g.g === 'number' && !g.sh) return GII(g, cls); const u = thumbURL(g), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${thumbRAW(g)}|${fragURL(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };   // element (it) berilsa — haqiqiy NFT (model) rasmi
+const GIM = (g, ms, cls = '') => { if (!ms) return GI(g, cls); const u = modelURL(g, ms), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${modelRAW(g, ms)}|${thumbURL(g)}|${thumbRAW(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };
 const GII = (it, cls = '') => GIM(GIFTS[it.g], it.ms, cls);
 const itName = it => GIFTS[it.g].n + (it.m ? ' · ' + it.m : '');
 const GIN = (g, n, cls = 'nftimg') => `<img class="${cls}" src="${nftURL(g, n)}" data-u="${thumbURL(g)}|${thumbRAW(g)}" loading="lazy" alt="${esc(g.n)}" onerror="gfb(this)">`;
@@ -177,7 +179,7 @@ function save() {
   }, 250);
 }
 function setBal(d) { S.bal = Math.max(0, Math.round((S.bal + d) * 100) / 100); renderBal(); save() }
-function renderBal() { const t = (Math.floor(S.bal * 1000 + 1e-6) / 1000).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace(/,/g, ''), i = t.lastIndexOf('.'); $$('.balv').forEach(e => { if (e.closest('.bal') && i > 0) e.innerHTML = t.slice(0, i) + '<small class="dec">' + t.slice(i) + '</small>'; else e.textContent = t }) }   // sarlavhada kasr qismi kichikroq   // + balans 3 xona: 408.mp4 "9913.203", 409.mp4 "9492.920"
+function renderBal() { const t = (Math.floor(S.bal * 100 + 1e-6) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), i = t.lastIndexOf('.'); /* 210132.mp4: "49,999.09" — vergul bilan, 2 xona */ $$('.balv').forEach(e => { if (e.closest('.bal') && i > 0) e.innerHTML = t.slice(0, i) + '<small class="dec">' + t.slice(i) + '</small>'; else e.textContent = t }) }   // sarlavhada kasr qismi kichikroq   // + balans 3 xona: 408.mp4 "9913.203", 409.mp4 "9492.920"
 function addItem(g, v, n, m, ms) { const it = { id: uid(), g: g.i, sh: g.sh, v: Math.round((v || g.p) * 100) / 100, n: n || (1 + ri(900)), m: m || null, ms: ms || null }; S.inv.unshift(it); save(); return it }
 const invGet = id => S.inv.find(x => x.id === id);
 function invDel(ids) { S.inv = S.inv.filter(x => !ids.includes(x.id)); save() }
@@ -862,9 +864,14 @@ async function spSpin() {
   SP.busy = true; $('#spBtn').classList.add('busy'); if (cost) setBal(-cost);
   let g = spRoll(), r = spEval(g);
   if (SP.dc && !r.w && Math.random() < .3) { g = spRoll(); r = spEval(g) }
-  const mul = free ? SP.freeMul : 1;
+  // free spins: 1–2 ko'paytiruvchi tosh (games.py bilan bir xil), 6% — +5 free spins
+  const ex = { gems: [], sc: [], add: 0 };
+  if (free) { const V = [2, 3, 5, 10, 25, 50, 100], Wt = [35, 28, 20, 10, 4, 2, 1], spots = g.map((k, i) => i).filter(i => !r.wins.includes(g[i]));
+    for (let n = 1 + (Math.random() < .4 ? 1 : 0); n-- && spots.length;) { const i = spots.splice(Math.floor(Math.random() * spots.length), 1)[0]; let x = Math.random() * 100, k = 0; while (x >= Wt[k]) { x -= Wt[k]; k++ } ex.gems.push({ i, v: V[k] }) }
+    if (Math.random() < .06 && spots.length >= 3) { for (let n = 3; n--;) ex.sc.push(spots.splice(Math.floor(Math.random() * spots.length), 1)[0]); ex.add = 5; SP.free += 5 } }
+  const mul = free ? (ex.gems.reduce((a, b) => a + b.v, 0) || 1) : 1;
   const win = Math.round(r.w * bet * mul * ((CFG.RTP || {}).spins || 100) / 100 * 100) / 100;
-  SP.grid = g; await (window.spPresent ? spPresent(g, r.wins, win) : (spDraw(true), sleep(900)));
+  SP.grid = g; await (window.spPresent ? spPresent(g, r.wins, win, ex) : (spDraw(true), sleep(900)));
   if (win > 0) { window.payWin ? payWin(win, 'Spins') : setBal(win); hapN('success');  }
   logGame('Spins', cost, win, free ? 'free' : '');
   if (free) { SP.free--; if (!SP.free) { toast('🎁 Free spins finished'); SP.freeMul = 1 } }

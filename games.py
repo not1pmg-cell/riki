@@ -28,6 +28,9 @@ PL_M = {
 }
 SP_SYM = ['Hypno Lollipop', 'B-Day Candle', 'Jolly Chimp', 'Stellar Rocket', 'Artisan Brick', 'Scared Cat', 'Sharp Tongue', 'Precious Peach', 'Heart Locket']
 SP_W = [22, 20, 17, 14, 11, 7, 5, 3, 1.2]
+SP_GEM_V = [2, 3, 5, 10, 25, 50, 100]          # free spins ko'paytiruvchi toshlari (210132.mp4: 2x, 5x ...)
+SP_GEM_W = [35, 28, 20, 10, 4, 2, 1]           # o'rtacha ≈6.5, 40% hollarda 2-tosh → ≈9.2 (oldingi doimiy ×10 ga yaqin)
+SP_RETRIG = 0.06                               # free spin ichida 3 ta Pepe → +5 free spins
 SP_PT = [[1.6, 3.5, 9], [2, 4.5, 11], [3, 6.5, 18], [4.4, 9, 26], [6.6, 13, 44], [11, 22, 88], [18, 44, 175], [35, 88, 440], [120, 280, 2500]]
 CR_M = {"safe": {"x": 2, "ch": .47, "min": 2}, "normal": {"x": 8, "ch": .115, "min": 4}, "risky": {"x": 100, "ch": .0093, "min": 10}}
 BOXES = {   # ilova (screens.js BOXES) bilan bir xil: narxlar 408.mp4 4:29–4:36
@@ -474,7 +477,25 @@ class Games:
             grid = roll(); w, wins = ev(grid)
             if dc and not free and not w and next(g) < .3:
                 grid = roll(); w, wins = ev(grid)
-            pay = int(w * b_u * mul * self.rtp("spins"))
+            gems, sc, add = [], [], 0
+            if free:
+                # ko'paytiruvchi toshlar: yutmagan belgilar o'rniga 1 (40% — 2) ta tosh; yutuq bo'lsa ×(toshlar yig'indisi)
+                spots = [i for i, k in enumerate(grid) if k not in wins]
+                for _ in range(1 + (1 if next(g) < .4 else 0)):
+                    if not spots:
+                        break
+                    i = spots.pop(int(next(g) * len(spots)) % len(spots))
+                    x, k2 = next(g) * sum(SP_GEM_W), 0
+                    while x >= SP_GEM_W[k2]:
+                        x -= SP_GEM_W[k2]; k2 += 1
+                    gems.append({"i": i, "v": SP_GEM_V[k2]})
+                mul = sum(gm["v"] for gm in gems) if gems else 1
+                if next(g) < SP_RETRIG and len(spots) >= 3:
+                    for _ in range(3):
+                        sc.append(spots.pop(int(next(g) * len(spots)) % len(spots)))
+                    add = 5
+                    st["free"] += add
+            pay = int(w * b_u * (mul if w else 1) * self.rtp("spins"))
             got, cash = self._pay(uid, pay, "spins")
             if free:
                 st["free"] -= 1
@@ -483,7 +504,7 @@ class Games:
                 else:
                     self.W.db.execute("UPDATE gstate SET state=? WHERE uid=? AND game='spins'", (json.dumps(st), uid))
             self._log(uid, "spins", cost, pay, round(pay / b_u, 4) if b_u else 0, {"grid": grid, "wins": wins, "free": free}, h, client, nonce)
-            return {"grid": grid, "wins": wins, "w": w, "mul": mul, "pay": to_t(pay), "items": got, "cash": to_t(cash), "free": max(0, st.get("free", 0)) if free else 0,
+            return {"grid": grid, "wins": wins, "w": w, "mul": mul, "gems": gems, "sc": sc, "add": add, "pay": to_t(pay), "items": got, "cash": to_t(cash), "free": max(0, st.get("free", 0)) if free else 0,
                     "wasFree": free, "bal0": to_t(bal_after), "bet": to_t(b_u)}
         return self._run(uid, fn)
 

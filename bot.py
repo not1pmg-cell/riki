@@ -80,7 +80,8 @@ load_env()
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://USERNAME.github.io/riki/")
 BOT_VERSION = "2026.11.06-b"   # loglarda ko'rinadi — serverda qaysi versiya ishlayotganini tekshirish uchun
-BRAND = os.getenv("BRAND", "RIKI")
+BRAND = os.getenv("BRAND", "")
+MENU_TEXT = os.getenv("MENU_TEXT", "Play")
 CHANNEL_URL = os.getenv("CHANNEL_URL", "")
 CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()   # avto-post kanali: @kanal yoki -100..., bot kanalga admin bo'lishi kerak
 ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").replace(" ", "").split(",") if x.strip().isdigit()}
@@ -456,7 +457,7 @@ def daily_summary() -> tuple[str, bytes | None]:
     day0 = int((now + TZ_OFF) // 86400 * 86400 - TZ_OFF) * 1000
     wins = sorted([x for x in store.d.get("feed", []) if x.get("t", 0) >= day0], key=lambda x: -x.get("v", 0))[:5]
     act = len(store.d.get("daily", {}).get(day_key(), {}).get("act", []))
-    lines = [f"{i + 1}. {w['name']} — {w['v']:g} TON{(' · ' + w['n']) if w.get('n') else ''}" for i, w in enumerate(wins)]
+    lines = [f"{i + 1}. {w['name']} — {fg(w['v'])} TON{(' · ' + w['n']) if w.get('n') else ''}" for i, w in enumerate(wins)]
     text = (f"{E('cup', '🏆')} <b>Bugungi eng katta yutuqlar · Крупнейшие выигрыши дня</b>\n\n" +
             ("\n".join(lines) or "Hali katta yutuq yo'q — birinchi bo'ling! · Пока нет крупных выигрышей — будьте первым!") +
             f"\n\n👥 Bugun o'ynadi · Играли сегодня: <b>{act}</b>")
@@ -527,7 +528,7 @@ def top_card_png(rows: list, period: str) -> bytes | None:
 def top_post() -> tuple[str, bytes | None]:
     rows = top_rows(10)
     per = "kun · дня" if cfg("top_freq") == "day" else "hafta · недели"
-    lines = [f"{['🥇', '🥈', '🥉'][r['rank'] - 1] if r['rank'] <= 3 else str(r['rank']) + '.'} <b>{r['name']}</b> — {r['bal']:g} TON"
+    lines = [f"{['🥇', '🥈', '🥉'][r['rank'] - 1] if r['rank'] <= 3 else str(r['rank']) + '.'} <b>{r['name']}</b> — {fg(r['bal'])} TON"
              + (f" · 🎁 {r['prize']}" if r["prize"] else "") for r in rows]
     txt = (f"{E('cup', '🏆')} <b>TOP-10 {per}</b>\n\n" + ("\n".join(lines) or "—") +
            "\n\n🇺🇿 Haftaning oxirida Top-10 dagilar yonidagi sovg'ani oladi. O'ynang va ro'yxatga kiring!"
@@ -591,8 +592,8 @@ def ch_kb() -> InlineKeyboardMarkup:
            [[B(text="➕ Connect channel", callback_data="ad:chset")]])
     return InlineKeyboardMarkup(inline_keyboard=top + [
         [B(text=("🟢 Auto bonus ON" if cfg("ab_on") else "⚪ Auto bonus OFF"), callback_data="ad:abt")],
-        [B(text=f"⏱ Every {cfg('ab_hours'):g} h", callback_data="ad:sv:ab_hours"), B(text=f"💰 {cfg('ab_amount'):g} TON", callback_data="ad:sv:ab_amount"),
-         B(text=f"👥 {cfg('ab_uses'):g}", callback_data="ad:sv:ab_uses")],
+        [B(text=f"⏱ Every {fg(cfg('ab_hours'))} h", callback_data="ad:sv:ab_hours"), B(text=f"💰 {fg(cfg('ab_amount'))} TON", callback_data="ad:sv:ab_amount"),
+         B(text=f"👥 {fg(cfg('ab_uses'))}", callback_data="ad:sv:ab_uses")],
         [B(text="🎁 Post bonus link now", callback_data="ad:abnow"), B(text="👀 Preview to me", callback_data="ad:abprev")],
         [B(text=("🟢 Daily results ON" if cfg("ds_on") else "⚪ Daily results OFF"), callback_data="ad:dst"), B(text=f"🕘 at {int(cfg('ds_hour')):02d}:00", callback_data="ad:sv:ds_hour")],
         [B(text="🏆 Post daily results now", callback_data="ad:dsnow")],
@@ -620,7 +621,7 @@ def ch_status_line() -> str:
 
 def ch_text() -> str:
     return (ch_status_line() +
-            f"\n\n🎁 Auto bonus link: {'<b>ON</b>' if cfg('ab_on') else 'off'} · every {cfg('ab_hours'):g} h · {cfg('ab_amount'):g} TON × {cfg('ab_uses'):g} people"
+            f"\n\n🎁 Auto bonus link: {'<b>ON</b>' if cfg('ab_on') else 'off'} · every {fg(cfg('ab_hours'))} h · {fg(cfg('ab_amount'))} TON × {fg(cfg('ab_uses'))} people"
             f"\n🏆 Daily results: {'<b>ON</b>' if cfg('ds_on') else 'off'} at {int(cfg('ds_hour')):02d}:00 (Tashkent)"
             + top_status() +
             "\n\n<i>Premium emoji work only if the bot has a Fragment username; otherwise normal emoji are used automatically.</i>")
@@ -639,7 +640,7 @@ def post(text: str) -> None:
 def post_win(name: str, game: str, v: float, gift: str = "") -> None:
     return   # har bir yutuq haqidagi kanal posti o'chirildi — o'rniga rasmli Top/so'rovnoma postlari (content_loop)
     if v >= float(cfg("post_min")):
-        post(f"🏆 <b>{name}</b> won {'<b>' + gift + '</b> · ' if gift else ''}<b>{v:g} TON</b> in {game}!\nPlay 👉 @{bot_ref.get('uname', '')}")
+        post(f"🏆 <b>{name}</b> won {'<b>' + gift + '</b> · ' if gift else ''}<b>{fg(v)} TON</b> in {game}!\nPlay 👉 @{bot_ref.get('uname', '')}")
 
 
 async def post_loop(bot) -> None:
@@ -919,7 +920,7 @@ async def h_feed_post(request: web.Request) -> web.Response:
             "uid": int(user["id"]), "kind": "gift" if b.get("sh") else "ton"}
     if item["v"] <= 0 or (item["kind"] == "gift" and not item["n"]):
         return web.json_response({"error": "bad item"}, status=400)
-    post_win(item["name"], item["game"] or "RIKI", item["v"], item["n"])
+    post_win(item["name"], item["game"] or BRAND, item["v"], item["n"])
     async with store.lock:
         store.d["feed"].insert(0, item)
         del store.d["feed"][50:]
@@ -1135,7 +1136,7 @@ async def credit_deposit(uid: str, amount: float, src: str, note: str = "") -> N
         ref, pct = u.get("ref_by"), float(cfg("ref_pct") or 0)      # taklif qilgan do'stga depozitdan % (admin paneldan)
         bonus = round(amount * pct / 100, 2) if ref and pct > 0 and str(ref) != uid else 0
         if bonus > 0:
-            push_reward(str(ref), {"kind": "gram", "p": bonus, "from": f"Referral {pct:g}%", "src": "ref"})
+            push_reward(str(ref), {"kind": "gram", "p": bonus, "from": f"Referral {fg(pct)}%", "src": "ref"})
             r = store.d["users"].setdefault(str(ref), {"points": 0, "pvp": 0})
             r["ref_earn"] = round(r.get("ref_earn", 0) + bonus, 2)
         store.save()
@@ -1441,7 +1442,7 @@ async def tunnel_loop(bot: "Bot | None") -> None:
                 API_PUBLIC["url"] = url
                 log.info("API manzili topildi: %s", url)
                 if bot:
-                    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=BRAND, web_app=WebAppInfo(url=webapp_url())))
+                    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=MENU_TEXT, web_app=WebAppInfo(url=webapp_url())))
         except Exception as e:  # noqa: BLE001
             if not API_PUBLIC["url"]:
                 log.warning("cloudflared topilmadi (%s): 'cloudflared tunnel --url http://localhost:%s --metrics %s' ni ishga tushiring yoki .env da PUBLIC_API_URL yozing",
@@ -2254,7 +2255,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203r"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203s"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 def webapp_url(start_param: str = "") -> str:
@@ -2265,6 +2266,8 @@ def webapp_url(start_param: str = "") -> str:
         q.append("api=" + quote(API_PUBLIC["url"], safe=""))
     if bot_ref.get("uname"):
         q.append("bot=" + quote(bot_ref["uname"], safe=""))
+    if BRAND:
+        q.append("brand=" + quote(BRAND, safe=""))
     if GIFT_BOT:
         q.append("gb=" + quote(GIFT_BOT, safe=""))
     if start_param:
@@ -2282,9 +2285,9 @@ def app_url(start_param: str = "") -> str:
 
 # ---- o'yinchi tili: English / O'zbekcha (botdagi xabarlar + ilova ?lang=)
 UTXT = {
-    "hi": {"en": "👋 Hi, <b>{name}</b>!\n\n🎁 <b>{brand}</b> — Telegram NFT gift games:\nRocket, PvP, TvT, Roulette, Upgrade, Mines, Spins, Plinko, Dice, Crafts and boxes.\n\nTap the button below 👇",
+    "hi": {"en": "🎁 <b>Welcome</b>\n\nTap the button below to open the app 👇",
            "uz": "👋 Salom, <b>{name}</b>!\n\n🎁 <b>{brand}</b> — Telegram NFT sovg'a o'yinlari:\nRocket, PvP, TvT, Roulette, Upgrade, Mines, Spins, Plinko, Dice, Crafts va qutilar.\n\nPastdagi tugmani bosing 👇"},
-    "open": {"en": "🚀 Open {brand}", "uz": "🚀 {brand} ni ochish"},
+    "open": {"en": "🎮 Play", "uz": "🚀 {brand} ni ochish"},
     "channel": {"en": "📢 Channel", "uz": "📢 Kanal"},
     "lang": {"en": "🌐 Language: English", "uz": "🌐 Til: O'zbekcha"},
     "lang_pick": {"en": "🌐 Choose your language:", "uz": "🌐 Tilni tanlang:"},
@@ -2299,7 +2302,8 @@ UTXT = {
 
 
 def ulang(user) -> str:
-    """Saqlangan til; bo'lmasa Telegram tilidan (uz → O'zbekcha, qolganlari English)."""
+    """Bot faqat ingliz tilida."""
+    return "en"
     if not user:
         return "en"
     v = store.d.get("ulang", {}).get(str(user.id))
@@ -2317,10 +2321,7 @@ def main_kb(start_param: str = "", lang: str = "en") -> InlineKeyboardMarkup:
     url = app_url(start_param)
     url += ("&" if "?" in url else "?") + "lang=" + lang
     rows = [[InlineKeyboardButton(text=ut("open", lang), web_app=WebAppInfo(url=url))]]
-    if ch_url():
-        rows.append([InlineKeyboardButton(text=ut("channel", lang), url=ch_url())])
-    rows.append([InlineKeyboardButton(text=ut("lang", lang), callback_data="ulang")])
-    return InlineKeyboardMarkup(inline_keyboard=rows)
+    return InlineKeyboardMarkup(inline_keyboard=rows)   # faqat "Play" (kanal va til tugmalari olib tashlandi)
 
 
 @dp.message(Command("lang"))
@@ -2377,6 +2378,7 @@ async def start_flow(message: Message, user, param: str) -> None:
             log.warning("start user: %s", e)
     lg = ulang(user)
     text = ut("hi", lg, name=name)
+    welcome_msg = ""
     wb = float(cfg("welcome_bonus") or 0)
     if wb > 0 and user:
         try:
@@ -2385,7 +2387,7 @@ async def start_flow(message: Message, user, param: str) -> None:
                 raise StopIteration
             r = W.credit(int(user.id), wb, "welcome", "Welcome bonus", idem=f"welcome:{user.id}")   # har foydalanuvchiga bir marta
             if not r.get("dup"):
-                await message.answer(f"🎁 Welcome bonus: <b>+{wb:g} {CUR_NAME}</b>")
+                welcome_msg = f"🎁 <b>Welcome gift!</b>\n{fg(wb)} {CUR_NAME} has been added to your balance for free — start playing now."
         except StopIteration:
             pass
         except Exception as e:  # noqa: BLE001
@@ -2453,7 +2455,7 @@ async def cmd_help(message: Message) -> None:
 async def cmd_ref(message: Message, bot: Bot) -> None:
     me = await bot.get_me()
     uid = message.from_user.id if message.from_user else 0
-    await message.answer(ut("ref", ulang(message.from_user), link=f"https://t.me/{me.username}?start=ref_{uid}", pct=f"{cfg('ref_pct'):g}"))
+    await message.answer(ut("ref", ulang(message.from_user), link=f"https://t.me/{me.username}?start=ref_{uid}", pct=f"{fg(cfg('ref_pct'))}"))
 
 
 ADMIN_WAIT: dict[int, str] = {}   # admin_id -> kutilayotgan amal (add/sub/bonus/bc/find)
@@ -2562,6 +2564,18 @@ CUR_NAME = os.getenv("CUR_NAME", "GRAM")   # ilovadagi valyuta nomi (admin xabar
 PROMO_PRESETS = [10_000, 100_000, 1_000_000, 10_000_000, 20_000_000, 30_000_000, 40_000_000, 50_000_000]
 
 
+def fg(v) -> str:
+    """Son: 1000000 → 1.000.000, 1234.5 → 1.234,5 (e+ ko'rinishi yo'q)."""
+    try:
+        v = float(v or 0)
+    except (TypeError, ValueError):
+        return str(v)
+    if v == int(v):
+        return f"{int(v):,}".replace(",", ".")
+    t = f"{v:,.2f}".rstrip("0").rstrip(".")
+    return t.replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
 def fmt_amt(v) -> str:
     v = float(v or 0)
     for d, suf in ((1e6, "M"), (1e3, "K")):
@@ -2606,10 +2620,10 @@ async def admin_adjust(bot: Bot, admin_id: int, who: str, amount: float, sign: i
         store.save()
     try:
         if sign > 0:
-            await bot.send_message(int(uid), f"✅ Balansingiz to'ldirildi: <b>+{amount:g} TON</b>\n✅ Ваш баланс пополнен: <b>+{amount:g} TON</b>")
+            await bot.send_message(int(uid), f"✅ Balansingiz to'ldirildi: <b>+{fg(amount)} TON</b>\n✅ Ваш баланс пополнен: <b>+{fg(amount)} TON</b>")
     except Exception as e:  # noqa: BLE001
         log.info("admin xabari yuborilmadi: %s", e)
-    return f"✅ {'+' if sign > 0 else '−'}{amount:g} TON → <b>{u.get('name', uid)}</b> (<code>{uid}</code>)\nApplied when they open the app."
+    return f"✅ {'+' if sign > 0 else '−'}{fg(amount)} TON → <b>{u.get('name', uid)}</b> (<code>{uid}</code>)\nApplied when they open the app."
 
 
 GROUP_HELP = (
@@ -2671,7 +2685,7 @@ async def admin_cmd(message: Message, command: CommandObject, bot: Bot, kind: st
         cb = W.balance(int(uid))
         if cb > 0:
             W.credit(int(uid), -cb, "admin", "Admin: balance set to 0", src="admin", admin=message.from_user.id)
-        W.log(message.from_user.id, "balance_zero", uid, f"-{cb:g} TON")
+        W.log(message.from_user.id, "balance_zero", uid, f"-{fg(cb)} TON")
         await message.reply(f"🧹 Balance → 0 for {who(uid, u)}")
     elif kind in ("ban", "unban"):
         async with store.lock:
@@ -2690,10 +2704,10 @@ async def admin_cmd(message: Message, command: CommandObject, bot: Bot, kind: st
         deps = [x for x in store.d.get("deposits", []) if str(x["uid"]) == uid and x.get("src") in ("TON", "Stars")]
         seen = u.get("seen")
         txt = (f"👤 {who(uid, u)}{'  🚫 BANNED' if u.get('banned') else ''}\n"
-               f"💰 Balance: <b>{u.get('bal', 0):g}</b> TON · 🎁 {u.get('inv', 0)} gifts ({u.get('invv', 0):g})")
+               f"💰 Balance: <b>{fg(u.get('bal', 0))}</b> TON · 🎁 {u.get('inv', 0)} gifts ({fg(u.get('invv', 0))})")
         if kind == "info":
-            txt += (f"\n💳 Deposits: <b>{len(deps)}</b> · {round(sum(x['amount'] for x in deps), 2):g}"
-                    f"\n🛠 Admin adjustments: {u.get('adm', 0):g}"
+            txt += (f"\n💳 Deposits: <b>{len(deps)}</b> · {fg(round(sum(x['amount'] for x in deps), 2))}"
+                    f"\n🛠 Admin adjustments: {fg(u.get('adm', 0))}"
                     f"\n🏆 Points: {u.get('points', 0)} · PvP: {u.get('pvp', 0)}"
                     f"\n🕒 Last seen: {time.strftime('%d.%m %H:%M', time.localtime(seen)) if seen else '—'}")
         await message.reply(txt)
@@ -2741,7 +2755,7 @@ async def cmd_promo(message: Message, command: CommandObject) -> None:
         return
     parts = (command.args or "").split()
     if len(parts) != 2 or not parts[1].isdigit():
-        await message.reply("Usage: <code>/promo RIKI2026 100</code>")
+        await message.reply("Usage: <code>/promo GIFT2026 100</code>")
         return
     code = parts[0].upper()[:32]
     async with store.lock:
@@ -2763,7 +2777,7 @@ async def create_bonus(bot: Bot, admin_id: int, amount: float, uses: int, code: 
                                                   "t": int(time.time()), "claimed": []}
         store.save()
     link = f"https://t.me/{await bot_username(bot)}?start=bonus_{code}"
-    return (f"🎁 <b>Bonus link created</b>\nAmount: <b>{amount:g} TON</b> · uses: <b>{uses}</b>\n\n"
+    return (f"🎁 <b>Bonus link created</b>\nAmount: <b>{fg(amount)} TON</b> · uses: <b>{uses}</b>\n\n"
             f"<code>{link}</code>\n\nEach player can claim it once.")
 
 
@@ -2801,22 +2815,22 @@ async def redeem_bonus(message: Message, code: str, user=None) -> None:
         u.setdefault("joined", int(time.time()))
         push_reward(uid, {"kind": "gram", "p": b["amount"], "from": "Bonus", "src": "bonus"})
         store.save()
-    await message.answer(f"🎁 Bonus faollashdi: <b>+{b['amount']:g} TON</b> balansingizga qo'shildi.\n🎁 Бонус активирован: <b>+{b['amount']:g} TON</b> зачислено на баланс.")
+    await message.answer(f"🎁 Bonus faollashdi: <b>+{fg(b['amount'])} TON</b> balansingizga qo'shildi.\n🎁 Бонус активирован: <b>+{fg(b['amount'])} TON</b> зачислено на баланс.")
 
 
 def set_kb() -> InlineKeyboardMarkup:
     B = InlineKeyboardButton
     off = cfg("off")
-    rows = [[B(text=f"💱 1 TON = {cfg('ton_rate'):g}", callback_data="ad:sv:ton_rate"), B(text=f"⭐ 1 Star = {cfg('stars_rate'):g}", callback_data="ad:sv:stars_rate")],
-            [B(text=f"🤖 Bots: {'ON' if cfg('live_bots') else 'OFF'} ({cfg('live_bots'):g})", callback_data="ad:sv:live_bots"), B(text=f"🤖 Bot bet: {cfg('bot_min'):g}–{cfg('bot_max'):g}", callback_data="ad:sv:bot_rng")],
+    rows = [[B(text=f"💱 1 TON = {fg(cfg('ton_rate'))}", callback_data="ad:sv:ton_rate"), B(text=f"⭐ 1 Star = {fg(cfg('stars_rate'))}", callback_data="ad:sv:stars_rate")],
+            [B(text=f"🤖 Bots: {'ON' if cfg('live_bots') else 'OFF'} ({fg(cfg('live_bots'))})", callback_data="ad:sv:live_bots"), B(text=f"🤖 Bot bet: {fg(cfg('bot_min'))}–{fg(cfg('bot_max'))}", callback_data="ad:sv:bot_rng")],
             [ B(text=f"🚀 Rocket bots: {cfg('rk_min')}–{cfg('rk_max')}", callback_data="ad:sv:rk")],
-            [B(text=(f"🐸 Rocket Pepe from {cfg('rk_pepe_min'):g} TON" if cfg("rk_pepe_min") else "🐸 Rocket Pepe: OFF (TON)"), callback_data="ad:sv:rk_pepe_min")],
-            [B(text=f"🤝 Referral: {cfg('ref_pct'):g}% of deposits", callback_data="ad:sv:ref_pct")],
-            [B(text=f"👥 Per friend: {cfg('ref_ton'):g} {CUR_NAME}", callback_data="ad:sv:ref_ton"), B(text=f"📅 Paid friends/day: {cfg('ref_ton_day'):g}", callback_data="ad:sv:ref_ton_day")],
-            [B(text=(f"🎁 Welcome bonus: {cfg('welcome_bonus'):g} {CUR_NAME}" if cfg("welcome_bonus") else "🎁 Welcome bonus: OFF"), callback_data="ad:sv:welcome_bonus")],
-            [B(text=f"🏁 Race: {' '.join(f'{k:g}x' for k in race_cfg()['coefficients'])} · bet {race_cfg()['minBet']:g}–{race_cfg()['maxBet']:g}", callback_data="ad:sv:race"),
-             B(text=f"🏁 Race bots: {cfg('race_bots'):g}", callback_data="ad:sv:race_bots")],
-            [B(text=f"🎟 Ref tickets: {cfg('ref_tix'):g}", callback_data="ad:sv:ref_tix"), B(text=f"📅 Max/day: {cfg('ref_tix_day'):g}", callback_data="ad:sv:ref_tix_day")],
+            [B(text=(f"🐸 Rocket Pepe from {fg(cfg('rk_pepe_min'))} TON" if cfg("rk_pepe_min") else "🐸 Rocket Pepe: OFF (TON)"), callback_data="ad:sv:rk_pepe_min")],
+            [B(text=f"🤝 Referral: {fg(cfg('ref_pct'))}% of deposits", callback_data="ad:sv:ref_pct")],
+            [B(text=f"👥 Per friend: {fg(cfg('ref_ton'))} {CUR_NAME}", callback_data="ad:sv:ref_ton"), B(text=f"📅 Paid friends/day: {fg(cfg('ref_ton_day'))}", callback_data="ad:sv:ref_ton_day")],
+            [B(text=(f"🎁 Welcome bonus: {fg(cfg('welcome_bonus'))} {CUR_NAME}" if cfg("welcome_bonus") else "🎁 Welcome bonus: OFF"), callback_data="ad:sv:welcome_bonus")],
+            [B(text=f"🏁 Race: {' '.join(f'{fg(k)}x' for k in race_cfg()['coefficients'])} · bet {fg(race_cfg()['minBet'])}–{fg(race_cfg()['maxBet'])}", callback_data="ad:sv:race"),
+             B(text=f"🏁 Race bots: {fg(cfg('race_bots'))}", callback_data="ad:sv:race_bots")],
+            [B(text=f"🎟 Ref tickets: {fg(cfg('ref_tix'))}", callback_data="ad:sv:ref_tix"), B(text=f"📅 Max/day: {fg(cfg('ref_tix_day'))}", callback_data="ad:sv:ref_tix_day")],
             [B(text=("🟢 Bots always play" if cfg("bots_always") else "⚪ Bots only with players"), callback_data="ad:botal")],
             [B(text=("🔴 Maintenance ON — tap to turn off" if cfg("maint") else "🟢 Maintenance OFF — tap to turn on"), callback_data="ad:maint")]]
     g = [B(text=("❌ " if x in off else "✅ ") + x.capitalize(), callback_data=f"ad:gt:{x}") for x in GAMES]
@@ -2874,7 +2888,7 @@ async def do_reset(kind: str) -> str:
 def rtp_kb() -> InlineKeyboardMarkup:
     B = InlineKeyboardButton
     r = {**RTP_DEF, **cfg("rtp")}
-    b = [B(text=f"{k.capitalize()}: {v:g}%", callback_data=f"ad:sv:rtp_{k}") for k, v in r.items()]
+    b = [B(text=f"{k.capitalize()}: {fg(v)}%", callback_data=f"ad:sv:rtp_{k}") for k, v in r.items()]
     return InlineKeyboardMarkup(inline_keyboard=[b[i:i + 2] for i in range(0, len(b), 2)] + back_kb().inline_keyboard)
 
 
@@ -2891,9 +2905,9 @@ def chart_text() -> str:
     prof = [round(sum(g["b"] - g["w"] for g in D.get(k, {}).get("g", {}).values()), 2) for k in days]
     out = ["<b>📈 Last 7 days</b>", "", "<b>👥 Active players</b>", "<pre>"]
     out += [f"{k[5:]} {bar(v, max(act) or 1)} {v}" for k, v in zip(days, act)] + ["</pre>", "<b>💳 Real deposits (balance)</b>", "<pre>"]
-    out += [f"{k[5:]} {bar(v, max(dep) or 1)} {v:g}" for k, v in zip(days, dep)] + ["</pre>", "<b>🏦 House profit (bets − wins)</b>", "<pre>"]
+    out += [f"{k[5:]} {bar(v, max(dep) or 1)} {fg(v)}" for k, v in zip(days, dep)] + ["</pre>", "<b>🏦 House profit (bets − wins)</b>", "<pre>"]
     mp = max([abs(x) for x in prof] or [1]) or 1
-    out += [f"{k[5:]} {bar(v, mp)} {'+' if v >= 0 else ''}{v:g}" for k, v in zip(days, prof)] + ["</pre>"]
+    out += [f"{k[5:]} {bar(v, mp)} {'+' if v >= 0 else ''}{fg(v)}" for k, v in zip(days, prof)] + ["</pre>"]
     games: dict = {}
     for k in days:
         for g, x in D.get(k, {}).get("g", {}).items():
@@ -3065,7 +3079,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         bs = list(store.d.get("bonus", {}).items())[-15:]
         un = await bot_username(bot)
         rows = [[InlineKeyboardButton(text=f"🗑 {c} ({b['left']}/{b['uses']})", callback_data=f"ad:bdel:{c}")] for c, b in bs]
-        txt = "\n".join(f"<code>https://t.me/{un}?start=bonus_{c}</code>\n  {b['amount']:g} TON · left {b['left']}/{b['uses']}" for c, b in bs) or "No bonus links yet."
+        txt = "\n".join(f"<code>https://t.me/{un}?start=bonus_{c}</code>\n  {fg(b['amount'])} TON · left {b['left']}/{b['uses']}" for c, b in bs) or "No bonus links yet."
         await edit("<b>🔗 Bonus links</b>\n\n" + txt, reply_markup=InlineKeyboardMarkup(inline_keyboard=rows + back_kb().inline_keyboard))
     elif act.startswith("bdel:"):
         async with store.lock:
@@ -3074,7 +3088,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         await edit("🗑 Deleted.", reply_markup=back_kb())
     elif act == "deps":
         ds = store.d.get("deposits", [])[:15]
-        lines = [f"{time.strftime('%d.%m %H:%M', time.localtime(x['t']))} · <code>{x['uid']}</code> · +{x['amount']:g} · {x['src']}" for x in ds]
+        lines = [f"{time.strftime('%d.%m %H:%M', time.localtime(x['t']))} · <code>{x['uid']}</code> · +{fg(x['amount'])} · {x['src']}" for x in ds]
         a = dep_addr()
         await edit("<b>💳 Last deposits</b>\n" + ("\n".join(lines) or "—") + "\n\n💎 TON wallet: " + (f"<code>{a}</code>" if a else "⚠️ not set — TON deposits are off"),
                    reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="💎 Set TON wallet" if not a else "💎 Change TON wallet", callback_data="ad:depset")]] + back_kb().inline_keyboard))
@@ -3120,7 +3134,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         await edit(f"✏️ Send new value: {hint}", reply_markup=back_kb())
     elif act == "pc":
         ADMIN_WAIT[uid] = "pc"
-        await edit("🎟 <b>Free Box promo code</b>\nSend: <code>CODE uses</code> — e.g. <code>RIKI2026 100</code>\nOr just <code>100</code> for a random code.\n"
+        await edit("🎟 <b>Free Box promo code</b>\nSend: <code>CODE uses</code> — e.g. <code>GIFT2026 100</code>\nOr just <code>100</code> for a random code.\n"
                    "Players type the code on the FREE box to open it once.", reply_markup=back_kb())
     elif act.startswith("pcset:"):
         _, code, v = act.split(":", 2)
@@ -3261,7 +3275,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         await edit("🚫 Send player ID or @username to ban / unban (toggle).", reply_markup=back_kb())
     elif act == "topbal":
         us = sorted(store.d["users"].items(), key=lambda kv: kv[1].get("bal", 0), reverse=True)[:25]
-        lines = [f"<code>{k}</code> {v.get('name', '')} — <b>{v.get('bal', 0):g}</b> TON · 🎁 {v.get('inv', 0)} ({v.get('invv', 0):g}){' 🚫' if v.get('banned') else ''}" for k, v in us if v.get("bal", 0) or v.get("inv", 0)]
+        lines = [f"<code>{k}</code> {v.get('name', '')} — <b>{fg(v.get('bal', 0))}</b> TON · 🎁 {v.get('inv', 0)} ({fg(v.get('invv', 0))}){' 🚫' if v.get('banned') else ''}" for k, v in us if v.get("bal", 0) or v.get("inv", 0)]
         await edit("<b>💰 Top balances</b> (as reported by players' apps)\n" + ("\n".join(lines) or "—"), reply_markup=back_kb())
     elif act == "ga":
         act_g = [g for g in store.d["giveaways"] if g.get("status") == "active"]
@@ -3488,7 +3502,7 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
                 cb = W.balance(int(k))
                 if cb > 0:
                     W.credit(int(k), -cb, "admin", "Admin: balance set to 0", src="admin", admin=uid)
-                W.log(uid, "balance_zero", k, f"-{cb:g} TON")
+                W.log(uid, "balance_zero", k, f"-{fg(cb)} TON")
                 txt = f"✅ Balance of <b>{v.get('name', k)}</b> (<code>{k}</code>) is now 0."
             else:
                 v["banned"] = not v.get("banned")
@@ -3506,7 +3520,7 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
         await message.answer(
             f"👤 <b>{v.get('name', '')}</b> {('@' + v['username']) if v.get('username') else ''}\nID: <code>{k}</code>\n"
             f"Deposits: <b>{len(deps)}</b> · {round(sum(x['amount'] for x in deps), 2)} TON\n"
-            f"Balance (app): <b>{v.get('bal', 0):g}</b> TON · 🎁 {v.get('inv', 0)} gifts ({v.get('invv', 0):g})\n"
+            f"Balance (app): <b>{fg(v.get('bal', 0))}</b> TON · 🎁 {v.get('inv', 0)} gifts ({fg(v.get('invv', 0))})\n"
             f"Admin adjustments: {v.get('adm', 0)}\nPvP score: {v.get('pvp', 0)} · points: {v.get('points', 0)}"
             f"{chr(10) + '🚫 BANNED' if v.get('banned') else ''}",
             reply_markup=admin_kb())
@@ -3621,7 +3635,11 @@ async def on_startup(bot: Bot) -> None:
         log.info("delete_webhook: %s", e)
     me = await bot.get_me()
     bot_ref["uname"] = me.username
-    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=BRAND, web_app=WebAppInfo(url=webapp_url())))
+    global BRAND
+    if not BRAND:   # nom berilmagan bo'lsa — botning o'z nomi ("RIKI" yozuvi chiqmaydi)
+        BRAND = me.first_name or me.username or "Gifts"
+        BOT_PROFILES[-20]["name"] = BRAND
+    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=MENU_TEXT, web_app=WebAppInfo(url=webapp_url())))
     log.info("RIKI v%s", BOT_VERSION); log.info("Bot: @%s | Mini App: %s | API: http://%s:%s | adminlar: %s", me.username, WEBAPP_URL, API_HOST, API_PORT, ADMIN_IDS or "yo'q")
 
 
@@ -3681,7 +3699,7 @@ def _tx_line(r) -> str:
     nm = store.d["users"].get(str(r["uid"]), {}).get("name", r["uid"])
     adm = f" 👮{r['admin']}" if r.get("admin") else ""
     return (f"<code>{time.strftime('%d.%m %H:%M', time.localtime(r['ts'] / 1000))}</code> {nm} · {ty(r['type'])}"
-            f"{(' ' + r['game']) if r['game'] else ''} <b>{to_t(r['delta']):+g}</b> → {to_t(r['new']):g}{adm}"
+            f"{(' ' + r['game']) if r['game'] else ''} <b>{to_t(r['delta']):+g}</b> → {fg(to_t(r['new']))}{adm}"
             + (f"\n      <i>{r['reason'][:60]}</i>" if r["type"] in ("admin", "bonus", "transfer_in", "transfer_out") and r["reason"] else ""))
 
 
@@ -3700,7 +3718,7 @@ async def a2_apply_adjust(bot: Bot, admin: int, uid: int, amount: float, reason:
         store.d["rewards"].setdefault(str(uid), []).append({"id": uuid.uuid4().hex[:10], "kind": "gram", "p": r["delta"], "from": "Admin", "paid": 1})
         store.save()
     try:
-        await bot.send_message(uid, (f"💎 +{r['delta']:g} TON" if amount > 0 else f"💎 {r['delta']:g} TON") + f"\n{reason}")
+        await bot.send_message(uid, (f"💎 +{fg(r['delta'])} TON" if amount > 0 else f"💎 {fg(r['delta'])} TON") + f"\n{reason}")
     except Exception:  # noqa: BLE001
         pass
     return t("adj_ok", name=u["name"] or uid, delta=r["delta"], prev=_num(r["prev"]), new=_num(r["bal"]), reason=reason)
@@ -3774,7 +3792,7 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
         tu = int(a[1]); cb = W.balance(tu)
         if cb > 0:
             W.credit(tu, -cb, "admin", f"Balance set to 0 (admin {uid})", src="admin", admin=uid)
-        W.log(uid, "balance_zero", str(tu), f"-{cb:g} TON")
+        W.log(uid, "balance_zero", str(tu), f"-{fg(cb)} TON")
         txt, kb = a2_user_card(tu)
         await edit(t("zero_ok", v=_num(cb)) + "\n\n" + txt, kb)
     elif act == "ub":
@@ -3795,11 +3813,11 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
         await edit(f"📜 <b>{(W.user(tu) or {}).get('name', tu)}</b>\n" + ("\n".join(_tx_line(r) for r in rows) or t("tx_none")), _kb([_back_row(f"a2:uc:{tu}")]))
     elif act == "ug":
         tu = int(a[1]); h = G.history(tu, None, 20)
-        lines = [f"<code>{time.strftime('%d.%m %H:%M', time.localtime(x['t'] / 1000))}</code> {x['game']} · {x['bet']:g} → <b>{x['pay']:g}</b>" + (f" (x{x['mult']:g})" if x["mult"] else "") for x in h]
+        lines = [f"<code>{time.strftime('%d.%m %H:%M', time.localtime(x['t'] / 1000))}</code> {x['game']} · {fg(x['bet'])} → <b>{fg(x['pay'])}</b>" + (f" (x{fg(x['mult'])})" if x["mult"] else "") for x in h]
         await edit(t("gm_hist", name=(W.user(tu) or {}).get("name", tu)) + "\n" + ("\n".join(lines) or "—"), _kb([_back_row(f"a2:uc:{tu}")]))
     elif act == "ui":
         tu = int(a[1]); its = W.items(tu)
-        lines = [f"• {CATALOG.by_sh.get(x['sh'], {}).get('n', x.get('nm') or x['sh'])}{(' · ' + x['m']) if x.get('m') else ''} — {x['v']:g}" for x in its[:40]]
+        lines = [f"• {CATALOG.by_sh.get(x['sh'], {}).get('n', x.get('nm') or x['sh'])}{(' · ' + x['m']) if x.get('m') else ''} — {fg(x['v'])}" for x in its[:40]]
         await edit(t("items_title", name=(W.user(tu) or {}).get("name", tu), n=len(its)) + "\n" + ("\n".join(lines) or "—"), _kb([_back_row(f"a2:uc:{tu}")]))
     elif act == "ux":
         tu = int(a[1]); path = os.path.join(BACKUP_DIR, f"tx_{tu}.csv"); os.makedirs(BACKUP_DIR, exist_ok=True)
