@@ -53,7 +53,7 @@ from aiogram.types import (
     BotCommand,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
-    MenuButtonWebApp,
+    MenuButtonWebApp, MenuButtonDefault,
     Message,
     CallbackQuery,
     WebAppInfo,
@@ -81,7 +81,7 @@ BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://USERNAME.github.io/riki/")
 BOT_VERSION = "2026.11.06-b"   # loglarda ko'rinadi — serverda qaysi versiya ishlayotganini tekshirish uchun
 BRAND = os.getenv("BRAND", "")
-MENU_TEXT = os.getenv("MENU_TEXT", "Play")
+MENU_TEXT = os.getenv("MENU_TEXT", "off")   # pastdagi "Play" tugmasi o'chiq (foydalanuvchi so'rovi)
 CHANNEL_URL = os.getenv("CHANNEL_URL", "")
 CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()   # avto-post kanali: @kanal yoki -100..., bot kanalga admin bo'lishi kerak
 ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").replace(" ", "").split(",") if x.strip().isdigit()}
@@ -1442,7 +1442,7 @@ async def tunnel_loop(bot: "Bot | None") -> None:
                 API_PUBLIC["url"] = url
                 log.info("API manzili topildi: %s", url)
                 if bot:
-                    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=MENU_TEXT, web_app=WebAppInfo(url=webapp_url())))
+                    await set_menu_btn(bot)
         except Exception as e:  # noqa: BLE001
             if not API_PUBLIC["url"]:
                 log.warning("cloudflared topilmadi (%s): 'cloudflared tunnel --url http://localhost:%s --metrics %s' ni ishga tushiring yoki .env da PUBLIC_API_URL yozing",
@@ -2255,7 +2255,15 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203s"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203t"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+
+
+async def set_menu_btn(bot) -> None:
+    """Pastdagi menyu tugmasi: MENU_TEXT bo'sh yoki "off" bo'lsa — oddiy menyu (Play tugmasi yo'q)."""
+    if MENU_TEXT.lower() in ("", "off", "0", "none"):
+        await bot.set_chat_menu_button(menu_button=MenuButtonDefault())
+    else:
+        await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=MENU_TEXT, web_app=WebAppInfo(url=webapp_url())))
 
 
 def webapp_url(start_param: str = "") -> str:
@@ -3639,7 +3647,7 @@ async def on_startup(bot: Bot) -> None:
     if not BRAND:   # nom berilmagan bo'lsa — botning o'z nomi ("RIKI" yozuvi chiqmaydi)
         BRAND = me.first_name or me.username or "Gifts"
         BOT_PROFILES[-20]["name"] = BRAND
-    await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text=MENU_TEXT, web_app=WebAppInfo(url=webapp_url())))
+    await set_menu_btn(bot)
     log.info("RIKI v%s", BOT_VERSION); log.info("Bot: @%s | Mini App: %s | API: http://%s:%s | adminlar: %s", me.username, WEBAPP_URL, API_HOST, API_PORT, ADMIN_IDS or "yo'q")
 
 

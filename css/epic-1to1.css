@@ -626,3 +626,5 @@ nav button{height:48px!important}
 #spins .spbox .tok.mg img{position:static!important;display:block!important;width:86%!important;height:86%!important;max-width:none!important;object-fit:contain;transform:none!important}
 #spins .spbox .tok.sc{background:radial-gradient(circle at 50% 40%,#49a049,#1f5a24)!important}
 #spins .spbox .tok.mg img{position:absolute!important;left:7%!important;top:7%!important;width:86%!important;height:86%!important}
+/* PvP/TvT: oxirgi o'yinchilar dock ostida qolmasin — sahifa pastida dock + nav balandligicha joy */
+#pvp.on,#tvt.on{padding-bottom:calc(var(--navh) + 13px + 150px)!important}
