@@ -1,0 +1,1 @@
+- PvP "Increase" oynasi olib tashlandi: Join / Increase Your Bet pastki paneldagi tanlovni (sovg'a yoki TON summa) to'g'ridan-to'g'ri tikadi; sovg'a tanlanmagan bo'lsa sovg'a tanlash oynasi ochiladi. (foydalanuvchi so'rovi, 2026-12-03)

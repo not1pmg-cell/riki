@@ -1676,17 +1676,20 @@ setTimeout(lvLoop, 1200);
 // ---- foydalanuvchi tikishlari (live rejimda serverga)
 // PvP
 $id('pvJoin').onclick = () => {
+  // "Increase" oynasi olib tashlandi — pastki paneldagi tanlov (sovg'a / TON summa) to'g'ridan-to'g'ri ishlatiladi (TvT dagidek)
   if (PV.phase !== 'wait') { toast('Round in progress'); return }
-  const mine = PV.pl.find(p => p.me);
-  if (!mine && betVal('pv') > 0 && BS.pv.mode === 'coin') {
-    if (!NET.on) return _pvJoin7();
-    const v = betVal('pv'); if (v < .1) { toast('Minimum bet 0.10'); return } if (v > S.bal) { toast('Insufficient balance'); go('topup'); return }
-    setBal(-v); BS.pv.inp.value = ''; liveStake('pvp', v, []); return;
+  let ton = 0, items = [];
+  if (BS.pv.mode === 'gift') {
+    items = BS.pv.gifts.map(invGet).filter(Boolean);
+    if (!items.length) { pickGifts({ multi: true, title: 'Gifts to bet', sel: BS.pv.gifts, done: ids => { BS.pv.gifts = ids; syncBet('pv') } }); return }
+    invDel(items.map(x => x.id)); BS.pv.gifts = []; syncBet('pv');
+  } else {
+    ton = betVal('pv'); if (ton < .1) { toast('Minimum bet 0.10'); BS.pv.inp.focus(); return } if (ton > S.bal) { toast('Insufficient balance'); go('topup'); return }
+    setBal(-ton); BS.pv.inp.value = ''; BS.pv.inp.dispatchEvent(new Event('input'));
   }
-  incOpen({ title: mine ? 'Increase' : 'Place bet', btn: mine ? 'Increase' : 'Join the Battle', current: mine ? mine.amt : 0, done: r => {
-    if (NET.on) { liveStake('pvp', r.ton, r.gifts); return }
-    pvAdd(ME, r2(r.ton + sumV(r.gifts.map(x => x.v))), true); const me = PV.pl.find(p => p.me); me.gifts = (me.gifts || []).concat(r.gifts); hap('medium'); pvRender(true);
-  } });
+  hap('medium');
+  if (NET.on) { liveStake('pvp', ton, items); return }
+  pvAdd(ME, r2(ton + sumV(items.map(x => x.v))), true); const me = PV.pl.find(p => p.me); me.gifts = (me.gifts || []).concat(items); pvRender(true);
 };
 // TvT
 $$('[data-team]').forEach(b => { const old = b.onclick; b.onclick = () => {

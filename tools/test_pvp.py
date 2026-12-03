@@ -27,6 +27,11 @@ async def main():
         if abs(await E("S.bal")-90)>1e-6: bugs.append('bal not debited')
         t=await E("document.getElementById('pvJoin').textContent")
         if t!='Increase Your Bet': bugs.append('after join btn '+t)
+        # Increase: oyna ochilmaydi, paneldagi summa qo'shiladi
+        await E("BS.pv.inp.value='5';BS.pv.inp.dispatchEvent(new Event('input'))"); await pg.click('#pvJoin'); await pg.wait_for_timeout(300)
+        if await E("document.getElementById('incM').classList.contains('on')"): bugs.append('Increase sheet opened')
+        if abs(await E("PV.pl.find(p=>p.me).amt")-15)>1e-6: bugs.append('increase not added')
+        await E("PV.pl.find(p=>p.me).amt=10;S.bal+=5")
         tm=await E("document.getElementById('pvTimer').textContent"); print('timer',tm)
         if not tm.startswith('00:'): bugs.append('no countdown '+tm)
         # aylanish
