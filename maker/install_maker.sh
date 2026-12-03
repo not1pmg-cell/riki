@@ -13,7 +13,7 @@ SRC=$(ls -d "$TMP"/riki-*)
 mkdir -p "$CODE/backup" && cp "$CODE"/*.py "$CODE/backup/" 2>/dev/null || true
 cp "$SRC"/{bot,games,wallet,tasks,admin_i18n}.py "$SRC/catalog.json" "$CODE/"
 "$CODE/venv/bin/pip" install -q -r "$SRC/requirements.txt"
-mkdir -p "$MK" "$BOTS"; cp "$SRC/maker/maker.py" "$MK/"
+mkdir -p "$MK" "$BOTS"; cp "$SRC/maker/maker.py" "$SRC/maker/banner.jpg" "$MK/"
 rm -rf "$TMP"
 
 if [ ! -f "$MK/.env" ]; then
