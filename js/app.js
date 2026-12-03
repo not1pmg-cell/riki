@@ -59,7 +59,7 @@ function mountDefs() {
   d.innerHTML = '<defs>' + SVGDEFS.html + '</defs>';
 }
 document.addEventListener('DOMContentLoaded', mountDefs);
-const GEM = '<img class="gem" src="assets/epic2/gram.png" alt="" draggable="false">';   // Epic GRAM belgisi (haqiqiy rasm)
+const GEM = '<img class="gem" src="assets/epic2/gram.svg" alt="" draggable="false">';   // Epic GRAM belgisi (haqiqiy rasm)
 const g$ = n => GEM + fmt(n);
 
 // ---------- ikonkalar ----------
@@ -717,16 +717,16 @@ function tvRender(force) {
   const stk = (arr, side) => { if (!arr.length) return ''; const sh = [...arr].sort((a, b) => b.amt - a.amt); const n = side === 'r' ? Math.min(3, sh.length) : 1; const av = sh.slice(0, n).map(p => pvAv(p)).join(''); const more = sh.length - n; return side === 'r' ? `${more > 0 ? `<em>+${more}</em>` : ''}${av}` : `${av}${more > 0 ? `<em>+${more}</em>` : ''}` };
   $('#tvIav').innerHTML = stk(TV.ice, 'l'); $('#tvFav').innerHTML = stk(TV.fire, 'r');
   const lastJ = [...TV.ice, ...TV.fire].sort((a, b) => (b.t || 0) - (a.t || 0))[0];
-  $('#tvBub').innerHTML = lastJ ? `${pvAv(lastJ)}<b>${esc(lastJ.name)}</b><em><img src="assets/ui/ic_gem_sm.png" alt="">+${fmt(lastJ.amt)}</em>` : ''; $('#tvBub').classList.toggle('on', !!lastJ && TV.phase === 'wait');
+  $('#tvBub').innerHTML = lastJ ? `${pvAv(lastJ)}<b>${esc(lastJ.name)}</b><em><img src="assets/epic2/gram.svg" alt="">+${fmt(lastJ.amt)}</em>` : ''; $('#tvBub').classList.toggle('on', !!lastJ && TV.phase === 'wait');
   $('#tcA').textContent = TV.ice.length + TV.fire.length; $('#tcI').textContent = TV.ice.length; $('#tcF').textContent = TV.fire.length;
   const rows = [];
   ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
   rows.sort((a, b) => (b[1].me ? 1 : 0) - (a[1].me ? 1 : 0) || b[1].amt - a[1].amt);   // frames/06: o'zim birinchi
   $('#tvRows').innerHTML = rows.map(([t, p]) => {
     const ts = tvSum(t) || 1;
-    const chips = p.gifts && p.gifts.length ? `<div class="gch">${p.gifts.slice(0, 3).map(gi => `<span>${GI(GIFTS[gi])}</span>`).join('')}</div>` : `<div class="gch"><span><img src="assets/ui/ic_gem_sm.png" alt="">${fmt(p.amt)}</span></div>`;
+    const chips = p.gifts && p.gifts.length ? `<div class="gch">${p.gifts.slice(0, 3).map(gi => `<span>${GI(GIFTS[gi])}</span>`).join('')}</div>` : `<div class="gch"><span><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
     const pc = (p.amt / ts * 100), pcs = (Math.round(pc * 10) / 10).toFixed(1).replace(/\.0$/, '');
-    return `<div class="trow ${p.me ? 'me' : ''}"><div class="avw">${pvAv(p)}<span class="tb t${t[0]}"><img src="assets/hub2/ic_${t === 'ice' ? 'snow' : 'flame'}.png" alt=""></span></div><div class="tn"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="yb">YOU</span>' : ''}</b>${p.bot || p.me ? '' : `<small class="s${t[0]}">${pcs}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small>`}</div>${chips}<span class="r"><img src="assets/ui/ic_gem_sm.png" alt="">${fmt(p.amt)}</span></div>`;
+    return `<div class="trow ${p.me ? 'me' : ''}"><div class="avw">${pvAv(p)}<span class="tb t${t[0]}"><img src="assets/hub2/ic_${t === 'ice' ? 'snow' : 'flame'}.png" alt=""></span></div><div class="tn"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="yb">YOU</span>' : ''}</b>${p.bot || p.me ? '' : `<small class="s${t[0]}">${pcs}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small>`}</div>${chips}<span class="r"><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
   }).join('') || '<div class="empty">No players yet</div>';
 }
 $$('#tvTabs button').forEach(b => b.onclick = () => { TV.filter = b.dataset.f; $$('#tvTabs button').forEach(x => x.classList.toggle('on', x === b)); tvRender(true) });

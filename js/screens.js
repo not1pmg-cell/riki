@@ -789,7 +789,7 @@ ENTER.invite = () => {
   const pct = (NET.ref ? NET.ref.pct : 10).toString().replace(/\.0+$/, '');
   $id('invite').innerHTML = `<div class="ivc"><img class="ivt" src="assets/inv/tile_users.png" alt=""><div><h3>${T('Earn up to')} <em>${pct}%</em><br>${T('by inviting friends')}</h3><small>${T('from their deposits')}</small></div><button class="q" id="ivQ"><img src="assets/inv/btn_help.png" alt=""></button></div>
   <div class="ivb"><button class="btn-p" id="ivInv"><img src="assets/inv/ic_share.png" alt="">Invite Friends</button><button class="btn-d" id="ivCp"><img src="assets/inv/ic_copy.png" alt="">Copy Link</button></div>
-  <div class="ivs"><div>Total earned<b>${fmt(S.invEarn).replace(/(\.\d\d)$/, '$10')}<img class="tgs" src="assets/ui/ic_gem_sm.png" alt=""></b></div></div>
+  <div class="ivs"><div>Total earned<b>${fmt(S.invEarn).replace(/(\.\d\d)$/, '$10')}<img class="tgs" src="assets/epic2/gram.svg" alt=""></b></div></div>
   <div class="ivm"><b>My Invites <em>${S.ref}</em></b><div class="ne">No invites yet</div></div>`;
   $id('ivInv').onclick = () => openLink(`https://t.me/share/url?url=${encodeURIComponent(refLink())}&text=${encodeURIComponent(BRAND + ' — NFT gifts! Join:')}`);
   // frames2/60: "How referral works" oynasi
@@ -1458,7 +1458,7 @@ bpRender = function () {
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid') && $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) } }
   else {
     const tot = sumV(S.inv.map(x => x.v));
-    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/ui/ic_gem_sm.png" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v * .95)}</b><img src="assets/ui/ic_gem_sm.png" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
+    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v * .95)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
     const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v)) * .95); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
   }
   const sb = $id('bpSendB'); if (sb) sb.onclick = () => openLink(`https://t.me/${GBOT}`);
@@ -1806,7 +1806,7 @@ function burst(el, col, n) { const r = el.getBoundingClientRect(); for (let i = 
 // ---------------------------------------------------------------- umumiy tikish paneli (TON yoki sovg'a)
 const BB = {};
 function betBar(key) {
-  return `<div class="bb2" id="bb_${key}"><div class="bbm"><button data-m="ton" class="on">${GEM}</button><button data-m="gift">${IC.gift}</button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="Bet amount" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/ui/ic_gem_sm.png" alt=""></span></div><div class="bbq"><button data-q="half">½</button><button data-q="dbl">2×</button><button data-q="max">Max</button></div></div>`;
+  return `<div class="bb2" id="bb_${key}"><div class="bbm"><button data-m="ton" class="on">${GEM}</button><button data-m="gift">${IC.gift}</button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="Bet amount" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/epic2/gram.svg" alt=""></span></div><div class="bbq"><button data-q="half">½</button><button data-q="dbl">2×</button><button data-q="max">Max</button></div></div>`;
 }
 function bbInit(key, onChange) {
   BB[key] = { mode: 'ton', items: [], on: onChange || (() => {}) };
@@ -1848,7 +1848,7 @@ const RTP = g => ((CFG.RTP || {})[g] || { mines: 97.5, dice: 98, upgrade: 95, ca
 const m2Mul = k => { let m = 1; for (let i = 0; i < k; i++) m *= (25 - i) / (25 - M2.n - i); return Math.floor(m * RTP('mines') * 100 + 1e-9) / 100 };   // floor(fair·0.975) — frames/52,55 qiymatlari bilan tekshirilgan
 // video uslubidagi tikish paneli: [sovg'a | TON] + miqdor (+ qo'shimcha)
 function betBar3(key, extra, ph) {
-  return `<div class="bb2 bb3" id="bb_${key}"><div class="bbm"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img class="tgg" src="assets/ui/ic_gem_pill.png" alt=""></button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="${ph || 'Amount'}" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/ui/ic_gem_sm.png" alt=""></span></div>${extra || ''}</div>`;
+  return `<div class="bb2 bb3" id="bb_${key}"><div class="bbm"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img class="tgg" src="assets/epic2/gram.svg" alt=""></button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="${ph || 'Amount'}" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/epic2/gram.svg" alt=""></span></div>${extra || ''}</div>`;
 }
 const GBOX = '<svg viewBox="0 0 24 24" class="gbx"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const BOMBI = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="14" r="7" fill="#3f6212"/><circle cx="8" cy="12" r="2" fill="#a3e63566"/><path d="M14 8l3-3" stroke="#a16207" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.5" cy="4" r="1.6" fill="#f97316"/></svg>';
@@ -1860,8 +1860,8 @@ sec('mines', `<div class="mn3-hid"><b id="m2Next"></b><b id="m2Prof"></b><b id="
     <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" alt="" draggable="false"></button>`).join('')}</div>
     <div class="mx-win" id="m2Win"></div></div>
   <button class="mx-go" id="m2Go">Enter a bet amount</button>
-  <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/ui/ic_gem_pill.png" alt=""></button></div>
-    <div class="mx-amt"><input id="bbA_mn" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><div class="bbg" id="bbG_mn"></div><img class="g" src="assets/ui/ic_gem_sm.png" alt=""></div>
+  <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/epic2/gram.svg" alt=""></button></div>
+    <div class="mx-amt"><input id="bbA_mn" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><div class="bbg" id="bbG_mn"></div><img class="g" src="assets/epic2/gram.svg" alt=""></div>
     <label class="mx-sel" id="m2Dd"><img class="b" src="assets/mines/ic_mine.png" alt=""><b id="m2DdN">3</b><img class="v" src="assets/ui/ic_chev.png" alt=""><select id="m2Sel">${Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>`);
 function m2Render() {
   const k = M2.open.size, safe = 25 - M2.n;
@@ -1876,7 +1876,7 @@ function m2Render() {
   const cc = S2.querySelector('.cur'); S2.scrollTo({ left: cc ? Math.max(0, cc.offsetLeft - 2 * 58.6) : 0, behavior: 'smooth' });
   const b = $id('m2Go'), v = BB.mn ? bbVal('mn') : 0;
   if (M2.boom) { b.className = 'mx-go'; b.textContent = '' }                                           // 76.3: bo'sh
-  else if (M2.on && k) { b.className = 'mx-go grn'; const g = byPriceGift(M2.bet * m2Mul(k)); b.innerHTML = `Cash Out ${g ? `<span class="gi">${GI(g)}</span>` : ''}${fmt(M2.bet * m2Mul(k))}<img class="g" src="assets/ui/ic_gem_sm.png" alt="">` }
+  else if (M2.on && k) { b.className = 'mx-go grn'; const g = byPriceGift(M2.bet * m2Mul(k)); b.innerHTML = `Cash Out ${g ? `<span class="gi">${GI(g)}</span>` : ''}${fmt(M2.bet * m2Mul(k))}<img class="g" src="assets/epic2/gram.svg" alt="">` }
   else if (M2.on) { b.className = 'mx-go'; b.textContent = `Cashout 0.00 ${CUR}` }                    // 69.6
   else { b.className = 'mx-go'; b.textContent = v > 0 ? 'Tap a cell to start the round' : 'Enter a bet amount' }   // 68.0 / 62.5
   $id('bb_mn').classList.toggle('dis', !!M2.on);                                              // 69.6: pastki qator xira
@@ -1933,7 +1933,7 @@ function m2Cash() {
 // yutuq qutisi (frames/55): "2.43X", chiziq, sovg'a rasmi, nomi, qiymat (yashil pill)
 function m2WinHTML(m, w, its) {
   const it = its && its[0], g = it ? GIFTS[it.g] : null;
-  return `<b>${m.toFixed(2)}X</b><i></i>${g ? `<span class="gi2">${GI(g)}</span><small>${esc(g.n)}</small>` : ''}<em><img src="assets/ui/ic_gem_sm.png" alt="">${fmt(it ? it.v : w)}</em>`;
+  return `<b>${m.toFixed(2)}X</b><i></i>${g ? `<span class="gi2">${GI(g)}</span><small>${esc(g.n)}</small>` : ''}<em><img src="assets/epic2/gram.svg" alt="">${fmt(it ? it.v : w)}</em>`;
 }
 $id('m2Board').onclick = async e => {   // 68.0→69.6: katakka bosish raundni boshlaydi
   const t = e.target.closest('.mx-t'); if (!t || M2.boom || M2.busy) return; const i = +t.dataset.i;
@@ -3126,4 +3126,12 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
     $$('#btTabs button').forEach(b => b.onclick = () => { setT(b.dataset.t); hap('light') });
     setT(BS.bt.mode);
   };
+})();
+
+// harakatli bannerlar: ba'zi WebView larda autoplay ishlamaydi — ekran ochilganda va birinchi teginishda majburan ijro
+(function () {
+  const playAll = () => document.querySelectorAll('video.bv, #playhub .hv video').forEach(v => { v.muted = true; v.playsInline = true; const p = v.play(); p && p.catch(() => {}) });
+  const _g = window.go; window.go = go = function (id, np) { const r = _g(id, np); if (id === 'home' || id === 'playhub') setTimeout(playAll, 50); return r };
+  ['touchstart', 'pointerdown', 'visibilitychange'].forEach(ev => document.addEventListener(ev, playAll, { passive: true }));
+  setTimeout(playAll, 300);
 })();

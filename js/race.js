@@ -22,7 +22,7 @@ window.RC = RC;
 const lerpTab = (tab, t) => { if (t <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (t <= tab[i][0]) { const [a, va] = tab[i - 1], [b, vb] = tab[i]; return va + (vb - va) * (t - a) / (b - a) } return tab[tab.length - 1][1] };
 const imgR = i => `${ASSET}webp/by_name/${RC_SLUG[i]}.webp`;
 const runImg = (i, cls = '') => `<img class="rcimg ${cls}" src="${imgR(i)}" onerror="this.onerror=null;this.src='assets/race/run_${RC_K[i]}.png'" alt="">`;
-const gem = '<img class="rgem" src="assets/ui/ic_gem_sm.png" alt="">';
+const gem = '<img class="rgem" src="assets/epic2/gram.svg" alt="">';
 const fmtA = v => { const n = Math.round(v * 100) / 100; return String(n) };
 const chances = k => { const w = k.map(x => Math.round(1e6 / x)), T = w.reduce((a, b) => a + b, 0); return w.map(x => x / T * 100) };
 
@@ -39,7 +39,7 @@ function rcHTML() {
     </div></div>
   <div class="rinfo" id="rInfo"></div>
   <div class="rcards" id="rCards">${RC_N.map((n, i) => `<button class="rcard" data-i="${i}"><span class="rpl" id="rPl${i}"></span><img class="rart" src="assets/race/card_${RC_K[i]}.png" alt=""><b>${n}</b><span class="rk"><em style="color:${RC_C[i]}" id="rK${i}">—</em><small id="rP${i}"></small></span><span class="ra">${gem}<i id="rA${i}">0</i></span></button>`).join('')}</div>
-  <div class="dock rdock"><div class="brow"><div class="tog rtog"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/ui/ic_gem_pill.png" alt=""></button></div><div class="inp"><input id="rAmt" type="number" inputmode="decimal" placeholder="${CUR} amount" step="0.01"><img class="tgs" src="assets/ui/ic_gem_sm.png" alt=""></div></div>
+  <div class="dock rdock"><div class="brow"><div class="tog rtog"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/epic2/gram.svg" alt=""></button></div><div class="inp"><input id="rAmt" type="number" inputmode="decimal" placeholder="${CUR} amount" step="0.01"><img class="tgs" src="assets/epic2/gram.svg" alt=""></div></div>
     <button class="rgo2" id="rBtn"><b>Select a racer above</b><small></small></button></div>`;
   $$('#rCards .rcard').forEach(b => b.onclick = () => { RC.sel = +b.dataset.i; hap(); rcStatic(); });
   $$('#race .rtog button').forEach(b => b.onclick = () => { if (b.dataset.m === 'gift') return rcGiftSheet(); });
