@@ -469,3 +469,28 @@ body[data-cur="pvp"] #hPill{background:#181818!important}
 #pvp .strip{background:linear-gradient(180deg,#262626 0%,#1f1f1f 70%,#1c1c1c 100%)!important}
 #pvp .pvarc{background:linear-gradient(180deg,#181818 0%,#181818 78%,#0b0b0b 100%)!important}
 #pvJoin:not(.dis){background:linear-gradient(90deg,#fbad0f,#fecd3a)!important}
+/* TvT natija qatorini ochish (11:14 yozuvi 4:45): Bet / Won qatorlari, chevron aylanadi */
+#tvRM .tr3-x{display:none;padding:0 12px 8px 60px}
+#tvRM .tr3-rw.op .tr3-x{display:block}
+#tvRM .tr3-rw.op .cv{transform:rotate(180deg)}
+#tvRM .tr3-rw+.tr3-rw{border-top:1px solid #2a2834}
+#tvRM .tr3-rw .tr3-r{border-top:0!important;cursor:pointer}
+#tvRM .tr3-x .ln{display:flex;align-items:center;gap:6px;height:30px}
+#tvRM .tr3-x .ln>span{width:44px;font-size:13px;color:#8b8a91}
+#tvRM .tr3-x .ln>b{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:#fff}
+#tvRM .tr3-x .ln>b.p{color:#33d49b}#tvRM .tr3-x .ln>b.m{color:#ef5e5e}
+#tvRM .tr3-g{width:24px;height:24px;border-radius:7px;background:#33313d;display:grid;place-items:center;overflow:hidden;flex:none}
+#tvRM .tr3-g img,#tvRM .tr3-g .gi-wrap{width:20px;height:20px}
+#tvRM .tr3-r .tr3-ch{flex:none}
+/* TvT natija varag'i — 11:14 yozuvi 4:21.5 (Round #84100): balandlik 59%, sarlavha jamoa rangida (Fire #f8b878, Ice #8fe3f5),
+   kartalar 41.5 baland, yutgan #2b2837 chegara #5f4d4a (fire) / #2d4b5c (ice), yutqazgan #1f1d29 */
+#tvRM.tr3 .mbox{height:59%!important;max-height:59%!important}
+#tvRM.tr3 #tvRT:has(.t-fire) b{color:#f8b878!important}
+#tvRM.tr3 #tvRT:has(.t-ice) b{color:#8fe3f5!important}
+#tvRM .tr3-c{height:41.5px!important;padding:0 11px!important}
+#tvRM .tr3-c.w{background:#2b2837!important;border-color:#2d4b5c!important}
+#tvRM .tr3-c.t-fire.w{border-color:#5f4d4a!important}
+#tvRM .tr3-c small{font-size:12px!important;line-height:14px!important}
+#tvRM .tr3-c em{font-size:10px!important}
+#tvRM .tr3-c>b{font-size:15px!important}
+#tvRM.tr3 .mbox{height:min(415px,90%)!important;max-height:min(415px,90%)!important}   /* telefon 420 / desktop 406 css — balandlik qat'iy */

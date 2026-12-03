@@ -6,3 +6,4 @@
 - 104249_1.mp4 fayli 104249.mp4 bilan bir xil (cmp).
 - Rocket modellari: Lottie manbasi nft.fragment.com/gift/stellarrocket-<N>.lottie.json (tekshirildi: 512×512, 60 fps). Videodagi aniq NFT raqamlari noma'lum — N raund raqamidan hosil qilinadi, shuning uchun har raundda boshqa model chiqadi (originaldagi kabi). Fragment yuklanmasa oddiy Stellar Rocket rasmi.
 - Rocket burilishi: 11:14 yozuvi 114.6–124 s o'lchovi — chiziqli ≈6.7°/s, 0.5 s kechikish, ≈70° cheklov.
+- TvT natijasi: originalda yutuq = ulush × mag'lub jamoa × 0.9 (10% komissiya, 11:14 yozuvi: 91.9% × 65.01 × 0.9 = 53.79). Server (siz o'zgartirgan) komissiyasiz to'laydi — varaq server to'lovini ko'rsatadi; server o'zgartirilmadi.

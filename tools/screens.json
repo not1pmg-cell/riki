@@ -681,5 +681,13 @@
   "js": "S.bal=0.029;renderBal()",
   "wait": 900,
   "vw": 450
+ },
+ "tv10_hist": {
+  "frame": "frames10/t_261.png",
+  "go": "tvt",
+  "vw": 450,
+  "mask": [],
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);S.tvh=[{id:84100,win:'fire',i:11.12,f:109.24,me:false,pl:[{name:'Fire',bot:true,team:'fire',amt:1.53},{name:'Dreamy Titan',team:'fire',amt:1.81},{name:'zef4irchik',team:'fire',amt:0.01},{name:'GGPedram2',team:'fire',amt:0.01},{name:'Liliumshunam',team:'fire',amt:0.0},{name:'x',team:'ice',amt:11.12}]}];tvHist('all');setTimeout(()=>tvRound(S.tvh[0]),200)})()",
+  "wait": 900
  }
 }

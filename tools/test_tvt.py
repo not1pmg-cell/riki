@@ -42,6 +42,23 @@ async def main():
         if w=='ice' and '+10.00' not in g: bugs.append('gain '+g)
         if w=='fire' and '10.00' not in g: bugs.append('loss '+g)
         if abs(await E("S.bal")-exp)>0.01: bugs.append('payout bal %s'%await E("S.bal"))
+        # qatorni ochish
+        await E("closeM('tvRM')")
+        await E("tvRound({id:5,win:'fire',i:5,f:10,pl:[{name:'A',team:'fire',amt:10},{name:'B',team:'ice',amt:5}]})"); await pg.wait_for_timeout(300)
+        await pg.click('#tvRB .tr3-r >> nth=0'); await pg.wait_for_timeout(150)
+        if not await E("document.querySelector('#tvRB .tr3-rw').classList.contains('op')"): bugs.append('row expand')
+        await E("closeM('tvRM')")
+        # 2-raund, tablar, raund o'rtasida boshqa ekranga o'tib qaytish
+        await E("tvReset();TV.ice.push({name:'Ice',bot:true,amt:5});TV.fire.push({name:'Fire',bot:true,amt:5});tvRender(true)")
+        for t in ('ice','fire','all'):
+            await E(f"document.querySelector('#tvt .tabs3 [data-f={t}]')?.click()"); await pg.wait_for_timeout(100)
+            n=await E("document.querySelectorAll('#tvRows .trow2').length")
+            if n<1: bugs.append('tab '+t+' empty')
+        await E("tvPlay()"); await pg.wait_for_timeout(1500); await E("go('home')"); await pg.wait_for_timeout(800); await E("go('tvt')")
+        for i in range(140):
+            await pg.wait_for_timeout(100)
+            if await E("TV.phase==='done'||TV.phase==='wait'"): break
+        if await E("TV.phase")=='play': bugs.append('round stuck after reopen')
         print('errors',errs); bugs+=errs
         print('BUGS',json.dumps(bugs))
         await b.close()
