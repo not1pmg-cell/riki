@@ -16,3 +16,10 @@
 - Rocket Lottie: Fragment faylidagi Pattern / Color Icon / Background qatlamlari olib tashlanadi, faqat raketa; maydon 160 px.
 - Promo kod: admin kod yaratgach mukofot summasini tanlaydi (10K…50M yoki o'zi yozadi, yoki "Random gift"); Free Box shu summada ochiladi.
 - Welcome bonus va do'st uchun mukofot admin paneldan (Settings): welcome_bonus, ref_ton, ref_ton_day. Welcome faqat yangi o'yinchilarga (ro'yxatdan o'tganiga ≤15 min), har biriga bir marta.
+
+## 210132.mp4 (2026-12-03 21:01)
+- Nav: faol Home — binafsha pill (#7c60d2, 63×48). Oxirgi tab videoda "P2P", bizda "Earn" qoldi: P2P ekrani videoda ochilmagan, mazmuni noma'lum.
+- TvT to'pi: pastda paydo bo'ladi, 1.5 s zaryad halqasi, otiladi (~1250 css/s, 0.9 s), so'ng v·e^(−0.85t) bilan so'nadi, devorlardan qaytadi, g'olib tomonda to'xtaydi (yo'l oldindan hisoblanadi). Server o'yin fazasi 11.7 → 8.2 s.
+- TvT natija varag'i tomoshabinga ham ochiladi; bitta ro'yxat, Ice/Fire kartasi bilan almashadi. Yutuq summasi originalda ~5% komissiya bilan (6.90 → 6.55); bizda komissiya yo'q — o'zgartirilmadi.
+- Spins: tumble faqat ko'rinish — to'lov serverdagi grid/wins/pay bo'yicha; tushgan yangi belgilar yangi yutuq hosil qilmaydi. Multiplikator toshlari (2x/5x) va "+5 free spins" qo'shilmadi (server matematikasi yo'q).
+- Crafts: muvaffaqiyatda "Craft Successful!" markaziy karta; konfetti yo'q (videoda yo'q).

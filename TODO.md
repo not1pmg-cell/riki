@@ -11,3 +11,12 @@
 | 4 | TvT: test (2 raund, tablar, raund o'rtasida chiqib-qaytish), natija qatorini ochish (Bet/Won), sarlavha jamoa rangida, kartalar o'lchami, varaq balandligi 415 | ✅ |
 | 5 | PLAY HUB: 7 karta harakatli (videodan sikl: Upgrade/Mines 12 s, Race 8.1 s, Spins/Plinko/Dice 4 s, Crafts 5.1 s); Crafts Dice yonida | ✅ |
 | 6 | 111454: Home, Play Hub, Rocket modellari/burilish/GRAPHICS, TvT natija/tarix, PvP tarix, yuklanish qo'llandi; 104249_1 = 104249 | ✅ |
+
+## 210132.mp4
+- ✅ PvP: Home binafsha pill, dock karta (r16, nav'dan 13 css)
+- ✅ TvT: to'p yo'li, zaryad halqasi, natija varag'i (tomoshabinga ham, bitta ro'yxat), server 8.2 s
+- ✅ Spins: tumble, Tumble Win, +X, oltin free spins, TOTAL WIN, Free spins: N, Bonus oynasi
+- ✅ Mines: pastki karta (Cash Out + qator), joylashuv
+- ✅ Crafts: Executing Craft animatsiyasi, Craft Successful! oynasi
+- ✅ Plinko: maydon joylashuvi
+- ⏳ Spins multiplikator toshlari, P2P tab, Plinko dock balandligi

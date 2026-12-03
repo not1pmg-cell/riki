@@ -576,3 +576,5 @@ nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]:before
 #rwM.cfw .rwt.cf{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
 #rwM.cfw .mbox{height:auto!important;max-height:94vh!important}
 #rwM.cfw .rwbody,#rwM.cfw .rwh{position:relative!important;display:flex;flex-direction:column;align-items:center}
+/* 210132.mp4 120 s: Plinko maydoni yuqoridan 148 css (header ostidan ~73 css bo'sh joy) */
+#plinko .plboard{margin-top:73px!important}
