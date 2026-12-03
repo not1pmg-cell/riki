@@ -17,6 +17,12 @@
   setInterval(sync, 250);
   // 409.mp4 9:25.42 arenada "Ice wins" → 9:26.99 natija varag'i (+1.57 s, bir kadrda); faqat ishtirok etgan bo'lsa (UNCLEAR: tomoshabinlar uchun)
   let rShown = null;
+  // jonli rejim zaxirasi: server 'done' fazasini yuborganda (animatsiya o'tkazib yuborilgan bo'lsa ham) natija varag'i ochiladi
+  window.tvShowLive = function (d, pl) {
+    if (rShown === d.id || !pl.some(p => p.me)) return; rShown = d.id;
+    if (typeof cur !== 'undefined' && cur !== 'tvt') return;
+    window.tvRound && window.tvRound({ id: d.id, win: d.win, i: Math.round(pl.filter(p => p.team === 'ice').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, f: Math.round(pl.filter(p => p.team === 'fire').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, pl });
+  };
   setInterval(() => {
     if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 1570) return;
     const all = TV.ice.map(p => ['ice', p]).concat(TV.fire.map(p => ['fire', p]));

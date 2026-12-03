@@ -1913,6 +1913,7 @@ def settle_tvt(R: dict) -> None:
                 feed_add(uid, p["name"], "TvT", share_losing_ton, delay=8)
 
     LIVE_HIST["tvt"].insert(0, {"id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
+                                "hash": R["hash"], "seed": R["seed"], "roll": round(r, 8),
                                 "uids": [p["uid"] for p in R["ice"] + R["fire"]],
                                 "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "team": tm,
                                         "amt": round(p["amt"], 2)} for tm in ("ice", "fire") for p in R[tm]]})
@@ -2050,7 +2051,7 @@ def live_public(g: str) -> dict:
                     "hist": [{k: h[k] for k in ("id", "win", "coef", "pot", "winners", "players", "t", "uids")} for h in LIVE_HIST["race"] if h.get("t", 0) <= t][:100]})
     elif g == "tvt":
         out.update({"endAt": R["endAt"], "ice": pub_players(R["ice"]), "fire": pub_players(R["fire"]),
-                    "win": R["win"] if R["phase"] != "wait" else None, "playAt": R["playAt"]})
+                    "win": R["win"] if R["phase"] != "wait" else None, "playAt": R["playAt"], "doneAt": R.get("doneAt", 0)})
     else:
         out["top"] = pot_top(g, t)
         out.update({"endAt": R["endAt"], "players": pub_players(R["players"]), "spinAt": R["spinAt"],

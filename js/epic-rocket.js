@@ -43,7 +43,7 @@ const stars = Array.from({ length: 12 }, () => ({ x: Math.random() * W, y: Math.
 
 let roundGift = null, lastRound = -1, lastPhase = '', boomAt = 0, tipX = 200, tipY = 144;
 function pickGift() { const pool = (typeof GIFTS !== 'undefined' ? GIFTS : []).filter(g => g && g.p > 3); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null }
-function setGift(g) { if (!g || G._g === g) return; G._g = g; G._lot && G._lot.destroy(); G._lot = null; G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
+function setGift(g) { if (!g || G._g === g) return; G._g = g; G._n = null; G._lot && G._lot.destroy(); G._lot = null; G.classList.remove('lt'); G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
 // 2026-12-03 11:14 yozuvi: har raundda boshqa Stellar Rocket MODELI uchadi (ko'k raketa, kristall kema, NLO, haydovchili, oltin…).
 // Manba — Telegram/Fragment NFT animatsiyasi (Lottie): nft.fragment.com/gift/stellarrocket-<N>.lottie.json; N raund raqamidan.
 // Yuklanmasa — oddiy Stellar Rocket rasmi qoladi.
@@ -51,14 +51,16 @@ function setRocketModel(round) {
   const n = 1 + (Math.abs(Math.imul((round | 0) + 7, 2654435761)) % 9000);
   if (G._n === n) return; G._n = n; G._g = 'lottie';
   const g = typeof byName === 'function' ? byName('Stellar Rocket') : null;
-  G._lot && G._lot.destroy(); G._lot = null;
+  G._lot && G._lot.destroy(); G._lot = null; G.classList.remove('lt');
   G.innerHTML = g ? GI(g).replace(/loading="lazy"/g, '') : '';
   if (!window.lottie) return;
   fetch(`https://nft.fragment.com/gift/stellarrocket-${n}.lottie.json`).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
     if (G._n !== n) return;
+    // fon qatlamlari (Pattern / Color Icon / Background) olib tashlanadi — faqat raketa (Gift) qoladi
+    data.layers = (data.layers || []).filter(l => !/^(pattern|color icon|background)$/i.test(l.nm || ''));
     const box = document.createElement('div'); box.className = 'lot';
     const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data });
-    a.addEventListener('DOMLoaded', () => { if (G._n !== n) { a.destroy(); return } G.innerHTML = ''; G.appendChild(box); G._lot = a });
+    a.addEventListener('DOMLoaded', () => { if (G._n !== n) { a.destroy(); return } G.innerHTML = ''; G.appendChild(box); G._lot = a; G.classList.add('lt') });
   }).catch(() => {});
 }
 
@@ -102,7 +104,8 @@ function draw(now) {
     const bob = Math.sin(now / 230) * 3;
     // burilish — 11:14 yozuvi 114.6–124.0 s: ≈6.7°/s chiziqli, uchishdan 0.5 s keyin boshlanadi, ≈70° da to'xtaydi
     const rot = Math.min(70, Math.max(0, (tf - .5) * 6.7));
-    G.style.transform = `translate(${tipX - 56}px,${tipY - 56 + bob}px) rotate(${(-rot).toFixed(2)}deg)`;
+    const half = G._lot ? 80 : 56;   // Lottie maydoni 160 px (raketa ≈105–110 px, 11:14 yozuvi), oddiy rasm 112
+    G.style.transform = `translate(${tipX - half}px,${tipY - half + bob}px) rotate(${(-rot).toFixed(2)}deg)`;
     TX.classList.remove('on');
   } else {
     G.classList.add('off');

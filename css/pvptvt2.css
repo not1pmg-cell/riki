@@ -453,7 +453,7 @@
 #pvp .strack{padding-top:11.4px!important}
 #pvp .strip{background:#262626!important}
 /* PvP sarlavhasi — 2026-12-03 yozuvi: faqat avatar, tarix, kubok ("?" yo'q) */
-body[data-cur="pvp"] #hHelp{display:none!important}
+body[data-cur="pvp"] #hHelp,body[data-cur="tvt"] #hHelp,body[data-cur="pvphub"] #hHelp{display:none!important}
 #pvp .scard b{font-size:12.5px!important;font-weight:700!important}
 #pvp .scard em{font-size:14px!important}
 /* Last Game / Top of the Day — 2026-12-03: chetlardan 16px, ostida ingichka chiziq #2b2b2b */
@@ -519,3 +519,20 @@ body[data-cur="pvp"] #hPill{background:#181818!important}
 #pfB .ph2r>.av{box-shadow:0 0 0 2px #c8961c}
 #pfB .ph2s{margin:31px 0 15px!important}
 #pfM:has(.ph2s) .mbox{height:78%!important;max-height:78%!important}
+/* TvT History — 11:14 yozuvi 4:21 */
+#pfB .tvh2 .ti{width:38px;height:38px;flex:none}
+#pfB .tvh2 .n small .dt{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px}
+#pfB .tvh2 .n small .dt.ice{background:#5fe3f2}#pfB .tvh2 .n small .dt.fire{background:#f3a76a}
+/* TvT Provably fair — 11:14 yozuvi 4:17 */
+#pfB .tfair{padding:8px 0 10px}
+#pfB .tf-l{font-size:12px;color:#9a9aa0;margin:14px 0 6px}
+#pfB .tf-v{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;background:#262626;border:1px solid #333;border-radius:9px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#ddd}
+#pfB .tf-v span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pfB .tf-v.g span{color:#6ee7a8}#pfB .tf-v.b span{color:#5ea8ff}
+#pfB .tf-v button{background:none;border:0;color:#9a9aa0;font-size:14px;padding:0}
+#pfB .tf-v button img{width:15px;height:15px}
+#pfB .tf-2{display:grid;grid-template-columns:70px 1fr;gap:10px}
+#pfB .tf-ok{margin-top:16px;padding:10px 12px;border-radius:9px;background:#163326;border:1px solid #1f5a3d;color:#7ee2ad;font-size:12.5px;display:flex;align-items:center;gap:6px}
+#pfB .tf-ok.no{background:#33201f;border-color:#5a2a2a;color:#ef8b8b}
+#pfB .tf-ok i{width:8px;height:8px;border-radius:50%;background:#f3a76a}#pfB .tf-ok i.ice{background:#5fe3f2}
+#pfB .tf-p{font-size:11.5px;color:#7d7d84;margin-top:12px;line-height:1.45}

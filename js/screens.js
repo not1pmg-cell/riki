@@ -337,12 +337,33 @@ tvReset = function () {
 $id('tvArena').insertAdjacentHTML('beforeend', '<div id="tvRes"><b></b><small></small></div>');
 if (false) for (let i = 0; i < 14; i++) { const ic = rnd(40, 230), fi = rnd(20, 160); S.tvh.push({ id: 25504 - i, win: Math.random() < ic / (ic + fi) ? 'ice' : 'fire', i: ic, f: fi, me: false }) }
 window.tvHist = f => tvHist(f);
+// TvT Provably fair — 11:14 yozuvi 4:17: Seed hash, Server seed, Round, Pools (nanoTON), Roll, "Verified: the seed matches the hash and the roll picks Fire"
+async function tvFair(h) {
+  if (!h) return;
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const nano = v => Math.round((+v || 0) * 1e9);
+  let ok = false, rollHex = '—', pick = '';
+  if (h.seed && h.hash) { const hx = await sha(h.seed); rollHex = hx.slice(0, 13); const r = parseInt(rollHex, 16) / 16 ** 13; pick = r < h.i / ((h.i + h.f) || 1) ? 'ice' : 'fire'; ok = hx === h.hash && pick === h.win }
+  const row = (lb, v, cls) => `<div class="tf-l">${lb}</div><div class="tf-v ${cls || ''}"><span>${esc(String(v))}</span><button data-cp="${esc(String(v))}"><img src="assets/ui/ic_copy.png" alt="" onerror="this.replaceWith('⧉')"></button></div>`;
+  $id('pfT').textContent = 'Provably fair';
+  $id('pfB').innerHTML = `<div class="tfair">${row('Seed hash', h.hash || '—')}${row('Server seed', h.seed || '—', 'g')}
+    <div class="tf-2"><div><div class="tf-l">Round</div><div class="tf-v sm"><span>#${h.id}</span></div></div><div><div class="tf-l">Pools (nanoTON)</div><div class="tf-v b"><span>${nano(h.i)} / ${nano(h.i + h.f)}</span><button data-cp="${nano(h.i)} / ${nano(h.i + h.f)}">⧉</button></div></div></div>
+    ${row('Roll', rollHex, 'g')}
+    <div class="tf-ok ${ok ? '' : 'no'}">${ok ? `✓ Verified: the seed matches the hash and the roll picks ${pick === 'ice' ? 'Ice' : 'Fire'} <i class="${pick}"></i>` : h.seed ? '✕ Mismatch' : 'Seeds are published after the round ends'}</div>
+    <p class="tf-p">The hash was published before any bet. The roll uses the final pools, so the result exists only when the round locks.</p></div>`;
+  $$('#pfB [data-cp]').forEach(b => b.onclick = () => copyTxt(b.dataset.cp));
+  openM('pfM');
+}
+window.tvFair = tvFair;
 function tvHist(f) {
-  f = f || 'all'; const l = S.tvh.filter(h => f === 'all' || h.me);
+  // 11:14 yozuvi 4:16–4:21: "History", All | Mine (sariq), qator: doira ikonka (ice/fire), "Fire wins #id", "● Ice X GRAM, Fire Y GRAM", Mine da +/− natija, qalqon
+  f = f || 'all'; const all = S.tvh || [], l = all.filter(h => f === 'all' || h.me);
   $id('pfT').textContent = 'History';
-  $id('pfB').innerHTML = `<div class="seg2" id="tvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div>` + (l.map(h => `<div class="tvh" data-id="${h.id}"><span class="tvhic ${h.win}">${h.win === 'ice' ? ICO.snow : ICO.flame}</span><div><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${IC.shield}</div>`).join('') || '<div class="empty">No games yet</div>');
+  const res = h => { const me = (h.pl || []).filter(p => p.me); if (!me.length) return ''; const t = h.win === 'ice' ? h.i : h.f, o = h.win === 'ice' ? h.f : h.i; let v = 0; me.forEach(p => { v += p.team === h.win ? p.amt / (t || 1) * o : -p.amt }); return `<b class="mv ${v >= 0 ? 'p' : 'm'}">${v >= 0 ? '+' : ''}${fmt(v)}</b>` };
+  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="tvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div>` +
+    (l.length ? l.map(h => `<div class="ph2r tvh2" data-id="${h.id}"><img class="ti" src="assets/tvt/hist_${h.win}.png" alt=""><div class="n"><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small><i class="dt ${h.win}"></i>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${f === 'mine' ? res(h) : ''}<i class="sh" data-pf="${h.id}"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>`).join('') : '<div class="empty">No rounds yet</div>');
   $id('tvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) tvHist(b.dataset.f) };
-  $$('#pfB .tvh[data-id]').forEach(r => r.onclick = () => tvRound(S.tvh.find(h => String(h.id) === r.dataset.id)));
+  $$('#pfB .tvh2').forEach(r => r.onclick = e => { const h = all.find(x => String(x.id) === r.dataset.id); if (e.target.closest('.sh') && window.tvFair) return tvFair(h); tvRound(h) });
   openM('pfM');
 }
 // raund natijasi (video: "Fire wins! Round #25855 · 68%" + Payouts / Losses)
@@ -1637,7 +1658,12 @@ function lvTvt(d) {
   } else if (LV.played.tvt !== d.id && d.win) {
     LV.played.tvt = d.id; TV.game = d.id; TV.ice = map(d.ice); TV.fire = map(d.fire); tvPlay(d.win);
   }
-  S.tvh = (d.hist || []).map(h => ({ id: h.id, win: h.win, i: h.i, f: h.f, me: (h.uids || []).some(isMe), pl: (h.pl || []).map(p => ({ name: p.name, bot: p.bot, me: isMe(p.uid), team: p.team, amt: p.amt, photo: p.photo })) }));
+  if (d.phase === 'done' && d.win && window.tvShowLive) {
+    const pl = ['ice', 'fire'].flatMap(t => lvPlayers(d[t]).map(p => ({ name: p.name, photo: p.photo, bot: p.bot, me: p.me, team: t, amt: +p.amt || 0 })));
+    const left = (d.doneAt ? d.doneAt + 1570 - d.now : 0);
+    setTimeout(() => window.tvShowLive(d, pl), Math.max(0, left));
+  }
+  S.tvh = (d.hist || []).map(h => ({ id: h.id, win: h.win, i: h.i, f: h.f, hash: h.hash, seed: h.seed, roll: h.roll, me: (h.uids || []).some(isMe), pl: (h.pl || []).map(p => ({ name: p.name, bot: p.bot, me: isMe(p.uid), team: p.team, amt: p.amt, photo: p.photo })) }));
   if (cur === 'tvt') tvRender(true); if (cur === 'pvphub') pvHub();
 }
 
