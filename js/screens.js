@@ -2120,14 +2120,12 @@ $id('c2Go').onclick = async () => {
   const tot = crTotal(), m = CR_M[CR.mode]; if (CR.busy || CR.slots.length < 2 || tot < m.min) { if (CR.slots.length < 2 && !CR.busy) c2Pick(); return }
   const t = c2Target(), ids = [...CR.slots]; CR.busy = true; c2Render();
   const F = $id('c2Forge'), G = $id('c2Slots'), gr = G.getBoundingClientRect(), cx0 = gr.left + gr.width / 2, cy0 = gr.top + gr.height / 2;
-  F.classList.add('go');
-  $$('#c2Slots .cs3.f').forEach((s, i) => { const r = s.getBoundingClientRect(); s.style.transition = `transform .7s ${i * .07}s cubic-bezier(.5,0,.75,0), opacity .7s ${i * .07}s`; s.style.transform = `translate(${cx0 - (r.left + r.width / 2)}px,${cy0 - (r.top + r.height / 2)}px) scale(.3) rotate(${rnd(-90, 90)}deg)`; s.style.opacity = '0' });
-  hap('heavy'); await sleep(1900);
+  await cfFly(F, G);
   invDel(ids); CR.slots = [];
   const win = Math.random() < m.ch * Math.min(1, tot * m.x / t.p);
   F.classList.remove('go'); F.classList.add(win ? 'win' : 'lose'); burst(G, win ? ['#fde047', '#a78bfa', '#34d399'] : ['#ef4444', '#555'], 26);
   if (win) { addItem(t, t.p); logGame('Crafts', tot, t.p, t.n) } else logGame('Crafts', tot, 0, t.n);
-  await sleep(450); showRes(win, t, win ? 'Craft successful! ✨' : 'Craft failed', win ? `${esc(t.n)} · ${g$(t.p)}` : `${ids.length} gifts lost`);
+  await sleep(450); if (win) window.RIKI_RW('craft', S.inv[S.inv.length - 1], 0); else showRes(false, t, 'Craft failed', `${ids.length} gifts lost`);
   F.classList.remove('win', 'lose'); CR.busy = false; c2Render();
 };
 ENTER.crafts = c2Render;
@@ -2743,9 +2741,7 @@ $id('c2Go').onclick = async () => {
   const ids = [...CR.slots]; CR.busy = true; c2Render();
   const r = await gPlay('crafts', { items: ids, mode: CR.mode }); if (!r) { CR.busy = false; c2Render(); return }
   const t = GBS[r.to] || c2Target(), F = $id('c2Forge'), G = $id('c2Slots'), gr = G.getBoundingClientRect(), cx0 = gr.left + gr.width / 2, cy0 = gr.top + gr.height / 2;
-  F.classList.add('go');
-  $$('#c2Slots .cs3.f').forEach((sl, i) => { const rc = sl.getBoundingClientRect(); sl.style.transition = `transform .7s ${i * .07}s cubic-bezier(.5,0,.75,0), opacity .7s ${i * .07}s`; sl.style.transform = `translate(${cx0 - (rc.left + rc.width / 2)}px,${cy0 - (rc.top + rc.height / 2)}px) scale(.3) rotate(${rnd(-90, 90)}deg)`; sl.style.opacity = '0' });
-  hap('heavy'); await sleep(1900);
+  await cfFly(F, G);
   gStake(r); CR.slots = [];
   F.classList.remove('go'); F.classList.add(r.win ? 'win' : 'lose'); burst(G, r.win ? ['#fde047', '#a78bfa', '#34d399'] : ['#ef4444', '#555'], 26);
   const cIts = gFinish(r, 'Crafts', true); logGame('Crafts', tot, r.win ? t.p : 0, t.n);
@@ -2878,12 +2874,18 @@ function rwSheet(kind, it, ton) {
   const tile = isG ? GII(it).replace(/loading="lazy"/g, '') : GEM.replace('class="gem"', 'class="gem" style="width:62%;height:62%"');
   const name = isG ? esc(g.n) : `${fmt(ton)} ${CUR}`, chip = isG ? `<span class="rwch ${kind === 'rocket' ? 't' : ''}">${it.m ? esc(it.m) : 'Random'}</span>` : `<span class="rwch">${CUR} Balance</span>`;
   const sellLbl = `Sell for ${fmt(sell)} ${GEM}`;
-  let head, body, btns; $id('rwM').classList.remove('bxw');
+  let head, body, btns; $id('rwM').classList.remove('bxw', 'cfw');
   if (kind === 'rocket') {
     head = `<h3 class="l">Rocket Reward!</h3>`;
     body = `<div class="rwt">${tile}</div><b class="rwn big">${name}</b>${chip}<div class="rwp">${fmt(v)} ${GEM}</div>`;
     btns = `<button class="rwb blue" data-a="rocket">${IC.rocket ? '' : ''}<svg class="ic" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 18l-3-3M14.5 4.5C17 2 21 3 21 3s1 4-1.5 6.5L13 16l-5-5z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>Place bet in rocket</button>
       <div class="rw2">${isG ? `<button class="rwb green" data-a="sell"><b>$</b>Sell</button>` : ''}<button class="rwb dark" data-a="keep">Keep</button></div>`;
+  } else if (kind === 'craft') {
+    // 210132.mp4 153–157 s: "Craft Successful!" — markazdagi karta; Sell (binafsha), Upgrade (yashil) + Craft (binafsha), Keep Gift
+    head = `<h3>Craft Successful!</h3><p>You've received a special gift</p>`;
+    body = `<div class="rwt glow cf">${tile}</div><b class="rwn cfn">${name}</b><span class="rwch">${it && it.m ? esc(it.m) : 'Random'}</span><div class="rwp">${fmt(v)} ${GEM}</div>`;
+    btns = `<button class="rwb cfp" data-a="sell">Sell for ${fmt(v)} ${GEM}</button><div class="rw2"><button class="rwb cfg" data-a="upgrade">${IC.up || '↗'} Upgrade</button><button class="rwb cfp2" data-a="craft">${IC.shuffle || '⇄'} Craft</button></div><button class="rwb dark" data-a="keep">Keep Gift</button>`;
+    $id('rwM').classList.add('cfw');
   } else if (kind === 'upgrade') {
     head = `<h3>Upgrade Successful!</h3><p>Congratulations! Your gift has been upgraded.</p>`;
     body = `<div class="rwt glow">${tile}</div><b class="rwn">${name}</b>${chip}<div class="rwv">${GEM}${fmt(v)}</div>`;
@@ -2907,15 +2909,17 @@ function rwSheet(kind, it, ton) {
     else if (a === 'upgrade') { if (inv) { UP.mode = 'gift'; UP.from = inv.id; UP.to = null } go('upgrade') }
     else if (a === 'playhub') go('playhub');
     else if (a === 'rocket') go('rocket');
+    else if (a === 'craft') { if (inv) CR.slots = [inv.id]; go('crafts') }
+    else if (a === 'keep' && kind === 'craft') { toast('Gift added to your backpack!'); setTimeout(() => toast(`Craft executed successfully! You received: ${name}`), 400) }
   };
-  openM('rwM'); hapN('success'); rwConf();
+  openM('rwM'); hapN('success'); if (kind !== 'craft') rwConf();
 }
 window.RIKI_RW = rwSheet;
 // yagona yutuqlar: barcha o'yinlar shu oynani ochadi (bir nechta sovg'a / PvP pot — eski "Winner" oynasi)
 const _winFx0 = winFx;
 winFx = function (game, cash, items) {
   items = items || [];
-  const kind = /rocket/i.test(game || '') ? 'rocket' : /upgrade/i.test(game || '') ? 'upgrade' : 'box';
+  const kind = /rocket/i.test(game || '') ? 'rocket' : /upgrade/i.test(game || '') ? 'upgrade' : /craft/i.test(game || '') ? 'craft' : 'box';
   if (items.length === 1 && (!(cash > 0) || kind === 'rocket')) return setTimeout(() => rwSheet(kind, items[0], 0), 150);
   if (!items.length && cash > 0 && kind !== 'box') return setTimeout(() => rwSheet(kind, null, cash), 150);
   return _winFx0(game, cash, items);
@@ -3225,3 +3229,39 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
 })();
 // 210132.mp4: Mines — Cash Out tugmasi va tikish qatori bitta qorong'i karta ichida, pastga yopishgan
 (function () { const go = document.getElementById('m2Go'), row = document.getElementById('bb_mn'); if (!go || !row || go.parentElement.classList.contains('mx-dock')) return; const d = document.createElement('div'); d.className = 'mx-dock'; go.before(d); d.append(go, row) })();
+
+// 210132.mp4 147–152 s: craft jarayoni — sahifa qorayadi, tanlangan sovg'alar qiyshiq kartalarda ekran chetlaridan
+// aylanib slotlar markaziga uchadi, markazda yorug' shar va atrofida aylanayotgan kichik sovg'alar; tugma "Executing Craft..."
+async function cfFly(F, G) {
+  const gr = G.getBoundingClientRect(), cx = gr.left + gr.width / 2, cy = gr.top + gr.height / 2;
+  const its = [...G.querySelectorAll('.cs3.f')].map(s => s.innerHTML.replace(/<i>[^<]*<\/i>/, ''));
+  const btn = document.getElementById('c2Go'); if (btn) { btn.className = 'go3 cf3-go exe'; btn.innerHTML = `${typeof SPARK !== 'undefined' ? SPARK : ''}Executing Craft...` }
+  const ov = document.createElement('div'); ov.className = 'cf-ov'; document.body.appendChild(ov);
+  const orb = document.createElement('div'); orb.className = 'cf-orb'; orb.style.left = cx + 'px'; orb.style.top = cy + 'px';
+  orb.innerHTML = '<i class="rg"></i>' + its.slice(0, 6).map((h, i) => `<span style="--a:${i * 360 / Math.min(6, its.length)}deg">${h}</span>`).join(''); document.body.appendChild(orb);
+  const W = innerWidth, H = innerHeight, cards = [];
+  its.forEach((h, i) => {
+    const c = document.createElement('div'); c.className = 'cf-card'; c.innerHTML = h;
+    const a = (i / its.length) * Math.PI * 2 + .6, R = Math.max(W, H) * .55;
+    const x0 = cx + Math.cos(a) * R * .75, y0 = cy + Math.sin(a) * R * .55;
+    c.style.left = x0 + 'px'; c.style.top = y0 + 'px'; document.body.appendChild(c); cards.push([c, a, R]);
+  });
+  hap('heavy');
+  const t0 = performance.now(), D = 2300;
+  await new Promise(res => {
+    const st = now => {
+      const k = Math.min(1, (now - t0) / D), e = k * k * (3 - 2 * k);
+      cards.forEach(([c, a, R], i) => {
+        const ang = a + e * 2.4, r = (1 - e) * R * .62 + 8;
+        c.style.left = cx + Math.cos(ang) * r + 'px'; c.style.top = cy + Math.sin(ang) * r * .8 + 'px';
+        c.style.transform = `translate(-50%,-50%) rotate(${20 + e * 340 + i * 17}deg) scale(${1 - e * .55})`; c.style.opacity = k > .9 ? (1 - k) * 10 : 1;
+      });
+      if (k > .45) orb.classList.add('on');
+      if (k < 1) requestAnimationFrame(st); else res();
+    };
+    requestAnimationFrame(st);
+  });
+  cards.forEach(([c]) => c.remove()); hap('medium');
+  await sleep(500);
+  orb.classList.add('out'); ov.classList.add('out'); setTimeout(() => { orb.remove(); ov.remove() }, 400);
+}

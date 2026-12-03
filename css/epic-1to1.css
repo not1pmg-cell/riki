@@ -539,3 +539,40 @@ nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]:before
 #spins:has(.spbox.gold) .spfeat{opacity:.45;pointer-events:none}
 #spBonM{align-items:center!important}
 #spBonM .mbox{margin:auto 16px!important}
+/* ===== CRAFTS — 210132.mp4 147–157 s ===== */
+.cf-ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:900;animation:cffade .25s ease-out both}
+.cf-ov.out{transition:opacity .35s;opacity:0}
+@keyframes cffade{from{opacity:0}}
+.cf-card{position:fixed;z-index:902;width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#4a4a52,#2b2b31);border:1px solid #5a5a63;box-shadow:0 4px 14px #000a;display:grid;place-items:center;overflow:hidden;transform:translate(-50%,-50%) rotate(20deg);pointer-events:none}
+.cf-card img,.cf-card .gi-wrap,.cf-card svg{width:82%!important;height:82%!important;object-fit:contain}
+.cf-orb{position:fixed;z-index:901;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,#d8d4ff 0,#9b8cf0 30%,#5b4bb0 55%,rgba(60,40,140,0) 72%);box-shadow:0 0 40px 10px rgba(140,120,255,.35);opacity:0;transform:scale(.3);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.cf-orb.on{opacity:1;transform:scale(1)}
+.cf-orb.out{opacity:0;transform:scale(1.6);transition:.35s}
+.cf-orb .rg{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(200,190,255,.55);animation:cfspin 3s linear infinite}
+.cf-orb span{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:6px;background:#2b2b31;border:1px solid #5a5a63;overflow:hidden;animation:cforb 2.2s linear infinite;--r:58px}
+.cf-orb span img,.cf-orb span .gi-wrap{width:100%!important;height:100%!important}
+@keyframes cforb{from{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg))}}
+@keyframes cfspin{to{transform:rotate(360deg)}}
+#c2Go.exe{background:#262626!important;color:#7d7d7d!important;pointer-events:none}
+/* Craft Successful! — markaziy karta */
+#rwM.cfw{align-items:center!important}
+#rwM.cfw .mbox{margin:auto 14px!important;border-radius:18px!important;background:#24232b!important;border:1px solid #3a3946!important;padding-top:8px!important}
+#rwM.cfw .grab{display:none}
+#rwM.cfw .rwh h3{color:#c9b8ff!important;font-size:19px!important;font-weight:800}
+#rwM.cfw .rwh p{font-size:10.5px!important;color:#a6a4b3!important}
+#rwM.cfw .rwt.cf{width:140px;height:140px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#5d4f9c,#2c2742 70%)!important;box-shadow:0 0 30px rgba(130,110,240,.35)}
+#rwM.cfw .rwn.cfn{color:#a996ff!important;font-size:17px!important;font-weight:800}
+#rwM.cfw .rwb.cfp{background:#7a68df!important;color:#fff!important}
+#rwM.cfw .rwb.cfg{background:#1f9d55!important;color:#fff!important}
+#rwM.cfw .rwb.cfp2{background:#8b5cf6!important;color:#fff!important}
+#rwM.cfw .rwb svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+#rwM.cfw .mbox{margin:auto 3px!important;padding:10px 12px 12px!important}
+#rwM.cfw .rwt.cf{display:grid!important;place-items:center;width:150px!important;height:150px!important;margin:12px auto 10px!important}
+#rwM.cfw .rwt.cf img,#rwM.cfw .rwt.cf .gi-wrap{width:88%!important;height:88%!important}
+#rwM.cfw .rwb{height:42px!important;min-height:0!important;font-size:14px!important;border-radius:10px!important}
+#rwM.cfw .rwbtns{gap:8px!important}
+#rwM.cfw .rw2{gap:8px!important}
+#rwM.cfw .rwp{font-size:12.5px!important;padding:3px 10px!important;margin-top:6px}
+#rwM.cfw .rwt.cf{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+#rwM.cfw .mbox{height:auto!important;max-height:94vh!important}
+#rwM.cfw .rwbody,#rwM.cfw .rwh{position:relative!important;display:flex;flex-direction:column;align-items:center}
