@@ -647,42 +647,45 @@ async function tvPlay(forced) {
   const it = tvSum('ice'), ft = tvSum('fire'), tot = it + ft;
   const win = forced || (Math.random() < it / tot ? 'ice' : 'fire'); TV.win = win;
   const ball = $('#tvBall'), ar = $('#tvArena'); ar.classList.add('play'); ball.className = 'ball'; ball.style.display = 'block';
-  const W = ar.clientWidth, H = ar.clientHeight, R = 13;
-  const border = () => tvEdge();
-  let x = border(), y = H / 2, sp = rnd(13, 16), an = rnd(0, Math.PI * 2);
-  let vx = Math.cos(an) * sp, vy = Math.sin(an) * sp;
-  const t0 = performance.now(), dur = 11200;   // 2026-12-03 yozuvi: 183.4 → 194.6 (to'p to'xtashi)
-  // nishon: g'olib tomon hududidagi nuqta (chegaradan uzoqroq)
-  const tgt = () => { const b = border(); return win === 'ice' ? [rnd(R * 2.5, Math.max(R * 3, b - 34)), rnd(H * .3, H * .7)] : [rnd(Math.min(W - R * 3, b + 34), W - R * 2.5), rnd(H * .3, H * .7)] };
-  const [tx, ty] = tgt();
-  const WANDER = .705;   // oxirgi 3.3 s sekinlashish (191.3→194.6)
-  const _W0 = 0; // vaqtning 62% — erkin kezish, keyin silliq sirpanib g'olib tomonda to'xtash (sakrash/teleport yo'q)
+  const W = ar.clientWidth, H = ar.clientHeight, R = 11;
+  // 210132.mp4 (219–230 s) o'lchovlari: to'p pastda paydo bo'ladi (0.73 W, 0.89 H) va 1.5 s "zaryad" halqasi bilan turadi;
+  // keyin otiladi: 0.9 s ≈1250 css px/s, so'ng tezlik eksponent so'nadi (v·e^(−0.85 t)), devorlardan qaytadi, ~4.7 s da to'xtaydi.
+  // To'xtash nuqtasi g'olib tomonda bo'lishi uchun yo'l oldindan hisoblanadi (yo'nalish tanlanadi) — sakrash/teleport yo'q.
+  const edge = tvEdge(), FPS = 60, CH = 1500, FAST = .9, V0 = 1250, K = .85;
+  const sx = W * rnd(.3, .8), sy = H * .89;
+  const sim = an => {
+    let x = sx, y = sy, vx = Math.cos(an), vy = Math.sin(an); const pts = [], hits = [];
+    for (let i = 0, t = 0; i < FPS * 9; i++, t += 1 / FPS) {
+      const v = t < FAST ? V0 : V0 * Math.exp(-K * (t - FAST));
+      if (v < 3) break;
+      x += vx * v / FPS; y += vy * v / FPS;
+      if (x < R) { x = 2 * R - x; vx = Math.abs(vx); hits.push(i) } if (x > W - R) { x = 2 * (W - R) - x; vx = -Math.abs(vx); hits.push(i) }
+      if (y < R) { y = 2 * R - y; vy = Math.abs(vy); hits.push(i) } if (y > H - R) { y = 2 * (H - R) - y; vy = -Math.abs(vy); hits.push(i) }
+      pts.push(x, y);
+    }
+    return { pts, hits };
+  };
+  let path = null;
+  for (let tr = 0; tr < 400 && !path; tr++) {
+    const an = rnd(-Math.PI * .92, -Math.PI * .08);   // yuqoriga qarab otiladi
+    const r = sim(an), n = r.pts.length, fx = r.pts[n - 2];
+    if (win === 'ice' ? fx < edge - R * 1.5 : fx > edge + R * 1.5) path = r;
+  }
+  if (!path) path = sim(-Math.PI / 2);
+  ball.style.left = sx + 'px'; ball.style.top = sy + 'px'; ball.className = 'ball chg';
+  await new Promise(r => setTimeout(r, CH));
+  ball.className = 'ball';
   await new Promise(res => {
-    let last = t0, gx = 0, gy = 0, g0 = null;
+    const t0 = performance.now(), N = path.pts.length / 2, hs = new Set(path.hits); let lastI = -1;
     const step = now => {
-      const dt = Math.min(2, (now - last) / 16.7); last = now; const k = Math.min(1, (now - t0) / dur);
-      if (k < WANDER) {
-        if (Math.random() < .03) { vx += rnd(-2.5, 2.5); vy += rnd(-2.5, 2.5) }
-        const s2 = Math.hypot(vx, vy) || 1, want = 10;   // ≈600 css px/s (190.1–190.5) vx *= want / s2; vy *= want / s2;
-        x += vx * dt; y += vy * dt;
-        if (x < R) { x = R; vx = Math.abs(vx); hit() } if (x > W - R) { x = W - R; vx = -Math.abs(vx); hit() }
-        if (y < R) { y = R; vy = Math.abs(vy); hit() } if (y > H - R) { y = H - R; vy = -Math.abs(vy); hit() }
-      } else {
-        if (!g0) {
-          g0 = { x, y, vx, vy }; gx = x + vx * 18; gy = y + vy * 18; gx = Math.max(R, Math.min(W - R, gx)); gy = Math.max(R, Math.min(H - R, gy));
-          // burilish nuqtasi g'olib tomonda qoladi — to'p chegaradan o'tib, keyin orqaga qaytmaydi
-          const b = border(); gx = win === 'ice' ? Math.min(gx, b - R * 1.6) : Math.max(gx, b + R * 1.6); gx = Math.max(R, Math.min(W - R, gx));
-        }
-        const f = (k - WANDER) / (1 - WANDER), e = 1 - Math.pow(1 - f, 3); // ease-out cubic
-        // kvadratik Bezier: joriy nuqta → harakat yo'nalishidagi nuqta → nishon (yo'nalish keskin o'zgarmaydi)
-        x = (1 - e) * (1 - e) * g0.x + 2 * (1 - e) * e * gx + e * e * tx;
-        y = (1 - e) * (1 - e) * g0.y + 2 * (1 - e) * e * gy + e * e * ty;
-      }
+      const i = Math.min(N - 1, Math.floor((now - t0) / 1000 * FPS));
+      const x = path.pts[i * 2], y = path.pts[i * 2 + 1];
       ball.style.left = x + 'px'; ball.style.top = y + 'px';
-      if (k < .97 && Math.random() < .6) { const tl = document.createElement('i'); tl.className = 'trail'; tl.style.left = x + 'px'; tl.style.top = y + 'px'; ar.appendChild(tl); setTimeout(() => tl.remove(), 400) }
-      if (k < 1) requestAnimationFrame(step); else { ball.classList.add('stop'); res() }
+      for (let j = lastI + 1; j <= i; j++) if (hs.has(j)) { ar.classList.remove('hit'); void ar.offsetWidth; ar.classList.add('hit'); hap(); break }
+      if (i > lastI && i < N * .8 && Math.random() < .6) { const tl = document.createElement('i'); tl.className = 'trail'; tl.style.left = x + 'px'; tl.style.top = y + 'px'; ar.appendChild(tl); setTimeout(() => tl.remove(), 400) }
+      lastI = i;
+      if (i < N - 1) requestAnimationFrame(step); else { setTimeout(() => { ball.classList.add('stop'); res() }, 700) }   // 228.4 to'xtash → 229.1 chaqnash
     };
-    function hit() { ar.classList.remove('hit'); void ar.offsetWidth; ar.classList.add('hit'); hap() }
     requestAnimationFrame(step);
   });
   $(win === 'ice' ? '#tvFire' : '#tvIce').classList.add('lose');

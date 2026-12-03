@@ -390,14 +390,19 @@ function tvRound(h) {
     // tartib: ulush bo'yicha (11:14 yozuvi: 81.6 → 18.1 → 0.1 %)
     // 11:14 yozuvi 4:40–4:45: qator — avatar, nom, %, [sovg'a chiplari], tikish chipi, +natija, ⌄; bosilganda Bet / Won qatorlari ochiladi
     const gchips = p => { const gs = (p.gifts || []).slice(0, 2).map(g => `<span class="tr3-g">${GI(g)}</span>`).join(''); const more = (p.gifts || []).length > 2 ? `<span class="tr3-ch">+${p.gifts.length - 2}</span>` : ''; return gs + more };
-    return `<div class="tr3-sh"><b>${w ? 'Payouts' : 'Losses'}</b><small>${r.length} ${w ? (r.length === 1 ? 'winner' : 'winners') : (r.length === 1 ? 'loser' : 'losers')}</small></div><div class="tr3-l">${r.map(p => { const g = gain(p); return `<div class="tr3-rw"><div class="tr3-r ${p.me ? 'me' : ''} t-${t}">${avP(p.name, p.photo)}<div class="n"><b>${p.me ? 'You' : esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}</b><small>${+(p.amt / teamSum(t) * 100).toFixed(1)}%</small></div>${gchips(p)}${chip(p.amt)}<b class="v ${w ? 'p' : 'm'}">${GEM}${w ? sgn(g) : fmt(p.amt)}</b><i class="cv">⌄</i></div>
+    return `<div class="tr3-sh"><b>${w ? 'Payouts' : 'Losses'}</b><small>${r.length} ${w ? (r.length === 1 ? 'winner' : 'winners') : (r.length === 1 ? 'loser' : 'losers')}</small></div><div class="tr3-l">${r.map(p => { const g = gain(p); return `<div class="tr3-rw"><div class="tr3-r ${p.me ? 'me' : ''} t-${t}">${avP(p.name, p.photo)}<div class="n"><b>${p.me ? 'You' : esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}</b><small>${+(p.amt / teamSum(t) * 100).toFixed(1)}%</small></div>${gchips(p)}${chip(w ? g : p.amt)}<b class="v ${w ? 'p' : 'm'}">${GEM}${w ? sgn(g) : fmt(p.amt)}</b><i class="cv">⌄</i></div>
       <div class="tr3-x"><div class="ln"><span>Bet</span>${gchips(p)}${chip(p.amt)}<b>${GEM}${fmt(p.amt)}</b></div><div class="ln"><span>${w ? 'Won' : 'Lost'}</span>${w ? chip(g) : chip(p.amt)}<b class="${w ? 'p' : 'm'}">${GEM}${w ? sgn(g) : '-' + fmt(p.amt)}</b></div></div></div>` }).join('')}</div>`;
   };
   // o'zi yutqazgan bo'lsa birinchi "Losses" (409.mp4 9:30.5 varianti), aks holda "Payouts"
   const first = me && me.team !== h.win ? (h.win === 'ice' ? 'fire' : 'ice') : h.win;
-  $id('tvRB').innerHTML = `<div class="tr3-cs">${card('ice')}${card('fire')}</div>${you}${sect(first)}${sect(first === 'ice' ? 'fire' : 'ice')}`;
+  // 210132.mp4 231–234 s: varaqda bitta ro'yxat ko'rinadi; Ice/Fire kartasi bosilsa shu jamoa ro'yxati (Payouts ↔ Losses) almashadi
+  const show = t => {
+    $id('tvRB').innerHTML = `<div class="tr3-cs">${card('ice')}${card('fire')}</div>${you}${sect(t) || sect(t === 'ice' ? 'fire' : 'ice')}`;
+    $$('#tvRB .tr3-c').forEach(c => { c.classList.toggle('sel', c.classList.contains('t-' + t)); c.onclick = () => { show(c.classList.contains('t-ice') ? 'ice' : 'fire'); hap('light') } });
+    $$('#tvRB .tr3-r').forEach(r => r.onclick = () => { r.parentElement.classList.toggle('op'); hap('light') });
+  };
+  show(first);
   $id('tvRM').classList.add('tr3');
-  $$('#tvRB .tr3-r').forEach(r => r.onclick = () => { r.parentElement.classList.toggle('op'); hap('light') });
   openM('tvRM');
 }
 

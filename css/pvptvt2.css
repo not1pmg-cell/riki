@@ -537,3 +537,22 @@ body[data-cur="pvp"] #hPill{background:#181818!important}
 #pfB .tf-ok i{width:8px;height:8px;border-radius:50%;background:#f3a76a}#pfB .tf-ok i.ice{background:#5fe3f2}
 #pfB .tf-p{font-size:11.5px;color:#7d7d84;margin-top:12px;line-height:1.45}
 #pvphub .e-pv .st::before,#pvphub .e-tv .st::before{display:none!important}
+/* 210132.mp4 219–222.6 s: otishdan oldin to'p joyida turadi, atrofida 2 ta oq halqa kengayib so'nadi (davri ~0.75 s) */
+#tvt .ball.chg{display:block!important}
+#tvt .ball.chg:before,#tvt .ball.chg:after{display:block!important;content:"";width:46%!important;height:46%!important;margin:-23% 0 0 -23%!important;position:absolute;left:50%;top:50%;width:100%;height:100%;margin:-50% 0 0 -50%;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);animation:tvchg .75s ease-out infinite;pointer-events:none}
+#tvt .ball.chg:after{animation-delay:.37s}
+@keyframes tvchg{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.9);opacity:0}}
+/* 210132.mp4: devorga urilganda halqa yo'q */
+#tvt .tv2-ring{display:none!important}
+/* 210132.mp4: chegara — tanlangan karta (bosilganda almashadi), g'olib emas */
+#tvRM .tr3-c{cursor:pointer;border-color:transparent!important;background:#1f1d29!important}
+#tvRM .tr3-c.sel{background:#292735!important}
+#tvRM .tr3-c.sel.t-fire{border-color:#7b5a4e!important}
+#tvRM .tr3-c.sel.t-ice{border-color:#2d4b5c!important}
+/* 210132.mp4 231–234 s: balandlik mazmunga qarab (faqat bots: ~187 css), maks 90% */
+#tvRM.tr3 .mbox{height:auto!important;max-height:90%!important;padding-bottom:14px!important}
+#tvRM.tr3 .mhead{height:62px!important}
+#tvRM.tr3 #tvRT b{font-size:20px!important;line-height:24px!important}
+#tvRM.tr3 #tvRT small{font-size:11.5px!important}
+#tvRM.tr3 .tr3-ic{width:44px!important;height:44px!important}
+#tvRM.tr3 .mbox>*{zoom:.86}

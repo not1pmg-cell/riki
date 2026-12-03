@@ -492,3 +492,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #boxp .pcgo svg{width:20px;height:20px}
 #boxp .pcgo:active{transform:scale(.97);filter:brightness(1.1)}
 #boxp .pcgo.ld{opacity:.6}
+/* 210132.mp4 (2026-12-03): faol Home — binafsha pill 63×48, #7c60d2, oq ikonka/matn, tepada 28×4 binafsha chiziq */
+nav button.on[data-go="home"]{background:linear-gradient(180deg,#7f63d8,#785bcb)!important;border:0!important;color:#fff!important;font-weight:700!important;height:48px!important;flex:0 0 63px!important;border-radius:12px!important;box-shadow:0 0 18px rgba(124,96,210,.28)!important;position:relative}
+nav button.on[data-go="home"]:before{display:block!important;content:""!important;position:absolute;top:-10px;left:50%;width:28px;height:5px;margin-left:-14px;border-radius:2px 2px 0 0;background:#7c60d2!important}
+/* 210132.mp4: PvP/TvT paneli — 4 tomoni yumaloq karta (r16), ichki chekka 14, nav dan 13 yuqorida */
+#pvp .dock,#tvt .dock{border-radius:16px!important;padding:14px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important}
+/* 210132.mp4: PvP/TvT/o'yinlar ichida ham Home faol (binafsha) — boshqa tab faol bo'lmasa */
+nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]{background:linear-gradient(180deg,#7f63d8,#785bcb)!important;border:0!important;color:#fff!important;font-weight:700!important;height:48px!important;flex:0 0 63px!important;border-radius:12px!important;position:relative}
+nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"] .nvi{background:#fff}
+nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]:before{display:block!important;content:""!important;position:absolute;top:-10px;left:50%;width:28px;height:5px;margin-left:-14px;border-radius:2px 2px 0 0;background:#7c60d2!important}

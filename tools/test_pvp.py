@@ -17,7 +17,7 @@ async def main():
         if await E("document.getElementById('pvTimer').textContent")!='WAITING': bugs.append('timer not WAITING')
         # dock pastda (nav ustida)
         d=await E("[document.querySelector('#pvp .dock').getBoundingClientRect().bottom, document.querySelector('nav').getBoundingClientRect().top]")
-        if abs(d[0]-d[1])>3: bugs.append(f'dock not above nav {d}')
+        if abs(d[1]-d[0]-13)>3: bugs.append(f'dock not 13px above nav {d}')   # 210132.mp4
         # qo'shilish
         await E("PV.pl.push({name:'PvP',amt:3.3,bot:true,c:PAL[0]});pvRender(true)")
         await E("BS.pv.mode='coin';BS.pv.inp.value='10';BS.pv.inp.dispatchEvent(new Event('input'))")

@@ -26,7 +26,8 @@
   setInterval(() => {
     if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 1570) return;
     const all = TV.ice.map(p => ['ice', p]).concat(TV.fire.map(p => ['fire', p]));
-    if (!all.some(([, p]) => p.me)) return;
+    // 210132.mp4 231.5 s: natija varag'i tomoshabinga ham ochiladi (faqat botlar o'ynaganda ham)
+    if (!all.length) return;
     rShown = TV.game;
     if (typeof cur !== 'undefined' && cur !== 'tvt') return;
     const sum = t => TV[t].reduce((a, p) => a + (+p.amt || 0), 0);
