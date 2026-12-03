@@ -386,5 +386,89 @@
   ],
   "js": "(()=>{const f=n=>GIFTS.findIndex(x=>x.n===n);S.inv=[{id:'c',g:f('Snoop Dogg'),v:37.15,m:'Black'},{id:'d',g:f('Plush Pepe'),v:14703.20,m:'Onyx Black'}];RK.phase='wait';RK.waitEnd=performance.now()+4500;BS.bt=null;openBetModal();document.querySelector('#btTabs [data-t=gift]').click();document.querySelector('#btGifts .rg-c').click()})()",
   "wait": 700
+ },
+ "bx_page": {
+  "frame": "frames7/p_259.4.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{S.bal=9948.203;renderBal();RIKI.openBox('black')})()",
+  "wait": 900
+ },
+ "bx_grid": {
+  "frame": "frames7/c_272.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{const c=[...document.querySelectorAll('#home .bx')].find(e=>/Snoop/.test(e.textContent));if(c)window.scrollTo(0,c.getBoundingClientRect().top+scrollY-80)})()",
+  "wait": 600
+ },
+ "bx_bal": {
+  "frame": "frames7/c_262.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{S.bal=9948.203;renderBal();RIKI.openBox('black');setTimeout(()=>balModal(5),50)})()",
+  "wait": 1200
+ },
+ "bx_win": {
+  "frame": "frames7/c_265.5.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{S.bal=9913.203;renderBal();RIKI.openBox('black');const f=n=>GIFTS.findIndex(x=>x.n===n);setTimeout(()=>RIKI_RW('box',{id:'z',g:f('B-Day Candle'),v:26.59,m:'Black'},0),50)})()",
+  "wait": 1200
+ },
+ "bx_farm": {
+  "frame": "frames2/03_farmbox_boost.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{S.bal=10000.003;renderBal();RIKI.openBox('farm');setTimeout(()=>window.scrollTo(0,60),100)})()",
+  "wait": 900
+ },
+ "bx_lose": {
+  "frame": "frames2/05_box_not_this_time.png",
+  "go": "home",
+  "mask": [
+   [
+    0,
+    0,
+    390,
+    66
+   ]
+  ],
+  "js": "(()=>{S.bal=5;renderBal();RIKI.openBox('farm');setTimeout(()=>loseSheet(0.1),50)})()",
+  "wait": 1200
  }
 }

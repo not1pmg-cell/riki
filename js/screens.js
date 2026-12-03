@@ -512,26 +512,26 @@ function dieSVG(n) { const pos = { 1: [[24, 24]], 2: [[15, 15], [33, 33]], 3: [[
   [].forEach(e => { const f = M[e.dataset.g];   // v14: SVG o'rniga haqiqiy sovg'a rasmlari qoladi
  if (!f) return; let sv = f(); if (e.closest('.c-crf') && e.dataset.g === 'Kissed Frog') sv = caseSVG({ id: 'pepe', c: '#22c55e' }); if (e.closest('.c-crf') && e.dataset.g === 'Astral Shard') sv = caseSVG({ id: 'gem', c: '#22d3ee' }); if (e.closest('.c-dic') && e.dataset.g === 'Plush Pepe') sv = dieSVG(6); e.innerHTML = sv; e.removeAttribute('data-g'); e.dataset.f = 1; e.classList.add('oart') });
 }
-const BOXES = [
+const BOXES = [   // tartib va narxlar — 408.mp4 4:29–4:36 (uy sahifasi aylantirilganda)
   { id: 'farm', n: 'Farm', p: 0.1, tag: 'farm', c: '#22c55e', art: ['Plush Pepe', 'Astral Shard', 'Ion Gem'] },
   { id: 'autumn', n: 'Autumn', p: 3.5, tag: 'lim', c: '#f97316', art: ["Durov's Cap", 'Mad Pumpkin', 'Spy Agaric'] },
   { id: 'heaven', n: 'Heaven', p: 10, tag: 'new', c: '#60a5fa', art: ['Faith Amulet', 'Eternal Candle', 'Jelly Bunny'] },
   { id: 'hell', n: 'Hell', p: 10, tag: 'new', c: '#ef4444', art: ['Evil Eye', 'Voodoo Doll', 'Electric Skull'] },
-  { id: 'movie', n: 'Movie', p: 4, c: '#eab308', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
   { id: 'telegram', n: 'Telegram', p: 5, c: '#3b82f6', art: ['Input Key', "Durov's Cap", 'Star Notepad'] },
-  { id: 'space', n: 'Space', p: 6, c: '#8b5cf6', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
   { id: 'adult', n: '18+', p: 7, c: '#e11d48', art: ['Sharp Tongue', 'Sky Stilettos', 'Love Potion'] },
   { id: 'money', n: 'Money', p: 8, c: '#22c55e', art: ['Loot Bag', 'Money Pot', 'Swag Bag'] },
   { id: 'pepe', n: 'Pepe', p: 15, c: '#84cc16', art: ['Plush Pepe', 'Kissed Frog', 'Pet Snake'] },
   { id: 'black', n: 'Black', p: 20, c: '#71717a', art: ["Durov's Cap", 'Electric Skull', 'Heroic Helmet'] },
   { id: 'onyx', n: 'Onyx Black', p: 8, c: '#a1a1aa', art: ['Plush Pepe', 'Swiss Watch', 'Top Hat'] },
-  { id: 'heart', n: 'Heart', p: 2, c: '#ec4899', art: ['Heart Locket', 'Eternal Rose', 'Love Potion'] },
   { id: 'arm', n: 'Arm', p: 2, c: '#6366f1', art: ['Mighty Arm', 'Jolly Chimp', 'Artisan Brick'] },
-  { id: 'oscar', n: 'Oscar', p: 4, c: '#facc15', art: ['Mini Oscar', 'Crystal Ball', 'Kissed Frog'] },
+  { id: 'heart', n: 'Heart', p: 2, c: '#ec4899', art: ['Heart Locket', 'Eternal Rose', 'Love Potion'] },
   { id: 'perfume', n: 'Perfume', p: 4, c: '#ec4899', art: ['Perfume Bottle', 'Love Potion', 'Neko Helmet'] },
+  { id: 'movie', n: 'Movie', p: 4, c: '#eab308', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
+  { id: 'oscar', n: 'Oscar', p: 4, c: '#facc15', art: ['Mini Oscar', 'Crystal Ball', 'Kissed Frog'] },
+  { id: 'space', n: 'Space', p: 6, c: '#8b5cf6', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
+  { id: 'snoop', n: 'Snoop', p: 7.77, c: '#22c55e', art: ['Westside Sign', 'Snoop Dogg', 'Low Rider'] },
   { id: 'ring', n: 'Ring', p: 8, c: '#eab308', art: ['Signet Ring', 'Bonded Ring', 'Swiss Watch'] },
-  { id: 'gem', n: 'Gem', p: 8, c: '#22d3ee', art: ['Astral Shard', 'Eternal Rose', 'Scared Cat'] },
-  { id: 'snoop', n: 'Snoop', p: 9.99, c: '#22c55e', art: ['Westside Sign', 'Snoop Dogg', 'Low Rider'] },
+  { id: 'gem', n: 'Gem', p: 9, c: '#22d3ee', art: ['Astral Shard', 'Eternal Rose', 'Scared Cat'] },
   { id: 'magic', n: 'Magic', p: 10, c: '#a855f7', art: ['Astral Shard', 'Magic Potion', 'Genie Lamp'] },
   { id: 'peach', n: 'Peach', p: 15, c: '#c084fc', art: ['Precious Peach', 'Mini Oscar', 'Genie Lamp'] },
   { id: 'kitty', n: 'Kitty', p: 20, c: '#a3e635', art: ['Scared Cat', 'Mad Pumpkin', 'Top Hat'] },
@@ -542,6 +542,8 @@ const BOXES = [
 ];
 const TOPC = ['Plush Pepe', 'Heart Locket', "Durov's Cap", 'Scared Cat', 'Precious Peach', 'Heroic Helmet', 'Loot Bag', 'Astral Shard'];
 const BOOSTS = [1, 3, 10, 20, 50, 100];
+// BOOST shkalasi — jonli skrinshot (Farm Box): belgilar trekning 3.7/12.7/27.6/40.5/62.7/100 % ida, chiziqlar 7.3/12.9/18.5/27.6/40.5/62.7 %
+const BST_F = [.037, .127, .276, .405, .627, 1], BST_TK = [.073, .129, .185, .276, .405, .627];
 const gOk = n => GBN[n] || GBN[n.replace(/'/g, '’')];
 function boxPool(bx) {
   const set = new Map();
@@ -609,11 +611,11 @@ function boxRender() {
   const gifts = outs.filter(o => !o.bal && !o.none).sort((a, b) => b.v - a.v);
   const bi = BOOSTS.indexOf(BX.boost);
   sec('boxp', `<div class="bxh">${esc(bx.n)} Box</div>
-  <div class="reel2"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(rollOut(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
-  ${!canBoost ? '' : `<div class="boost"><small>BOOST</small><div class="row"><button id="bsM">−</button><div class="bar">${BOOSTS.map(() => '<i></i>').join('')}<b style="width:${(bi + 1) / BOOSTS.length * 100}%"></b></div><button id="bsP">+</button></div><div class="lb">${BOOSTS.map(b => `<span class="${b === BX.boost ? 'on' : ''}">x${b}</span>`).join('')}</div><p>Higher boost — better drops</p></div>`}
+  <div class="reel2 ${bx.id === 'black' ? 'bk' : ''}"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(rollOut(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
+  ${!canBoost ? '' : `<div class="boost"><small>BOOST</small><div class="row"><button id="bsM">−</button><div class="bar">${BST_TK.map(f => `<i style="left:${f * 100}%"></i>`).join('')}<b style="width:${BST_F[bi] * 100}%"></b></div><button id="bsP">+</button></div><div class="lb">${BOOSTS.map((b, j) => `<span class="${b === BX.boost ? 'on' : ''}" style="left:${BST_F[j] * 100}%">x${b}</span>`).join('')}</div><p>Higher boost — better drops</p></div>`}
   <div style="margin-top:12px">${free ? (BX.promo ? `<div class="pcok">${IC.gift}Code <b>${esc(BX.promo)}</b> activated</div><button class="btn-y" id="bxGo">${IC.gift}Open Free Box</button>` : `<div class="pc2"><div class="pch"><i>${IC.gift}</i><div><b>Free Box</b><small>Enter a promo code to open this box</small></div></div><div class="pcr"><input id="pcIn" placeholder="Promo code" autocomplete="off" maxlength="32"><button id="pcGo">Activate</button></div><small class="pcn">Promo codes are posted in our channel and giveaways.</small></div>`) : cost > S.bal ? `<button class="btn-o" id="bxTop">${IC.wallet}Top Up Balance</button>` : `<button class="bxopen ${canBoost ? 'g' : ''}" id="bxGo">Open for ${+cost.toFixed(2)} ${CUR} ${GEM}</button>`}</div>
-  <div class="boxsec">${IC.box}${free || canBoost ? 'Possible Outcomes' : 'Collections in this Box'}</div>
-  <div class="oc">${gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span>${o.g.n === 'Plush Pepe' && bx.id === 'onyx' ? '<i></i>Onyx Black' : 'Random'}</span><small>${(o.w * 100 < .01 ? '<0.01' : (o.w * 100).toFixed(o.w < .01 ? 3 : 2))}%</small></div>`).join('')}
+  <div class="boxsec">${free || canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
+  <div class="oc">${gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md ${bx.id === 'black' || (o.g.n === 'Plush Pepe' && bx.id === 'onyx') ? 'bk' : ''}">${bx.id === 'black' ? '<i></i>Black' : o.g.n === 'Plush Pepe' && bx.id === 'onyx' ? '<i></i>Onyx Black' : 'Random'}</span><small>${(o.w * 100 < .01 ? '<0.01' : (o.w * 100).toFixed(o.w < .01 ? 3 : 2))}%</small></div>`).join('')}
   ${outs.some(o => o.bal) ? `<div class="ocx bl"><div class="im">${GEM.replace('class="gem"', 'class="gem" style="width:60%;height:60%"')}<em>${fmt(outs.filter(o => o.bal)[0].v)}+</em></div><b>${CUR} Balance</b><span>${(outs.filter(o => o.bal).reduce((s, o) => s + o.w, 0) * 100).toFixed(1)}%</span></div>` : ''}</div>`);
   const m = $id('bsM'), p = $id('bsP');
   if (m) { m.onclick = () => { BX.boost = BOOSTS[Math.max(0, bi - 1)]; boxRender() }; p.onclick = () => { BX.boost = BOOSTS[Math.min(BOOSTS.length - 1, bi + 1)]; boxRender() } }
@@ -635,9 +637,9 @@ async function boxOpen(outs, cost, free) {
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const gbtn = $id('bxGo'); if (gbtn) { gbtn.className = 'btn-skip'; gbtn.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gbtn.onclick = () => { tr.style.transition = 'transform .25s ease-out' } }
   await sleep(40);
-  const mid = tr.parentElement.clientWidth / 2; tr.style.transition = 'transform 4.6s cubic-bezier(.12,.7,.16,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
+  const mid = tr.parentElement.clientWidth / 2; tr.style.transition = 'transform .76s cubic-bezier(.08,.72,.12,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
   hap('medium');
-  await new Promise(r => { const t0 = Date.now(); const ck = () => { if (Date.now() - t0 > 4700 || tr.style.transition.startsWith('transform .25')) { setTimeout(r, 300) } else setTimeout(ck, 60) }; ck() });
+  await new Promise(r => { const t0 = Date.now(); const ck = () => { if (Date.now() - t0 > 780 || tr.style.transition.startsWith('transform .25')) { setTimeout(r, 80) } else setTimeout(ck, 60) }; ck() });
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost);
   BX.busy = false; boxRender(); save();
 }
@@ -653,7 +655,7 @@ function boxPay(win, game, cost) {
 }
 ENTER.boxp = boxRender;
 // "Not This Time" — 408.mp4 0:44 (frames2/05)
-document.body.insertAdjacentHTML('beforeend', `<div class="modal lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);
 function loseSheet(cost) { $id('lsTry').innerHTML = `Try Again for ${+cost.toFixed(2)} ${GEM}`; $id('lsTry').onclick = () => { closeM('lsM'); const b = $id('bxGo'); if (b) b.click() }; openM('lsM'); hapN('error') }
 
 // =====================================================================
@@ -689,7 +691,7 @@ async function dailyOpen(outs) {
   const tr = $id('dbTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const b = $id('dbGo'); let skip = false; b.className = 'btn-skip'; b.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; b.onclick = () => { skip = true; tr.style.transition = 'transform .25s ease-out' };
   await sleep(40); const mid = tr.parentElement.clientWidth / 2;
-  tr.style.transition = 'transform 4.6s cubic-bezier(.12,.7,.16,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
+  tr.style.transition = 'transform .76s cubic-bezier(.08,.72,.12,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
   for (let t = 0; t < 47 && !skip; t++) await sleep(100); await sleep(300);
   boxPay(win, 'Daily Box', 0); DB.busy = false; dailyRender();
 }
@@ -1736,7 +1738,7 @@ const _rkR7 = rkRender;
 rkRender = function (f) { _rkR7(f); const b = $id('rkBtn'); if (b.classList.contains('out')) b.innerHTML = b.innerHTML.replace('Cash out', 'Cash Out'); if (RK.my && RK.my.auto) { const r = $('#rkPl .prow.me .pi'); if (r && !r.querySelector('.auto')) r.insertAdjacentHTML('beforeend', `<span class="auto">Auto @${RK.my.auto.toFixed(2)}x</span>`) } };
 
 window.RIKI_TR = trOpen;
-window.RIKI = { BOXES, openBox, sha256, minesFrom, boxOdds, dailyOdds };
+window.loseSheet = loseSheet; window.RIKI = { BOXES, openBox, sha256, minesFrom, boxOdds, dailyOdds };
 // =====================================================================
 //  v10 — qayta ishlangan o'yinlar: Mines, Dice, Upgrade, Crafts,
 //  Spins (Buy Feature oynasi), quti ochish animatsiyasi, sovg'a tanlash
@@ -2682,12 +2684,14 @@ boxOpen = async function (outs, cost, free) {
   if (!wOn()) return _boxOpen(outs, cost, free); if (BX.busy) return; const bx = BX.cur;
   if (free && !BX.promo) return; if (!free && cost > S.bal) { go('topup'); return }
   BX.busy = true;
+  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null }   // 408.mp4 4:20.4–4:20.6: server javobini kutish
   const r = await gPlay('box', { id: free ? 'free' : bx.id, boost: BX.boost || 1 }); if (!r) { BX.busy = false; boxRender(); return }
   if (free) BX.promo = null; gStake(r);
   const win = srvOut(r.o), items = Array.from({ length: 52 }, () => rollOut(outs)); items[44] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
-  await sleep(40); hap('medium'); await reelRun(tr, 44, 5200, skip);
+  await sleep(40); hap('medium'); await reelRun(tr, 44, 760, skip);   // 408.mp4 4:20.67–4:21.41 va 4:24.27–4:24.9: aylanish ≈750 ms, oyna +80 ms
+  await sleep(80);
   const its = gFinish(r, 'Box', true);
   if (win.none) loseSheet(cost); else if (win.bal) balModal(win.v); else winFx((free ? 'Free' : bx.n) + ' Box', 0, its);
   logGame((free ? 'Free' : bx.n) + ' Box', cost, win.v, win.none ? '' : win.bal ? CUR : win.g.n); S.cnt.box = (S.cnt.box || 0) + 1;
@@ -2789,7 +2793,7 @@ function rwSheet(kind, it, ton) {
   const tile = isG ? GII(it).replace(/loading="lazy"/g, '') : GEM.replace('class="gem"', 'class="gem" style="width:62%;height:62%"');
   const name = isG ? esc(g.n) : `${fmt(ton)} ${CUR}`, chip = isG ? `<span class="rwch ${kind === 'rocket' ? 't' : ''}">${it.m ? esc(it.m) : 'Random'}</span>` : `<span class="rwch">${CUR} Balance</span>`;
   const sellLbl = `Sell for ${fmt(sell)} ${GEM}`;
-  let head, body, btns;
+  let head, body, btns; $id('rwM').classList.remove('bxw');
   if (kind === 'rocket') {
     head = `<h3 class="l">Rocket Reward!</h3>`;
     body = `<div class="rwt">${tile}</div><b class="rwn big">${name}</b>${chip}<div class="rwp">${fmt(v)} ${GEM}</div>`;
@@ -2800,11 +2804,15 @@ function rwSheet(kind, it, ton) {
     body = `<div class="rwt glow">${tile}</div><b class="rwn">${name}</b>${chip}<div class="rwv">${GEM}${fmt(v)}</div>`;
     btns = `${isG ? `<button class="rwb green" data-a="sell">${sellLbl}</button>` : ''}<button class="rwb orange" data-a="upgrade">Upgrade Again</button><button class="rwb dark" data-a="keep">Keep Gift</button>`;
   } else {
-    head = `<h3>Congratulations!</h3><p>${isG ? "You've received a special gift" : 'Added to your balance'}</p>`;
-    body = `<div class="rwt glow">${tile}</div><b class="rwn">${name}</b>${chip}<div class="rwv">${GEM}${fmt(v)}</div>`;
-    btns = isG ? `<button class="rwb green" data-a="sell">${sellLbl}</button><div class="rw2"><button class="rwb orange" data-a="upgrade">Upgrade</button><button class="rwb purple" data-a="playhub"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg>Play Hub</button></div>
-      <div class="rw2"><button class="rwb blue" data-a="rocket">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
-      : `<div class="rw2"><button class="rwb blue" data-a="rocket">Rocket</button><button class="rwb purple" data-a="playhub">Play Hub</button></div><button class="rwb dark" data-a="keep">Continue</button>`;
+    // Box / Free / Daily — 408.mp4 4:21.7 ("Balance Increased!") va 4:25.5 ("Congratulations!"): narx qatori va "Sell for" bir xil qiymat
+    const pv = isG ? sell : v;
+    head = isG ? `<h3>Congratulations!</h3><p>You've received a special gift</p>` : `<h3>Balance Increased!</h3><p>Your balance has been updated</p>`;
+    body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b><span class="rwmd"><i></i>${it.m ? esc(it.m) : 'Random'}</span><div class="rwv">${GEM}${fmt(pv)}</div>`
+      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} GRAM Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
+    btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/ui/rw_playhub.png" alt="">Play Hub</button></div>
+      <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
+      : `<button class="rwb green" data-a="keep">Continue</button>`;
+    $id('rwM').classList.add('bxw');
   }
   $id('rwB').innerHTML = `<div class="rwh ${kind === 'rocket' ? 'l' : ''}">${head}</div><div class="rwbody">${body}</div><div class="rwbtns">${btns}</div>`;
   $id('rwB').onclick = e => {

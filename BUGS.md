@@ -28,3 +28,16 @@ Tuzatilgan: splash ikki marta o'chirilganda xato (screens.js) — himoya qo'shil
 | — | Konsol xatolari | 0 |
 
 Tuzatilgan: tugma klassini app.js va epic-rocket.js navbatma-navbat o'zgartirardi (Cash Out ko'k bo'lib qolardi) — endi faqat epic-rocket.js.
+
+## Cases / Box (tools/test_cases.py) — 2026-12-03
+| # | Test | Natija |
+|---|---|---|
+| 1 | Uy sahifasi: qutilar tartibi va narxlari 408.mp4 4:29–4:36 dagidek | ✅ (tuzatildi: Snoop 9.99→7.77, Gem 8→9, tartib) |
+| 2 | Balans yetmaydi → "Top Up Balance" | ✅ |
+| 3 | Ochish: "Open for 20 TON", aylanishda "Skip", natija ≤1.6 s | ✅ (tuzatildi: aylanish 5.2 s edi → 0.76 s) |
+| 4 | Ikki marta bosish — bitta ochilish | ✅ |
+| 5 | Keep Gift / Sell (yozuvdagi summa = to'lov) | ✅ |
+| 6 | Not This Time → Try Again yopiladi va qayta ochadi | ✅ (tuzatildi: oyna o'rtada karta edi → pastki varaq) |
+| 7 | Farm BOOST x3 → "Open for 0.3 TON" | ✅ |
+| 8 | Server: games.py BOXES ilovadagi qutilar bilan bir xil | ✅ (tuzatildi: heaven/hell/arm/heart/snoop/peach/vip serverda yo'q edi → ochishda xato) |
+| — | Konsol xatolari | 0 |

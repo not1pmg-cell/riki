@@ -113,3 +113,20 @@ UNCLEAR (Mines): oltin chip qiymati qoidasi; yutuq holati qancha turadi va konfe
 UNCLEAR (Rocket): portlash matni rangi 5–10x oralig'ida (faqat 1.20/1.48 ko'k, 2.21 yashil, 80.03 to'q sariq ko'rilgan);
 TON tabida bo'sh miqdor bilan tugma matni ("Place 0.00 TON Bet" qilindi); Auto cashout yoqilganda chiqadigan maydon ko'rinishi;
 "Rocket Reward!" oynasi — 409.mp4 da Cash Out dan keyin ko'rinmaydi, oldingi manbadan qoldirildi; qatorlar tartibi (kadrda summa bo'yicha emas).
+
+## CASES — qayta qurildi (408.mp4 4:19–4:36, jonli skrinshot Farm Box)
+| Ekran | Kadr | Diff | Holat |
+|---|---|---|---|
+| Black Box sahifasi | frames7/p_259.4 | 20.8% | ⚠️ sovg'a rasmlari CDN (sinovda yo'q), narxlar katalogdan |
+| Balance Increased! | frames7/c_262 | 17.6% | ✅ (farq — konfetti) |
+| Congratulations! | frames7/c_265.5 | 17.4% | ✅ (farq — konfetti, rasm) |
+| Not This Time | frames2/05 | 19.6% | ✅ |
+| Uy — qutilar to'ri | frames7/c_272 | — | ✅ tartib/narx |
+
+| Harakat | Original | RIKI |
+|---|---|---|
+| Ochish → Processing | ≈0.5 s (server) | server javobigacha "Processing..." |
+| Lenta aylanishi | ≈750 ms (4:20.67–4:21.41) | 760 ms |
+| To'xtash → oyna | +80 ms | +80 ms |
+
+UNCLEAR (Cases): balans plitkasining lentadagi ko'rinishi; "Sell for" — 95% (orqa xalta bilan bir xil) yoki to'liq qiymat; daily box aylanish vaqti; Farm sahifasi originalda aylantirilgan holatda.

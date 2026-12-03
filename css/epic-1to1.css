@@ -339,3 +339,93 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #tvt .tvcard.play .tvice::before{right:74px;background-image:url(../assets/tvt/ice_play_fill.png)!important}
 #tvt .tvcard.play .ip,#tvt .tvcard.play .fp{top:7px;font-size:15px}
 #tvt .tvcard.play .tvbub{display:none!important}
+/* Box: "Processing..." holati — 408.mp4 4:20.4 (tugma o'rnida qorong'i, aylanuvchi halqa = Rocket yuklanish halqasi PNG) */
+#boxp .btn-proc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56.3px;border:0;border-radius:14px;background:#222124;color:#cfcfcf;font-size:16px;font-weight:600;font-family:inherit}
+#boxp .btn-proc .spn{width:22px;height:22px;animation:bxSpn .8s linear infinite}
+@keyframes bxSpn{to{transform:rotate(360deg)}}
+/* ===== Box sahifasi — 408.mp4 4:19.4 (Black Box), 390 px: sarlavha 24/700 (quti 83.5); lenta 15.9–374.1 × 138.6–229.5 #2c2c2c chegara #323232 r16;
+   plitka 64×66 (+9,+12.4) #141414 r10, oraliq 12.4; tugma 255.4–311.7 (56.3) #8672e0→#7a66d4 r14; bo'lim sarlavhasi 20/700 markaz 370;
+   kartalar 25–187 / 203–365 (162×241, oraliq 16 / 17) #2a2a2a r14; plitka 136×138 (+13,+14) chegara 2.5 #b79223 fon #16140c;
+   narx belgisi o'ng +9, tepa +10, h26 #19120a; nom 16/600 markaz +173; model pilli 72×32 (+194) #1d1d1d ===== */
+#boxp .bxh{margin-top:17.5px!important;font-size:24px!important;line-height:28px!important;font-weight:700!important;padding:0 15.9px!important}
+#boxp .reel2{margin:27px 15.9px 0!important;height:91px!important;background:#2c2c2c!important;border:1px solid #323232!important;border-radius:16px!important;box-sizing:border-box}
+#boxp .reel2 .tr{padding-left:8px;gap:12.4px!important;top:11.4px!important}
+#boxp .reel2 .tl{width:64.5px!important;height:66px!important;border-radius:10px!important;flex:none}
+#boxp .reel2.bk .tl{background:#141414!important;border:0!important}
+#boxp #bxGo,#boxp .btn-skip,#boxp .btn-proc{margin:25.9px 15.9px 0!important;width:calc(100% - 31.8px)!important;height:56.3px!important;border-radius:14px!important}
+#boxp #bxGo.bxopen.g{background:linear-gradient(90deg,#1fbf6d,#22c55e)!important}
+#boxp #bxGo.bxopen:not(.g){background:linear-gradient(90deg,#8672e0,#7a66d4)!important}
+#boxp #bxGo:not(.btn-skip):not(.btn-proc){font-size:18px!important;font-weight:500!important}
+#boxp .boxsec{margin:44.7px 15.9px 0!important;font-size:20px!important;font-weight:700!important;height:28px;align-items:center}
+#boxp .oc{grid-template-columns:162px 162px!important;column-gap:16px!important;row-gap:17px!important;justify-content:center;margin-top:26px!important;padding:0!important}
+#boxp .ocx{height:241px;box-sizing:border-box;background:#2a2a2a!important;border-radius:14px!important;padding:14px 13px 0!important;position:relative}
+#boxp .ocx .im{width:136px;height:138px;aspect-ratio:auto!important;border:2.5px solid #b79223!important;border-radius:14px!important;background:#16140c!important;box-sizing:border-box}
+#boxp .ocx .im em{top:-4px!important;right:-4px!important;height:26px;box-sizing:border-box;border-radius:8px!important;background:#19120a!important;font-size:14px!important;font-weight:700!important;padding:0 8px!important}
+#boxp .ocx b{position:absolute;left:0;right:0;top:163px;margin:0!important;font-size:16px!important;line-height:20px;font-weight:600}
+#boxp .ocx>span.md{position:absolute;top:194px;left:50%;transform:translateX(-50%);height:32px;min-width:72px;box-sizing:border-box;padding:0 10px;border-radius:9px;font-size:13px!important;font-weight:500!important;justify-content:center;gap:7px}
+#boxp .ocx>span.md i{width:12px;height:12px;border-radius:50%;background:#2a2a2a}
+#boxp{padding-left:0!important;padding-right:0!important}
+#boxp .bxh{margin-top:12.5px!important}
+#boxp .reel2{margin-top:20px!important}
+#boxp .boxsec{padding-left:10.6px;gap:10.6px}
+#boxp .boxsec .bsi{width:24px;height:26px}
+/* ===== Box yutuq oynalari — 408.mp4 4:21.7 / 4:25.5 (varaq tepasidan): tutqich +11.2 (40×4); yopish 33 px markaz (354.9, +27.9);
+   sarlavha 25/700 markaz +54.5; izoh 15 #8a8a8a markaz +88; plitka 148.6² +119 (#131313, yashil nur) | balans: #3c3849 + gem PNG;
+   nom 17/700 markaz +299.5; pill 73×25 +322 (#16171a, nuqta) | "Balance" 61×25 (#23284a / #5b9cf0); narx 16/700 markaz +367;
+   tugmalar 20.3–369.7: Sell / Continue 51.3 (+401), qatorlar 47.7 (+463, +519.6), ustun oralig'i 8, pastki bo'shliq 29 ===== */
+.rwm.bxw .mbox{background:#1a1920!important;border-radius:22px 22px 0 0!important;padding:0 20.3px 29px!important;box-sizing:border-box}
+.rwm.bxw .grab{display:block!important;width:40px!important;height:4px!important;margin:11.2px auto 0!important;border-radius:2px;background:#4a4950!important}
+.rwm.bxw .mx{position:absolute!important;top:11.4px!important;right:18.6px!important;width:33px!important;height:33px!important;border-radius:50%!important;background:#2a2930!important;color:#cfcfcf!important;font-size:15px!important;border:0!important}
+.rwm.bxw .rwh{text-align:center;margin-top:26.3px}
+.rwm.bxw .rwh h3{font-size:25px!important;line-height:30px;font-weight:700!important;margin:0!important;color:#fff}
+.rwm.bxw .rwh p{font-size:15px!important;line-height:18px;color:#8a8a8a!important;margin:15.5px 0 0!important}
+.rwm.bxw .rwbody{display:flex;flex-direction:column;align-items:center}
+.rwm.bxw .rwt{width:148.6px!important;height:148.6px!important;margin-top:22.4px!important;border-radius:22px!important;display:grid;place-items:center;box-sizing:border-box}
+.rwm.bxw .rwt.bx{background:#131313!important;box-shadow:0 0 34px 6px #22c55e26!important;border:0!important}
+.rwm.bxw .rwt.bx .gi-wrap,.rwm.bxw .rwt.bx img{width:108px;height:108px;object-fit:contain}
+.rwm.bxw .rwt.bxb{background:#3c3849!important;border:1.3px solid #4d4858!important;box-shadow:0 0 34px 6px #22c55e1f!important}
+.rwm.bxw .rwt.bxb img{width:130px;height:87.6px}
+.rwm.bxw .rwn{font-size:17px!important;line-height:21px;font-weight:700!important;margin-top:20.5px!important;color:#fff}
+.rwm.bxw .rwmd,.rwm.bxw .rwbl{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:25px;min-width:61px;box-sizing:border-box;padding:0 10px;margin-top:2px;border-radius:8px;font-size:13px;font-weight:500}
+.rwm.bxw .rwmd{background:#16171a;color:#9b9b9b;min-width:73px}
+.rwm.bxw .rwmd i{width:11px;height:11px;border-radius:50%;background:#26272b}
+.rwm.bxw .rwbl{background:#23284a;color:#5b9cf0;border:1px solid #33396a}
+.rwm.bxw .rwv{display:flex;align-items:center;gap:7px;margin-top:9.5px;font-size:16px;font-weight:700;color:#fff;height:22px}
+.rwm.bxw .rwv .gem{width:18px;height:18px}
+.rwm.bxw .rwbtns{margin-top:22px;display:flex;flex-direction:column;gap:9.8px}
+.rwm.bxw .rw2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rwm.bxw .rwb{height:47.7px;border-radius:14px!important;border:0!important;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px!important;font-weight:700!important;color:#fff!important;font-family:inherit;margin:0!important;transition:transform .1s,filter .1s}
+.rwm.bxw .rwb:active{transform:scale(.97);filter:brightness(.92)}
+.rwm.bxw .rwbtns>.rwb.green{height:51.3px}
+.rwm.bxw .rwb img{width:20px;height:18.7px}
+.rwm.bxw .rwb.green{background:linear-gradient(90deg,#1a9f41,#23bf63)!important}
+.rwm.bxw .rwb.orange{background:linear-gradient(90deg,#f59a1b,#f3721c)!important}
+.rwm.bxw .rwb.purple{background:linear-gradient(90deg,#895ae7,#7a39ea)!important}
+.rwm.bxw .rwb.blue{background:linear-gradient(90deg,#0e9ff0,#3661e0)!important}
+.rwm.bxw .rwb.dark{background:#2c2b32!important}
+.rwm.bxw .rwb .gem{width:18px;height:18px}
+.rwm.bxw .rwh{margin-top:23.8px!important;padding:0!important}
+.rwm.bxw .rwh p{margin-top:9.5px!important}
+.rwm.bxw .rwt{margin-top:22px!important}
+.rwm.bxw .rwmd,.rwm.bxw .rwbl{margin-top:11.6px!important}
+.rwm.bxw .rwv{margin-top:8px!important}
+.rwm.bxw .rwbtns{margin-top:24px!important}
+/* BOOST (Farm) — jonli skrinshot: panel foni yo'q; "BOOST" #9a9a9a; −/+ 28.5² r8 #2b2b2b; trek 28.5 r8 #2c2c2c, chiziqlar #4a4a4a;
+   to'ldirish yashil + oq tutqich; belgilar trek ostida (tanlangani oq qalin) */
+#boxp .boost{background:none!important;padding:0!important;margin:22px 15.9px 0!important}
+#boxp .boost>small{font-size:13px!important;font-weight:600!important;letter-spacing:0!important;color:#9a9a9a!important}
+#boxp .boost .row{gap:7px!important;margin-top:7px!important}
+#boxp .boost .row button{width:28.5px!important;height:28.5px!important;border-radius:8px!important;background:#2b2b2b!important;color:#cfcfcf;font-size:17px!important}
+#boxp .boost .bar{height:28.5px!important;border-radius:8px!important;background:#2c2c2c!important;display:block!important}
+#boxp .boost .bar i{position:absolute;top:5px;bottom:5px;width:1.4px;border:0!important;background:#4a4a4a}
+#boxp .boost .bar b{border-radius:8px 0 0 8px!important;background:linear-gradient(90deg,#2fbf71,#25b469)!important;min-width:9px}
+#boxp .boost .bar b::after{content:"";position:absolute;right:0;top:3px;bottom:3px;width:3px;border-radius:2px;background:#fff}
+#boxp .boost .lb{position:relative;height:18px;padding:0!important;margin:5px 35.5px 0!important;display:block!important}
+#boxp .boost .lb span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:600;color:#8a8a8a}
+#boxp .boost .lb span:last-child{transform:translateX(-100%)}
+#boxp .boost .lb span.on{color:#fff;font-weight:700}
+#boxp .boost p{font-size:12px!important;color:#7a7a7a!important;margin-top:4px!important}
+#boxp #bxTop{margin:16px 15.9px 0!important;width:calc(100% - 31.8px)!important;height:52px!important;border-radius:14px!important}
+
+#boxp .ocx>span.md.bk{background:#1d1d1d!important;color:#9b9b9b!important}
+#boxp .ocx>span.md:not(.bk){height:26px;top:197px;background:#3b2f63!important;color:#b9a8ff!important}
