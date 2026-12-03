@@ -2828,3 +2828,7 @@ img.dm{object-fit:contain;flex:none}
 @keyframes cfFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),900px) rotate(var(--r));opacity:.9}}
 
 .rwbody{display:flex;flex-direction:column;align-items:center}
+
+/* PvP: prevent the GRAM image in the amount field from overflowing. */
+#pvp .dock .inp > .gm { display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; width:18px; height:18px; overflow:hidden; pointer-events:none; }
+#pvp .dock .inp > .gm > img.gem { display:block; width:18px!important; height:18px!important; max-width:100%; max-height:100%; object-fit:contain; }
