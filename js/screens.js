@@ -2149,7 +2149,7 @@ $id('bfP1').onclick = () => { $('#spBet').value = fmt(Math.min(500, spBet() + (s
 $id('bfGo').onclick = () => {
   const c = r2(spBet() * 100); if (c > S.bal) { toast('Insufficient balance'); go('topup'); return }
   setBal(-c); logGame('Spins', c, 0, 'Buy feature'); SP.free = 10; SP.freeMul = 10; spUI(); closeM('bfM');
-  const B = $id('fsBan'); B.classList.add('on'); hapN('success'); setTimeout(() => { B.classList.remove('on'); spSpin() }, 1700);
+  spBonus(10, () => spSpin());
 };
 
 // =====================================================================
@@ -2693,9 +2693,7 @@ async function spSpinS() {
   SP.busy = true; $('#spBtn').classList.add('busy');
   const r = await gPlay('spins', { bet, dc: SP.dc });
   if (!r) { SP.busy = false; $('#spBtn').classList.remove('busy'); $('#spAuto').checked = false; return }
-  gStake(r); SP.grid = r.grid; spDraw(true); hap();
-  await sleep([0, 1100, 750, 450][SP.spd]);
-  if (r.wins.length) $$('#sGrid .tok').forEach(t => t.classList.add(r.wins.includes(+t.dataset.k) ? 'win' : 'dimt'));
+  gStake(r); SP.grid = r.grid; await spPresent(r.grid, r.wins, r.pay);
   const win = r.pay, sIts = gFinish(r, 'Spins', true);
   if (win > 0) { hapN('success'); if (win >= r.bet * 10 || sIts.length) winFx('Spins', r.cash, sIts); else toast(`+${g$(win)}`) }
   logGame('Spins', cost, win, free ? 'free' : '');
@@ -2711,7 +2709,7 @@ $id('bfGo').onclick = async () => {
   const c = r2(spBet() * 100); if (c > S.bal) { toast('Insufficient balance'); go('topup'); return }
   const r = await gPlay('spins', { bet: spBet(), buy: true }); if (!r) return;
   S.bal = r.bal; renderBal(); save(); logGame('Spins', c, 0, 'Buy feature'); SP.free = r.free; SP.freeMul = r.mul; spUI(); closeM('bfM');
-  const B = $id('fsBan'); B.classList.add('on'); hapN('success'); setTimeout(() => { B.classList.remove('on'); spSpinS() }, 1700);
+  spBonus(10, () => spSpinS());
 };
 const _entSpins = ENTER.spins; ENTER.spins = () => { _entSpins && _entSpins(); gSyncState() };
 
@@ -3144,4 +3142,84 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
   const _g = window.go; window.go = go = function (id, np) { const r = _g(id, np); if (id === 'home' || id === 'playhub') setTimeout(playAll, 50); return r };
   ['touchstart', 'pointerdown', 'visibilitychange'].forEach(ev => document.addEventListener(ev, playAll, { passive: true }));
   setTimeout(playAll, 300);
+})();
+
+// =====================================================================
+//  SPINS — 210132.mp4 (48–110 s) bo'yicha ko'rinish:
+//  tushish → yutgan belgilar yonib uchqun bilan yorilib ketadi, qolganlar pastga tushadi, yangilari tepadan to'ladi (tumble);
+//  tepada "Tumble Win ◆ X", markazda yashil "+X"; free spins — oltin ramka/oltin tangalar, "TOTAL WIN", "Free spins: N";
+//  sotib olinganda "Congratulations! You have won 10 Free Spins" oynasi. To'lov serverdagidek (grid/wins/pay) — o'zgarmaydi.
+// =====================================================================
+(function () {
+  const $id = id => document.getElementById(id);
+  const box = document.querySelector('#spins .spbox'), grid = $id('sGrid');
+  grid.insertAdjacentHTML('beforebegin', '<div class="sp-tw" id="spTw"></div>');
+  $id('spBtn').insertAdjacentHTML('afterend', '<div class="sp-fs" id="spFs"></div>');
+  const inpBox = $id('spBet').parentElement; inpBox.insertAdjacentHTML('afterbegin', '<small class="sp-twl">TOTAL WIN</small><b class="sp-twv" id="spTot"></b>');
+  document.body.insertAdjacentHTML('beforeend', `<div class="modal sp-bon" id="spBonM"><div class="mbox"><small>BONUS</small><h3>Congratulations! You have won</h3><b id="spBonN">10</b><span>Free Spins</span><button class="btn-y" id="spBonGo">Get 10 Free Spins</button></div></div>`);
+  let tot = 0;
+  const sp = () => [0, 1, .7, .45][SP.spd] || 1;
+  const sl = ms => sleep(ms * sp());
+  const tok = (k, cls, st) => `<div class="tok ${cls || ''}" style="${st || ''}" data-k="${k}">${GI(SP_SYM[k])}</div>`;
+  function gold() {
+    const on = SP.free > 0 || box.classList.contains('fsx');
+    box.classList.toggle('gold', on);
+    $id('spFs').textContent = SP.free > 0 ? 'Free spins: ' + SP.free : ''; $id('spFs').classList.toggle('on', SP.free > 0);
+    $id('spTot').innerHTML = `${fmt(tot)}`;
+  }
+  window.spGold = gold;
+  function burst(t) {
+    const r = t.getBoundingClientRect(), g = grid.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('i'); p.className = 'sp-pt'; const a = Math.random() * 6.28, d = 18 + Math.random() * 34;
+      p.style.left = (r.left - g.left + r.width / 2) + 'px'; p.style.top = (r.top - g.top + r.height / 2) + 'px';
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      p.style.background = ['#7cf7c4', '#69b7ff', '#ffe27a', '#c58cff', '#fff'][i % 5];
+      grid.appendChild(p); setTimeout(() => p.remove(), 700);
+    }
+  }
+  window.spPresent = async function (g, wins, pay) {
+    grid.style.position = 'relative';
+    $id('spTw').classList.remove('on');
+    // 1) ustunlar bo'yicha tushish (chapdan o'ngga ketma-ket)
+    grid.innerHTML = g.map((k, i) => tok(k, 'drop', `--sd:${.32 * sp()}s;animation-delay:${((i % 5) * .06 + Math.floor(i / 5) * .03) * sp()}s`)).join('');
+    hap(); await sl(750);
+    if (!wins || !wins.length || !(pay > 0)) { if (SP.free > 0 || box.classList.contains('gold')) gold(); return }
+    // 2) yutgan belgilar yonadi
+    const ts = [...grid.children];
+    const W = ts.filter(t => wins.includes(+t.dataset.k));
+    W.forEach(t => t.classList.add('win')); await sl(650);
+    // markazda "+X" va tepada "Tumble Win"
+    const gr = grid.getBoundingClientRect(); let cx = 0, cy = 0; W.forEach(t => { const r = t.getBoundingClientRect(); cx += r.left + r.width / 2 - gr.left; cy += r.top + r.height / 2 - gr.top });
+    const pl = document.createElement('div'); pl.className = 'sp-plus'; pl.innerHTML = `${GEM}+${fmt(pay)}`; pl.style.left = cx / W.length + 'px'; pl.style.top = cy / W.length + 'px'; grid.appendChild(pl); setTimeout(() => pl.remove(), 1500);
+    $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(pay)}`; $id('spTw').classList.add('on');
+    // 3) yorilish
+    W.forEach(t => { burst(t); t.classList.add('pop') }); hapN('success');
+    await sl(380);
+    // 4) qolganlar pastga, tepadan yangilari (yangi yutuq hosil qilmaydigan belgilar)
+    const cnt = Array(9).fill(0); g.forEach((k, i) => { if (!wins.includes(k)) cnt[k]++ });
+    const pick = () => { const ok = SP_SYM.map((_, k) => k).filter(k => !wins.includes(k) && cnt[k] < 7); const k = ok[Math.floor(Math.random() * ok.length)] ?? 0; cnt[k]++; return k };
+    const ng = Array(25), fall = Array(25).fill(0), fresh = Array(25).fill(false);
+    for (let c = 0; c < 5; c++) {
+      const keep = []; for (let r = 4; r >= 0; r--) { const k = g[r * 5 + c]; if (!wins.includes(k)) keep.push([k, r]) }
+      let r = 4; keep.forEach(([k, r0]) => { ng[r * 5 + c] = k; fall[r * 5 + c] = r - r0; r-- });
+      const n = r + 1; for (; r >= 0; r--) { ng[r * 5 + c] = pick(); fall[r * 5 + c] = n; fresh[r * 5 + c] = true }
+    }
+    grid.innerHTML = ng.map((k, i) => fall[i] ? tok(k, 'fall', `--fy:${fall[i]};--sd:${(.22 + fall[i] * .05) * sp()}s;animation-delay:${(i % 5) * .03 * sp()}s`) : tok(k)).join('');
+    SP.grid = ng; tot = r2(tot + pay); if (SP.free > 0 || box.classList.contains('gold')) gold();
+    await sl(700);
+  };
+  window.spBonus = function (n, go) {
+    $id('spBonN').textContent = n; $id('spBonGo').textContent = `Get ${n} Free Spins`;
+    openM('spBonM'); hapN('success');
+    $id('spBonGo').onclick = () => { closeM('spBonM'); tot = 0; box.classList.add('fsx'); gold(); go && go() };
+  };
+  // free spins tugaganda: oltin rejim 2 s turadi, keyin oddiy holat
+  const ui0 = window.spUI || spUI;
+  window.spUI = spUI = function () {
+    const r = ui0.apply(this, arguments);
+    if (SP.free > 0) gold();
+    else if (box.classList.contains('fsx')) { gold(); setTimeout(() => { if (SP.free > 0) return; box.classList.remove('fsx', 'gold'); tot = 0; gold() }, 2200) }
+    return r;
+  };
 })();

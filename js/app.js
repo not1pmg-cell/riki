@@ -862,11 +862,9 @@ async function spSpin() {
   SP.busy = true; $('#spBtn').classList.add('busy'); if (cost) setBal(-cost);
   let g = spRoll(), r = spEval(g);
   if (SP.dc && !r.w && Math.random() < .3) { g = spRoll(); r = spEval(g) }
-  SP.grid = g; spDraw(true); hap();
-  await sleep([0, 1100, 750, 450][SP.spd]);
   const mul = free ? SP.freeMul : 1;
   const win = Math.round(r.w * bet * mul * ((CFG.RTP || {}).spins || 100) / 100 * 100) / 100;
-  if (r.wins.length) $$('#sGrid .tok').forEach(t => t.classList.add(r.wins.includes(+t.dataset.k) ? 'win' : 'dimt'));
+  SP.grid = g; await (window.spPresent ? spPresent(g, r.wins, win) : (spDraw(true), sleep(900)));
   if (win > 0) { window.payWin ? payWin(win, 'Spins') : setBal(win); hapN('success');  }
   logGame('Spins', cost, win, free ? 'free' : '');
   if (free) { SP.free--; if (!SP.free) { toast('🎁 Free spins finished'); SP.freeMul = 1 } }
