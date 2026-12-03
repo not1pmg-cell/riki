@@ -381,7 +381,7 @@ window.PVS_ = 1; const PVS = { last: S.pvLast || null, top: (S.pvTop && S.pvTop.
 $('#pvp .pvarc').insertAdjacentHTML('beforebegin', `<div class="pvst" id="pvSt"></div>`);
 $id('pvPl').insertAdjacentHTML('afterend', `<div class="pvhash" id="pvHash"></div>`);
 function pvStats() {
-  const box = (x, lb) => x ? `<div><b>${x.bot ? '' : '@'}${esc(x.n)}${x.bot ? ' <span class="bt">BOT</span>' : ''}</b><em>+${fmt(x.w)}${GEM}</em><small><span>${lb}</span><span>${x.c.toFixed(1)}%</span></small></div>` : `<div><b style="color:#777">—</b><small><span>${lb}</span><span></span></small></div>`;
+  const box = (x, lb) => x ? `<div><b>${esc(x.n)}${x.bot ? ' <span class="bt">BOT</span>' : ''}</b><em>+${+(+x.w).toFixed(2)}${GEM}</em><small><span>${lb}</span><span>${x.c.toFixed(1)}%</span></small></div>` : `<div><b style="color:#777">—</b><small><span>${lb}</span><span></span></small></div>`;
   $id('pvSt').innerHTML = box(PVS.last, 'Last Game') + box(PVS.top, 'Top of the Day');
   $id('pvHash').innerHTML = `Hash: ${PVS.hash.slice(0, 5)}...${PVS.hash.slice(-5)} <button data-cp>${IC.copy}</button>`;
 }

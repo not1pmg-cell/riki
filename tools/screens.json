@@ -496,7 +496,7 @@
     66
    ]
   ],
-  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.end=Date.now()+19000;PV.game='d5883b1c';pvRender(true)})()",
+  "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=9090;renderBal();PV.pl=[{name:'PvP',amt:3.3,bot:true,c:PAL[0]},{name:'Amber Raven 974',amt:400.28,me:true,c:PAL[1]}];PV.end=Date.now()+19000;PV.game='d5883b1c';pvRender(true);PVS.last={n:'x',w:1,c:1};PVS.top={n:'y',w:1,c:1};pvStats();setTimeout(()=>{document.scrollingElement.scrollTop=44},100)})()",
   "wait": 800
  },
  "pv_empty": {
@@ -582,7 +582,7 @@
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=0.02;renderBal();PVS.last={n:'Coral Sphinx',w:26.2,c:6.9};PVS.top={n:'levaworldd',w:252.2,c:55.3};pvStats();PV.pl=[{name:'PvP',amt:3.6,bot:true,c:PAL[0]},{name:'Fancy Panther',amt:0.13,c:PAL[1]}];PV.end=Date.now()+14000;PV.game=530768;pvRender(true)})()",
   "wait": 900,
-  "vw": 458
+  "vw": 450
  },
  "pv9_spin": {
   "frame": "frames9/f_99.png",
@@ -597,12 +597,11 @@
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();S.bal=0.02;renderBal();PVS.last={n:'Coral Sphinx',w:26.2,c:6.9};PVS.top={n:'levaworldd',w:252.2,c:55.3};pvStats();PV.pl=[{name:'PvP',amt:3.6,bot:true,c:PAL[0]},{name:'Fancy Panther',amt:0.13,c:PAL[1]},{name:'Coral Sphinx',amt:2,c:PAL[2]},{name:'yaquxa',amt:0.1,c:PAL[3]},{name:'khqjfduq',amt:0.25,c:PAL[4]},{name:'wuzvo',amt:0.1,c:PAL[5]}];PV.game=530768;pvSpin(PV.pl[0])})()",
   "wait": 9000,
-  "vw": 458
+  "vw": 450
  },
  "hub9": {
   "frame": "frames9/f_20.png",
   "go": "pvphub",
-  "vw": 458,
   "mask": [
    [
     0,
@@ -612,12 +611,12 @@
    ]
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();tvReset();S.bal=0.02;renderBal();PV.pl=[['PvP',9.6],['Coral Sphinx',5.9],['EGA_BEKO',2.6],['khqjfduq',0.13],['yaquxa',0.1],['nulam',0.1]].map((x,i)=>({name:x[0],amt:x[1],bot:x[0]==='PvP',c:PAL[i]}));pvSpin(PV.pl[0]);pvHub()})()",
-  "wait": 4000
+  "wait": 4000,
+  "vw": 450
  },
  "hub9w": {
   "frame": "frames9/f_33.png",
   "go": "pvphub",
-  "vw": 458,
   "mask": [
    [
     0,
@@ -627,12 +626,12 @@
    ]
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);pvReset();tvReset();S.bal=0.02;renderBal();PV.pl=[['PvP',9.6],['Coral Sphinx',5.9],['EGA_BEKO',2.6],['khqjfduq',0.13],['yaquxa',0.1],['nulam',0.1]].map((x,i)=>({name:x[0],amt:x[1],bot:x[0]==='PvP',c:PAL[i]}));pvSpin(PV.pl[0]);pvHub()})()",
-  "wait": 15500
+  "wait": 15500,
+  "vw": 450
  },
  "tv9_cd": {
   "frame": "frames9/f_178.png",
   "go": "tvt",
-  "vw": 458,
   "mask": [
    [
     0,
@@ -642,12 +641,12 @@
    ]
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=0.02;renderBal();TV.ice=[{name:'Ice',bot:true,amt:7.39},{name:'khqjfdug',amt:0.1}];TV.fire=[{name:'Fire',bot:true,amt:78.19},{name:'Steel Rookie',amt:10},{name:'loseludka',amt:10}];TV.end=Date.now()+9000;tvRender(true)})()",
-  "wait": 900
+  "wait": 900,
+  "vw": 450
  },
  "tv9_wait": {
   "frame": "frames9/f_214.png",
   "go": "tvt",
-  "vw": 458,
   "mask": [
    [
     0,
@@ -657,12 +656,12 @@
    ]
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=0.02;renderBal();tvRender(true)})()",
-  "wait": 900
+  "wait": 900,
+  "vw": 450
  },
  "tv9_end": {
   "frame": "frames9/f_196.png",
   "go": "tvt",
-  "vw": 458,
   "mask": [
    [
     0,
@@ -672,14 +671,15 @@
    ]
   ],
   "js": "(()=>{window.LIVE_HOOK&&(window.LIVE_HOOK.on=()=>false);tvReset();S.bal=0.02;renderBal();TV.ice=[{name:'Ice',bot:true,amt:7.39},{name:'khqjfdug',amt:0.1}];TV.fire=[{name:'Fire',bot:true,amt:78.19},{name:'Steel Rookie',amt:10},{name:'loseludka',amt:10}];tvRender(true);tvPlay('fire')})()",
-  "wait": 9000
+  "wait": 9000,
+  "vw": 450
  },
  "home10": {
   "frame": "frames10/h_2.png",
   "go": "home",
-  "vw": 440,
   "mask": [],
   "js": "S.bal=0.029;renderBal()",
-  "wait": 900
+  "wait": 900,
+  "vw": 450
  }
 }

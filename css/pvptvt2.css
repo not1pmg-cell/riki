@@ -440,3 +440,32 @@
 #tvRes b{display:inline-block!important;padding:0 10px!important;height:16px;line-height:16px!important;border-radius:8px;background:rgba(10,4,8,.72);font-size:12px!important;color:#f0b070!important;text-shadow:none!important}
 #tvRes.ice b{color:#8fe3f5!important}
 #tvRes small{display:block;margin-top:3px;color:#fff!important}
+/* PvP tasma kartalari — 2026-12-03 yozuvi (99 s, css vw≈450): karta 73 keng, qadam 76.8 (oraliq 3.8), tasma tepasidan +9.3;
+   tepasida 4px o'yinchi rangi (yumaloq), avatar 44 (+24, oq 1.5px halqa), nom 14/600 markaz +81, % 16/800; fon #3b3b3b→#2e2d32 */
+#pvp .pvarc{height:206.4px!important}
+#pvp .strack{gap:3.8px!important;padding:9.3px 0 0!important;align-items:flex-start}
+#pvp .scard{width:73px!important;height:124px!important;border-radius:14px 14px 10px 10px!important;background:linear-gradient(180deg,#3b3b3b,#2e2d32)!important;box-shadow:none!important;justify-content:flex-start!important;padding-top:24px!important;box-sizing:border-box;gap:0!important}
+#pvp .scard:before{left:0!important;right:0!important;top:0!important;height:4px!important;border-radius:14px 14px 0 0!important}
+#pvp .scard .av{width:44px!important;height:44px!important;box-shadow:0 0 0 1.5px #d8d8d8!important;margin:0 0 6px!important}
+#pvp .scard b{font-size:14px!important;font-weight:600!important;max-width:66px;line-height:17px}
+#pvp .scard em{font-size:16px!important;font-weight:800!important;line-height:20px;margin-top:2px}
+#pvp .pvarc{height:208.3px!important}
+#pvp .strack{padding-top:11.4px!important}
+#pvp .strip{background:#262626!important}
+/* PvP sarlavhasi — 2026-12-03 yozuvi: faqat avatar, tarix, kubok ("?" yo'q) */
+body[data-cur="pvp"] #hHelp{display:none!important}
+#pvp .scard b{font-size:12.5px!important;font-weight:700!important}
+#pvp .scard em{font-size:14px!important}
+/* Last Game / Top of the Day — 2026-12-03: chetlardan 16px, ostida ingichka chiziq #2b2b2b */
+#pvp #pvSt{padding:0 16px!important;margin:4px 0 0!important;height:48px!important;box-sizing:border-box}
+#pvp #pvSt::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:#2b2b2b}
+#pvp #pvSt{position:relative}
+#pvp .pvst b{font-size:15px!important}#pvp .pvst em{font-size:15px!important}#pvp .pvst small{font-size:11px!important;color:#8a8a8a!important}
+/* PvP ranglari — 409.mp4 9:42 qayta o'lchandi: sarlavha va g'ildirak foni #181818 (sahifa bilan bir xil) */
+body[data-cur="pvp"] #hPill{background:#181818!important}
+#pvp .pvarc{background:#181818!important}
+#pvp .pvarc::before,#pvp .pvarc::after{background:none!important}
+#pvp .pvarc{height:196px!important}
+#pvp .strip{background:linear-gradient(180deg,#262626 0%,#1f1f1f 70%,#1c1c1c 100%)!important}
+#pvp .pvarc{background:linear-gradient(180deg,#181818 0%,#181818 78%,#0b0b0b 100%)!important}
+#pvJoin:not(.dis){background:linear-gradient(90deg,#fbad0f,#fecd3a)!important}

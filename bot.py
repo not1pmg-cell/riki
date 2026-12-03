@@ -2253,7 +2253,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203f"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203g"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 def webapp_url(start_param: str = "") -> str:

@@ -1,1 +1,6 @@
 - PvP "Increase" oynasi olib tashlandi: Join / Increase Your Bet pastki paneldagi tanlovni (sovg'a yoki TON summa) to'g'ridan-to'g'ri tikadi; sovg'a tanlanmagan bo'lsa sovg'a tanlash oynasi ochiladi. (foydalanuvchi so'rovi, 2026-12-03)
+- Home: 11:14 yozuvida banner karuseli yo'q — Rocket / PvP Hub / Play Hub bannerlari ustma-ust turadi; karusel qo'shilmadi.
+- Home bannerlaridagi harakat (PvP Hub, Play Hub) — Lottie manbasi topilmadi, shuning uchun Rule 1c: videodan kesilgan uzluksiz MP4 (2× o'lcham, CRF 17), sikl kadrlari o'lchab topildi (10.4 s, 5.2 s), tutashuv farqi ≈2.7/255.
+- Rocket banneri: videoda faqat raqamlar o'zgaradi, raketa qimirlamaydi — fon PNG (raqamlar inpaint bilan o'chirilgan) + jonli raqamlar.
+- Desktop yozuvlari uchun css kengligi ≈450 deb olindi (banner eni 535/576 kadr px dan); telefon (390) o'lchovlari asosiy.
+- 104249_1.mp4 fayli 104249.mp4 bilan bir xil (cmp).

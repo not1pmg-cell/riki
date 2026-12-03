@@ -451,7 +451,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .cf3-sh span{color:#8b7fd0!important;background:#34323e!important;border:1px solid #4a4560!important}
 .cf3-sh span.ok{color:#8b7fd0!important}
 /* PvP g'ildiragi ekran eniga mutanosib (2026-12-03 desktop yozuvi: keng oynada g'ildirak ham kattalashadi; 390 da o'zgarmaydi) */
-/* (zoom olib tashlandi — o'lchov: g'ildirak radiusi ekran eniga bog'liq emas) */
+#pvp .pvarc{zoom:var(--pvk,1)}
 /* TvT tikish paneli ham nav ustida yopishgan (2026-12-03 yozuvi: ro'yxat panel ostidan o'tadi) */
 #tvt .dock{position:fixed!important;top:auto!important;left:0;right:0;max-width:calc(min(100vw,480px) - 31.8px);margin:0 auto!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;z-index:6;box-sizing:border-box}
 #tvt{padding-bottom:150px!important}

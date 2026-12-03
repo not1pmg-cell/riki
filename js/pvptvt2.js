@@ -248,7 +248,7 @@
 })();
 
 // g'ildirak masshtabi: 390 px = 1
-(function () { const f = () => document.documentElement.style.setProperty('--pvk', Math.max(1, Math.min(innerWidth, 600) / 390).toFixed(4)); f(); addEventListener('resize', f) })();
+(function () { const f = () => document.documentElement.style.setProperty('--pvk', (1 + Math.max(0, Math.min(innerWidth, 600) - 390) / 390 * .66).toFixed(4)); f(); addEventListener('resize', f) })();
 
 // =====================================================================
 //  PvP g'ildiragi — 2026-12-03 yozuvi (72–94 s): 11 katak (32.7°), kutishda soat yo'nalishida 16.7°/s aylanadi,
