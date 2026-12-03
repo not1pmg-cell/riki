@@ -2253,7 +2253,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203u"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203v"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

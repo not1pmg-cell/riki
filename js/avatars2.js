@@ -62,24 +62,47 @@ ${o.top}
     Raven: () => HEAD('#334155', '<path d="M32 38l12 4-12 5z" fill="#facc15"/>') + EYES(33, 3, '#0f172a') + E(25.5, 32, 1.1, '#fff') + E(39.5, 32, 1.1, '#fff') + '<path d="M20 22c4-4 8-5 12-5 5 0 9 2 12 6" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>',
     Gazelle: () => '<path d="M24 22c-3-5-3-10 0-14M40 22c3-5 3-10 0-14" stroke="#78350f" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="28" rx="6" ry="3.2" fill="#d97706" transform="rotate(-25 17 28)"/><ellipse cx="47" cy="28" rx="6" ry="3.2" fill="#d97706" transform="rotate(25 47 28)"/>' + HEAD('#d97706', '<ellipse cx="32" cy="44" rx="7" ry="5" fill="#fef3c7"/>') + EYES(34, 2.8) + E(32, 42.5, 2)
   };
-  const BG = [['#a3e635', '#3f8f2f'], ['#5eead4', '#0f766e'], ['#7dd3fc', '#1e6fa8'], ['#c4b5fd', '#5b3fb5'], ['#fda4af', '#b4234a'], ['#fcd34d', '#b7791f']];
-  const anonSvg = (animal, seed) => {
-    const [c1, c2] = BG[seed % BG.length];
-    return `<svg class="anv" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ab${seed}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-<circle cx="32" cy="32" r="32" fill="url(#ab${seed})"/><path d="M0 20h64M0 44h64M20 0v64M44 0v64" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>${A[animal]()}</svg>`;
+  // ---- Epic uslubi (foydalanuvchi skrinshotlari): rangli doira fonida bir rangli tekis personaj (mushuk-boyo'g'li, kosmonavt,
+  // robot, ayiq, arvoh, o'zga sayyoralik, shilimshiq, tulki) — 8 shakl × 8 rang = 64 xil; nom xeshiga qarab tanlanadi
+  const GL = {
+    owl: (c, d) => `<path d="M19 22 22 10l8 9M45 22 42 10l-8 9" fill="${c}"/><ellipse cx="32" cy="33" rx="15" ry="14" fill="${c}"/><circle cx="25.5" cy="31" r="5.2" fill="${d}"/><circle cx="38.5" cy="31" r="5.2" fill="${d}"/><circle cx="25.5" cy="31" r="2.6" fill="${c}"/><circle cx="38.5" cy="31" r="2.6" fill="${c}"/><path d="M30 39l2 3 2-3z" fill="${d}"/><path d="M22 47h20" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+    astro: (c, d) => `<circle cx="32" cy="29" r="15" fill="${c}"/><rect x="19.5" y="23" width="25" height="12" rx="6" fill="${d}"/><circle cx="39.5" cy="27" r="1.8" fill="${c}" opacity=".9"/><path d="M24 43h16l3 8H21z" fill="${c}"/>`,
+    robot: (c, d) => `<path d="M32 9v7" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="8.5" r="2.6" fill="${c}"/><rect x="18" y="16" width="28" height="26" rx="5" fill="${c}"/><rect x="23" y="24" width="5" height="5" rx="1" fill="${d}"/><rect x="36" y="24" width="5" height="5" rx="1" fill="${d}"/><path d="M26 35h12" stroke="${d}" stroke-width="2.2" stroke-linecap="round"/><rect x="14.5" y="25" width="3.5" height="9" rx="1.6" fill="${c}"/><rect x="46" y="25" width="3.5" height="9" rx="1.6" fill="${c}"/><rect x="26" y="44" width="12" height="7" rx="2" fill="${c}"/>`,
+    bear: (c, d) => `<circle cx="20" cy="21" r="6" fill="${c}"/><circle cx="44" cy="21" r="6" fill="${c}"/><circle cx="32" cy="33" r="15" fill="${c}"/><circle cx="26" cy="30" r="2.4" fill="${d}"/><circle cx="38" cy="30" r="2.4" fill="${d}"/><ellipse cx="32" cy="38" rx="5.5" ry="4.2" fill="${d}" opacity=".35"/><ellipse cx="32" cy="36.5" rx="2.6" ry="1.9" fill="${d}"/>`,
+    ghost: (c, d) => `<path d="M17 50V31a15 15 0 0 1 30 0v19l-5-3.5-5 3.5-5-3.5-5 3.5-5-3.5z" fill="${c}"/><ellipse cx="26" cy="31" rx="3" ry="4.2" fill="${d}"/><ellipse cx="38" cy="31" rx="3" ry="4.2" fill="${d}"/><ellipse cx="32" cy="40" rx="2.6" ry="1.8" fill="${d}"/>`,
+    alien: (c, d) => `<path d="M32 13c11 0 17 8 17 16 0 10-9 20-17 20s-17-10-17-20c0-8 6-16 17-16z" fill="${c}"/><path d="M20 28c4-1 8 1 9 6-4 1-8-1-9-6zM44 28c-4-1-8 1-9 6 4 1 8-1 9-6z" fill="${d}"/><path d="M29 42h6" stroke="${d}" stroke-width="2" stroke-linecap="round"/>`,
+    slime: (c, d) => `<path d="M32 12c6 8 16 15 16 25a16 13 0 0 1-32 0c0-10 10-17 16-25z" fill="${c}"/><circle cx="26.5" cy="36" r="3" fill="${d}"/><circle cx="37.5" cy="36" r="3" fill="${d}"/><path d="M28 43c2.5 2 5.5 2 8 0" stroke="${d}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    fox: (c, d) => `<path d="M17 30 18 11l12 11zM47 30 46 11 34 22z" fill="${c}"/><path d="M16 29c2-7 8-10 16-10s14 3 16 10c-2 9-9 17-16 19-7-2-14-10-16-19z" fill="${c}"/><circle cx="25" cy="31" r="2.5" fill="${d}"/><circle cx="39" cy="31" r="2.5" fill="${d}"/><path d="M30 40h4l-2 3z" fill="${d}"/>`
+  };
+  const GLK = Object.keys(GL);
+  // [fon 1, fon 2, personaj rangi, ko'z/detal rangi]
+  const PAL2 = [['#58b947', '#2f7d2b', '#f4c6f0', '#2f6b28'], ['#3fae94', '#1c6b5b', '#f8dccb', '#1c6b5b'], ['#b94fdc', '#6a1f8e', '#f7d2e4', '#6a1f8e'],
+    ['#f5b566', '#c97a2a', '#5a2c7c', '#f5c98a'], ['#5d97b8', '#2b5b77', '#cfd0ff', '#2b5b77'], ['#8fe26f', '#3fa33a', '#f2ffe6', '#2f6e2b'],
+    ['#62e294', '#27a35b', '#1d5c3a', '#9af0bd'], ['#e26c9f', '#992c5d', '#ffe2ef', '#992c5d']];
+  const hsh = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
+  const anonSvg = (name) => {
+    const h = hsh(name), g = GLK[h % GLK.length], [b1, b2, c, d] = PAL2[(h >>> 4) % PAL2.length], id = 'ag' + (h % 100000);
+    return `<svg class="anv" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b2}"/></radialGradient></defs>
+<circle cx="32" cy="32" r="32" fill="url(#${id})"/><path d="M-4 40 40 -4M8 68 68 8" stroke="#fff" stroke-opacity=".07" stroke-width="7"/><g transform="translate(32 33) scale(1.14) translate(-32 -32)">${GL[g](c, d)}</g></svg>`;
   };
   const SPY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11h18M6 11l1.5-5h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg>';
+  // yashirin nom: Sifat + Ot (+ 3 xonali son) — "Royal Gazelle 859", "Dreamy Titan", "Ivory Tempest 210"
+  const ADJ = ['Royal', 'Dreamy', 'Brave', 'Honey', 'Misty', 'Ivory', 'Ruby', 'Loyal', 'Sunny', 'Amber', 'Vivid', 'Cosmic', 'Jolly', 'Velvet', 'Giddy',
+    'Spicy', 'Jazzy', 'Cobalt', 'Cozy', 'Polar', 'Swift', 'Lucky', 'Silent', 'Golden', 'Silver', 'Crimson', 'Lunar', 'Frosty', 'Mighty', 'Wild', 'Rainy', 'Stormy', 'Clever', 'Happy', 'Shy', 'Neon'];
+  const NOUN = ['Gazelle', 'Titan', 'Nova', 'Nebula', 'Galaxy', 'Tempest', 'Weasel', 'Wizard', 'Viking', 'Raven', 'Hawk', 'Falcon', 'Phoenix', 'Comet', 'Otter',
+    'Fox', 'Panda', 'Koala', 'Tiger', 'Lion', 'Owl', 'Penguin', 'Wolf', 'Rabbit', 'Frog', 'Raccoon', 'Bear', 'Cat', 'Ranger', 'Knight', 'Pilot', 'Rocket', 'Meteor', 'Orbit', 'Pixel', 'Ninja', 'Samurai', 'Dragon', 'Golem', 'Sprite'];
+  window.ANON_ADJ = ADJ; window.ANON_NOUN = NOUN;
+  const ANON_RE = new RegExp('^(' + ADJ.join('|') + ') (' + NOUN.join('|') + ')( \\d{3})?$');
   window.ANON_ANIMALS = A;
-  window.anonAvatar = name => { const m = String(name || '').match(ANON_RE); return m ? anonSvg(m[1], [...name].reduce((s, c) => s + c.charCodeAt(0), 0)) : '' };
-  const ANON_RE = new RegExp('^[A-Z][a-z]+ (' + Object.keys(A).join('|') + ') \\d{3}$');
+  window.anonAvatar = name => ANON_RE.test(String(name || '')) ? anonSvg(name) : '';
   window.ANON_SPY = SPY;
+  window.anonNameFor = seed => { const h = hsh('anon:' + seed); return ADJ[h % ADJ.length] + ' ' + NOUN[(h >>> 6) % NOUN.length] + ((h >>> 12) % 2 ? ' ' + (100 + (h >>> 13) % 900) : '') };
 
   window.AVHOOK = function (name, cls) {
     name = String(name || '');
     const k = botKind(name);
     if (k) return `<span class="av bot rbav rb-${k} ${cls || ''}">${BANAV[k]}<i class="bb">BOT</i></span>`;
-    const m = name.match(ANON_RE);
-    if (m) return `<span class="av anav ${cls || ''}">${anonSvg(m[1], [...name].reduce((s, c) => s + c.charCodeAt(0), 0))}<i class="spy">${SPY}</i></span>`;
+    if (ANON_RE.test(name)) return `<span class="av anav ${cls || ''}">${anonSvg(name)}<i class="spy">${SPY}</i></span>`;
     return '';
   };
   window.ROBOT_SVG = RB;
