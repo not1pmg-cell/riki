@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import contextvars
 
-LANG = contextvars.ContextVar("admin_lang", default="uz")
+LANG = contextvars.ContextVar("admin_lang", default="en")
 
 T: dict[str, dict[str, str]] = {
     # ---- navigatsiya
@@ -146,7 +146,7 @@ T: dict[str, dict[str, str]] = {
 
 def t(key: str, **kw) -> str:
     lang = LANG.get()
-    s = T.get(key, {}).get(lang) or T.get(key, {}).get("uz") or key
+    s = T.get(key, {}).get(lang) or T.get(key, {}).get("en") or T.get(key, {}).get("uz") or key
     return s.format(**kw) if kw else s
 
 
@@ -359,3 +359,62 @@ def loc(text: str, lang: str) -> str:
         if row[0] in text:
             text = text.replace(row[0], row[i])
     return text
+
+
+# ---------------------------------------------------------------------------
+# English (asosiy til — bot va admin panel faqat inglizcha)
+EN = {
+    "back": "⬅️ Back", "home": "🏠 Main menu", "refresh": "🔄 Refresh", "next": "Next ▶️", "prev": "◀️ Back",
+    "open_app": "🚀 Open {brand}", "lang_btn": "🌐 Language: English", "lang_set": "✅ Language: English",
+    "m_dash": "📊 Stats", "m_sys": "🩺 System", "m_users": "👥 Users", "m_find": "🔎 Search", "m_bal": "💰 Balance +/−",
+    "m_tx": "💸 Transactions", "m_lb": "🏆 Leaderboard", "m_games": "🎮 Games", "m_ann": "📣 Announcements", "m_bc": "📢 Broadcast",
+    "m_bonus": "🎁 Bonus link", "m_links": "🔗 Links", "m_pc": "🎟 Promo code", "m_codes": "📋 Codes", "m_ga": "🎉 Giveaways",
+    "m_deps": "💳 Deposits", "m_ch": "📣 Channel & posts", "m_subs": "📢 Required subs ({n})", "m_set": "⚙️ Settings",
+    "m_rst": "🧹 Reset", "m_rtp": "🎰 RTP", "m_roles": "👮 Roles", "m_audit": "🧾 Audit log", "m_ban": "🚫 Ban / Unban",
+    "m_gh": "❓ Group commands", "m_chart": "📈 Charts",
+    "panel": "🛠 <b>{brand} · Admin</b>", "st_online": "🟢 Online", "st_maint": "🔴 MAINTENANCE",
+    "h_users": "👥 <b>Users</b>", "h_users_l": "Total <b>{users}</b> · online <b>{online}</b> · active 24h <b>{active}</b> · banned <b>{banned}</b>",
+    "h_money": "💰 <b>Money</b> (real server balances)",
+    "h_money_l": "System balance <b>{total_bal}</b> TON · with balance <b>{positive}</b>\nGifts <b>{items}</b> ({items_v} TON)\nDeposits <b>{dep}</b> · withdrawals <b>{wd}</b> · txs <b>{tx}</b>",
+    "h_period": "📅 <b>Period</b>      day · week · month",
+    "p_new": "New", "p_active": "Active", "p_dep": "Deposits", "p_bets": "Bets", "p_wins": "Wins", "p_profit": "Profit", "p_tx": "Txs",
+    "h_recent": "🕒 <b>Recent</b>", "sys_title": "🩺 <b>System</b>",
+    "sys_body": "Uptime: <b>{up}</b>\nDB: <b>{db}</b> ({dbsize})\nBackups: <b>{nb}</b> · last: {last}\nAPI: <code>{api}</code>\nPrices: {cat} · gifts {ng}\nLive: {live}\nMaintenance: {maint} · games off: {off}",
+    "sys_backup": "💾 Backup now", "sys_backup_ok": "✅ Backup saved: <code>{f}</code>",
+    "users_title": "👥 <b>Users</b> · {order} · {a}–{b}", "ord_seen": "by activity", "ord_bal": "by balance", "ord_new": "newest",
+    "find_ask": "🔎 Send ID, @username or name:", "not_found": "❌ Not found (user must open the app once)", "found_n": "🔎 Found: {n}",
+    "uc": "👤 <b>{name}</b> {un}\nID <code>{id}</code> · {status}\n━━━━━━━━━━━━\n💰 Balance: <b>{bal}</b> TON (prev: {prev})\n🏆 Rank: <b>{rank}</b>\n🎁 Gifts: <b>{ni}</b> ({iv} TON)\n🔁 Turnover: <b>{turn}</b> TON · 🎮 games: <b>{plays}</b>\n💳 Deposits: <b>{dep}</b> TON\n📅 Joined: {created} · seen: {seen}\n🌐 Lang: {lang}",
+    "st_active": "✅ active", "st_banned": "🚫 banned", "no_rank": "not ranked (0 balance)",
+    "uc_add": "➕ Add", "uc_sub": "➖ Subtract", "uc_zero": "0️⃣ Zero", "uc_ban": "🚫 Ban", "uc_unban": "✅ Unban", "uc_tx": "📜 Txs",
+    "uc_games": "🎮 Games", "uc_csv": "📤 CSV", "uc_items": "🎁 Gifts",
+    "adj_ask": "{sign} <b>{name}</b> (<code>{id}</code>)\nBalance: <b>{bal}</b> TON\n\nSend: <code>amount reason</code>\nExample: <code>100 tournament winner</code>",
+    "adj_need_reason": "❗ Add a reason: <code>amount reason</code>",
+    "adj_ok": "✅ {name}: {delta:+g} TON\nWas: {prev} → now: <b>{new}</b> TON\nReason: {reason}",
+    "bal_ask": "💰 Balance change\nSend: <code>ID amount reason</code>\nAdd: <code>123456 100 bonus</code> · subtract: <code>123456 -50 mistake</code>",
+    "zero_ok": "✅ Balance zeroed ({v} TON removed)", "ban_ok": "🚫 Banned", "unban_ok": "✅ Unbanned",
+    "items_title": "🎁 <b>{name}</b> gifts ({n})", "tx_title": "💸 <b>Transactions</b> · {typ} · {per}", "tx_all": "all",
+    "per_day": "day", "per_week": "week", "per_month": "month", "per_all": "all time", "tx_none": "No transactions.",
+    "tx_user": "👤 By user", "tx_export": "📤 Export (CSV)", "tx_exported": "📤 Transactions: {n}",
+    "ty_deposit": "deposit", "ty_withdraw": "withdraw", "ty_bet": "bet", "ty_win": "win", "ty_admin": "admin", "ty_bonus": "bonus",
+    "ty_sell": "sell", "ty_buy": "buy", "ty_refund": "refund", "ty_transfer_in": "transfer (+)", "ty_transfer_out": "transfer (−)",
+    "ty_migration": "migration", "ty_reset": "reset", "ty_giveaway": "giveaway", "ty_gift_in": "gift (+)",
+    "lb_title": "🏆 <b>Leaderboard — real balances</b> ({a}–{b} / {n})\nOrder: balance ↓, ties — who reached it first. Zero balances are not ranked.",
+    "lb_zero": "0️⃣ Zero balance", "lb_zero_title": "0️⃣ <b>Zero balance</b> (unranked) — {n}",
+    "lb_sync": "🔄 Sync: right after every transaction. Last change: {t}",
+    "gm_title": "🎮 <b>Games</b> · {per}\n(tap — on/off)",
+    "gm_row": "{st} <b>{g}</b>: {n} rounds · {u} players\n    bets {bet} · paid {pay} · RTP {rtp}% · profit <b>{pr:+g}</b>",
+    "gm_none": "No games in this period.", "gm_hist": "🎮 <b>{name}</b> — recent games",
+    "ann_title": "📣 <b>Announcements</b>", "ann_new": "➕ New announcement",
+    "ann_ask_uz": "✍️ Send the announcement text:", "ann_ask_ru": "✍️ Optional second text (or <code>-</code> to skip):",
+    "ann_saved": "✅ Announcement #{id} saved.", "ann_view": "📣 <b>Announcement #{id}</b> · {sent}\n\n{uz}",
+    "ann_not_sent": "not sent", "ann_was_sent": "sent {t} · to {n}", "ann_send": "📤 Send to all",
+    "ann_edit_uz": "✏️ Edit", "ann_edit_ru": "✏️ Edit 2", "ann_del": "🗑 Delete", "ann_deleted": "🗑 Deleted.",
+    "ann_sending": "⏳ Sending to {n}…", "ann_done": "✅ Sent: {ok} · failed: {bad}", "ann_none": "No announcements yet.",
+    "audit_title": "🧾 <b>Audit log</b> (last {n})",
+    "roles_title": "👮 <b>Roles</b>\n👑 owners (.env ADMIN_IDS): {owners}\n\n<b>admin</b> — everything except settings, reset, roles\n<b>support</b> — view, search, ban\n\n{list}",
+    "roles_add": "➕ Add role", "roles_ask": "Send: <code>ID admin</code> or <code>ID support</code>", "roles_ok": "✅ Saved",
+    "no_perm": "⛔ No permission", "bad_format": "❌ Wrong format", "error": "❌ Error: {e}", "done": "✅ Done",
+}
+for _k, _v in EN.items():
+    T.setdefault(_k, {})["en"] = _v
+LANG.set("en")

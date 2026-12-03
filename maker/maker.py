@@ -117,9 +117,7 @@ class DB:
         if not isinstance(u, int):
             x["uname"] = u.username or ""
             x["name"] = (u.full_name or "")[:40]
-            if not x.get("lang"):
-                lc = (u.language_code or "en")[:2]
-                x["lang"] = lc if lc in ("uz", "ru") else "en"
+            x["lang"] = "en"   # faqat inglizcha
         return x
 
     def free_port(self) -> int:
@@ -217,7 +215,7 @@ T = {
 
 
 def tr(uid: int, key: str, **kw) -> str:
-    lang = db.user(uid).get("lang") or "en"
+    lang = "en"
     if key == "intro" and db.cfg["text"].get(lang):
         return db.cfg["text"][lang]
     s = T.get(lang, T["en"]).get(key) or T["en"][key]
@@ -408,7 +406,7 @@ dp = Dispatcher()
 
 
 def home_kb(uid: int) -> InlineKeyboardMarkup:
-    return ukb(uid, [[("buy", "buy")], [("my", "my"), ("pts", "pts")], [("how", "how"), ("lang", "lang")]])
+    return ukb(uid, [[("buy", "buy")], [("my", "my"), ("pts", "pts")], [("how", "how")]])
 
 
 async def send_home(bot: Bot, uid: int) -> None:
@@ -544,7 +542,7 @@ async def paid(m: Message) -> None:
     await m.answer(tr(m.from_user.id, "paid", p=p, b=u["points"]), reply_markup=ukb(m.from_user.id, [[("buy", "buy")], [("back", "home")]]))
     for a in SUPER:
         try:
-            await m.bot.send_message(a, f"💰 {m.from_user.full_name} (<code>{m.from_user.id}</code>) {p} ball sotib oldi — {s} ⭐")
+            await m.bot.send_message(a, f"💰 {m.from_user.full_name} (<code>{m.from_user.id}</code>) bought {p} points — {s} ⭐")
         except Exception:  # noqa: BLE001
             pass
 
@@ -560,8 +558,8 @@ async def bot_card(bid: str, viewer: int) -> tuple[str, InlineKeyboardMarkup]:
            f"Admin: {', '.join(str(x) for x in [b['owner'], *b.get('admins', [])])}")
     if is_super(viewer):
         u = db.user(b["owner"])
-        txt += (f"\n\n👤 Egasi: <a href='tg://user?id={b['owner']}'>{u.get('name') or b['owner']}</a> "
-                f"@{u.get('uname') or '—'} · <code>{b['owner']}</code>\nYaratilgan: {ago(b['created'])} · port {b['port']}")
+        txt += (f"\n\n👤 Owner: <a href='tg://user?id={b['owner']}'>{u.get('name') or b['owner']}</a> "
+                f"@{u.get('uname') or '—'} · <code>{b['owner']}</code>\nCreated: {ago(b['created'])} · port {b['port']}")
     rows = [
         [("▶️", f"on:{bid}"), ("⏸", f"off:{bid}"), ("🔄", f"rs:{bid}")],
         [("💎 TON", f"ton:{bid}"), ("🔑 Toncenter", f"tck:{bid}")],
@@ -569,7 +567,7 @@ async def bot_card(bid: str, viewer: int) -> tuple[str, InlineKeyboardMarkup]:
         [("📜 Log", f"log:{bid}"), ("🗑", f"del:{bid}")],
     ]
     if is_super(viewer):
-        rows.append([("👤 Egasi", f"au:{b['owner']}"), ("⬅️ Botlar", "ab:0")])
+        rows.append([("👤 Owner", f"au:{b['owner']}"), ("⬅️ Bots", "ab:0")])
     else:
         rows.append([(tr(viewer, "back"), "my")])
     return txt, kb(rows)
@@ -684,12 +682,12 @@ async def create_bot(m: Message, token: str) -> None:
 
 # ================================================================ superadmin paneli
 ADM = kb([
-    [("📊 Statistika", "a:stat"), ("💳 Sotuvlar", "a:pays")],
-    [("🤖 Barcha botlar", "ab:0"), ("👥 Foydalanuvchilar", "aus:0")],
-    [("🔎 Qidirish", "a:find"), ("💎 Ball berish", "a:give")],
-    [("💰 Narxlar", "a:packs"), ("⚙️ Sozlamalar", "a:cfg")],
-    [("🖼 Banner", "a:banner"), ("📝 Bosh matn", "a:text")],
-    [("📢 Hammaga xabar", "a:bc"), ("🔄 Hammasini restart", "a:rsall")],
+    [("📊 Stats", "a:stat"), ("💳 Sales", "a:pays")],
+    [("🤖 All bots", "ab:0"), ("👥 Users", "aus:0")],
+    [("🔎 Search", "a:find"), ("💎 Give points", "a:give")],
+    [("💰 Prices", "a:packs"), ("⚙️ Settings", "a:cfg")],
+    [("🖼 Banner", "a:banner"), ("📝 Welcome text", "a:text")],
+    [("📢 Broadcast", "a:bc"), ("🔄 Restart all", "a:rsall")],
 ])
 
 
@@ -702,11 +700,11 @@ async def admin(m: Message) -> None:
 
 def cfg_kb() -> tuple[str, InlineKeyboardMarkup]:
     c = db.cfg
-    txt = (f"<b>⚙️ Sozlamalar</b>\n\nBepul ball (yangi foydalanuvchiga): <b>{c['trial']}</b>\n"
-           f"Bot yaratish uchun min. ball: <b>{c['min_create']}</b>\nBir kishiga maks. bot: <b>{c['max_bots']}</b>\n"
+    txt = (f"<b>⚙️ Settings</b>\n\nFree points (new user): <b>{c['trial']}</b>\n"
+           f"Min points to create: <b>{c['min_create']}</b>\nMax bots per user: <b>{c['max_bots']}</b>\n"
            f"Support: @{c.get('support') or '—'}")
-    return txt, kb([[("🎁 Bepul ball", "ac:trial"), ("🔐 Min. ball", "ac:min_create")],
-                    [("🤖 Maks. bot", "ac:max_bots"), ("💬 Support", "ac:support")],
+    return txt, kb([[("🎁 Free points", "ac:trial"), ("🔐 Min points", "ac:min_create")],
+                    [("🤖 Max bots", "ac:max_bots"), ("💬 Support", "ac:support")],
                     [("⬅️ Panel", "a:home")]])
 
 
@@ -717,14 +715,14 @@ async def user_card(uid: int) -> tuple[str, InlineKeyboardMarkup]:
     for k, b in bots:
         lines.append(f"{'🟢' if await status(k) == 'active' else '🔴'} @{b['uname']}")
     txt = (f"👤 <a href='tg://user?id={uid}'>{u.get('name') or uid}</a> @{u.get('uname') or '—'}\n"
-           f"ID: <code>{uid}</code> · til: {u.get('lang')}\nQo'shilgan: {ago(u['joined'])}\n"
-           f"💎 Ball: <b>{u['points']}</b> · to'lagan: {u.get('spent', 0)} ⭐\n"
-           f"Bot limiti: {u.get('max_bots', db.cfg['max_bots'])}\n"
-           f"{'🚫 BLOKLANGAN' if u.get('ban') else ''}\n\nBotlari ({len(bots)}):\n" + ("\n".join(lines) or "—"))
+           f"ID: <code>{uid}</code> · lang: {u.get('lang')}\nJoined: {ago(u['joined'])}\n"
+           f"💎 Points: <b>{u['points']}</b> · paid: {u.get('spent', 0)} ⭐\n"
+           f"Bot limit: {u.get('max_bots', db.cfg['max_bots'])}\n"
+           f"{'🚫 BANNED' if u.get('ban') else ''}\n\nBots ({len(bots)}):\n" + ("\n".join(lines) or "—"))
     rows = [[(f"@{b['uname']}", f"b:{k}")] for k, b in bots]
-    rows += [[("➕/➖ Ball", f"ag:{uid}"), ("🤖 Limit", f"al:{uid}")],
-             [("✅ Blokdan chiqarish" if u.get("ban") else "🚫 Bloklash", f"aban:{uid}")],
-             [("⬅️ Foydalanuvchilar", "aus:0")]]
+    rows += [[("➕/➖ Points", f"ag:{uid}"), ("🤖 Limit", f"al:{uid}")],
+             [("✅ Unban" if u.get("ban") else "🚫 Ban", f"aban:{uid}")],
+             [("⬅️ Users", "aus:0")]]
     return txt, kb(rows)
 
 
@@ -757,16 +755,16 @@ async def cb_admin(c: CallbackQuery) -> None:
         s_all = sum(p["s"] for p in pays)
         s_30 = sum(p["s"] for p in pays if p["t"] > now - 30 * DAY)
         s_1 = sum(p["s"] for p in pays if p["t"] > now - DAY)
-        await ans(f"<b>📊 Statistika</b>\n\n👥 Foydalanuvchilar: <b>{len(users)}</b> "
-                  f"(bugun +{sum(1 for u in users.values() if u['joined'] > now - DAY)})\n"
-                  f"🤖 Botlar: <b>{len(db.bots)}</b> · ishlayapti: <b>{act}</b>\n"
-                  f"💎 Foydalanuvchilardagi ballar: {sum(u['points'] for u in users.values())}\n\n"
-                  f"💰 Daromad: bugun {s_1} ⭐ · 30 kun {s_30} ⭐ · jami <b>{s_all}</b> ⭐ ({len(pays)} to'lov)",
+        await ans(f"<b>📊 Stats</b>\n\n👥 Users: <b>{len(users)}</b> "
+                  f"(today +{sum(1 for u in users.values() if u['joined'] > now - DAY)})\n"
+                  f"🤖 Bots: <b>{len(db.bots)}</b> · running: <b>{act}</b>\n"
+                  f"💎 Points held: {sum(u['points'] for u in users.values())}\n\n"
+                  f"💰 Revenue: today {s_1} ⭐ · 30d {s_30} ⭐ · total <b>{s_all}</b> ⭐ ({len(pays)} payments)",
                   reply_markup=kb(back))
     elif d == "a:pays":
         pays = db.d["pays"][-20:][::-1]
-        lines = [f"{ago(p['t'])} · <code>{p['uid']}</code> @{db.user(p['uid']).get('uname') or '—'} · {p['p']} ball · {p['s']} ⭐" for p in pays]
-        await ans("<b>💳 Oxirgi sotuvlar</b>\n\n" + ("\n".join(lines) or "Hali yo'q"), reply_markup=kb(back))
+        lines = [f"{ago(p['t'])} · <code>{p['uid']}</code> @{db.user(p['uid']).get('uname') or '—'} · {p['p']} pts · {p['s']} ⭐" for p in pays]
+        await ans("<b>💳 Recent sales</b>\n\n" + ("\n".join(lines) or "None yet"), reply_markup=kb(back))
     elif d.startswith("ab:"):
         pg = int(d[3:])
         items = sorted(db.bots.items(), key=lambda kv: -kv[1]["created"])
@@ -774,13 +772,13 @@ async def cb_admin(c: CallbackQuery) -> None:
         for k, b in items[pg * 10:(pg + 1) * 10]:
             st = await status(k)
             rows.append([(f"{'🟢' if st == 'active' else '🔴'} @{b['uname']} · {db.user(b['owner']).get('uname') or b['owner']}", f"b:{k}")])
-        await ans(f"<b>🤖 Botlar</b> ({len(items)}) · sahifa {pg + 1}", reply_markup=kb(rows + pager("ab:", pg, len(items)) + back))
+        await ans(f"<b>🤖 Bots</b> ({len(items)}) · page {pg + 1}", reply_markup=kb(rows + pager("ab:", pg, len(items)) + back))
     elif d.startswith("aus:"):
         pg = int(d[4:])
         items = sorted(db.d["users"].items(), key=lambda kv: -kv[1]["joined"])
         rows = [[(f"{'🚫 ' if u.get('ban') else ''}{u.get('name') or k} @{u.get('uname') or '—'} · 💎{u['points']} · 🤖{len(db.of(int(k)))}", f"au:{k}")]
                 for k, u in items[pg * 10:(pg + 1) * 10]]
-        await ans(f"<b>👥 Foydalanuvchilar</b> ({len(items)}) · sahifa {pg + 1}", reply_markup=kb(rows + pager("aus:", pg, len(items)) + back))
+        await ans(f"<b>👥 Users</b> ({len(items)}) · page {pg + 1}", reply_markup=kb(rows + pager("aus:", pg, len(items)) + back))
     elif d.startswith("au:"):
         txt, k = await user_card(int(d[3:]))
         await ans(txt, reply_markup=k)
@@ -797,41 +795,41 @@ async def cb_admin(c: CallbackQuery) -> None:
         await ans(txt, reply_markup=k)
     elif d.startswith("ag:"):
         pend[uid] = ("give", d[3:])
-        await ans("Ball soni (masalan <code>30</code>, ayirish uchun <code>-10</code>):")
+        await ans("Points (e.g. <code>30</code>, or <code>-10</code> to subtract):")
     elif d.startswith("al:"):
         pend[uid] = ("ulimit", d[3:])
-        await ans("Shu foydalanuvchi uchun bot limiti (son):")
+        await ans("Bot limit for this user:")
     elif d == "a:give":
         pend[uid] = ("give2", "")
-        await ans("<code>ID BALL</code> yuboring, masalan <code>7691140042 30</code>")
+        await ans("Send <code>ID POINTS</code>, e.g. <code>7691140042 30</code>")
     elif d == "a:find":
         pend[uid] = ("find", "")
-        await ans("Foydalanuvchi ID, @username yoki bot @username / bot ID yuboring:")
+        await ans("Send user ID, @username or bot @username / ID:")
     elif d == "a:packs":
-        pk = "\n".join(f"{p} ball — {s} ⭐" for p, s in db.cfg["packs"])
-        await ans(f"<b>💰 Narxlar (Telegram Stars)</b>\n\n{pk}", reply_markup=kb([[("✏️ Tahrirlash", "apk")]] + back))
+        pk = "\n".join(f"{p} pts — {s} ⭐" for p, s in db.cfg["packs"])
+        await ans(f"<b>💰 Prices (Telegram Stars)</b>\n\n{pk}", reply_markup=kb([[("✏️ Edit", "apk")]] + back))
     elif d == "apk":
         pend[uid] = ("packs", "")
-        await ans("Har qatorda <code>BALL STARS</code>:\n<code>7 50\n30 150\n90 400\n365 1400</code>")
+        await ans("One per line <code>POINTS STARS</code>:\n<code>7 50\n30 150\n90 400\n365 1400</code>")
     elif d == "a:cfg":
         txt, k = cfg_kb()
         await ans(txt, reply_markup=k)
     elif d.startswith("ac:"):
         pend[uid] = ("cfg", d[3:])
-        await ans({"trial": "Yangi foydalanuvchiga beriladigan bepul ball (0 = yo'q):",
-                   "min_create": "Bot yaratish uchun minimal ball:",
-                   "max_bots": "Bir foydalanuvchiga maksimal bot soni:",
-                   "support": "Support username (o'chirish uchun -):"}[d[3:]])
+        await ans({"trial": "Free points for new users (0 = off):",
+                   "min_create": "Min points to create a bot:",
+                   "max_bots": "Max bots per user:",
+                   "support": "Support username (- to clear):"}[d[3:]])
     elif d == "a:banner":
         pend[uid] = ("banner", "")
-        await ans("Yangi banner rasmini yuboring (16:9). Standartga qaytarish: <code>reset</code>")
+        await ans("Send a new banner image (16:9). Default: <code>reset</code>")
     elif d == "a:text":
         pend[uid] = ("text", "")
-        await ans("Birinchi qatorda til (<code>uz</code>/<code>ru</code>/<code>en</code>), keyingi qatorlarda matn.\n"
-                  "Standartga qaytarish: <code>uz reset</code>")
+        await ans("First line: <code>en</code>, then the text.\n"
+                  "Default: <code>en reset</code>")
     elif d == "a:bc":
         pend[uid] = ("bc", "")
-        await ans("Hammaga yuboriladigan xabarni yuboring (matn, rasm, video):")
+        await ans("Send the broadcast message (text, photo, video):")
     elif d == "a:rsall":
         n = 0
         for k, b in db.bots.items():
@@ -839,7 +837,7 @@ async def cb_admin(c: CallbackQuery) -> None:
                 write_env(k)
                 await sh("systemctl", "restart", unit(k))
                 n += 1
-        await ans(f"🔄 {n} ta bot qayta ishga tushirildi (kod: {CODE}).")
+        await ans(f"🔄 {n} bots restarted.")
     await c.answer()
 
 
@@ -859,7 +857,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
         u = db.user(t)
         u["points"] = max(0, u["points"] + n)
         db.save()
-        await m.answer(f"✅ {t}: {n:+} ball → {u['points']}")
+        await m.answer(f"✅ {t}: {n:+} pts → {u['points']}")
         if n > 0:
             try:
                 await m.bot.send_message(t, tr(t, "paid", p=n, b=u["points"]))
@@ -894,7 +892,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
         if t2:
             await m.answer(t2, reply_markup=k)
         else:
-            await m.answer("Topilmadi.", reply_markup=ADM)
+            await m.answer("Not found.", reply_markup=ADM)
     elif act == "packs":
         packs = []
         for line in txt.splitlines():
@@ -905,7 +903,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
             return False
         db.cfg["packs"] = packs
         db.save()
-        await m.answer("✅ Narxlar saqlandi:\n" + "\n".join(f"{p} ball — {s} ⭐" for p, s in packs), reply_markup=ADM)
+        await m.answer("✅ Prices saved:\n" + "\n".join(f"{p} pts — {s} ⭐" for p, s in packs), reply_markup=ADM)
     elif act == "cfg":
         if arg == "support":
             db.cfg["support"] = "" if txt == "-" else txt.lstrip("@")[:32]
@@ -926,7 +924,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
         else:
             return False
         db.save()
-        await m.answer("✅ Banner yangilandi.")
+        await m.answer("✅ Banner updated.")
         await send_home(m.bot, m.from_user.id)
     elif act == "text":
         head, _, body = txt.partition("\n")
@@ -941,11 +939,11 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
         else:
             return False
         db.save()
-        await m.answer("✅ Saqlandi.")
+        await m.answer("✅ Saved.")
         await send_home(m.bot, m.from_user.id)
     elif act == "bc":
         ok = bad = 0
-        await m.answer(f"📢 Yuborilmoqda: {len(db.d['users'])} ta…")
+        await m.answer(f"📢 Sending: {len(db.d['users'])} …")
         for k in list(db.d["users"]):
             try:
                 await m.bot.copy_message(int(k), m.chat.id, m.message_id)
@@ -953,7 +951,7 @@ async def admin_input(m: Message, act: str, arg: str) -> bool:
             except Exception:  # noqa: BLE001
                 bad += 1
             await asyncio.sleep(0.05)
-        await m.answer(f"✅ Yuborildi: {ok} · ❌ {bad}", reply_markup=ADM)
+        await m.answer(f"✅ Sent: {ok} · ❌ {bad}", reply_markup=ADM)
     else:
         return False
     return True
@@ -974,7 +972,7 @@ async def on_text(m: Message) -> None:
         pend.pop(uid, None)
         if not await admin_input(m, *st):
             pend[uid] = st
-            await m.answer("Noto'g'ri qiymat. Qaytadan yuboring yoki /admin")
+            await m.answer("Wrong value. Try again or /admin")
         return
     if TOKEN_RE.match(txt):
         pend.pop(uid, None)

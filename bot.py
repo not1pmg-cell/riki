@@ -373,8 +373,8 @@ async def send_chat(bot, chat, text: str = "", photo=None, kb=None) -> bool:
 
 def bonus_post_text(code: str, uses: int, amount: float) -> str:
     link = f"https://t.me/{bot_ref.get('uname', '')}?start=bonus_{code}"
-    return (f"{E('gift', '🎁')} <b>Link {uses} kishi uchun · Ссылка на {uses} человек</b>\n\n"
-            f"{E('link', '👉')}<a href=\"{link}\">Bosing · Нажмите</a>{E('link', '👈')}")
+    return (f"{E('gift', '🎁')} <b>Bonus for {uses} people</b>\n\n"
+            f"{E('link', '👉')}<a href=\"{link}\">Claim</a>{E('link', '👈')}")
 
 
 async def auto_bonus(bot, force: bool = False, chat=None) -> str:
@@ -458,17 +458,17 @@ def daily_summary() -> tuple[str, bytes | None]:
     wins = sorted([x for x in store.d.get("feed", []) if x.get("t", 0) >= day0], key=lambda x: -x.get("v", 0))[:5]
     act = len(store.d.get("daily", {}).get(day_key(), {}).get("act", []))
     lines = [f"{i + 1}. {w['name']} — {fg(w['v'])} TON{(' · ' + w['n']) if w.get('n') else ''}" for i, w in enumerate(wins)]
-    text = (f"{E('cup', '🏆')} <b>Bugungi eng katta yutuqlar · Крупнейшие выигрыши дня</b>\n\n" +
-            ("\n".join(lines) or "Hali katta yutuq yo'q — birinchi bo'ling! · Пока нет крупных выигрышей — будьте первым!") +
-            f"\n\n👥 Bugun o'ynadi · Играли сегодня: <b>{act}</b>")
-    return text, card_png("Kun yutuqlari · Итоги дня", f"{act} o'yinchi · {act} игроков", lines)
+    text = (f"{E('cup', '🏆')} <b>Top wins today</b>\n\n" +
+            ("\n".join(lines) or "No big wins yet — be the first!") +
+            f"\n\n👥 Played today: <b>{act}</b>")
+    return text, card_png("Top wins today", f"{act} players", lines)
 
 
-POLL_DEF = ("Botga nima qo'shaylik? · Что добавить в бот?", ["🪙 Coinflip 1v1", "🎡 Wheel of Fortune", "📈 Limbo", "💬 Chat · Чат", "🎰 Jackpot"])
+POLL_DEF = ("What should we add next?", ["🪙 Coinflip 1v1", "🎡 Wheel of Fortune", "📈 Limbo", "💬 Chat", "🎰 Jackpot"])
 POLL_IDEAS = [  # har hafta navbatdagi 4–5 tasi (ikki tilda)
-    "🪙 Coinflip 1v1", "🎡 Wheel of Fortune", "📈 Limbo", "💬 Chat · Чат", "🎰 Jackpot", "🃏 Blackjack", "🎯 Darts",
-    "🏁 Turnir · Турнир", "🎁 Ko'proq qutilar · Больше боксов", "👥 Klanlar · Кланы", "🎟 Lotereya · Лотерея",
-    "📅 Kunlik vazifalar · Ежедневные задания", "🚀 Rocket x2 turbo", "💎 VIP sovg'alar · VIP подарки"]
+    "🪙 Coinflip 1v1", "🎡 Wheel of Fortune", "📈 Limbo", "💬 Chat", "🎰 Jackpot", "🃏 Blackjack", "🎯 Darts",
+    "🏁 Tournament", "🎁 More boxes", "👥 Clans", "🎟 Lottery",
+    "📅 Daily tasks", "🚀 Rocket x2 turbo", "💎 VIP gifts"]
 TOP_COLORS = ["#fbbf24", "#cbd5e1", "#d97706"]
 
 
@@ -519,7 +519,7 @@ def top_card_png(rows: list, period: str) -> bytes | None:
         d.text((W_ - 84, y + 29), bal + " TON", font=font(30), fill="#5ec8ff", anchor="rm")
         y += 66
     if not rows:
-        d.text((60, 300), "Hali hech kim yo'q · Пока никого нет", font=font(40), fill="#ffffff")
+        d.text((60, 300), "No one yet", font=font(40), fill="#ffffff")
     d.text((60, H_ - 50), "Play → @" + (bot_ref.get("uname") or "bot"), font=font(26, False), fill="#9a9a9a")
     buf = io.BytesIO(); im.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -527,12 +527,11 @@ def top_card_png(rows: list, period: str) -> bytes | None:
 
 def top_post() -> tuple[str, bytes | None]:
     rows = top_rows(10)
-    per = "kun · дня" if cfg("top_freq") == "day" else "hafta · недели"
+    per = "of the day" if cfg("top_freq") == "day" else "of the week"
     lines = [f"{['🥇', '🥈', '🥉'][r['rank'] - 1] if r['rank'] <= 3 else str(r['rank']) + '.'} <b>{r['name']}</b> — {fg(r['bal'])} TON"
              + (f" · 🎁 {r['prize']}" if r["prize"] else "") for r in rows]
     txt = (f"{E('cup', '🏆')} <b>TOP-10 {per}</b>\n\n" + ("\n".join(lines) or "—") +
-           "\n\n🇺🇿 Haftaning oxirida Top-10 dagilar yonidagi sovg'ani oladi. O'ynang va ro'yxatga kiring!"
-           "\n🇷🇺 В конце недели игроки Топ-10 получают подарок рядом со своим местом. Играйте и попадайте в список!")
+           "\n\nTop-10 get the gift next to their place. Play and get on the list!")
     return txt, top_card_png(rows, per)
 
 
@@ -548,13 +547,13 @@ async def post_poll(bot, chat=None) -> bool:
         return False
 
 
-DOW = ["Du/Пн", "Se/Вт", "Ch/Ср", "Pa/Чт", "Ju/Пт", "Sh/Сб", "Ya/Вс"]
+DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def top_status() -> str:
     tf = "har kuni" if cfg("top_freq") == "day" else f"har hafta ({DOW[int(cfg('top_dow')) % 7]})"
     return (f"\n🏆 Top-10 post: {'<b>ON</b>' if cfg('top_on') else 'off'} · {tf} {int(cfg('top_hour')):02d}:00"
-            f"\n🗳 So'rovnoma / Опрос: {'<b>ON</b>' if cfg('poll_on') else 'off'} · {DOW[int(cfg('poll_dow')) % 7]} {int(cfg('poll_hour')):02d}:00")
+            f"\n🗳 Poll: {'<b>ON</b>' if cfg('poll_on') else 'off'} · {DOW[int(cfg('poll_dow')) % 7]} {int(cfg('poll_hour')):02d}:00")
 
 
 async def content_loop(bot) -> None:
@@ -598,10 +597,10 @@ def ch_kb() -> InlineKeyboardMarkup:
         [B(text=("🟢 Daily results ON" if cfg("ds_on") else "⚪ Daily results OFF"), callback_data="ad:dst"), B(text=f"🕘 at {int(cfg('ds_hour')):02d}:00", callback_data="ad:sv:ds_hour")],
         [B(text="🏆 Post daily results now", callback_data="ad:dsnow")],
         [B(text=("🟢 Top-10 ON" if cfg("top_on") else "⚪ Top-10 OFF"), callback_data="ad:tpt"),
-         B(text=("📅 " + ("har kuni · ежедневно" if cfg("top_freq") == "day" else "hafta · неделя")), callback_data="ad:tpf")],
+         B(text=("📅 " + ("daily" if cfg("top_freq") == "day" else "weekly")), callback_data="ad:tpf")],
         [B(text=f"🗓 {DOW[int(cfg('top_dow')) % 7]}", callback_data="ad:sv:top_dow"), B(text=f"🕘 {int(cfg('top_hour')):02d}:00", callback_data="ad:sv:top_hour"),
-         B(text="🏆 Hozir · Сейчас", callback_data="ad:tpnow")],
-        [B(text=("🟢 So'rovnoma/Опрос ON" if cfg("poll_on") else "⚪ So'rovnoma/Опрос OFF"), callback_data="ad:plt"),
+         B(text="🏆 Post now", callback_data="ad:tpnow")],
+        [B(text=("🟢 Poll ON" if cfg("poll_on") else "⚪ Poll OFF"), callback_data="ad:plt"),
          B(text=f"🗓 {DOW[int(cfg('poll_dow')) % 7]} {int(cfg('poll_hour')):02d}:00", callback_data="ad:sv:poll_dow")],
         [B(text="🗳 Poll: what to add?", callback_data="ad:poll"), B(text="🖼 Image post", callback_data="ad:img")],
         [B(text=f"😎 Premium emoji ({len(em)} set)", callback_data="ad:emo")],
@@ -1144,7 +1143,7 @@ async def credit_deposit(uid: str, amount: float, src: str, note: str = "") -> N
     bot = bot_ref.get("bot")
     if bot:
         try:
-            await bot.send_message(int(uid), f"✅ Depozit qabul qilindi: <b>+{amount} TON</b>\n✅ Депозит зачислен: <b>+{amount} TON</b>")
+            await bot.send_message(int(uid), f"✅ Deposit received: <b>+{fg(amount)} TON</b>")
         except Exception as e:  # noqa: BLE001
             log.info("depozit xabari yuborilmadi: %s", e)
 
@@ -1390,8 +1389,7 @@ async def finalize_giveaways() -> None:
     for uid, gift_name in notify:
         if bot:
             try:
-                await bot.send_message(uid, f"🎉 Tabriklaymiz! Giveaway'da <b>{gift_name}</b> yutdingiz — Backpack'da.\n"
-                                            f"🎉 Поздравляем! Вы выиграли <b>{gift_name}</b> в розыгрыше — он в Backpack.")
+                await bot.send_message(uid, f"🎉 You won <b>{gift_name}</b> in the giveaway — it's in your Backpack.")
             except Exception as e:  # noqa: BLE001
                 log.info("g'olibga xabar yuborilmadi %s: %s", uid, e)
 
@@ -2255,7 +2253,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261203t"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261203u"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:
@@ -2300,11 +2298,11 @@ UTXT = {
     "lang": {"en": "🌐 Language: English", "uz": "🌐 Til: O'zbekcha"},
     "lang_pick": {"en": "🌐 Choose your language:", "uz": "🌐 Tilni tanlang:"},
     "lang_ok": {"en": "✅ Language: English", "uz": "✅ Til: O'zbekcha"},
-    "help": {"en": "<b>Commands</b>\n/start — start\n/app — open the app\n/ref — your referral link\n/lang — language\n/help — help",
+    "help": {"en": "<b>Commands</b>\n/start — start\n/app — open the app\n/ref — referral link\n/help — help",
              "uz": "<b>Buyruqlar</b>\n/start — boshlash\n/app — ilovani ochish\n/ref — referal havolangiz\n/lang — til\n/help — yordam"},
-    "ref": {"en": "🔗 Your referral link:\n<code>{link}</code>\n\nYou get <b>{pct}%</b> of your friends' deposits.",
+    "ref": {"en": "🔗 Your link:\n<code>{link}</code>\n\nYou get <b>{pct}%</b> of friends' deposits.",
             "uz": "🔗 Referal havolangiz:\n<code>{link}</code>\n\nDo'stlaringiz depozitidan <b>{pct}%</b> sizga tushadi."},
-    "blocked": {"en": "🚫 Your account has been blocked. Contact support if you think this is a mistake.",
+    "blocked": {"en": "🚫 Your account is blocked.",
                 "uz": "🚫 Hisobingiz bloklangan. Xato deb o'ylasangiz, yordamga yozing."},
 }
 
@@ -2486,7 +2484,6 @@ def admin_kb() -> InlineKeyboardMarkup:
         [a("m_ban", "ad:ban"), a("m_rst", "ad:rst")],
         [a("m_roles", "a2:rl"), a("m_audit", "a2:aud")],
         [a("m_chart", "ad:chart"), a("m_gh", "ad:gh")],
-        [B(text=t("lang_btn"), callback_data="a2:lang")],
         [B(text=t("open_app", brand=BRAND), web_app=WebAppInfo(url=webapp_url()))],
     ])
 
@@ -2530,7 +2527,7 @@ def can(uid: int, need: str) -> bool:
 
 
 def set_alang(uid: int) -> None:
-    LANG.set(store.d.get("adm_lang", {}).get(str(uid), "uz"))
+    LANG.set("en")   # admin panel faqat inglizcha
 
 
 # eski admin tugmalari uchun kerakli huquq (qolganlari — "admin")
@@ -2628,7 +2625,7 @@ async def admin_adjust(bot: Bot, admin_id: int, who: str, amount: float, sign: i
         store.save()
     try:
         if sign > 0:
-            await bot.send_message(int(uid), f"✅ Balansingiz to'ldirildi: <b>+{fg(amount)} TON</b>\n✅ Ваш баланс пополнен: <b>+{fg(amount)} TON</b>")
+            await bot.send_message(int(uid), f"✅ Balance topped up: <b>+{fg(amount)} TON</b>")
     except Exception as e:  # noqa: BLE001
         log.info("admin xabari yuborilmadi: %s", e)
     return f"✅ {'+' if sign > 0 else '−'}{fg(amount)} TON → <b>{u.get('name', uid)}</b> (<code>{uid}</code>)\nApplied when they open the app."
@@ -2809,13 +2806,13 @@ async def redeem_bonus(message: Message, code: str, user=None) -> None:
     async with store.lock:
         b = store.d.get("bonus", {}).get(code)
         if not b:
-            await message.answer("❌ Bu bonus link yaroqsiz.\n❌ Эта бонус-ссылка недействительна.")
+            await message.answer("❌ Invalid bonus link.")
             return
         if uid in b["claimed"]:
-            await message.answer("ℹ️ Siz bu bonusni allaqachon olgansiz.\nℹ️ Вы уже получили этот бонус.")
+            await message.answer("ℹ️ Already claimed.")
             return
         if b["left"] <= 0:
-            await message.answer("⌛ Bu bonus link tugagan.\n⌛ Эта бонус-ссылка закончилась.")
+            await message.answer("⌛ This bonus has ended.")
             return
         b["left"] -= 1
         b["claimed"].append(uid)
@@ -2823,7 +2820,7 @@ async def redeem_bonus(message: Message, code: str, user=None) -> None:
         u.setdefault("joined", int(time.time()))
         push_reward(uid, {"kind": "gram", "p": b["amount"], "from": "Bonus", "src": "bonus"})
         store.save()
-    await message.answer(f"🎁 Bonus faollashdi: <b>+{fg(b['amount'])} TON</b> balansingizga qo'shildi.\n🎁 Бонус активирован: <b>+{fg(b['amount'])} TON</b> зачислено на баланс.")
+    await message.answer(f"🎁 <b>+{fg(b['amount'])} TON</b> added to your balance.")
 
 
 def set_kb() -> InlineKeyboardMarkup:
@@ -3137,7 +3134,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
                 "welcome_bonus": f"{CUR_NAME} every NEW player gets once on first start, e.g. <code>5000</code>. <code>0</code> = off",
                 "ref_tix": "tickets per invited friend, e.g. <code>5</code>", "ref_tix_day": "max referral tickets per day, e.g. <code>50</code>", "rk_pepe_min": "Rocket: from this bet the win is given as a Plush Pepe gift, e.g. <code>10000</code>. <code>0</code> = off (always TON)", "ds_hour": "hour 0–23 (Tashkent), e.g. <code>21</code>",
                 "top_hour": "hour 0–23 (Tashkent), e.g. <code>21</code>",
-                "top_dow": "<code>1</code>–<code>7</code> (1 = Du/Пн … 7 = Ya/Вс)",
+                "top_dow": "<code>1</code>–<code>7</code> (1 = Mon … 7 = Sun)",
                 "poll_dow": "<code>1</code>–<code>7</code> + hour 0–23 (Tashkent), e.g. <code>3 19</code>"}.get(k, f"{k[4:].capitalize()} RTP in %, e.g. <code>95</code> (50–100)")
         await edit(f"✏️ Send new value: {hint}", reply_markup=back_kb())
     elif act == "pc":
