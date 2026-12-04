@@ -18,7 +18,7 @@ const COUNT_COL = { 5: '#5fa3f6', 4: '#32d196', 3: '#f9bd23', 2: '#f77115', 1: '
 const TRAIL_FLY = '#ded147', TRAIL_CRASH = '#d44242';   // crash: 408.mp4 353.3 s
 const Y0 = 224.4;   // kanvas sahifadan 6.4 px pastda — sahifada iz y = 230.8 (408.mp4 4:42)
 // iz rangi — ko'paytiruvchiga qarab silliq (409.mp4 641.1–643.5 s; 408.mp4 346–352 s)
-const TC = [[1, [0x2d, 0x84, 0x63]], [1.3, [0x28, 0x93, 0x7b]], [1.5, [0x2d, 0x8f, 0xa2]], [1.86, [0x31, 0x86, 0xc5]], [4, [0x60, 0x67, 0xe5]], [5.2, [0x7e, 0x56, 0xdf]], [6.2, [0x94, 0x61, 0xa8]], [7.7, [0xa7, 0x6c, 0x68]]];
+const TC = [[1, [0x2d, 0x84, 0x63]], [1.3, [0x28, 0x93, 0x7b]], [1.5, [0x2d, 0x8f, 0xa2]], [1.86, [0x31, 0x86, 0xc5]], [4, [0x60, 0x67, 0xe5]], [5.2, [0x7e, 0x56, 0xdf]], [6.2, [0x94, 0x61, 0xa8]], [7.7, [0xc0, 0x7c, 0x50]], [10, [0xd8, 0x9e, 0x22]], [16, [0xe1, 0xc8, 0x0c]]];   // 568.jpg (41.09x): #e1c80c
 function trailCol(m) { let j = 1; while (j < TC.length - 1 && TC[j][0] < m) j++; const [m0, c0] = TC[j - 1], [m1, c1] = TC[j], k = Math.max(0, Math.min(1, (m - m0) / (m1 - m0))); return '#' + c0.map((v, i) => Math.round(v + (c1[i] - v) * k).toString(16).padStart(2, '0')).join('') }
 const TRAIL_COL = { red: '#c93346', grn: '#2fbf71', blu: '#4874e6', pur: '#9b5de5', yel: '#ded147' };   // grn/blu: 409.mp4 10:55/10:59; yel: desktop 80x; pur: chip rangidan (UNCLEAR)
 const W = 390, H = 300;
@@ -39,7 +39,8 @@ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.he
 
 // yulduzlar (pastel nuqtalar)
 const STAR_C = ['#cdb6ea', '#e9d3b8', '#ffffff', '#b9a3e3', '#d8c4f0'];
-const stars = Array.from({ length: 12 }, () => ({ x: Math.random() * W, y: Math.random() * (H - 50), r: 2 + Math.random() * 2.5, c: STAR_C[Math.floor(Math.random() * STAR_C.length)] }));
+const stars = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * (H - 50), r: 2.6 + Math.random() * 2.4,   // 568.jpg: 6–9 × 14–22 px cho'zinchoq
+  c: STAR_C[Math.floor(Math.random() * STAR_C.length)] }));
 
 let roundGift = null, lastRound = -1, lastPhase = '', boomAt = 0, tipX = 200, tipY = 144;
 function pickGift() { const pool = (typeof GIFTS !== 'undefined' ? GIFTS : []).filter(g => g && g.p > 3); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null }
@@ -74,7 +75,7 @@ function draw(now) {
   // yulduzlar: uchishda chapga suriladi
   const sp = ph === 'fly' ? 1.1 : .15;
   const nst = S.gfx === 'low' ? 0 : S.gfx === 'high' ? stars.length : 8;   // GRAPHICS: High 12 / Medium 8 / Low 0 yulduz
-  stars.slice(0, nst).forEach(s => { s.x -= sp; if (s.x < -6) { s.x = W + 6; s.y = Math.random() * (H - 50) } cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * .75, s.r * (ph === 'fly' ? 1.5 : 1), 0, 0, 7); cx.fill() });
+  stars.slice(0, nst).forEach(s => { s.x -= sp; if (s.x < -6) { s.x = W + 6; s.y = Math.random() * (H - 50) } cx.fillStyle = s.c; cx.globalAlpha = .8; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * .9, s.r * (ph === 'fly' ? 2.3 : 1.2), 0, 0, 7); cx.fill() });
   cx.globalAlpha = 1;
   // sanoq
   if (ph === 'wait') {
@@ -91,8 +92,11 @@ function draw(now) {
   const tf = Math.max(0, ((crashed ? RK.crashAt : now) - RK.t0) / 1000);
   const tx = Math.min(W - 6, 21.6 + 18.3 * Math.pow(Math.max(0, tf - 1.38), 1.0424));   // 408.mp4 5:37–5:47 + 409.mp4 10:39–10:43, xato ≈1.7 px
   const yAt = x => Y0 - 4.61e-9 * Math.pow(Math.max(0, x - 60), 4.55);
-  cx.lineCap = 'round'; cx.strokeStyle = col; cx.lineWidth = 7.3; cx.shadowColor = col; cx.shadowBlur = S.gfx === 'low' ? 0 : 9;   // GRAPHICS: Low — nursiz
-  cx.beginPath(); cx.moveTo(17, yAt(17)); for (let x = 20; x <= tx; x += 3) cx.lineTo(x, yAt(x)); cx.lineTo(tx, yAt(tx)); cx.stroke();
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  const path = () => { cx.beginPath(); cx.moveTo(17, yAt(17)); for (let x = 20; x <= tx; x += 3) cx.lineTo(x, yAt(x)); cx.lineTo(tx, yAt(tx)) };
+  // 568.jpg: yadro ≈7.5 px yorqin, atrofida ≈20 px xira nur (rang 35% → 0)
+  if (S.gfx !== 'low') { path(); cx.strokeStyle = col; cx.globalAlpha = .42; cx.lineWidth = 17; cx.shadowColor = col; cx.shadowBlur = 18; cx.stroke(); cx.globalAlpha = 1 }
+  path(); cx.strokeStyle = col; cx.lineWidth = 7.5; cx.shadowColor = col; cx.shadowBlur = S.gfx === 'low' ? 0 : 10; cx.stroke();
   if (!crashed) { cx.shadowColor = '#fff'; cx.shadowBlur = 12; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, yAt(tx), 5, 0, 7); cx.fill() }
   cx.shadowBlur = 0;
   tipX = 192; tipY = 151.2;   // sovg'a/raketa markazi — 408.mp4 4:56

@@ -240,3 +240,28 @@ body.e-rk #hPill .pill{background:#282828!important;border:1px solid #333!import
 #gfxD.gdd button.on{background:#3c3c3c!important;color:#fff!important}
 #gfxD.gdd button.on:after{color:#44d793!important;font-size:17px}
 #erkG.lt{width:160px!important;height:160px!important}
+/* 568.jpg (1080 px = 390 css) — chiplar, qatorlar yorqinroq */
+#erkH{gap:7px!important}
+#erkH span{min-width:56px!important;height:32.5px!important;border-radius:11px!important;border-width:1.8px!important;border-style:solid!important;font-size:14px!important;font-weight:800!important;padding:0 8px!important}
+#erkH .grn{background:#1c3c27!important;border-color:#449960!important;color:#d6f7df!important}
+#erkH .blu{background:#202f46!important;border-color:#4e73a7!important;color:#d3e3f8!important}
+#erkH .pur{background:#362746!important;border-color:#8464a5!important;color:#efdfff!important}
+#erkH .yel{background:#463517!important;border-color:#c8901c!important;color:#fde6a6!important}
+#erkH .red{background:#401d22!important;border-color:#b04a57!important;color:#f8d0d6!important}
+#erkH span.live{background:#524b15!important;border-color:#dfc50c!important;color:#fff8cf!important;box-shadow:0 0 7px #dfc50c99!important}
+#erkH span.live.grn{background:#1c3c27!important;border-color:#4fc274!important;box-shadow:0 0 7px #4fc27488!important;color:#e4ffe9!important}
+#erkH span.live.blu{background:#202f46!important;border-color:#5f8fd6!important;box-shadow:0 0 7px #5f8fd688!important}
+#erkH span.live.pur{background:#362746!important;border-color:#a07ad0!important;box-shadow:0 0 7px #a07ad088!important}
+#rkPl{gap:9px!important}
+#rkPl .er{height:71px!important;border-radius:18px!important;border:1px solid #4f9a68!important}
+#rkPl .er:not(.w):not(.l){border-color:#3f5a66!important}
+#rkPl .er.w{background:#2f4a39!important;border-color:#5a9f72!important}
+#rkPl .er.l{border-color:#8a4550!important}
+#rkPl .er .av{width:41px!important;height:41px!important;border-radius:11px!important;filter:none!important}
+#rkPl .er .nm b{font-size:16px!important;font-weight:600!important}
+#rkPl .er .nm small{font-size:14px!important;height:20px;padding:0 8px!important;border-radius:7px!important}
+#rkPl .er .v{height:32px!important;padding:0 10px!important;border-radius:10px!important;font-size:17.5px!important;font-weight:600!important}
+#rkPl .er.w .nm small,#rkPl .er.w .v{background:#33583f!important;color:#8debaf!important}
+#rkPl .er .gt:not(:empty){width:48px!important;height:48px!important;border-radius:11px!important;background:#3a3548!important;border:1px solid #6a6780!important}
+#erkG img,#erkG .lot{image-rendering:auto;filter:none!important;opacity:1!important}
+#rkPl .er .nm{overflow:hidden}#rkPl .er{gap:9px!important}
