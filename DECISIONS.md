@@ -23,3 +23,7 @@
 - TvT natija varag'i tomoshabinga ham ochiladi; bitta ro'yxat, Ice/Fire kartasi bilan almashadi. Yutuq summasi originalda ~5% komissiya bilan (6.90 → 6.55); bizda komissiya yo'q — o'zgartirilmadi.
 - Spins: tumble faqat ko'rinish — to'lov serverdagi grid/wins/pay bo'yicha; tushgan yangi belgilar yangi yutuq hosil qilmaydi. Multiplikator toshlari (2x/5x) va "+5 free spins" qo'shilmadi (server matematikasi yo'q).
 - Crafts: muvaffaqiyatda "Craft Successful!" markaziy karta; konfetti yo'q (videoda yo'q).
+- Spins: tumble serverda (bosqichlar `steps`), to'lov ×0.53; oddiy o'yinda 4 Pepe → 10 free spins (p=0.15%); 2-tosh 25%. Simulyatsiya: umumiy RTP ≈0.91 (avval 0.90), sotib olish ≈0.90.
+- Mines: oltin chip = 1000x dan oshmaydigan eng katta koeffitsient (n=3 → 560.62x, n=1 → 24.37x kuzatuvlari bilan mos).
+- Sotish: 95% → 100% (210132.mp4 154 s: "Sell for 34.90" = narx 34.90). SELL_RATE = 1.0.
+- PvP 3+ o'yinchi ranglari: PAL dagi 8+ rang (turli videolardan); yangi ma'lumot yo'q.

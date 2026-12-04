@@ -1034,7 +1034,7 @@ function nftModal(o) {
   $('#nftTab').innerHTML = `<div class="nr"><span>Collection</span><b>${GI(g)}${esc(g.n)}</b></div><div class="nr"><span>Rarity</span><b><i class="sw2" style="background:${TIER_C[t]}"></i>${TIER_N[t]}</b></div>${o.m ? `<div class="nr"><span>Model</span><b>${GIM(g, o.ms)}${esc(o.m)}</b></div>` : ''}<div class="nr"><span>Floor</span><b>${g$(g.p)}</b><em>${PRICE_LIVE ? 'live' : 'snapshot'} · ${priceDate()}</em></div><div class="nr"><span>Price</span><b>${g$(o.v)}</b></div>${o.market ? `<div class="nr"><span>Seller</span><b>${esc(o.market.seller)}</b></div>` : ''}`;
   let btn = '';
   if (o.market) btn = `<button class="p" id="nfB">Buy · ${g$(o.v)}</button>`;
-  else if (o.item) btn = `<button class="g" id="nfS">Sell · ${g$(o.item.v * .95)}</button><button class="p" id="nfU">⚡ Upgrade</button><button id="nfC">✨ Add to Craft</button><button id="nfW">↗ Transfer</button>`;
+  else if (o.item) btn = `<button class="g" id="nfS">Sell · ${g$(o.item.v)}</button><button class="p" id="nfU">⚡ Upgrade</button><button id="nfC">✨ Add to Craft</button><button id="nfW">↗ Transfer</button>`;
   btn += o.market ? `<a href="https://t.me/nft/${g.pas}-${o.n}" target="_blank" id="nfL">View NFT in Telegram ↗</a>` : `<a href="https://fragment.com/gifts/${g.slug}" target="_blank" id="nfL">View collection on Fragment ↗</a>`;
   $('#nftBtns').innerHTML = btn;
   const L = $('#nfL'); L.onclick = e => { if (tg && tg.openTelegramLink) { e.preventDefault(); tg.openTelegramLink(L.href) } };
@@ -1046,7 +1046,7 @@ function nftModal(o) {
   }
   openM('nftM');
 }
-function sellItem(it) { const v = Math.round(it.v * .95 * 100) / 100; invDel([it.id]); setBal(v); toast(`Sold: +${g$(v)}`); bpRender() }
+function sellItem(it) { const v = Math.round(it.v * 100) / 100; invDel([it.id]); setBal(v); toast(`Sold: +${g$(v)}`); bpRender() }
 
 // =====================================================================
 //  12) BACKPACK / INVITE / LEADERBOARD / EARN
@@ -1058,7 +1058,7 @@ function bpRender() {
 }
 $('#bpGrid').onclick = e => { const c = e.target.closest('.gift'); if (!c) return; const it = invGet(c.dataset.id); if (it) nftModal({ g: GIFTS[it.g], n: it.n, v: it.v, item: it, m: it.m, ms: it.ms }) };
 $('#sellAll').onclick = () => {
-  if (!S.inv.length) return; const v = Math.round(S.inv.reduce((s, x) => s + x.v, 0) * .95 * 100) / 100;
+  if (!S.inv.length) return; const v = Math.round(S.inv.reduce((s, x) => s + x.v, 0) * 100) / 100;
   if (!confirm(`Sell all for ${fmt(v)} TON?`)) return;
   invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toast(`+${g$(v)}`);
 };

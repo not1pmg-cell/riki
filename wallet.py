@@ -23,7 +23,7 @@ SCHEMA_VERSION = 1
 # Telefondan faqat qiymati teng amallar qabul qilinadi: sovg'ani sotish (server narxida) va sotib olish (to'langan summadan oshmaydi).
 MAXM: dict[str, int] = {}
 CLIENT_GAMES: set[str] = set()
-SELL_RATE = 0.95
+SELL_RATE = 1.0   # 210132.mp4 154 s: "Sell for 34.90" = sovg'a narxi 34.90 (to'liq qiymat)
 PB_RATE = 0.0005                    # PLAYBONUS: jami tikishning 0.05% i (ilovadagi bilan bir xil)
 FREE_KINDS: dict = {}   # kunlik qutilar endi serverda (games.py)
 

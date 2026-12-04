@@ -787,7 +787,7 @@ function bpEmpty() { return `<div class="bph">Backpack</div><div class="bpe"><di
 const bpOrig = $id('backpack').innerHTML;
 bpRender = function () {
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) }; return }
-  if (!$id('bpGrid')) { $id('backpack').innerHTML = '<div class="bph">Your Gifts</div>' + bpOrig; $id('bpGrid').onclick = e => { const c = e.target.closest('.gift'); if (!c) return; const it = invGet(c.dataset.id); if (it) nftModal({ g: GIFTS[it.g], n: it.n, v: it.v, item: it, m: it.m, ms: it.ms }) }; $id('sellAll').onclick = () => { if (!S.inv.length) return; const v = Math.round(S.inv.reduce((s, x) => s + x.v, 0) * .95 * 100) / 100; if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; S.inv = []; setBal(v); bpRender(); toast(`+${g$(v)}`) } }
+  if (!$id('bpGrid')) { $id('backpack').innerHTML = '<div class="bph">Your Gifts</div>' + bpOrig; $id('bpGrid').onclick = e => { const c = e.target.closest('.gift'); if (!c) return; const it = invGet(c.dataset.id); if (it) nftModal({ g: GIFTS[it.g], n: it.n, v: it.v, item: it, m: it.m, ms: it.ms }) }; $id('sellAll').onclick = () => { if (!S.inv.length) return; const v = Math.round(S.inv.reduce((s, x) => s + x.v, 0) * 100) / 100; if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; S.inv = []; setBal(v); bpRender(); toast(`+${g$(v)}`) } }
   _bpRender();
 };
 ENTER.backpack = bpRender;
@@ -1471,8 +1471,8 @@ bpRender = function () {
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid') && $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) } }
   else {
     const tot = sumV(S.inv.map(x => x.v));
-    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v * .95)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
-    const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v)) * .95); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
+    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
+    const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v))); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
   }
   const sb = $id('bpSendB'); if (sb) sb.onclick = () => openLink(`https://t.me/${GBOT}`);
 };
@@ -1882,7 +1882,8 @@ function m2Render() {
   $id('m2Prof').innerHTML = `${GEM}${fmt(M2.on && k ? M2.bet * m2Mul(k) - M2.bet : 0)}`;
   $id('m2Left').textContent = M2.on ? safe - k : safe;
   // chiplar (62.5/72.0): o'tganlar #676767, joriy — binafsha ramka, keyingilar #bebebe; o'ngda oltin chip
-  const top = M2.n > 1 ? safe - 1 : safe;   // UNCLEAR: oltin chip qiymati (n=3 → 560.62x = k21; n=1 → 24.37x = k24)
+  // oltin chip = 1000x dan oshmaydigan eng katta koeffitsient (n=3: k22 = 2231x > 1000 → k21 = 560.62x; n=1: k24 = 24.37x) — ikkala kuzatuv bilan mos
+  let top = safe; while (top > 1 && m2Mul(top) > 1000) top--;
   let c = '<div class="s">'; for (let i = 1; i < top; i++) c += `<span class="${(M2.on || M2.done) && i === k ? 'cur' : (M2.on || M2.done) && i < k ? 'past' : ''}">${m2Mul(i).toFixed(2)}x</span>`; c += `</div><span class="max">${m2Mul(top).toFixed(2)}x</span>`;
   const C0 = $id('m2Chips'), sl = C0.firstChild ? C0.firstChild.scrollLeft : 0; C0.innerHTML = c; const S2 = C0.firstChild; S2.scrollLeft = sl;
   // joriy chip — 3-o'ringa (75.6: 2 ta o'tgan chip chapda ko'rinadi)
@@ -2878,7 +2879,7 @@ function rwConf() {
   setTimeout(() => box.querySelectorAll('.cf').forEach(e => e.remove()), 4500);
 }
 function rwSheet(kind, it, ton) {
-  const isG = !!it, g = isG ? GIFTS[it.g] : null, v = isG ? it.v : ton, sell = r2(v * .95);
+  const isG = !!it, g = isG ? GIFTS[it.g] : null, v = isG ? it.v : ton, sell = r2(v);
   const tile = isG ? GII(it).replace(/loading="lazy"/g, '') : GEM.replace('class="gem"', 'class="gem" style="width:62%;height:62%"');
   const name = isG ? esc(g.n) : `${fmt(ton)} ${CUR}`, chip = isG ? `<span class="rwch ${kind === 'rocket' ? 't' : ''}">${it.m ? esc(it.m) : 'Random'}</span>` : `<span class="rwch">${CUR} Balance</span>`;
   const sellLbl = `Sell for ${fmt(sell)} ${GEM}`;
