@@ -2087,12 +2087,16 @@ function euArc(p, on) { const L = 2 * Math.PI * 117.3, L2 = 2 * Math.PI * 147.3,
 // IMG_0289/0290: Upgrade'ga bir nechta sovg'a (≤10) qo'yiladi — qiymatlar yig'indisi bilan
 const upIds = () => (Array.isArray(UP.from) ? UP.from : UP.from ? [UP.from] : []).filter(id => invGet(id));
 const u2From = () => UP.mode === 'gift' ? r2(sumV(upIds().map(id => invGet(id).v))) : r2(parseFloat($id('u2Ton').value) || 0);
-const u2Chance = () => { const f = u2From(); return f && UP.to != null ? clamp(f / GIFTS[UP.to].p * RTP('upgrade') * 100, .5, 90) : 0 };
+// maqsad: katalog sovg'asi yoki qutilardagi aniq model (narxi o'sha modelniki — IMG_0289: bir nechta Heart Locket)
+const upT = () => UP.to == null ? null : UP.tgt && UP.tgt.gi === UP.to ? UP.tgt : { gi: UP.to, v: GIFTS[UP.to].p, m: '', img: '' };
+const upTgP = () => upT() ? upT().v : 0;
+const u2Chance = () => { const f = u2From(); return f && UP.to != null ? clamp(f / upTgP() * RTP('upgrade') * 100, .5, 90) : 0 };
 function u2Render() {
   const its = UP.mode === 'gift' ? (UP.spinning && U2.lockIts ? U2.lockIts : upIds().map(invGet)) : [], it = its.length === 1 ? its[0] : null, fv = UP.spinning && U2.lockIts ? sumV(U2.lockIts.map(x => x.v)) : u2From();
   $id('u2From').innerHTML = its.length > 1 ? `<div class="eu-many n${Math.min(its.length, 5)}">${its.slice(0, 5).map(x => `<span>${GII(x)}</span>`).join('')}</div><b>${its.length} Gifts</b><em class="blu">${GEM}${fmt(fv)}</em>` : it ? `<span class="rb" style="--rc:${rarC(it.v)}"></span>${GII(it)}<b>${esc(GIFTS[it.g].n)}</b><em>${GEM}${fmt(it.v)}</em>` : UP.mode === 'ton' && fv ? `<span class="rb" style="--rc:#38bdf8"></span><span class="bigg">${GEM}</span><b>${CUR}</b><em>${GEM}${fmt(fv)}</em>` : `<img class="eu-pl" src="assets/up/plus_green.png" alt=""><b>Select Gifts</b><small>From your backpack</small>`;
   const tg_ = UP.to != null ? GIFTS[UP.to] : null;
-  $id('u2To').innerHTML = tg_ ? `<span class="rb" style="--rc:${rarC(tg_.p)}"></span>${GI(tg_)}<b>${esc(tg_.n)}</b><em>${GEM}${fmt(tg_.p)}</em>` : `<img class="eu-pl" src="assets/up/plus_${fv ? 'green' : 'grey'}.png" alt=""><b>Choose Target</b><small>Or use a preset below</small>`;
+  const T_ = upT();
+  $id('u2To').innerHTML = tg_ ? `<span class="rb" style="--rc:${rarC(T_.v)}"></span>${T_.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${T_.img}.webp" alt=""></span>` : GI(tg_)}<b>${esc(tg_.n)}</b><em>${GEM}${fmt(T_.v)}</em>` : `<img class="eu-pl" src="assets/up/plus_${fv ? 'green' : 'grey'}.png" alt=""><b>Choose Target</b><small>Or use a preset below</small>`;
   const ch = UP.spinning && U2.lock ? U2.lock : u2Chance(), shown = ch || 100;
   euArc(ch ? shown : 50, !!ch); $id('upgrade').classList.toggle('has-from', !!fv); $id('u2To').classList.toggle('on', !!fv);
   $id('u2Ch').innerHTML = ch ? `${shown.toFixed(1).replace(/\.(\d)$/, '.<small>$1%</small>')}` : `<img src="assets/up/gift_green.png" alt="">`;   // frames/45,47,49
@@ -2102,8 +2106,8 @@ function u2Render() {
   $$('.up2-tog button').forEach(b => b.classList.toggle('on', b.dataset.m === UP.mode)); $id('u2TonW').style.display = UP.mode === 'ton' ? '' : 'none';
   const g = $id('u2Go'); g.className = 'go3 up3-go eu-go' + (ch && !UP.spinning ? ' grn' : ''); g.innerHTML = UP.spinning ? `<img class="eu-ui" src="assets/up/ic_upgrade.png" alt="">Upgrading...` : ch ? `<img class="eu-ui" src="assets/up/ic_upgrade.png" alt="">Upgrade` : fv ? 'Select target to upgrade' : 'Select gifts to upgrade';
 }
-$id('u2From').onclick = () => { if (UP.spinning || UP.mode !== 'gift') return; pickGifts({ multi: true, max: 10, sel: upIds(), title: 'Select Your Gifts', done: ids => { UP.from = ids; if (UP.to != null && GIFTS[UP.to].p <= u2From()) UP.to = null; u2Render() } }) };
-$id('u2To').onclick = () => { if (UP.spinning) return; const fv = u2From(); if (!fv) { toast('Select your gift first'); return } pickGifts({ source: 'cat', up: fv, title: 'Select Target Gift', filter: g => g.p > fv * 1.05 && g.p <= fv * 200, done: gi => { UP.to = gi; u2Render() } }) };
+$id('u2From').onclick = () => { if (UP.spinning || UP.mode !== 'gift') return; pickGifts({ multi: true, max: 10, sel: upIds(), title: 'Select Your Gifts', done: ids => { UP.from = ids; if (UP.to != null && upTgP() <= u2From()) UP.to = null; u2Render() } }) };
+$id('u2To').onclick = () => { if (UP.spinning) return; const fv = u2From(); if (!fv) { toast('Select your gift first'); return } pickGifts({ source: 'cat', up: fv, title: 'Select Target Gift', filter: g => g.p > fv * 1.05 && g.p <= fv * 200, done: (gi, v, m, img) => { UP.to = gi; UP.tgt = m ? { gi, v, m, img } : null; u2Render() } }) };
 $$('.up2-tog button').forEach(b => b.onclick = () => { if (UP.spinning) return; UP.mode = b.dataset.m; UP.from = null; UP.to = null; u2Render() });
 $id('u2Ton').oninput = u2Render;
 $id('u2Q').onclick = e => {
@@ -2125,7 +2129,7 @@ $id('u2Q').onclick = e => {
     const diff = Math.abs(Math.log(g.p / targetPrice));
     if (diff < bestDiff) { best = g; bestDiff = diff; }
   }
-  UP.to = best.i;
+  UP.to = best.i; UP.tgt = null;
   hap();
   u2Render();
 };
@@ -2139,7 +2143,7 @@ $id('u2Go').onclick = async () => {
   const nd = $id('u2Nd'); nd.style.transition = 'transform 4.6s cubic-bezier(.12,.75,.1,1)'; nd.style.transform = `rotate(${U2.rot}deg)`;
   hap('medium'); await sleep(4700);
   UP.spinning = false; U2.lock = 0; U2.lockIts = null; W.className = 'up2-wheel eu-dial ' + (win ? 'win' : 'lose');
-  if (win) { const it = addItem(tg_, tg_.p); burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, tg_.p, tg_.n); setTimeout(() => rwSheet('upgrade', it && it.g != null ? it : { g: GIFTS.indexOf(tg_), v: tg_.p }, 0), 500) }
+  if (win) { const T_ = upT(), it = addItem(tg_, T_.v, null, T_.m || null); burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); setTimeout(() => rwSheet('upgrade', it && it.g != null ? it : { g: GIFTS.indexOf(tg_), v: upTgP() }, 0), 500) }
   else { logGame('Upgrade', fv, 0, tg_.n); hapN('error'); setTimeout(() => showRes(false, tg_, 'Upgrade failed', `${ch.toFixed(1)}% chance`), 500) }
   UP.from = null; if (UP.mode === 'ton') $id('u2Ton').value = ''; setTimeout(() => { W.className = 'up2-wheel eu-dial'; u2Render() }, 1600); u2Render();
 };
@@ -2293,6 +2297,7 @@ function gpDraw() {
   if (cat) {
     l = [];
     GIFTS.forEach(g => { if (!o.filter || o.filter(g)) l.push({ k: g.i, g, v: g.p, ms: null, m: null }); });
+    if (o.up) Object.values(window.BOXDATA || {}).forEach(L => L.forEach(r => { if (r[0] === 'bal' || r[0] === 'none' || !r[2] || r[2] === 'Random') return; const g = GBS[r[4]]; if (g && (!o.filter || o.filter({ ...g, p: r[1] })) && !l.some(x => x.g === g && x.v === r[1] && x.m === r[2])) l.push({ k: g.i, g, v: r[1], m: r[2], img: r[3] || '' }) }));
   } else l = S.inv.filter(it => !o.filter || o.filter(it)).map(it => ({ k: it.id, g: GIFTS[it.g], v: it.v, ms: it.ms, m: it.m, it }));
   if (q) l = l.filter(x => (x.g.n + ' ' + (x.m || '')).toLowerCase().includes(q));
   if (o.up && GP.f) l = l.filter(x => { const k = x.v / o.up; return GP.f === 2 ? k < 3.5 : GP.f === 5 ? k >= 3.5 && k < 7.5 : k >= 7.5 });
@@ -2302,7 +2307,7 @@ function gpDraw() {
   $id('gp2N').textContent = `${l.length} gifts available`;
   const tag = m => !m || m === 'Random' ? `<small class="rnd">Random</small>` : /^(Black|Onyx Black)$/.test(m) ? `<small class="bk"><i></i>${esc(m)}</small>` : `<small class="rnd">${esc(m)}</small>`;
   $id('gp2G').innerHTML = l.length ? l.slice(0, 300).map(x => { const ch = o.up ? clamp(o.up / x.v * RTP('upgrade') * 100, .5, 90) : 0;
-    return `<button class="gc2 gc3 ${GP.sel.includes(x.k) ? 'on' : ''}" data-k="${x.k}" data-v="${x.v}" data-m="${esc(x.m || '')}"><i class="ck"></i><span class="im">${x.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${x.img}.webp" alt=""></span>` : x.it ? GII(x.it) : GI(x.g)}<em>${fmt(x.v)}${GEM}</em>${o.up ? `<span class="pc">${ch.toFixed(1)}% ×${(x.v / o.up).toFixed(1)}</span>` : ''}</span><b>${esc(x.g.n)}</b>${tag(x.m)}</button>` }).join('')
+    return `<button class="gc2 gc3 ${GP.sel.includes(x.k) ? 'on' : ''}" data-k="${x.k}" data-v="${x.v}" data-m="${esc(x.m || '')}" data-img="${x.img || ''}"><i class="ck"></i><span class="im">${x.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${x.img}.webp" alt=""></span>` : x.it ? GII(x.it) : GI(x.g)}<em>${fmt(x.v)}${GEM}</em>${o.up ? `<span class="pc">${ch.toFixed(1)}% ×${(x.v / o.up).toFixed(1)}</span>` : ''}</span><b>${esc(x.g.n)}</b>${tag(x.m)}</button>` }).join('')
     : `<div class="gp2e">${cat ? 'No gifts match' : `Your backpack is empty<br><a data-go2="home">Open boxes</a> or <a data-go2="topup">deposit gifts</a>`}</div>`;
   const tv = sumV(GP.sel.map(id => invGet(id) ? invGet(id).v : 0));
   $id('gp2C').textContent = `${GP.sel.length} selected`; $id('gp2V').innerHTML = `${GEM}${fmt(tv)}`;
@@ -2314,7 +2319,7 @@ $id('gp3Tab').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) r
 $id('gp2G').onclick = e => {
   const a = e.target.closest('[data-go2]'); if (a) { closeM('gp2M'); go(a.dataset.go2); return }
   const c = e.target.closest('.gc2'); if (!c) return; const o = GP.o; hap();
-  if (o.source === 'cat') { closeM('gp2M'); o.done(+c.dataset.k, +c.dataset.v, c.dataset.m); return }
+  if (o.source === 'cat') { closeM('gp2M'); o.done(+c.dataset.k, +c.dataset.v, c.dataset.m, c.dataset.img); return }
   const id = c.dataset.k;
   if (!o.multi) { closeM('gp2M'); o.done(id); return }
   if (GP.sel.includes(id)) GP.sel = GP.sel.filter(x => x !== id); else { if (o.max && GP.sel.length >= o.max) { toast(`Maximum ${o.max}`); return } GP.sel.push(id) }
@@ -2809,7 +2814,7 @@ $id('u2Go').onclick = async () => {
   if (UP.mode === 'ton') { if (fv > S.bal) { toast('Insufficient balance'); return } if (fv < .1) { toast('Minimum 0.10'); return } }
   const ids = UP.mode === 'gift' ? upIds() : [];
   UP.spinning = true; U2.lock = ch; U2.lockTo = UP.to; U2.lockIts = UP.mode === 'gift' ? ids.map(invGet) : null; u2Render();
-  const r = await gPlay('upgrade', { amount: UP.mode === 'ton' ? fv : 0, items: ids, to: tg_.sh });
+  const T_ = upT(), r = await gPlay('upgrade', { amount: UP.mode === 'ton' ? fv : 0, items: ids, to: tg_.sh, m: T_.m || '', v: T_.v });
   if (!r) { UP.spinning = false; U2.lock = 0; U2.lockIts = null; u2Render(); return }
   gStake(r); U2.lock = r.ch; u2Render();
   const W = $id('u2Wheel'); W.className = 'up2-wheel eu-dial uspin';
@@ -2819,7 +2824,7 @@ $id('u2Go').onclick = async () => {
   hap('medium'); await sleep(4700);
   UP.spinning = false; U2.lock = 0; U2.lockIts = null; W.className = 'up2-wheel eu-dial ' + (r.win ? 'win' : 'lose');
   const uIts = gFinish(r, 'Upgrade', true);
-  if (r.win) { burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, tg_.p, tg_.n); winFx('Upgrade', 0, uIts) }
+  if (r.win) { burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); winFx('Upgrade', 0, uIts) }
   else { logGame('Upgrade', fv, 0, tg_.n); hapN('error'); setTimeout(() => showRes(false, tg_, 'Upgrade failed', `${r.ch.toFixed(1)}% chance`), 500) }
   UP.from = null; if (UP.mode === 'ton') $id('u2Ton').value = ''; setTimeout(() => { W.className = 'up2-wheel eu-dial'; u2Render() }, 1600); u2Render();
 };

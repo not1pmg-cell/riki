@@ -838,7 +838,7 @@ GAME_API = {
     "mines/cashout": lambda uid, b: G.mines_cashout(uid),
     "plinko": lambda uid, b: G.plinko(uid, _amt(b), str(b.get("d", "med"))),
     "spins": lambda uid, b: G.spins(uid, float(b.get("bet", 0.2)), bool(b.get("dc")), bool(b.get("buy"))),
-    "upgrade": lambda uid, b: G.upgrade(uid, _amt(b), _ids(b), str(b.get("to", ""))),
+    "upgrade": lambda uid, b: G.upgrade(uid, _amt(b), _ids(b), str(b.get("to", "")), str(b.get("m", "") or ""), b.get("v")),
     "crafts": lambda uid, b: G.crafts(uid, _ids(b), str(b.get("mode", "normal"))),
     "box": lambda uid, b: G.box(uid, str(b.get("id", "")), int(b.get("boost", 1) or 1)),
     "daily": lambda uid, b: G.daily(uid),
@@ -2260,7 +2260,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261204p"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261204q"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

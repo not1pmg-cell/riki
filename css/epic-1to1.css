@@ -810,3 +810,4 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #dice .bb3 .bbi .gm{display:grid!important;position:absolute;right:14px;top:50%;transform:translateY(-50%)}
 #dice .bb3 .bbi .gm img{width:15px;height:15px}
 #dice .go3.pur{background:#a64ff8!important;box-shadow:none!important}
+#upgrade #u2To:not(:has(.eu-pl)) b,#upgrade #u2From:not(:has(.eu-pl)) b{color:#fff!important;font-size:16px!important;font-weight:600!important}#upgrade #u2To:not(:has(.eu-pl)) em,#upgrade #u2From:not(:has(.eu-pl)) em{color:#4aa8ff!important}#upgrade .eu-many{margin-bottom:6px}

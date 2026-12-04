@@ -45,6 +45,7 @@ const stars = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.
 const rkHeading = tf => Math.max(0, Math.min(82, (tf - 1.5) * 7.5)) + 8 * Math.sin(tf * 1.8) * Math.min(1, tf / 3);
 let stAng = 0, trAng = 0, roundGift = null, lastRound = -1, lastPhase = '', boomAt = 0, tipX = 200, tipY = 144;
 function pickGift() { const pool = (typeof GIFTS !== 'undefined' ? GIFTS : []).filter(g => g && g.p > 3); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null }
+function rkHide() { G.classList.add('off'); G.style.opacity = '0'; if (G._lot && !G._lot.isPaused) G._lot.pause() }
 function setGift(g) { if (!g || G._g === g) return; G._g = g; G._n = null; G._lot && G._lot.destroy(); G._lot = null; G.classList.remove('lt'); G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
 // 2026-12-03 11:14 yozuvi: har raundda boshqa Stellar Rocket MODELI uchadi (ko'k raketa, kristall kema, NLO, haydovchili, oltin…).
 // Manba — Telegram/Fragment NFT animatsiyasi (Lottie): nft.fragment.com/gift/stellarrocket-<N>.lottie.json; N raund raqamidan.
@@ -99,7 +100,7 @@ function draw(now) {
   if (ph === 'wait') {
     const left = Math.max(0, (RK.waitEnd - now) / 1000), n = Math.min(5, Math.max(1, Math.ceil(left))), col = COUNT_COL[n];   // 409.mp4 634.61/635.67/636.61/637.67 → 638.61: har raqam 1000 ms
     if (N.textContent != n) { C.classList.remove('pop'); void C.offsetWidth; C.classList.add('pop') } C.classList.add('on'); C.style.setProperty('--cc', col); A.style.stroke = col; A.style.strokeDashoffset = 301 * (1 - Math.max(0, left - (n - 1))); N.textContent = n;   // yoy har raqamda to'ladi va 1 s da soat yo'nalishida bo'shaydi
-    G.classList.add('off'); TX.classList.remove('on');
+    rkHide(); TX.classList.remove('on');
     return;
   }
   C.classList.remove('on');
@@ -113,9 +114,11 @@ function draw(now) {
   cx.lineCap = 'round'; cx.lineJoin = 'round';
   const path = () => { cx.beginPath(); cx.moveTo(17, yAt(17)); for (let x = 20; x <= tx; x += 3) cx.lineTo(x, yAt(x)); cx.lineTo(tx, yAt(tx)) };
   // 568.jpg: yadro ≈7.5 px yorqin, atrofida ≈20 px xira nur (rang 35% → 0)
-  if (S.gfx !== 'low') { path(); cx.strokeStyle = col; cx.globalAlpha = .42; cx.lineWidth = 17; cx.shadowColor = col; cx.shadowBlur = 18; cx.stroke(); cx.globalAlpha = 1 }
-  path(); cx.strokeStyle = col; cx.lineWidth = 7.5; cx.shadowColor = col; cx.shadowBlur = S.gfx === 'low' ? 0 : 10; cx.stroke();
-  if (!crashed) { cx.shadowColor = '#fff'; cx.shadowBlur = 12; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, yAt(tx), 5, 0, 7); cx.fill() }
+  // nur — shadowBlur'siz (telefonda har kadrda blur qotishga sabab bo'lardi): 2 ta keng yarim shaffof chiziq
+  path(); cx.strokeStyle = col;
+  if (S.gfx !== 'low') { cx.globalAlpha = .16; cx.lineWidth = 24; cx.stroke(); cx.globalAlpha = .3; cx.lineWidth = 15; cx.stroke() }
+  cx.globalAlpha = 1; cx.lineWidth = 7.5; cx.stroke();
+  if (!crashed) { const ty = yAt(tx); cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.arc(tx, ty, 9, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, ty, 5, 0, 7); cx.fill() }
   trAng = Math.atan2(yAt(tx) - yAt(Math.max(17, tx - 4)), Math.min(4, tx - 17) || 1);
   stAng = -rkHeading(tf) * Math.PI / 180;   // 576.mp4: yulduz izlari raketa yo'nalishida (1.0x yotiq, 13x tik)
   cx.shadowBlur = 0;
@@ -124,7 +127,7 @@ function draw(now) {
     // 408.mp4 4:42 (tikishsiz): markazda Stellar Rocket sovg'asi; 4:56 (tikish bilan): mening yutug'imga mos sovg'a
     const mine = RK.my && !RK.my.out && typeof giftFor === 'function' ? (giftFor(RK.my.amt * RK.m) || {}).g : null;
     if (mine) setGift(mine); else setRocketModel(RK.round);
-    G.classList.remove('off'); G.classList.toggle('rkt', !mine);
+    G.classList.remove('off'); G.classList.toggle('rkt', !mine); if (G._lot && G._lot.isPaused) G._lot.play();
     // burilish — 11:14 yozuvi 114.6–124.0 s: ≈6.7°/s chiziqli, uchishdan 0.5 s keyin boshlanadi, ≈70° da to'xtaydi
     // 576.mp4 (3 raund, 2 fps): raketa yo'nalishi 1.00x da o'ngga (0°), ≈1.5 s dan ≈7.5°/s ko'tariladi, ≈82° da to'xtaydi,
     // ustiga ±8° sekin tebranish (80/92/104-kadrlar). .tgs modeli o'zi 45° qiya chizilgan → rotate(45° − yo'nalish).
@@ -133,7 +136,7 @@ function draw(now) {
     G.style.opacity = Math.min(1, tf / .4).toFixed(2);   // 31-kadr: paydo bo'lishda xira
     TX.classList.remove('on');
   } else {
-    G.classList.add('off');
+    rkHide();   // portlashda raketa darhol yo'qoladi
     const e = now - boomAt;
     boom(e, tipX, tipY);
     TX.classList.toggle('on', e >= T.txtOn && e < T.txtOff);
@@ -151,21 +154,35 @@ let listAt = 0;
 // 576.mp4: jonli chip rangi iz bilan bir xil, uzluksiz o'zgaradi; fon = shu rang ≈28% (#1a432c 1.07x, #263254 2.73x, #4f3915 10x)
 function liveChip(m) { const c = trailCol(m), n = [1, 3, 5].map(k => parseInt(c.substr(k, 2), 16)), bg = '#' + n.map(v => Math.round(0x19 + (v - 0x19) * .28).toString(16).padStart(2, '0')).join('');
   return `<span class="live" style="background:${bg}!important;border-color:${c}!important;color:#fff!important;box-shadow:0 0 7px ${c}99!important">${m.toFixed(2)}x</span>` }
+const HIc = { s: '' }, ROWS = new Map();
+function setTxt(el, v) { if (el._v !== v) { el._v = v; el.innerHTML = v } }
 function ui(now) {
-  if (now - listAt < 200) return; listAt = now;
-  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? liveChip(RK.m) : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';   // 409.mp4 10:26 "BET", 408.mp4 4:56 jonli chip
-  HI.innerHTML = first + (RK.hist || []).slice(0, 12).map(m => `<span class="${chipCls(m)}">${chipTxt(m)}</span>`).join('');
+  if (now - listAt < 120) return; listAt = now;
+  // tarix chiplari: faqat o'zgarganda (avval har 200 ms qayta chizilib, miltillardi)
+  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? liveChip(RK.m) : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';
+  const hs = (RK.hist || []).slice(0, 12).map(m => `<span class="${chipCls(m)}">${chipTxt(m)}</span>`).join('');
+  if (HIc.s !== hs || !HI.firstElementChild || HIc.f !== RK.phase) { HIc.s = hs; HIc.f = RK.phase; HI.innerHTML = first + hs }
+  else if (RK.phase === 'fly') { const c = HI.firstElementChild, n = liveChip(RK.m); if (c && c.outerHTML !== n) c.outerHTML = n }
   const L = document.getElementById('rkPl');
   const bets = [...RK.bets].sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0) || b.amt - a.amt);
-  if (!bets.length) L.innerHTML = `<div class="noply rk0"><img src="assets/rocket/noply.png" alt=""><b>No players yet</b><small>Wait for next round</small><em>• • •</em></div>`;
+  if (!bets.length) { if (!L.querySelector('.rk0')) { ROWS.clear(); L.innerHTML = `<div class="noply rk0"><img src="assets/rocket/noply.png" alt=""><b>No players yet</b><small>Wait for next round</small><em>• • •</em></div>` } }
   else {
-    const rows = bets.slice(0, 5).map(b => {
+    if (L.querySelector('.rk0')) L.innerHTML = '';
+    const keep = new Set(), list = bets.slice(0, 5);
+    list.forEach((b, i) => {
+      const k = (b.me ? 'me|' : '') + b.name + '|' + b.amt; keep.add(k);
+      let r = ROWS.get(k);
+      if (!r) { r = document.createElement('div'); r.innerHTML = `${avHTML(b.name)}<div class="nm"><b>${esc(b.name)}${b.bot ? ' <span class="bt">BOT</span>' : ''}</b><small></small></div><span class="v"></span><span class="gt"></span>`; r._s = r.querySelector('small'); r._v = r.querySelector('.v'); r._g = r.querySelector('.gt'); ROWS.set(k, r) }
       const lose = RK.phase === 'crash' && !b.out, m = b.out || (RK.phase === 'fly' ? RK.m : RK.phase === 'crash' ? RK.crash : 1);
-      const val = b.out ? b.amt * b.out : b.amt * m;   // yutqazganda ham amt×crash ko'rsatiladi (408.mp4 5:02: 6.73×2.21 = 14.87)
-      const gg = typeof giftFor === 'function' ? (giftFor(val) || {}).g : null;
-      return `<div class="er ${b.out ? 'w' : lose ? 'l' : ''}">${avHTML(b.name)}<div class="nm"><b>${esc(b.name)}${b.bot ? ' <span class="bt">BOT</span>' : ''}</b><small>${GEM}${fmt(b.amt)} ×${m.toFixed(2)}</small></div><span class="v">${GEM}${fmt(val)}</span><span class="gt">${gg ? GI(gg) : ''}</span></div>`;
-    }).join('');
-    L.innerHTML = rows + (bets.length > 5 ? `<div class="more">+${bets.length - 5} more players</div>` : '');
+      const val = b.out ? b.amt * b.out : b.amt * m, gg = typeof giftFor === 'function' ? (giftFor(val) || {}).g : null;
+      const cls = 'er ' + (b.out ? 'w' : lose ? 'l' : ''); if (r.className !== cls) r.className = cls;
+      setTxt(r._s, `${GEM}${fmt(b.amt)} ×${m.toFixed(2)}`); setTxt(r._v, `${GEM}${fmt(val)}`);
+      const gk = gg ? gg.sh : ''; if (r._gk !== gk) { r._gk = gk; r._g.innerHTML = gg ? GI(gg) : '' }   // rasm faqat sovg'a almashganda
+      if (L.children[i] !== r) L.insertBefore(r, L.children[i] || null);
+    });
+    for (const [k, r] of ROWS) if (!keep.has(k)) { r.remove(); ROWS.delete(k) }
+    let mo = L.querySelector('.more'); const mt = bets.length > 5 ? `+${bets.length - 5} more players` : '';
+    if (mt) { if (!mo) { mo = document.createElement('div'); mo.className = 'more'; L.appendChild(mo) } if (mo.textContent !== mt) mo.textContent = mt } else if (mo) mo.remove();
   }
   const B = document.getElementById('rkBtn');
   let cls = '', txt = 'Place bet';
@@ -177,6 +194,6 @@ function ui(now) {
 (function loop(now) { if (cur === 'rocket') { draw(now); ui(now) } requestAnimationFrame(loop) })(performance.now());
 // sarlavha: Rocket ekranida body.e-rk
 const _go = window.go;
-window.go = go = function (id, np) { _go(id, np); document.body.classList.toggle('e-rk', id === 'rocket'); document.body.dataset.cur = id };
+window.go = go = function (id, np) { _go(id, np); if (id !== 'rocket') rkHide(); document.body.classList.toggle('e-rk', id === 'rocket'); document.body.dataset.cur = id };
 document.body.dataset.cur = typeof cur !== 'undefined' ? cur : 'home';
 })();

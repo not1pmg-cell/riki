@@ -556,30 +556,39 @@ class Games:
         return self._run(uid, fn)
 
     # ================================================================ UPGRADE
-    def upgrade(self, uid: int, amount: float, items: list, target_sh: str) -> dict:
+    def upgrade(self, uid: int, amount: float, items: list, target_sh: str, tm: str = "", tv=None) -> dict:
         self._check_on("upgrade")
         uid = int(uid)
         tg = self.C.by_sh.get(target_sh)
         if not tg:
             raise WalletError("bad", "Unknown target gift")
+        # aniq model maqsad: narx va model faqat qutilar ro'yxatidan (js/boxdata.js) — mijoz narxi qabul qilinmaydi
+        tp, tms = tg["p"], None
+        if tm and tm != "Random":
+            var = next((r for L in BOXDATA.values() for r in L if r[0] not in ("bal", "none") and r[4] == target_sh and r[2] == tm and (tv is None or abs(float(r[1]) - float(tv)) < 0.005)), None)
+            if not var:
+                raise WalletError("bad", "Unknown target model")
+            tp, tms = float(var[1]), (var[5] or None)
+        else:
+            tm = None
         if len(items or []) > 10:
             raise WalletError("bad", "Up to 10 gifts")
 
         def fn():
             stake, used = self._stake(uid, amount, items, "upgrade")
             fv = to_t(stake)
-            if not (tg["p"] > fv * 1.05 and tg["p"] <= fv * 200):
+            if not (tp > fv * 1.05 and tp <= fv * 200):
                 raise WalletError("bad", "Target must be worth more than your gift (up to 200x)")
-            ch = min(90.0, max(.5, fv / tg["p"] * self.rtp("upgrade") * 100))
+            ch = min(90.0, max(.5, fv / tp * self.rtp("upgrade") * 100))
             bal_after = self.W._user(uid)["bal"]
             seed, client, nonce, h = self._next(uid)
             r = next(pf_floats(seed, client, nonce)) * 100
             win = r < ch
-            got = [self._give(uid, tg, tg["p"])] if win else []
+            got = [self._give(uid, tg, tp, tm, tms)] if win else []
             if win:
                 self.W._apply(uid, 0, "win", "upgrade win", "upgrade", "game", items=[{**got[0], "in": 1}])
-            self._log(uid, "upgrade", stake, to_u(tg["p"]) if win else 0, round(tg["p"] / fv, 4) if win else 0, {"to": tg["sh"], "ch": ch, "r": r}, h, client, nonce)
-            return {"win": win, "ch": round(ch, 4), "r": round(r, 4), "items": got, "used": used, "bal0": to_t(bal_after), "pay": tg["p"] if win else 0}
+            self._log(uid, "upgrade", stake, to_u(tp) if win else 0, round(tp / fv, 4) if win else 0, {"to": tg["sh"], "m": tm, "ch": ch, "r": r}, h, client, nonce)
+            return {"win": win, "ch": round(ch, 4), "r": round(r, 4), "items": got, "used": used, "bal0": to_t(bal_after), "pay": tp if win else 0}
         return self._run(uid, fn)
 
     # ================================================================ CRAFTS
