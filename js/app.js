@@ -851,6 +851,9 @@ const SP_PT = [[1.6, 3.5, 9], [2, 4.5, 11], [3, 6.5, 18], [4.4, 9, 26], [6.6, 13
 const SP = { spd: 1, dc: false, busy: false, free: 0, freeMul: 1, grid: [] };
 const spTot = SP_W.reduce((a, b) => a + b);
 function spRoll() { const g = []; for (let i = 0; i < 25; i++) { let r = Math.random() * spTot, k = 0; while (r >= SP_W[k]) { r -= SP_W[k]; k++ } g.push(k) } return g }
+// games.py bilan bir xil: tumble (ketma-ket yutuq), koeffitsient 0.53, oddiy o'yinda 0.15% — 4 ta Pepe → 10 free spins
+const SP_CASC_K = .53, SP_SCAT_P = .0015;
+function spTumble(g) { const steps = []; let W = 0, cur = g; for (let n = 0; n < 20; n++) { const e = spEval(cur); if (!e.wins.length) break; W += e.w; const ng = Array(25); for (let c = 0; c < 5; c++) { const keep = []; for (let r = 4; r >= 0; r--) { const k = cur[r * 5 + c]; if (!e.wins.includes(k)) keep.push(k) } const fr = spRoll().slice(0, 5 - keep.length), col = keep.concat(fr); for (let i = 0, r = 4; r >= 0; r--, i++) ng[r * 5 + c] = col[i] } steps.push({ wins: e.wins, w: e.w, grid: ng }); cur = ng } return { steps, w: Math.round(W * SP_CASC_K * 1e4) / 1e4 } }
 function spEval(g) { const c = Array(9).fill(0); g.forEach(k => c[k]++); let w = 0, wins = []; c.forEach((n, k) => { if (n >= 8) { w += SP_PT[k][n >= 12 ? 2 : n >= 10 ? 1 : 0]; wins.push(k) } }); return { w, wins } }
 function spDraw(anim) {
   const d = [0, .35, .22, .12][SP.spd];
@@ -867,15 +870,18 @@ async function spSpin() {
   let g = spRoll(), r = spEval(g);
   if (SP.dc && !r.w && Math.random() < .3) { g = spRoll(); r = spEval(g) }
   // free spins: 1–2 ko'paytiruvchi tosh (games.py bilan bir xil), 6% — +5 free spins
-  const ex = { gems: [], sc: [], add: 0 };
+  const tb = spTumble(g); r = { w: tb.w, wins: r.wins };
+  const ex = { gems: [], sc: [], add: 0, steps: tb.steps, trig: false };
+  if (!free && Math.random() < SP_SCAT_P) { const sp = [...Array(25).keys()]; for (let n = 4; n--;) ex.sc.push(sp.splice(Math.floor(Math.random() * sp.length), 1)[0]); ex.add = 10; ex.trig = true }
   if (free) { const V = [2, 3, 5, 10, 25, 50, 100], Wt = [35, 28, 20, 10, 4, 2, 1], spots = g.map((k, i) => i).filter(i => !r.wins.includes(g[i]));
-    for (let n = 1 + (Math.random() < .4 ? 1 : 0); n-- && spots.length;) { const i = spots.splice(Math.floor(Math.random() * spots.length), 1)[0]; let x = Math.random() * 100, k = 0; while (x >= Wt[k]) { x -= Wt[k]; k++ } ex.gems.push({ i, v: V[k] }) }
+    for (let n = 1 + (Math.random() < .25 ? 1 : 0); n-- && spots.length;) { const i = spots.splice(Math.floor(Math.random() * spots.length), 1)[0]; let x = Math.random() * 100, k = 0; while (x >= Wt[k]) { x -= Wt[k]; k++ } ex.gems.push({ i, v: V[k] }) }
     if (Math.random() < .06 && spots.length >= 3) { for (let n = 3; n--;) ex.sc.push(spots.splice(Math.floor(Math.random() * spots.length), 1)[0]); ex.add = 5; SP.free += 5 } }
   const mul = free ? (ex.gems.reduce((a, b) => a + b.v, 0) || 1) : 1;
   const win = Math.round(r.w * bet * mul * ((CFG.RTP || {}).spins || 100) / 100 * 100) / 100;
   SP.grid = g; await (window.spPresent ? spPresent(g, r.wins, win, ex) : (spDraw(true), sleep(900)));
   if (win > 0) { window.payWin ? payWin(win, 'Spins') : setBal(win); hapN('success');  }
   logGame('Spins', cost, win, free ? 'free' : '');
+  if (ex.trig) { await new Promise(res => spBonus(10, res)); SP.free = 10; SP.freeMul = 1 }
   if (free) { SP.free--; if (!SP.free) { toast('🎁 Free spins finished'); SP.freeMul = 1 } }
   spUI(); SP.busy = false; $('#spBtn').classList.remove('busy');
   if ((SP.free > 0 || $('#spAuto').checked) && cur === 'spins') { await sleep(win >= bet * 10 ? 1900 : 500); spSpin() }

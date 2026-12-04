@@ -31,6 +31,10 @@ SP_W = [22, 20, 17, 14, 11, 7, 5, 3, 1.2]
 SP_GEM_V = [2, 3, 5, 10, 25, 50, 100]          # free spins ko'paytiruvchi toshlari (210132.mp4: 2x, 5x ...)
 SP_GEM_W = [35, 28, 20, 10, 4, 2, 1]           # o'rtacha ≈6.5, 40% hollarda 2-tosh → ≈9.2 (oldingi doimiy ×10 ga yaqin)
 SP_RETRIG = 0.06                               # free spin ichida 3 ta Pepe → +5 free spins
+SP_GEM2 = 0.25                                 # 2-tosh ehtimoli (free round o'rtacha ≈90× tikish → sotib olish RTP ≈0.90)
+SP_CASC_K = 0.53                               # tumble (ketma-ket yutuq) bilan to'lov koeffitsienti: 1.466 → 0.777
+SP_SCAT_P = 0.0015                             # oddiy o'yinda 4 ta Pepe → 10 free spins (umumiy RTP ≈0.908, avvalgi 0.902)
+SP_CASC_MAX = 20
 SP_PT = [[1.6, 3.5, 9], [2, 4.5, 11], [3, 6.5, 18], [4.4, 9, 26], [6.6, 13, 44], [11, 22, 88], [18, 44, 175], [35, 88, 440], [120, 280, 2500]]
 CR_M = {"safe": {"x": 2, "ch": .47, "min": 2}, "normal": {"x": 8, "ch": .115, "min": 4}, "risky": {"x": 100, "ch": .0093, "min": 10}}
 BOXES = {   # ilova (screens.js BOXES) bilan bir xil: narxlar 408.mp4 4:29–4:36
@@ -477,11 +481,36 @@ class Games:
             grid = roll(); w, wins = ev(grid)
             if dc and not free and not w and next(g) < .3:
                 grid = roll(); w, wins = ev(grid)
+
+            def tumble(gr):   # yutgan belgilar yo'qoladi, qolganlar pastga tushadi, tepadan yangilari — yana tekshiriladi
+                steps, W, cur = [], 0.0, gr
+                for _ in range(SP_CASC_MAX):
+                    sw, swins = ev(cur)
+                    if not swins:
+                        break
+                    W += sw
+                    ng = [0] * 25
+                    for c in range(5):
+                        keep = [cur[r * 5 + c] for r in range(4, -1, -1) if cur[r * 5 + c] not in swins]
+                        fresh = roll()[:5 - len(keep)]
+                        col = keep + fresh
+                        for i, r in enumerate(range(4, -1, -1)):
+                            ng[r * 5 + c] = col[i]
+                    steps.append({"wins": swins, "w": sw, "grid": ng})
+                    cur = ng
+                return steps, W
+            steps, w = tumble(grid)
+            w = round(w * SP_CASC_K, 4)
             gems, sc, add = [], [], 0
+            if not free and next(g) < SP_SCAT_P:   # 4 ta Pepe → 10 free spins (joriy tikish bilan)
+                spots = list(range(25))
+                for _ in range(4):
+                    sc.append(spots.pop(int(next(g) * len(spots)) % len(spots)))
+                add = 10
             if free:
-                # ko'paytiruvchi toshlar: yutmagan belgilar o'rniga 1 (40% — 2) ta tosh; yutuq bo'lsa ×(toshlar yig'indisi)
+                # ko'paytiruvchi toshlar: yutmagan belgilar o'rniga 1 (25% — 2) ta tosh; yutuq bo'lsa ×(toshlar yig'indisi)
                 spots = [i for i, k in enumerate(grid) if k not in wins]
-                for _ in range(1 + (1 if next(g) < .4 else 0)):
+                for _ in range(1 + (1 if next(g) < SP_GEM2 else 0)):
                     if not spots:
                         break
                     i = spots.pop(int(next(g) * len(spots)) % len(spots))
@@ -497,14 +526,17 @@ class Games:
                     st["free"] += add
             pay = int(w * b_u * (mul if w else 1) * self.rtp("spins"))
             got, cash = self._pay(uid, pay, "spins")
+            if not free and add:
+                st = {"free": add, "mul": 1, "bet": b_u}
+                self.W.db.execute("INSERT OR REPLACE INTO gstate(uid, game, state, ts) VALUES (?,?,?,?)", (uid, "spins", json.dumps(st), int(time.time())))
             if free:
                 st["free"] -= 1
                 if st["free"] <= 0:
                     self.W.db.execute("DELETE FROM gstate WHERE uid=? AND game='spins'", (uid,))
                 else:
                     self.W.db.execute("UPDATE gstate SET state=? WHERE uid=? AND game='spins'", (json.dumps(st), uid))
-            self._log(uid, "spins", cost, pay, round(pay / b_u, 4) if b_u else 0, {"grid": grid, "wins": wins, "free": free}, h, client, nonce)
-            return {"grid": grid, "wins": wins, "w": w, "mul": mul, "gems": gems, "sc": sc, "add": add, "pay": to_t(pay), "items": got, "cash": to_t(cash), "free": max(0, st.get("free", 0)) if free else 0,
+            self._log(uid, "spins", cost, pay, round(pay / b_u, 4) if b_u else 0, {"grid": grid, "wins": wins, "steps": len(steps), "free": free, "trig": bool(add and not free)}, h, client, nonce)
+            return {"grid": grid, "wins": wins, "steps": steps, "w": w, "mul": mul, "gems": gems, "sc": sc, "add": add, "trig": bool(add and not free), "pay": to_t(pay), "items": got, "cash": to_t(cash), "free": max(0, st.get("free", 0)) if (free or add) else 0,
                     "wasFree": free, "bal0": to_t(bal_after), "bet": to_t(b_u)}
         return self._run(uid, fn)
 

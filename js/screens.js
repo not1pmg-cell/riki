@@ -2699,6 +2699,7 @@ async function spSpinS() {
   const r = await gPlay('spins', { bet, dc: SP.dc });
   if (!r) { SP.busy = false; $('#spBtn').classList.remove('busy'); $('#spAuto').checked = false; return }
   gStake(r); SP.grid = r.grid; await spPresent(r.grid, r.wins, r.pay, r);
+  if (r.trig) { await new Promise(res => spBonus(r.add || 10, res)) }   // 4 ta Pepe → "You have won 10 Free Spins" 
   const win = r.pay, sIts = gFinish(r, 'Spins', true);
   if (win > 0) { hapN('success'); if (win >= r.bet * 10 || sIts.length) winFx('Spins', r.cash, sIts); else toast(`+${g$(win)}`) }
   logGame('Spins', cost, win, free ? 'free' : '');
@@ -3162,7 +3163,7 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
 //  sotib olinganda "Congratulations! You have won 10 Free Spins" oynasi. To'lov serverdagidek (grid/wins/pay) — o'zgarmaydi.
 // =====================================================================
 (function () {
-  const $id = id => document.getElementById(id);
+  const $id = id => document.getElementById(id), r2 = v => Math.round(v * 100) / 100;
   const box = document.querySelector('#spins .spbox'), grid = $id('sGrid');
   grid.insertAdjacentHTML('beforebegin', '<div class="sp-tw" id="spTw"></div>');
   $id('spBtn').insertAdjacentHTML('afterend', '<div class="sp-fs" id="spFs"></div>');
@@ -3204,34 +3205,39 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
     grid.innerHTML = g.map((k, i) => tok(k, 'drop', `--sd:${.32 * sp()}s;animation-delay:${((i % 5) * .06 + Math.floor(i / 5) * .03) * sp()}s`)).join('');
     deco(ex);
     hap(); await sl(750);
-    if (ex && ex.add) { $$('#sGrid .tok.sc').forEach(t => t.classList.add('win')); await sl(500); spToast(`+${ex.add} free spins!`); hapN('success') }
-    if (!wins || !wins.length || !(pay > 0)) { if (SP.free > 0 || box.classList.contains('gold')) gold(); return }
-    // 2) yutgan belgilar yonadi
-    const ts = [...grid.children];
-    const W = ts.filter(t => wins.includes(+t.dataset.k));
-    W.forEach(t => t.classList.add('win')); await sl(650);
-    // markazda "+X" va tepada "Tumble Win"
-    const gr = grid.getBoundingClientRect(); let cx = 0, cy = 0; W.forEach(t => { const r = t.getBoundingClientRect(); cx += r.left + r.width / 2 - gr.left; cy += r.top + r.height / 2 - gr.top });
-    const base = r2(pay / mulSum);
-    const pl = document.createElement('div'); pl.className = 'sp-plus'; pl.innerHTML = `${GEM}+${fmt(base)}`; pl.style.left = cx / W.length + 'px'; pl.style.top = cy / W.length + 'px'; grid.appendChild(pl); setTimeout(() => pl.remove(), 1500);
-    $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(base)}`; $id('spTw').classList.add('on');
-    // 3) yorilish
-    W.forEach(t => { burst(t); t.classList.add('pop') }); hapN('success');
-    await sl(380);
-    // 4) qolganlar pastga, tepadan yangilari (yangi yutuq hosil qilmaydigan belgilar)
-    const cnt = Array(9).fill(0); g.forEach((k, i) => { if (!wins.includes(k)) cnt[k]++ });
-    const pick = () => { const ok = SP_SYM.map((_, k) => k).filter(k => !wins.includes(k) && cnt[k] < 7); const k = ok[Math.floor(Math.random() * ok.length)] ?? 0; cnt[k]++; return k };
-    const ng = Array(25), fall = Array(25).fill(0), fresh = Array(25).fill(false);
-    for (let c = 0; c < 5; c++) {
-      const keep = []; for (let r = 4; r >= 0; r--) { const k = g[r * 5 + c]; if (!wins.includes(k)) keep.push([k, r]) }
-      let r = 4; keep.forEach(([k, r0]) => { ng[r * 5 + c] = k; fall[r * 5 + c] = r - r0; r-- });
-      const n = r + 1; for (; r >= 0; r--) { ng[r * 5 + c] = pick(); fall[r * 5 + c] = n; fresh[r * 5 + c] = true }
+    if (ex && ex.add) { $$('#sGrid .tok.sc').forEach(t => t.classList.add('win')); await sl(500); if (!ex.trig) spToast(`+${ex.add} free spins!`); hapN('success') }
+    // tumble bosqichlari: serverdan (ex.steps) — har bosqich yangi yutuq berishi mumkin; bo'lmasa bitta bosqich (eski)
+    const steps = ex && ex.steps && ex.steps.length ? ex.steps : (wins && wins.length && pay > 0 ? [{ wins, w: 1, grid: null }] : []);
+    if (!steps.length || !(pay > 0)) { if (SP.free > 0 || box.classList.contains('gold')) gold(); return }
+    const base = r2(pay / mulSum), wSum = steps.reduce((a, b) => a + (b.w || 0), 0) || 1;
+    const keepGems = (ex && ex.gems || []).map(gm => ({ i: gm.i, v: gm.v }));
+    let cur = g, acc = 0;
+    for (let si = 0; si < steps.length; si++) {
+      const st = steps[si], sw = st.wins, part = si === steps.length - 1 ? r2(base - acc) : r2(base * (st.w || 0) / wSum);
+      acc = r2(acc + part);
+      // 2) yutgan belgilar yonadi
+      const W = [...grid.children].filter(t => sw.includes(+t.dataset.k));
+      W.forEach(t => t.classList.add('win')); await sl(si ? 520 : 650);
+      // markazda "+X" va tepada "Tumble Win" (yig'ilib boradi)
+      const gr = grid.getBoundingClientRect(); let cx = 0, cy = 0; W.forEach(t => { const r = t.getBoundingClientRect(); cx += r.left + r.width / 2 - gr.left; cy += r.top + r.height / 2 - gr.top });
+      const pl = document.createElement('div'); pl.className = 'sp-plus'; pl.innerHTML = `${GEM}+${fmt(part)}`; pl.style.left = cx / Math.max(1, W.length) + 'px'; pl.style.top = cy / Math.max(1, W.length) + 'px'; grid.appendChild(pl); setTimeout(() => pl.remove(), 1500);
+      $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(acc)}`; $id('spTw').classList.add('on', 'bump'); setTimeout(() => $id('spTw').classList.remove('bump'), 400);
+      // 3) yorilish
+      W.forEach(t => { burst(t); t.classList.add('pop') }); hapN('success');
+      await sl(380);
+      // 4) qolganlar pastga, tepadan yangilari (server berganlari; bo'lmasa yutuq bermaydiganlar)
+      const cnt = Array(9).fill(0); cur.forEach(k => { if (!sw.includes(k)) cnt[k]++ });
+      const pick = () => { const ok = SP_SYM.map((_, k) => k).filter(k => !sw.includes(k) && cnt[k] < 7); const k = ok[Math.floor(Math.random() * ok.length)] ?? 0; cnt[k]++; return k };
+      const ng = Array(25), fall = Array(25).fill(0);
+      for (let c = 0; c < 5; c++) {
+        const keep = []; for (let r = 4; r >= 0; r--) { const k = cur[r * 5 + c]; if (!sw.includes(k)) keep.push([k, r]) }
+        let r = 4; keep.forEach(([k, r0]) => { ng[r * 5 + c] = k; fall[r * 5 + c] = r - r0; r-- });
+        const n = r + 1; for (; r >= 0; r--) { ng[r * 5 + c] = st.grid ? st.grid[r * 5 + c] : pick(); fall[r * 5 + c] = n }
+      }
+      grid.innerHTML = ng.map((k, i) => fall[i] ? tok(k, 'fall', `--fy:${fall[i]};--sd:${(.22 + fall[i] * .05) * sp()}s;animation-delay:${(i % 5) * .03 * sp()}s`) : tok(k)).join('');
+      keepGems.forEach(gm => { const t = grid.children[gm.i]; if (t) t.outerHTML = gemTok(gm.v) });   // toshlar joyida qoladi
+      cur = ng; SP.grid = ng; await sl(600);
     }
-    const keepEx = { gems: (ex && ex.gems || []).map(gm => ({ i: gm.i, v: gm.v })), sc: [] };
-    grid.innerHTML = ng.map((k, i) => fall[i] ? tok(k, 'fall', `--fy:${fall[i]};--sd:${(.22 + fall[i] * .05) * sp()}s;animation-delay:${(i % 5) * .03 * sp()}s`) : tok(k)).join('');
-    // toshlar joyida qoladi (ular yutuq belgisi emas, o'z ustunida pastga tushmaydi — soddalashtirilgan)
-    keepEx.gems.forEach(gm => { const t = grid.children[gm.i]; if (t) t.outerHTML = gemTok(gm.v) });
-    SP.grid = ng; await sl(650);
     if (mulSum > 1) {   // toshlar yonadi, banner: base → base × N
       $$('#sGrid .tok.mg').forEach(t => t.classList.add('win')); hapN('success'); await sl(550);
       $id('spTw').innerHTML = `Tumble Win ${GEM}${fmt(pay)} <i>x${mulSum}</i>`; $id('spTw').classList.add('on', 'bump'); setTimeout(() => $id('spTw').classList.remove('bump'), 400);
