@@ -141,7 +141,7 @@ function boom(e, x, y) {
 let listAt = 0;
 function ui(now) {
   if (now - listAt < 200) return; listAt = now;
-  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? `<span class="${chipCls(RK.m)} live">${chipTxt(RK.m)}</span>` : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';   // 409.mp4 10:26 "BET", 408.mp4 4:56 jonli chip
+  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? `<span class="${chipCls(RK.m)} live">${RK.m.toFixed(2)}x</span>` : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';   // 409.mp4 10:26 "BET", 408.mp4 4:56 jonli chip
   HI.innerHTML = first + (RK.hist || []).slice(0, 12).map(m => `<span class="${chipCls(m)}">${chipTxt(m)}</span>`).join('');
   const L = document.getElementById('rkPl');
   const bets = [...RK.bets].sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0) || b.amt - a.amt);
