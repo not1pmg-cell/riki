@@ -681,3 +681,6 @@ nav button{height:48px!important}
 #profile .vl:not(.got) small svg,#profile .vl:not(.got) small img{opacity:.6}
 #profile .vl .ch{color:#8a8a8a!important}
 #profile .vl .ch svg{width:20px;height:20px}
+/* iPhone: autoplay bloklansa (Quvvatni tejash rejimi) Safari o'rtaga ▶ tugma chiqaradi — yashiriladi, poster ko'rinadi */
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none!important;opacity:0!important}
+video{-webkit-touch-callout:none}
