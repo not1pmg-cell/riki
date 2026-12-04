@@ -811,3 +811,8 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #dice .bb3 .bbi .gm img{width:15px;height:15px}
 #dice .go3.pur{background:#a64ff8!important;box-shadow:none!important}
 #upgrade #u2To:not(:has(.eu-pl)) b,#upgrade #u2From:not(:has(.eu-pl)) b{color:#fff!important;font-size:16px!important;font-weight:600!important}#upgrade #u2To:not(:has(.eu-pl)) em,#upgrade #u2From:not(:has(.eu-pl)) em{color:#4aa8ff!important}#upgrade .eu-many{margin-bottom:6px}
+/* keng ekranda (Telegram Desktop, planshet) kartalar cho'ziladi — avval qat'iy px ustunlar ekranning yarmida qolardi */
+#backpack .bpg{grid-template-columns:1fr 1fr!important}
+#backpack .bpc .wd,#backpack .bpc .sl,#backpack .bpc .two2{width:80%!important}
+#backpack .bpc .two2{grid-template-columns:1fr 1fr!important}
+#playhub .hubg{grid-template-columns:1fr 1fr!important}
