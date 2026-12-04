@@ -8,6 +8,7 @@ SRC=$(ls -d "$TMP"/riki-*)
 cp "$SRC/maker/maker.py" "$SRC/maker/banner.jpg" /opt/riki-maker/
 mkdir -p /opt/riki/backup && cp /opt/riki/*.py /opt/riki/backup/ 2>/dev/null || true
 cp "$SRC"/{bot,games,wallet,tasks,admin_i18n}.py "$SRC/catalog.json" /opt/riki/
+mkdir -p /opt/riki/js && cp "$SRC/js/boxdata.js" /opt/riki/js/ && cp "$SRC/js/boxdata.js" /opt/riki/   # qutilar ro'yxati (server ham shundan o'qiydi)
 chown -R riki:riki /opt/riki; rm -rf "$TMP"
 systemctl restart riki-maker riki-bot
 for u in $(systemctl list-units 'riki@*' --no-legend --plain | awk '{print $1}'); do systemctl restart "$u"; done

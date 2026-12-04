@@ -3428,3 +3428,36 @@ async function cfFly(F, G) {
   };
   setInterval(() => { if (document.getElementById('pvp').classList.contains('on')) draw() }, 500);
 })();
+
+// =====================================================================
+//  TvT — "Bet gifts" oynasi (ac3731e6: kartalar + "N gifts selected · summa" + Join Ice / Join Fire)
+// =====================================================================
+(function () {
+const $id = i => document.getElementById(i), sumV = a => a.reduce((s, x) => s + (+x || 0), 0);
+document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 tvgm" id="tvGiftM"><div class="mbox"><div class="tvgh"><b>Bet gifts</b><button class="mx" data-close>✕</button></div>
+  <div class="tvgg" id="tvgG"></div>
+  <div class="tvgf"><div class="tvgs"><span id="tvgN">0 gifts selected</span><b id="tvgV"></b></div>
+  <div class="tvgb"><button class="ji" data-tvg="ice"><img src="assets/hub2/ic_snow.png" alt="">Join Ice</button><button class="jf" data-tvg="fire"><img src="assets/hub2/ic_flame.png" alt="">Join Fire</button></div></div></div></div>`);
+const TVG = { sel: [], o: null };
+function tvgDraw() {
+  const l = [...S.inv].sort((a, b) => b.v - a.v);
+  $id('tvgG').innerHTML = l.length ? l.map(it => `<button class="tvgc ${TVG.sel.includes(it.id) ? 'on' : ''}" data-k="${it.id}"><i class="ck"></i><span class="im">${GII(it)}</span><b>${esc(GIFTS[it.g].n)}</b><em>${GEM}${fmt(it.v)}</em></button>`).join('')
+    : `<div class="gp2e">Your backpack is empty<br><a data-go2="home">Open boxes</a> or <a data-go2="topup">deposit gifts</a></div>`;
+  const tv = sumV(TVG.sel.map(id => invGet(id) ? invGet(id).v : 0)), n = TVG.sel.length;
+  $id('tvgN').textContent = `${n} gift${n === 1 ? '' : 's'} selected`; $id('tvgV').innerHTML = `${GEM}${fmt(tv)}`;
+  const mi = TV.ice.some(p => p.me), mf = TV.fire.some(p => p.me);
+  $$('#tvGiftM [data-tvg]').forEach(b => { const t = b.dataset.tvg; b.classList.toggle('dim', !n || (t === 'ice' ? mf : mi)); b.lastChild.textContent = (t === 'ice' ? (mi ? 'Add to Ice' : 'Join Ice') : (mf ? 'Add to Fire' : 'Join Fire')) });
+}
+function tvGiftSheet(o) { TVG.o = o; TVG.sel = [...(o.sel || [])].filter(id => invGet(id)); tvgDraw(); openM('tvGiftM') }
+$id('tvgG').onclick = e => {
+  const a = e.target.closest('[data-go2]'); if (a) { closeM('tvGiftM'); go(a.dataset.go2); return }
+  const c = e.target.closest('.tvgc'); if (!c) return; hap(); const id = c.dataset.k;
+  TVG.sel = TVG.sel.includes(id) ? TVG.sel.filter(x => x !== id) : [...TVG.sel, id]; tvgDraw();
+};
+$$('#tvGiftM [data-tvg]').forEach(b => b.onclick = () => {
+  if (b.classList.contains('dim')) { if (!TVG.sel.length) toast('Select gifts'); else toast("You're already on the other team"); return }
+  closeM('tvGiftM'); TVG.o.done(TVG.sel);
+  const tb = document.querySelector(`#tvt [data-team="${b.dataset.tvg}"]`); tb && tb.onclick();
+});
+{ const _pg = pickGifts; pickGifts = function (o) { if (cur === 'tvt' && o && o.multi && /bet/i.test(o.title || '')) return tvGiftSheet(o); return _pg(o) } }
+})();

@@ -86,3 +86,16 @@
 .e-tv.noice #thIx,.e-tv.noice .l .c{display:none}
 .e-tv.nofire .v b:last-child{opacity:.35}
 .e-tv.nofire #thFx,.e-tv.nofire .rr .c{display:none}
+/* TvT banner: dinamik Ice/Fire bo'linishi (--s = Ice ulushi) */
+@property --s{syntax:'<percentage>';inherits:true;initial-value:50%}
+.e-tv.dyn{background:#0f2333!important;--s:50%;transition:--s .9s cubic-bezier(.3,.8,.3,1)}
+.e-tv.dyn>*:not(.tvbg){position:relative;z-index:1}
+.e-tv.dyn .joinw{position:absolute}
+.e-tv .tvbg{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.e-tv .tvbg i{position:absolute;inset:0;background-size:100% 100%}
+.e-tv .tvbg .bi{background-image:url(../assets/hub2/tvt_ice_full.jpg)}
+.e-tv .tvbg .bf{background-image:url(../assets/hub2/tvt_fire_full.jpg);clip-path:polygon(var(--s) 0,calc(var(--s) - 6px) 12%,calc(var(--s) + 4px) 24%,calc(var(--s) - 5px) 37%,calc(var(--s) + 5px) 50%,calc(var(--s) - 4px) 63%,calc(var(--s) + 4px) 76%,calc(var(--s) - 6px) 88%,calc(var(--s) + 1px) 100%,100% 100%,100% 0)}
+.e-tv .tvbg .bz{position:absolute;top:0;bottom:0;left:calc(var(--s) - 10px);width:20px;height:100%;overflow:visible}
+.e-tv .tvbg .bz polyline{stroke:#e8f7ff;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #8fdcff) drop-shadow(0 0 6px #ffffffaa)}
+.e-tv.dyn.noice,.e-tv.dyn.nofire{background-image:none!important}
+.e-tv.noice .tvbg .bz,.e-tv.nofire .tvbg .bz{display:none}

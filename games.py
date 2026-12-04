@@ -67,11 +67,15 @@ BOXES = {   # ilova (screens.js BOXES) bilan bir xil: 578/580.mp4 uy sahifasi (2
 }
 # Qutilar ichidagi haqiqiy ro'yxatlar — ilova bilan bitta manba (js/boxdata.js, 578/580.mp4 dan)
 def _load_boxdata() -> dict:
-    try:
-        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "boxdata.js"), encoding="utf-8").read()
-        return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
-    except Exception:
-        return {}
+    d = os.path.dirname(os.path.abspath(__file__))
+    for f in (os.path.join(d, "js", "boxdata.js"), os.path.join(d, "boxdata.js")):
+        try:
+            t = open(f, encoding="utf-8").read()
+            return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
+        except Exception:
+            continue
+    print("WARNING: boxdata.js topilmadi — qutilar eski ro'yxat bilan ishlaydi")
+    return {}
 BOXDATA = _load_boxdata()
 TOPC = ['Plush Pepe', 'Heart Locket', "Durov's Cap", 'Scared Cat', 'Precious Peach', 'Heroic Helmet', 'Loot Bag', 'Astral Shard']
 BOOSTS = [1, 3, 10, 20, 50, 100]

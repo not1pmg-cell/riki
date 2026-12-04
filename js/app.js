@@ -596,7 +596,10 @@ function pvHub() {
   $('#phPot').textContent = fmt(tot);
   $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : '<i class="ld"></i>Live';   // 408.mp4 6:04
   const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? (!TV.ice.length && !TV.fire.length ? 'Waiting for players' : !TV.ice.length ? 'Waiting for Ice' : 'Waiting for Fire') : 'Live';
-  { const c = $('.e-tv'); if (c) { c.classList.toggle('noice', !TV.ice.length && !!TV.fire.length); c.classList.toggle('nofire', !TV.fire.length && !!TV.ice.length) } }
+  { const c = $('.e-tv'); if (c) { c.classList.toggle('noice', !TV.ice.length && !!TV.fire.length); c.classList.toggle('nofire', !TV.fire.length && !!TV.ice.length);
+    // bannerdagi Ice/Fire chegarasi — o'yin ichidagidek pul ulushiga qarab (9b71873b: Ice 45070 / Fire 60 → olov faqat o'ng chetda)
+    const si = TV.ice.reduce((a, p) => a + p.amt, 0), sf = TV.fire.reduce((a, p) => a + p.amt, 0), sh = si + sf ? si / (si + sf) : .5;
+    c.style.setProperty('--s', (!TV.ice.length && TV.fire.length ? 0 : !TV.fire.length && TV.ice.length ? 100 : 8 + sh * 84).toFixed(1) + '%') } }
   // video: o'yinchi plitkalari (avatar, nom, %) + qolgan joylar "+" — jami kamida 6 ta
   const pls = [...PV.pl].sort((a, b) => b.amt - a.amt);
   let h = pls.map(p => { const pc = p.amt / (tot || 1) * 100; return `<div class="slot p" style="--c:${p.c}">${pvAv(p)}<b>${esc(p.name)}</b><em>${pc < 10 ? +pc.toFixed(1) : Math.round(pc)}%</em></div>` }).join('');   // 16:28 yozuvi: 31%, 27%, 9.9%, 0.5%
@@ -710,6 +713,7 @@ function tvRender(force) {
   const it = tvSum('ice'), ft = tvSum('fire'), tot = it + ft;
   $('#tvIt').textContent = fmt(it); $('#tvFt').textContent = fmt(ft);
   $('#tvIx').textContent = 'x' + (it ? (tot / it).toFixed(2) : '0'); $('#tvFx').textContent = 'x' + (ft ? (tot / ft).toFixed(2) : '0');
+  $('#tvt').classList.toggle('tv-empty', !tot);   // ac3731e6: bo'sh raundda x0 / 50% ko'rinmaydi
   const ip = tot ? it / tot * 100 : 50;
   $('#tvIp').textContent = Math.round(ip) + '%'; $('#tvFp').textContent = Math.round(100 - ip) + '%';
   $('#tvIce').style.setProperty('--ip', clamp(ip, 12, 88) + '%');   // frames/06: 6% → ~12% (min), frames/02: 50% — tishli chegara aynan shu foizda (CSS: width = --ip + tish masofasi)

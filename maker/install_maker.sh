@@ -12,6 +12,7 @@ TMP=$(mktemp -d); curl -sL "https://github.com/not1pmg-cell/riki/archive/refs/he
 SRC=$(ls -d "$TMP"/riki-*)
 mkdir -p "$CODE/backup" && cp "$CODE"/*.py "$CODE/backup/" 2>/dev/null || true
 cp "$SRC"/{bot,games,wallet,tasks,admin_i18n}.py "$SRC/catalog.json" "$CODE/"
+mkdir -p "$CODE/js" && cp "$SRC/js/boxdata.js" "$CODE/js/"
 "$CODE/venv/bin/pip" install -q -r "$SRC/requirements.txt"
 mkdir -p "$MK" "$BOTS"; cp "$SRC/maker/maker.py" "$SRC/maker/banner.jpg" "$MK/"
 rm -rf "$TMP"
