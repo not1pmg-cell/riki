@@ -111,8 +111,8 @@ let NFTS = [];
 function buildNFTS() { NFTS = []; GIFTS.forEach(g => { NFTS.push({ g, m: null, ms: null, p: g.p }); g.mods.forEach(([m, ms, mp]) => { if (mp >= g.p * .6) NFTS.push({ g, m, ms, p: mp }) }) }); NFTS.sort((a, b) => a.p - b.p) }
 buildNFTS();
 // rasm: jsDelivr -> GitHub raw -> fragment -> chizilgan sovg'a belgisi (emoji emas)
-const thumbURL = g => `${ASSET}webp/by_name/${g.sh}.webp`;
-const thumbRAW = g => `${RAWB}webp/by_name/${g.sh}.webp`;
+const thumbURL = g => g.img || `${ASSET}webp/by_name/${g.sh}.webp`;   // g.img — kadrdan kesilgan rasm (katalogda yo'q yangi sovg'alar)
+const thumbRAW = g => g.img || `${RAWB}webp/by_name/${g.sh}.webp`;
 const fragURL = g => `https://fragment.com/file/gifts/${g.slug}/thumb.webp`;
 const modelURL = (g, ms) => `${ASSET}models/${g.sh}/${ms}.webp`;
 const modelRAW = (g, ms) => `${RAWB}models/${g.sh}/${ms}.webp`;
@@ -130,7 +130,7 @@ function gld(img) { IMGOK.add(img.getAttribute('src')); const w = img.parentElem
 window.gfb = gfb; window.gld = gld;
 const GI = (g, cls = '') => { if (g && typeof g.g === 'number' && !g.sh) return GII(g, cls); const u = thumbURL(g), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${thumbRAW(g)}|${fragURL(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };   // element (it) berilsa — haqiqiy NFT (model) rasmi
 const GIM = (g, ms, cls = '') => { if (!ms) return GI(g, cls); const u = modelURL(g, ms), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${modelRAW(g, ms)}|${thumbURL(g)}|${thumbRAW(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };
-const GII = (it, cls = '') => GIM(GIFTS[it.g], it.ms, cls);
+const GII = (it, cls = '') => { const im = it.img || (window.BDIMG && it.sh && (window.BDIMG[`${it.sh}|${it.m || ''}|${it.v}`])); return im ? `<span class="gi-wrap ${cls}"><img class="gim" src="assets/box/i/${im}.webp" alt="" draggable="false"></span>` : GIM(GIFTS[it.g], it.ms, cls) };
 const itName = it => GIFTS[it.g].n + (it.m ? ' · ' + it.m : '');
 const GIN = (g, n, cls = 'nftimg') => `<img class="${cls}" src="${nftURL(g, n)}" data-u="${thumbURL(g)}|${thumbRAW(g)}" loading="lazy" alt="${esc(g.n)}" onerror="gfb(this)">`;
 

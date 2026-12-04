@@ -37,12 +37,15 @@ SP_SCAT_P = 0.0015                             # oddiy o'yinda 4 ta Pepe → 10 
 SP_CASC_MAX = 20
 SP_PT = [[1.6, 3.5, 9], [2, 4.5, 11], [3, 6.5, 18], [4.4, 9, 26], [6.6, 13, 44], [11, 22, 88], [18, 44, 175], [35, 88, 440], [120, 280, 2500]]
 CR_M = {"safe": {"x": 2, "ch": .47, "min": 2}, "normal": {"x": 8, "ch": .115, "min": 4}, "risky": {"x": 100, "ch": .0093, "min": 10}}
-BOXES = {   # ilova (screens.js BOXES) bilan bir xil: narxlar 408.mp4 4:29–4:36
+BOXES = {   # ilova (screens.js BOXES) bilan bir xil: 578/580.mp4 uy sahifasi (2026-12-04)
     "farm": (0.1, ['Plush Pepe', 'Astral Shard', 'Ion Gem']),
+    "winter": (3.5, ['Mighty Arm', 'Precious Peach', 'Perfume Bottle']),
     "autumn": (3.5, ["Durov's Cap", 'Mad Pumpkin', 'Spy Agaric']),
     "heaven": (10, ['Faith Amulet', 'Eternal Candle', 'Jelly Bunny']),
     "hell": (10, ['Evil Eye', 'Voodoo Doll', 'Electric Skull']),
+    "movie": (4, ['Mini Oscar', 'Vintage Cigar', 'Record Player']),
     "telegram": (5, ['Input Key', "Durov's Cap", 'Star Notepad']),
+    "space": (6, ['Heart Locket', 'Stellar Rocket', 'Moon Pendant']),
     "adult": (7, ['Sharp Tongue', 'Sky Stilettos', 'Love Potion']),
     "money": (8, ['Loot Bag', 'Money Pot', 'Swag Bag']),
     "pepe": (15, ['Plush Pepe', 'Kissed Frog', 'Pet Snake']),
@@ -51,21 +54,25 @@ BOXES = {   # ilova (screens.js BOXES) bilan bir xil: narxlar 408.mp4 4:29–4:3
     "arm": (2, ['Mighty Arm', 'Jolly Chimp', 'Artisan Brick']),
     "heart": (2, ['Heart Locket', 'Eternal Rose', 'Love Potion']),
     "perfume": (4, ['Perfume Bottle', 'Love Potion', 'Neko Helmet']),
-    "movie": (4, ['Mini Oscar', 'Vintage Cigar', 'Record Player']),
     "oscar": (4, ['Mini Oscar', 'Crystal Ball', 'Kissed Frog']),
-    "space": (6, ['Heart Locket', 'Stellar Rocket', 'Moon Pendant']),
-    "snoop": (7.77, ['Westside Sign', 'Snoop Dogg', 'Low Rider']),
     "ring": (8, ['Signet Ring', 'Bonded Ring', 'Swiss Watch']),
     "gem": (9, ['Astral Shard', 'Eternal Rose', 'Scared Cat']),
-    "magic": (10, ['Astral Shard', 'Magic Potion', 'Genie Lamp']),
     "peach": (15, ['Precious Peach', 'Mini Oscar', 'Genie Lamp']),
     "kitty": (20, ['Scared Cat', 'Mad Pumpkin', 'Top Hat']),
     "cap": (25, ["Durov's Cap", 'Neko Helmet', 'Scared Cat']),
-    "epic": (50, ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"]),
+    "epic": (30, ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"]),
     "vip": (80, ['Plush Pepe', "Durov's Cap", 'Heart Locket']),
     "elite": (125, ['Plush Pepe', 'Heart Locket', 'Precious Peach']),
     "free": (0, ['Hypno Lollipop', 'Neko Helmet', 'Desk Calendar']),
 }
+# Qutilar ichidagi haqiqiy ro'yxatlar — ilova bilan bitta manba (js/boxdata.js, 578/580.mp4 dan)
+def _load_boxdata() -> dict:
+    try:
+        t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "boxdata.js"), encoding="utf-8").read()
+        return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
+    except Exception:
+        return {}
+BOXDATA = _load_boxdata()
 TOPC = ['Plush Pepe', 'Heart Locket', "Durov's Cap", 'Scared Cat', 'Precious Peach', 'Heroic Helmet', 'Loot Bag', 'Astral Shard']
 BOOSTS = [1, 3, 10, 20, 50, 100]
 DAILY_R = ['Nail Bracelet', 'Bonded Ring', 'Signet Ring', 'Diamond Ring', 'Swiss Watch', 'Toy Bear', 'Jolly Chimp', 'Lush Bouquet', 'Chill Flame', 'Hypno Lollipop']
@@ -96,6 +103,14 @@ class Catalog:
     def _mk(i, r):
         n, sh, p, e, mods = (list(r) + [None] * 5)[:5]
         return {"i": i, "n": n, "sh": sh, "p": float(p), "e": e or "🎁", "mods": [list(m) for m in (mods or [])]}
+
+    def ensure(self, sh: str, n: str, p: float):
+        """Katalogda yo'q yangi sovg'a (qutidagi ro'yxatdan) — ilova bilan bir xil qo'shiladi"""
+        if sh in self.by_sh:
+            return self.by_sh[sh]
+        g = {"i": len(self.gifts), "n": n, "sh": sh, "p": float(p), "e": "🎁", "mods": []}
+        self.gifts.append(g); self._index()
+        return g
 
     def _index(self):
         self.by_sh = {g["sh"]: g for g in self.gifts}
@@ -619,6 +634,10 @@ class Games:
         if boost not in BOOSTS or (boost > 1 and p > 0.1):
             raise WalletError("bad", "Boost is only available for the 0.1 box")
         cost = p * boost
+        if box_id == "free" and "free" in BOXDATA:
+            return self._small_odds("free", {0.05: .08, 0.01: .5, 0.005: .25, 0.002: .17})
+        if box_id in BOXDATA:
+            return self._bd_odds(box_id, cost)
         outs = [{"sh": g["sh"], "v": g["p"]} for g in self.box_pool(art, p)]
         if 0 < p <= 0.1:
             # Farm (BOOST): sovg'a yoki hech narsa — Epic videosi 408.mp4 0:36–0:46 ("Not This Time")
@@ -646,7 +665,61 @@ class Games:
             o["w"] = w[j] / s
         return outs
 
+    def _bd_outs(self, box_id: str) -> list:
+        outs = []
+        for r in BOXDATA.get(box_id, []):
+            if r[0] == "bal":
+                outs.append({"bal": True, "v": float(r[1])})
+            elif r[0] == "none":
+                outs.append({"none": True, "v": 0})
+            else:
+                self.C.ensure(r[4], r[0], r[1])
+                outs.append({"sh": r[4], "v": float(r[1]), "tag": r[2] or "", "ms": r[5] or None})
+        return outs
+
+    def _bd_odds(self, box_id: str, cost: float) -> list:
+        """ilova boxOdds() bilan bir xil: qiymatga teskari darajali og'irlik, EV = RTP × narx; "none" — qolgan ehtimol"""
+        allo = self._bd_outs(box_id)
+        outs = [o for o in allo if not o.get("none")]
+        has_none = len(outs) != len(allo)
+        target = cost * self.rtp("cases")
+        lo, hi, a = 0.0, 8.0, 1.0
+        for _ in range(50):
+            a = (lo + hi) / 2
+            w = [max(o["v"], .01) ** -a for o in outs]; s = sum(w)
+            evv = sum(o["v"] * w[j] / s for j, o in enumerate(outs))
+            if evv > target:
+                lo = a
+            else:
+                hi = a
+        w = [max(o["v"], .01) ** -a for o in outs]; s = sum(w)
+        q = 1.0
+        if has_none:
+            evv = sum(o["v"] * w[j] / s for j, o in enumerate(outs))
+            q = min(1.0, target / evv)
+        for j, o in enumerate(outs):
+            o["w"] = q * w[j] / s
+        if has_none:
+            outs.append({"none": True, "v": 0, "w": 1 - q})
+        return outs
+
+    def _small_odds(self, box_id: str, bal_w: dict) -> list:
+        """Daily / Free: sovg'alar kichik ehtimol bilan, asosan kichik balans (ilova dailyOdds/freeOdds)"""
+        outs = [o for o in self._bd_outs(box_id) if not o.get("none")]
+        gifts = [o for o in outs if not o.get("bal")]
+        for o in gifts:
+            o["w"] = .00025 * min(4, 20 / o["v"])
+        bals = [o for o in outs if o.get("bal")] or [{"bal": True, "v": v} for v in bal_w]
+        for o in bals:
+            o["w"] = bal_w.get(o["v"], .05)
+        allo = gifts + bals; s = sum(o["w"] for o in allo)
+        for o in allo:
+            o["w"] /= s
+        return allo
+
     def daily_odds(self) -> list:
+        if "daily" in BOXDATA:
+            return self._small_odds("daily", {0.05: .08, 0.01: .5, 0.005: .25, 0.002: .17})
         outs = []
         for n in DAILY_R:
             g = self.C.name(n)
@@ -666,6 +739,11 @@ class Games:
             self.W._apply(uid, to_u(o["v"]), "win", f"{game} win", game, "game")
             return [], o["v"]
         g = self.C.by_sh[o["sh"]]
+        if "tag" in o:   # ro'yxatdagi aniq NFT: narxi, modeli kartadagidek
+            t = o["tag"] if o["tag"] not in ("", "Random") else None
+            it = self._give(uid, g, o["v"], t, o.get("ms"))
+            self.W._apply(uid, 0, "win", f"{game} win", game, "game", items=[{**it, "in": 1}])
+            return [it], 0.0
         mods = [m for m in g["mods"] if m[2] <= g["p"] * 1.6]
         md = mods[int(f * 10007) % len(mods)] if mods and (f * 7919) % 1 < .7 else None
         it = self._give(uid, g, g["p"], md[0] if md else None, md[1] if md else None)

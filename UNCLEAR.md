@@ -6,3 +6,10 @@
 - UNCLEAR (Cases): balans plitkasining lentadagi ko'rinishi; "Sell for" — 95% (orqa xalta bilan bir xil) yoki to'liq qiymat; daily box aylanish vaqti; Farm sahifasi originalda aylantirilgan holatda.
 - UNCLEAR (PvP): 3+ o'yinchi ranglari (faqat #83ca12, #4f42e2 ko'rilgan); g'ildirakning LIVE dagi aylanish tezligi; "Increase Your Bet" bosilganda oyna ochiladimi yoki darhol qo'shadimi; bo'sh holatdagi qo'lqoplar.
 - UNCLEAR (TvT): originalda yutuq = mag'lub jamoa ulushi × 0.95 (5% komissiya) va botlar ham ulush oladi (You 30.28, Ice bot 34.66 dan 68.36 → 64.94); serverimiz (sizning 1-dekabr o'zgarishingiz) komissiyasiz va faqat odamlarga beradi — o'zgartirmadim, qaror sizda. "Your result" (Bet/Won GRAM kartalari, 9:32) oynasi — "You" kartasidagi › bosilganda ochilishi taxmin; qurilmadi. Varaq faqat ishtirokchilarga ochiladi (tomoshabinlar uchun noma'lum). 
+
+## Qutilar (578.mp4 + 580.mp4, 2026-12-04)
+- Ro'yxatlar OCR bilan olingan (js/boxdata.js); rasmlar kadrdan kesilgan (assets/box/i). Videoda yuklanmay qolgan ~70 karta repo rasmiga tushadi.
+- Space, Money, Black, Onyx Black, Elite, VIP ro'yxatlarining oxiri videoda ko'rinmagan → oxiriga ≈5% narxdagi GRAM balans qo'shildi (boshqa qutilardagi kabi).
+- Arm, Heart, Perfume, Oscar, Ring, Gem, Peach, Kitty, Cap, Epic qutilari videoda ochilmagan → eski hisoblangan ro'yxat qoladi.
+- Lentada binafsha plitka qoidasi aniq emas (≥100× quti narxi deb olindi); Black/Onyx Black — qora plitka.
+- Ehtimollar videoda ko'rinmaydi: qiymatga teskari og'irlik, EV = RTP × narx (server va ilova bir xil).

@@ -12,7 +12,7 @@ async def main():
         await E("document.getElementById('splash')&&document.getElementById('splash').remove();S.bal=0;S.inv=[];renderBal();go('home')")
         # 1 uy sahifasi: tartib va narxlar
         names=await E("[...document.querySelectorAll('#boxGrid .bx[data-box] .ft b')].map(e=>e.textContent)")
-        exp=['Free','Farm','Autumn','Heaven','Hell','Telegram','18+','Money','Pepe','Black','Onyx Black','Arm','Heart','Perfume','Movie','Oscar','Space','Snoop','Ring','Gem','Magic','Peach','Kitty','Cap','Epic','VIP','Elite']
+        exp=['Free','Farm','Winter','Heaven','Hell','Movie','Telegram','Space','18+','Money','Pepe','Black','Onyx Black','Arm','Heart','Perfume','Oscar','Ring','Gem','Peach','Kitty','Cap','Epic','VIP','Elite']   # 578/580.mp4
         if names[:len(exp)]!=exp: bugs.append('home order '+str(names))
         # 2 balans yetmaydi → Top Up Balance
         await E("RIKI.openBox('black')"); await pg.wait_for_timeout(500)

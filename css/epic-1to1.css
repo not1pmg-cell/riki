@@ -684,3 +684,56 @@ nav button{height:48px!important}
 /* iPhone: autoplay bloklansa (Quvvatni tejash rejimi) Safari o'rtaga ▶ tugma chiqaradi — yashiriladi, poster ko'rinadi */
 video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none!important;opacity:0!important}
 video{-webkit-touch-callout:none}
+/* Qutidagi kartalar — 580.mp4 f_0006: rasm butun ichki maydonni egallaydi, belgi bir qatorda */
+#boxp .ocx .im,#daily .ocx .im{overflow:hidden;padding:0!important;display:block!important;position:relative}
+#boxp .ocx .im>.gi-wrap,#daily .ocx .im>.gi-wrap{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:11px;overflow:hidden}
+#boxp .ocx .im>.gi-wrap img,#daily .ocx .im>.gi-wrap img{width:100%!important;height:100%!important;object-fit:cover}
+#boxp .ocx .im>em,#daily .ocx .im>em{z-index:2}
+#boxp .ocx>span.md,#daily .ocx>span.md{white-space:nowrap;width:auto!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#boxp .ocx.nn .im{background:#1f4a32!important}
+#boxp .ocx.nn .im>img{position:absolute;inset:18%;width:64%;height:64%}
+#boxp .ocx.bl .im{background:#17333a!important;display:grid!important;place-items:center}
+/* lenta plitkalari — 580.mp4 f_0083: oltin #f7bb1f→#d9a615, binafsha #d157f3→#9c67f6, qora (Black box) #121212, ⊘ — yashil-moviy */
+#boxp .reel2 .tl.gf,#daily .reel2 .tl.gf{background:linear-gradient(160deg,#f7bb1f,#d9a615)!important}
+#boxp .reel2 .tl.rare,#daily .reel2 .tl.rare{background:linear-gradient(160deg,#d157f3,#9c67f6)!important}
+#boxp .reel2 .tl.blk{background:#121212!important}
+#boxp .reel2 .tl .gi-wrap img{border-radius:8px}
+/* Daily: "Checking availability..." — 578.mp4 22.0 s: kulrang tugma, soat belgisi */
+#daily .btn-chk{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;padding:16px;border-radius:12px;background:#3a3a3d;color:#cfcfd4;font-size:16px;font-weight:600;border:0}
+#daily .btn-chk svg{width:18px;height:18px}
+/* DAILY BOX — 578.mp4 f_0068 (720→390): kartasiz, sarlavha qatori, HOT qator, lenta, sariq tugma */
+#daily .dbx{background:none!important;border:0!important;padding:0 16px!important;border-radius:0!important}
+#daily .dbh{height:24px;margin-top:22px;font-size:15px!important;font-weight:700!important;color:#f6b719!important;gap:10px!important}
+#daily .dbh .ic2{width:24px!important;height:24px!important;border-radius:7px!important;background:#f6b719!important}
+#daily .dbh::after{content:"";order:2;flex:1;height:1px;background:linear-gradient(90deg,#4a3a18,transparent);margin:0 6px}
+#daily .dbh small{order:3;margin-left:0!important;font-size:13px!important;font-weight:500!important;color:#8a8a8a!important}
+#daily .dbh small i{width:6px!important;height:6px!important;background:#f6b719}
+#daily .dbh small i+i{background:#4a4a4a!important}
+#daily .toprow{margin:12px 0 0!important;height:81px;box-sizing:border-box;background:#2d1d1a!important;border:1px solid #4f2a1a!important;border-radius:14px!important;padding:0 16px!important;gap:12px!important}
+#daily .toprow .hot{font-size:12px!important;border-radius:9px!important;padding:5px 9px!important}
+#daily .toprow .gi-wrap{width:45px!important;height:45px!important;border-radius:9px;background:#3a2a24}
+#daily .toprow b{font-size:15px!important;font-weight:700}
+#daily .toprow small{font-size:14px!important;color:#f6b719!important}
+#daily .toprow time{font-size:13px!important;color:#8a8a8a!important;display:flex;gap:5px;align-items:center}
+#daily .reel2{margin-top:12px!important;height:98px!important;box-sizing:border-box;background:#2c2c2c!important;border:1px solid #333!important;border-radius:16px!important;padding:0!important}
+#daily .reel2 .tr{top:16px!important;padding-left:8px;gap:12px!important}
+#daily .reel2 .tl{width:65px!important;height:65px!important;border-radius:11px!important}
+#daily #dbGo,#daily .btn-chk{margin-top:17px!important;height:61px!important;padding:0!important;border-radius:14px!important;font-size:20px!important;font-weight:700!important}
+#daily #dbGo.btn-y{background:linear-gradient(90deg,#f8c613,#f5a00b)!important;color:#fff!important}
+#daily #dbGo.btn-y svg{width:22px;height:22px;stroke:#fff}
+#daily .boxsec{margin:52px 16px 0 26px!important;font-size:20px!important;font-weight:700!important;gap:12px!important}
+#daily .boxsec svg{stroke:#f6b719!important;width:24px;height:24px}
+#daily .oc{grid-template-columns:162px 162px!important;column-gap:16px!important;row-gap:17px!important;justify-content:center;margin-top:24px!important;padding:0!important}
+#daily .ocx{height:241px;box-sizing:border-box;background:#2a2a2a!important;border-radius:14px!important;padding:14px 13px 0!important;position:relative}
+#daily .ocx .im{width:136px;height:138px;aspect-ratio:auto!important;border:2.5px solid #b79223!important;border-radius:14px!important;background:#16140c!important;box-sizing:border-box}
+#daily .ocx .im em{top:-4px!important;right:-4px!important;height:26px;box-sizing:border-box;border-radius:8px!important;background:#19120a!important;font-size:14px!important;font-weight:700!important;padding:0 8px!important}
+#daily .ocx b{position:absolute;left:0;right:0;top:163px;margin:0!important;font-size:16px!important;line-height:20px;font-weight:600;text-align:center}
+#daily .ocx>span.md{position:absolute;top:197px;left:50%;transform:translateX(-50%);height:26px;min-width:72px;box-sizing:border-box;padding:0 10px;border-radius:9px;font-size:13px!important;font-weight:500!important;display:flex;align-items:center;justify-content:center;background:#3b2f63!important;color:#b9a8ff!important}
+#daily .cbin{text-align:center;color:#9a9a9a;font-size:15px;margin-top:17px}
+#daily .dbh{margin-top:16px!important}
+#daily .toprow{margin-top:9px!important}
+#daily .reel2 .tr{position:absolute!important;top:16px!important;left:0}
+#daily .boxsec{margin-top:44px!important}
+/* uy: Farm narx tugmasi yashil, NEW — sariq→to'q sariq (578.mp4 f_0177) */
+#home .bx.farm .ft em,#boxGrid .bx.farm .ft em{background:linear-gradient(90deg,#0fb87d,#20c360)!important}
+#home .bx .rib.new,#boxGrid .bx .rib.new{background:linear-gradient(90deg,#f9b922,#f87516)!important;color:#fff!important}

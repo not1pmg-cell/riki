@@ -116,7 +116,7 @@ function howModal(title, steps, extra) {
   openM('howM');
 }
 function balModal(v, g, title) {
-  $id('balB').innerHTML = `<button class="mx" data-close style="position:absolute;right:11px;top:11px">✕</button><h3>${title || 'Balance Increased!'}</h3><p>${g ? 'Gift added to your Backpack' : 'Your balance has been updated'}</p><div class="gc">${g ? GIM(g.g || g, g.ms).replace(/loading="lazy"/g, '') : GEM}</div><b>${g ? esc((g.g || g).n) : fmt(v) + ' ' + CUR + ' Balance'}</b><span class="bp">${g ? 'Gift' : 'Balance'}</span><div class="bv">${gem(v)}</div><button class="btn-g" data-close>Continue</button>`;
+  $id('balB').innerHTML = `<button class="mx" data-close style="position:absolute;right:11px;top:11px">✕</button><h3>${title || 'Balance Increased!'}</h3><p>${g ? 'Gift added to your Backpack' : 'Your balance has been updated'}</p><div class="gc">${g ? (g.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${g.img}.webp" alt=""></span>` : GIM(g.g || g, g.ms).replace(/loading="lazy"/g, '')) : GEM}</div><b>${g ? esc((g.g || g).n) : fmt(v) + ' ' + CUR + ' Balance'}</b><span class="bp">${g ? 'Gift' : 'Balance'}</span><div class="bv">${gem(v)}</div><button class="btn-g" data-close>Continue</button>`;
   openM('balM'); hapN('success');
 }
 const HOWS = {
@@ -562,12 +562,14 @@ function dieSVG(n) { const pos = { 1: [[24, 24]], 2: [[15, 15], [33, 33]], 3: [[
   [].forEach(e => { const f = M[e.dataset.g];   // v14: SVG o'rniga haqiqiy sovg'a rasmlari qoladi
  if (!f) return; let sv = f(); if (e.closest('.c-crf') && e.dataset.g === 'Kissed Frog') sv = caseSVG({ id: 'pepe', c: '#22c55e' }); if (e.closest('.c-crf') && e.dataset.g === 'Astral Shard') sv = caseSVG({ id: 'gem', c: '#22d3ee' }); if (e.closest('.c-dic') && e.dataset.g === 'Plush Pepe') sv = dieSVG(6); e.innerHTML = sv; e.removeAttribute('data-g'); e.dataset.f = 1; e.classList.add('oart') });
 }
-const BOXES = [   // tartib va narxlar — 408.mp4 4:29–4:36 (uy sahifasi aylantirilganda)
+const BOXES = [   // tartib va narxlar — 578/580.mp4 uy sahifasi (2026-12-04)
   { id: 'farm', n: 'Farm', p: 0.1, tag: 'farm', c: '#22c55e', art: ['Plush Pepe', 'Astral Shard', 'Ion Gem'] },
-  { id: 'autumn', n: 'Autumn', p: 3.5, tag: 'lim', c: '#f97316', art: ["Durov's Cap", 'Mad Pumpkin', 'Spy Agaric'] },
+  { id: 'winter', n: 'Winter', p: 3.5, tag: 'lim', c: '#60a5fa', art: ['Mighty Arm', 'Precious Peach', 'Perfume Bottle'] },
   { id: 'heaven', n: 'Heaven', p: 10, tag: 'new', c: '#60a5fa', art: ['Faith Amulet', 'Eternal Candle', 'Jelly Bunny'] },
   { id: 'hell', n: 'Hell', p: 10, tag: 'new', c: '#ef4444', art: ['Evil Eye', 'Voodoo Doll', 'Electric Skull'] },
+  { id: 'movie', n: 'Movie', p: 4, c: '#eab308', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
   { id: 'telegram', n: 'Telegram', p: 5, c: '#3b82f6', art: ['Input Key', "Durov's Cap", 'Star Notepad'] },
+  { id: 'space', n: 'Space', p: 6, c: '#8b5cf6', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
   { id: 'adult', n: '18+', p: 7, c: '#e11d48', art: ['Sharp Tongue', 'Sky Stilettos', 'Love Potion'] },
   { id: 'money', n: 'Money', p: 8, c: '#22c55e', art: ['Loot Bag', 'Money Pot', 'Swag Bag'] },
   { id: 'pepe', n: 'Pepe', p: 15, c: '#84cc16', art: ['Plush Pepe', 'Kissed Frog', 'Pet Snake'] },
@@ -576,20 +578,42 @@ const BOXES = [   // tartib va narxlar — 408.mp4 4:29–4:36 (uy sahifasi ayla
   { id: 'arm', n: 'Arm', p: 2, c: '#6366f1', art: ['Mighty Arm', 'Jolly Chimp', 'Artisan Brick'] },
   { id: 'heart', n: 'Heart', p: 2, c: '#ec4899', art: ['Heart Locket', 'Eternal Rose', 'Love Potion'] },
   { id: 'perfume', n: 'Perfume', p: 4, c: '#ec4899', art: ['Perfume Bottle', 'Love Potion', 'Neko Helmet'] },
-  { id: 'movie', n: 'Movie', p: 4, c: '#eab308', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
   { id: 'oscar', n: 'Oscar', p: 4, c: '#facc15', art: ['Mini Oscar', 'Crystal Ball', 'Kissed Frog'] },
-  { id: 'space', n: 'Space', p: 6, c: '#8b5cf6', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
-  { id: 'snoop', n: 'Snoop', p: 7.77, c: '#22c55e', art: ['Westside Sign', 'Snoop Dogg', 'Low Rider'] },
   { id: 'ring', n: 'Ring', p: 8, c: '#eab308', art: ['Signet Ring', 'Bonded Ring', 'Swiss Watch'] },
   { id: 'gem', n: 'Gem', p: 9, c: '#22d3ee', art: ['Astral Shard', 'Eternal Rose', 'Scared Cat'] },
-  { id: 'magic', n: 'Magic', p: 10, c: '#a855f7', art: ['Astral Shard', 'Magic Potion', 'Genie Lamp'] },
   { id: 'peach', n: 'Peach', p: 15, c: '#c084fc', art: ['Precious Peach', 'Mini Oscar', 'Genie Lamp'] },
   { id: 'kitty', n: 'Kitty', p: 20, c: '#a3e635', art: ['Scared Cat', 'Mad Pumpkin', 'Top Hat'] },
   { id: 'cap', n: 'Cap', p: 25, c: '#64748b', art: ["Durov's Cap", 'Neko Helmet', 'Scared Cat'] },
-  { id: 'epic', n: 'Epic', p: 50, c: '#d946ef', art: ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"] },
+  { id: 'epic', n: 'Epic', p: 30, c: '#d946ef', art: ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"] },
   { id: 'vip', n: 'VIP', p: 80, c: '#facc15', art: ['Plush Pepe', "Durov's Cap", 'Heart Locket'] },
   { id: 'elite', n: 'Elite', p: 125, c: '#38bdf8', art: ['Plush Pepe', 'Heart Locket', 'Precious Peach'] }
 ];
+// 578/580.mp4 dan olingan haqiqiy ro'yxatlar (js/boxdata.js): yangi sovg'alar (Resistance Dog, Myth Mask…) katalogga qo'shiladi
+const BXI = k => `assets/box/i/${k}.webp`;
+(function bdGifts() {
+  const D = window.BOXDATA || {};
+  Object.values(D).forEach(L => L.forEach(r => {
+    if (r[0] === 'bal' || r[0] === 'none') return;
+    let g = GBS[r[4]] || GBN[r[0]];
+    if (!g) { g = mkGift([r[0], r[4], r[1], '🎁', []], GIFTS.length); g.img = r[3] ? BXI(r[3]) : ''; GIFTS.push(g); GBN[g.n] = g; GBS[g.sh] = g }
+  }));
+  BYPRICE = [...GIFTS].sort((a, b) => a.p - b.p);
+})();
+const bdImg = o => o.img ? `<span class="gi-wrap"><img class="gim" src="${BXI(o.img)}" alt="${esc(o.g.n)}" draggable="false"></span>` : o.ms ? GIM(o.g, o.ms) : GI(o.g);
+// karta — 578/580.mp4: rasm (oltin ramka), narx belgisi, nom, belgi (model / ⚫Black / ⚫Onyx Black / Random / yo'q); foiz ko'rsatilmaydi
+function ocCard(o) {
+  if (o.none) return `<div class="ocx nn"><div class="im"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"><em>0.00${GEM}</em></div><b>Nothing</b></div>`;
+  if (o.bal) return `<div class="ocx bl"><div class="im">${GEM.replace('class="gem"', 'class="gem" style="width:56%;height:56%"')}<em>${fmt(o.v)}${GEM}</em></div><b>${o.v} ${CUR} Balance</b><span class="md">Balance</span></div>`;
+  const t = o.tag || '', bk = /^(Black|Onyx Black)$/.test(t);
+  return `<div class="ocx"><div class="im">${bdImg(o)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b>${t ? `<span class="md ${bk ? 'bk' : ''}">${bk ? '<i></i>' : ''}${esc(t)}</span>` : ''}</div>`;
+}
+// rasm kaliti: sh|belgi|narx → assets/box/i (serverdan kelgan yutuq va Backpack uchun)
+const BDIMG = {}; Object.values(window.BOXDATA || {}).forEach(L => L.forEach(r => { if (r[3]) { BDIMG[`${r[4]}|${r[2]}|${r[1]}`] = r[3]; if (r[2] === 'Random') BDIMG[`${r[4]}||${r[1]}`] = r[3] } }));
+window.BDIMG = BDIMG;
+function bdOuts(bx) {
+  const L = (window.BOXDATA || {})[bx.id]; if (!L) return null;
+  return L.map(r => r[0] === 'bal' ? { bal: true, v: r[1] } : r[0] === 'none' ? { none: true, v: 0 } : { g: GBS[r[4]] || GBN[r[0]], v: r[1], tag: r[2], img: r[3], ms: r[5] || null });
+}
 const TOPC = ['Plush Pepe', 'Heart Locket', "Durov's Cap", 'Scared Cat', 'Precious Peach', 'Heroic Helmet', 'Loot Bag', 'Astral Shard'];
 const BOOSTS = [1, 3, 10, 20, 50, 100];
 // BOOST shkalasi — jonli skrinshot (Farm Box): belgilar trekning 3.7/12.7/27.6/40.5/62.7/100 % ida, chiziqlar 7.3/12.9/18.5/27.6/40.5/62.7 %
@@ -603,7 +627,17 @@ function boxPool(bx) {
 }
 // natijalar: sovg'alar + balans; EV = 0.92 × narx (power-law og'irliklar, bisection)
 function boxOdds(bx, boost) {
-  const cost = bx.p * (boost || 1); const pool = boxPool(bx);
+  const cost = bx.p * (boost || 1); const bd = bdOuts(bx);
+  if (bd) {   // haqiqiy ro'yxat: qiymatga teskari darajali og'irlik, EV = RTP × narx (bisection); "Nothing" (Farm) — qolgan ehtimol
+    const outs = bd.filter(o => !o.none), hasNone = bd.some(o => o.none), target = cost * RTP('cases');
+    let lo = 0, hi = 8, a = 1, q = 1;
+    for (let i = 0; i < 50; i++) { a = (lo + hi) / 2; const w = outs.map(o => Math.pow(Math.max(o.v, .01), -a)), sw = w.reduce((x, y) => x + y); const ev = outs.reduce((t, o, j) => t + o.v * w[j] / sw, 0); if (ev > target) lo = a; else hi = a }
+    const w = outs.map(o => Math.pow(Math.max(o.v, .01), -a)), sw = w.reduce((x, y) => x + y);
+    if (hasNone) { const ev = outs.reduce((t, o, j) => t + o.v * w[j] / sw, 0); q = Math.min(1, target / ev) }
+    outs.forEach((o, j) => o.w = q * w[j] / sw);
+    return hasNone ? [...outs, { none: true, v: 0, w: 1 - q }] : outs;
+  }
+  const pool = boxPool(bx);
   if (bx.p > 0 && bx.p <= 0.1) {   // Farm (BOOST): sovg'a yoki hech narsa — 408.mp4 0:36–0:46 ("⊘" plitkalar, "Not This Time")
     const g = pool.map(x => ({ g: x, v: x.p })), w = g.map(o => Math.pow(o.v, -1)), sw = w.reduce((x, y) => x + y);
     const ev = g.reduce((t, o, j) => t + o.v * w[j] / sw, 0), q = Math.min(1, cost * RTP('cases') / ev);
@@ -626,7 +660,7 @@ function boxArt(bx) {
 function boxCard(bx) {
   const rib = bx.tag === 'lim' ? `<span class="rib lim">${IC.flame}LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
   return `<button class="bx ${bx.tag === 'farm' ? 'farm' : ''}" data-box="${bx.id}">
-    ${bx.id === 'autumn' ? '' : rib}${boxArt(bx)}
+    ${bx.id === 'autumn' || bx.id === 'winter' ? '' : rib}${boxArt(bx)}
     <div class="ft"><b>${esc(bx.n)}</b><em>${fmt(bx.p).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')} ${GEM}</em></div>
   </button>`;
 }
@@ -652,21 +686,22 @@ function f24Tick() { const o = $id('f24cd'); if (!o) return; const left = S.dail
 f24Tick(); setInterval(f24Tick, 20000);
 sec('boxp');
 function openBox(id) { BX.cur = id === 'free' ? FREEBOX : BOXES.find(b => b.id === id); BX.boost = 1; go('boxp') }
-function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`; return `<div class="tl ${o.v > 100 ? 'rare' : 'gf'}">${GI(o.g)}</div>` }
+function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`;    // 578/580.mp4 lentasi: oddiy — oltin, ⚫Black/Onyx Black — qora, juda qimmat (≥100× quti narxi) — binafsha (UNCLEAR: aniq qoida)
+  const bp = (BX.cur && BX.cur.p) || 1, cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : o.v >= bp * 100 && o.tag !== undefined ? 'rare' : 'gf';
+  return `<div class="tl ${cls}">${o.g.img ? bdImg(o) : o.ms ? GIM(o.g, o.ms) : GI(o.g)}</div>` }
 function boxRender() {
   const bx = BX.cur; if (!bx) return; const free = !bx.p;
   const canBoost = !free && bx.p <= 0.1, bst = canBoost ? BX.boost : 1; // BOOST faqat 0.1 TON'lik kasede
-  const outs = free ? dailyOdds() : boxOdds(bx, bst);
+  const outs = free ? freeOdds() : boxOdds(bx, bst);
   const cost = bx.p * bst;
   const gifts = outs.filter(o => !o.bal && !o.none).sort((a, b) => b.v - a.v);
   const bi = BOOSTS.indexOf(BX.boost);
   sec('boxp', `<div class="bxh">${esc(bx.n)} Box</div>
-  <div class="reel2 ${bx.id === 'black' ? 'bk' : ''}"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(rollOut(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
+  <div class="reel2 ${bx.id === 'black' ? 'bk' : ''}"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(dShow(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
   ${!canBoost ? '' : `<div class="boost"><small>BOOST</small><div class="row"><button id="bsM">−</button><div class="bar">${BST_TK.map(f => `<i style="left:${f * 100}%"></i>`).join('')}<b style="width:${BST_F[bi] * 100}%"></b></div><button id="bsP">+</button></div><div class="lb">${BOOSTS.map((b, j) => `<span class="${b === BX.boost ? 'on' : ''}" style="left:${BST_F[j] * 100}%">x${b}</span>`).join('')}</div><p>Higher boost — better drops</p></div>`}
   <div style="margin-top:12px">${free ? `<div class="pc3"><label class="pcin"><input id="pcIn" placeholder="Enter promo code to open the box" autocomplete="off" maxlength="32" value="${BX.promo && BX.promo !== 'server' ? esc(BX.promo) : ''}"><i>${IC.gift}</i></label></div><p class="pcn3">Check our community for new codes</p><button class="pcgo" id="pcGo">${IC.gift}Open Free Box</button>`: cost > S.bal ? `<button class="btn-o" id="bxTop">${IC.wallet}Top Up Balance</button>` : `<button class="bxopen ${canBoost ? 'g' : ''}" id="bxGo">Open for ${+cost.toFixed(2)} ${CUR} ${GEM}</button>`}</div>
   <div class="boxsec">${canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
-  <div class="oc">${gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md ${bx.id === 'black' || (o.g.n === 'Plush Pepe' && bx.id === 'onyx') ? 'bk' : ''}">${bx.id === 'black' ? '<i></i>Black' : o.g.n === 'Plush Pepe' && bx.id === 'onyx' ? '<i></i>Onyx Black' : 'Random'}</span><small>${(o.w * 100 < .01 ? '<0.01' : (o.w * 100).toFixed(o.w < .01 ? 3 : 2))}%</small></div>`).join('')}
-  ${outs.some(o => o.bal) ? `<div class="ocx bl"><div class="im">${GEM.replace('class="gem"', 'class="gem" style="width:60%;height:60%"')}<em>${fmt(outs.filter(o => o.bal)[0].v)}+</em></div><b>${CUR} Balance</b><span>${(outs.filter(o => o.bal).reduce((s, o) => s + o.w, 0) * 100).toFixed(1)}%</span></div>` : ''}</div>`);
+  <div class="oc">${bdOuts(free ? FREEBOX : bx) ? bdOuts(free ? FREEBOX : bx).map(ocCard).join('') : gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md">Random</span></div>`).join('')}</div>`);
   const m = $id('bsM'), p = $id('bsP');
   if (m) { m.onclick = () => { BX.boost = BOOSTS[Math.max(0, bi - 1)]; boxRender() }; p.onclick = () => { BX.boost = BOOSTS[Math.min(BOOSTS.length - 1, bi + 1)]; boxRender() } }
   const tp = $id('bxTop'); if (tp) tp.onclick = () => go('topup');
@@ -688,7 +723,7 @@ async function boxOpen(outs, cost, free) {
   if (BX.busy) return; const bx = BX.cur;
   if (free) { if (!BX.promo) return; BX.promo = null } else { if (cost > S.bal) { go('topup'); return } setBal(-cost) }
   BX.busy = true; const win = rollOut(outs);
-  const items = Array.from({ length: 46 }, () => rollOut(outs)); items[38] = win;
+  const items = Array.from({ length: 46 }, () => dShow(outs)); items[38] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const gbtn = $id('bxGo'); if (gbtn) { gbtn.className = 'btn-skip'; gbtn.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gbtn.onclick = () => { tr.style.transition = 'transform .25s ease-out' } }
   await sleep(40);
@@ -702,9 +737,11 @@ function boxPay(win, game, cost) {
   if (win.none) { logGame(game, cost, 0, ''); loseSheet(cost); S.cnt.box = (S.cnt.box || 0) + 1; return }
   if (win.bal) { setBal(win.v); logGame(game, cost, win.v, CUR); balModal(win.v) }
   else {
-    const g = win.g; const mods = g.mods.filter(m => m[2] <= g.p * 1.6); const md = mods.length && Math.random() < .7 ? pick(mods) : null;
-    const it = addItem(g, g.p, null, md ? md[0] : null, md ? md[1] : null);
-    logGame(game, cost, g.p, itName(it)); balModal(g.p, { g, ms: it.ms }, 'You won a gift!');
+    const g = win.g; let it;
+    if (win.tag !== undefined) {   // haqiqiy ro'yxatdagi aniq NFT: narx, model va rasm kartadagidek
+      it = addItem(g, win.v, null, win.tag && win.tag !== 'Random' ? win.tag : null, win.ms || null); if (win.img) { it.img = win.img; save() }
+    } else { const mods = g.mods.filter(m => m[2] <= g.p * 1.6); const md = mods.length && Math.random() < .7 ? pick(mods) : null; it = addItem(g, g.p, null, md ? md[0] : null, md ? md[1] : null) }
+    logGame(game, cost, it.v, itName(it)); balModal(it.v, { g, ms: it.ms, img: it.img }, 'You won a gift!');
   }
   S.cnt.box = (S.cnt.box || 0) + 1;
 }
@@ -717,7 +754,16 @@ function loseSheet(cost) { $id('lsTry').innerHTML = `Try Again for ${+cost.toFix
 //  DAILY BOX (FREE24)
 // =====================================================================
 const DAILY_R = ['Nail Bracelet', 'Bonded Ring', 'Signet Ring', 'Diamond Ring', 'Swiss Watch', 'Toy Bear', 'Jolly Chimp', 'Lush Bouquet', 'Chill Flame', 'Hypno Lollipop'];
+function freeOdds() {   // Free Box: 578.mp4 ro'yxati (28 sovg'a, Random) + kichik balanslar (Daily kabi)
+  const bd = bdOuts(FREEBOX); if (!bd) return dailyOdds();
+  bd.forEach(o => o.w = .00025 * Math.min(4, 20 / o.v)); const bal = [[.05, .08], [.01, .5], [.005, .25], [.002, .17]].map(([v, w]) => ({ bal: true, v, w }));
+  const all = bd.concat(bal), sm = all.reduce((t, o) => t + o.w, 0); all.forEach(o => o.w /= sm); return all;
+}
 function dailyOdds() {
+  const bd = bdOuts({ id: 'daily' });
+  if (bd) { const gifts = bd.filter(o => !o.bal), bal = bd.filter(o => o.bal);   // 578.mp4: 26 sovg'a (Random) + 0.05/0.01/0.005/0.002 balans
+    gifts.forEach(o => o.w = .00025 * Math.min(4, 20 / o.v)); const bw = { 0.05: .08, 0.01: .5, 0.005: .25, 0.002: .17 }; bal.forEach(o => o.w = bw[o.v] || .05);
+    const all = gifts.concat(bal), sm = all.reduce((t, o) => t + o.w, 0); all.forEach(o => o.w /= sm); return all }
   const gifts = DAILY_R.map(gOk).filter(Boolean).map(g => ({ g, v: g.p, w: .00025 * Math.min(4, 20 / g.p) }));
   const bal = [[.01, .5], [.02, .25], [.05, .12], [.1, .06], [.25, .03], [1, .005]].map(([v, w]) => ({ bal: true, v, w }));
   const all = gifts.concat(bal); const s = all.reduce((t, o) => t + o.w, 0); all.forEach(o => o.w /= s); return all;
@@ -733,11 +779,11 @@ const dShow = outs => { const g = outs.filter(o => !o.bal); return Math.random()
 sec('daily');
 function dailyRender() {
   const outs = dailyOdds(), left = Math.max(0, S.daily + 864e5 - Date.now());
-  sec('daily', `<div class="dbx"><div class="dbh"><span class="ic2">${IC.box}</span>Daily Box<small>Latest TOP drops <i></i><i></i></small></div>${topRow()}
+  sec('daily', `<div class="dbx"><div class="dbh"><span class="ic2">${IC.cal}</span>Daily Box<small>Latest TOP drops <i></i><i></i></small></div>${topRow()}
   <div class="reel2"><div class="tr" id="dbTr">${Array.from({ length: 14 }, () => reelTile(dShow(outs))).join('')}</div><div class="dim"></div><div class="ln" style="background:#a78bfa"></div></div>
   ${left && !DB.busy ? `<div class="cbin">Come back in</div><div class="cdpill" id="dbCd">${IC.clock}${hms(left)}</div>` : `<button class="btn-y" id="dbGo" style="margin-top:12px">${IC.gift}Open Daily Box</button>`}</div>
   <div class="boxsec">${IC.box}Daily Rewards</div>
-  <div class="oc">${outs.filter(o => !o.bal).sort((a, b) => b.v - a.v).map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span>Random</span></div>`).join('')}</div>`);
+  <div class="oc">${(bdOuts({ id: 'daily' }) || outs.filter(o => !o.bal).sort((a, b) => b.v - a.v)).map(o => o.tag !== undefined || o.bal ? ocCard(o) : `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md">Random</span></div>`).join('')}</div>`);
   const b = $id('dbGo'); if (b) b.onclick = () => dailyOpen(outs);
 }
 async function dailyOpen(outs) {
@@ -2170,7 +2216,7 @@ async function reelRun(tr, idx, dur, skipRef) {
   const mid = tr.parentElement.clientWidth / 2, c = tr.children[idx];
   const x = -(c.offsetLeft + c.offsetWidth / 2 - mid) + rnd(-c.offsetWidth * .35, c.offsetWidth * .35);
   tr.parentElement.classList.add('run');
-  tr.style.transition = `transform ${dur}ms cubic-bezier(.08,.72,.12,1)`; tr.style.transform = `translateX(${x}px)`;
+  tr.style.transition = `transform ${dur}ms ${dur > 1200 ? 'cubic-bezier(.42,.02,.18,1)' : 'cubic-bezier(.08,.72,.12,1)'}`;   // 578.mp4 Daily: sekin boshlanadi, tezlashadi, ≈0.5 s sekinlashadi tr.style.transform = `translateX(${x}px)`;
   const w = c.offsetWidth + 10; let last = 0; const t0 = performance.now();
   await new Promise(res => { const st = now => {
     const m = new DOMMatrix(getComputedStyle(tr).transform); const k = Math.floor(-m.m41 / w);
@@ -2178,25 +2224,25 @@ async function reelRun(tr, idx, dur, skipRef) {
     if (now - t0 < dur + 80 && !(skipRef && skipRef.skip)) requestAnimationFrame(st); else res();
   }; requestAnimationFrame(st) });
   if (skipRef && skipRef.skip) { tr.style.transition = 'transform .25s ease-out'; tr.style.transform = `translateX(${x}px)`; await sleep(280) }
-  tr.parentElement.classList.remove('run'); c.classList.add('winr'); burst(c, [c.style.getPropertyValue('--rc') || '#a78bfa', '#fff'], 16); hapN('success');
-  await sleep(750);
+  tr.parentElement.classList.remove('run'); hapN('success');
+  await sleep(100);   // 578.mp4: lenta to'xtagach ≈0.1 s da natija oynasi (ajratish/chaqnash yo'q)
 }
 boxOpen = async function (outs, cost, free) {
   if (BX.busy) return; const bx = BX.cur;
   if (free) { if (!BX.promo) return; BX.promo = null } else { if (cost > S.bal) { go('topup'); return } setBal(-cost) }
   BX.busy = true; const win = rollOut(outs);
-  const items = Array.from({ length: 52 }, () => rollOut(outs)); items[44] = win;
+  const items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
-  await sleep(40); hap('medium'); await reelRun(tr, 44, 5200, skip);
+  await sleep(40); hap('medium'); await reelRun(tr, 44, 760, skip);
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost); BX.busy = false; boxRender(); save();
 };
 dailyOpen = async function (outs) {
   if (DB.busy || S.daily + 864e5 > Date.now()) return; DB.busy = true; S.daily = Date.now(); save();
   const win = rollOut(outs), items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
   const tr = $id('dbTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const skip = { skip: false }, b = $id('dbGo'); b.className = 'btn-skip'; b.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; b.onclick = () => skip.skip = true;
-  await sleep(40); await reelRun(tr, 44, 5200, skip);
+  const skip = { skip: false }, b = $id('dbGo'); b.className = 'btn-y'; b.innerHTML = `${IC.bolt}Skip Animation`; b.onclick = () => skip.skip = true;
+  await sleep(40); await reelRun(tr, 44, 1650, skip);   // 578.mp4 23.77–25.4 s
   boxPay(win, 'Daily Box', 0); DB.busy = false; dailyRender();
 };
 
@@ -2759,7 +2805,7 @@ $id('c2Go').onclick = async () => {
 };
 
 // ---------------------------------------------------------------- QUTILAR va DAILY BOX (yutuq — serverdan)
-const srvOut = o => o.none ? { none: true, v: 0 } : o.bal ? { bal: true, v: o.v } : { g: GBS[o.sh] || BYPRICE[0], v: o.v };
+const srvOut = o => o.none ? { none: true, v: 0 } : o.bal ? { bal: true, v: o.v } : o.tag !== undefined ? { g: GBS[o.sh] || BYPRICE[0], v: o.v, tag: o.tag, ms: o.ms || null, img: BDIMG[`${o.sh}|${o.tag}|${o.v}`] || '' } : { g: GBS[o.sh] || BYPRICE[0], v: o.v };
 const _boxOpen = boxOpen;
 boxOpen = async function (outs, cost, free) {
   if (!wOn()) return _boxOpen(outs, cost, free); if (BX.busy) return; const bx = BX.cur;
@@ -2768,7 +2814,7 @@ boxOpen = async function (outs, cost, free) {
   const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null }   // 408.mp4 4:20.4–4:20.6: server javobini kutish
   const r = await gPlay('box', { id: free ? 'free' : bx.id, boost: BX.boost || 1 }); if (!r) { BX.busy = false; boxRender(); return }
   if (free) BX.promo = null; gStake(r);
-  const win = srvOut(r.o), items = Array.from({ length: 52 }, () => rollOut(outs)); items[44] = win;
+  const win = srvOut(r.o), items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
   await sleep(40); hap('medium'); await reelRun(tr, 44, 760, skip);   // 408.mp4 4:20.67–4:21.41 va 4:24.27–4:24.9: aylanish ≈750 ms, oyna +80 ms
@@ -2781,12 +2827,13 @@ boxOpen = async function (outs, cost, free) {
 const _dailyOpen = dailyOpen;
 dailyOpen = async function (outs) {
   if (!wOn()) return _dailyOpen(outs); if (DB.busy) return; DB.busy = true;
-  const r = await gPlay('daily'); if (!r) { DB.busy = false; gSyncState().then(() => cur === 'daily' && dailyRender()); return }
+  const cb = $id('dbGo'); if (cb) { cb.className = 'btn-chk'; cb.innerHTML = `${IC.clock}Checking availability...`; cb.onclick = null }   // 578.mp4 22.0–22.8 s
+  const [r] = await Promise.all([gPlay('daily'), sleep(600)]); if (!r) { DB.busy = false; gSyncState().then(() => cur === 'daily' && dailyRender()); return }
   S.daily = r.next - 864e5; save();
   const win = srvOut(r.o), items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
   const tr = $id('dbTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const skip = { skip: false }, b = $id('dbGo'); b.className = 'btn-skip'; b.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; b.onclick = () => skip.skip = true;
-  await sleep(40); await reelRun(tr, 44, 5200, skip);
+  const skip = { skip: false }, b = $id('dbGo'); b.className = 'btn-y'; b.innerHTML = `${IC.bolt}Skip Animation`; b.onclick = () => skip.skip = true;
+  await sleep(40); await reelRun(tr, 44, 1650, skip);   // 578.mp4 23.77–25.4 s
   const its = gFinish(r, 'Daily', true);
   if (win.bal) balModal(win.v); else winFx('Daily Box', 0, its);
   logGame('Daily Box', 0, win.v, win.bal ? CUR : win.g.n); DB.busy = false; dailyRender();
