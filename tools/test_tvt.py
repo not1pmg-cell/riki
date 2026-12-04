@@ -29,12 +29,12 @@ async def main():
             if await E("TV.phase==='done'"): break
         tdone=await E("performance.now()")
         if await E("document.getElementById('resOv').classList.contains('on')"): bugs.append('overlay shown')
-        for i in range(40):
+        for i in range(100):
             await pg.wait_for_timeout(50)
             if await E("document.getElementById('tvRM').classList.contains('on')"): break
         dt=await E("performance.now()")-tdone; print('sheet after',round(dt))
         if not await E("document.getElementById('tvRM').classList.contains('on')"): bugs.append('result sheet not shown')
-        elif not (1200<dt<2100): bugs.append(f'sheet delay {dt:.0f} (orig 1570)')
+        elif not (3400<dt<4300): bugs.append(f'sheet delay {dt:.0f} (3 s fill + 0.7)')
         h=await E("document.querySelector('#tvRT b').textContent"); g=await E("document.querySelector('#tvRM .tr3-you .g').textContent"); print(h,g,'bal',await E("S.bal"))
         w=await E("TV.win"); print('win',w)
         if h!=('Ice' if w=='ice' else 'Fire')+' wins!': bugs.append('title '+h)

@@ -870,5 +870,5 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #tvt #tvArena::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background-size:100% 100%;border-radius:inherit}
 #tvt #tvArena.w-fire::after{background-image:url(../assets/tvt/fire_full.png);opacity:1;clip-path:inset(0 0 0 var(--we))}
 #tvt #tvArena.w-ice::after{background-image:url(../assets/tvt/ice_full.png);opacity:1;clip-path:inset(0 calc(100% - var(--we)) 0 0)}
-#tvt #tvArena.w-go::after{transition:clip-path .5s cubic-bezier(.4,0,.2,1);clip-path:inset(0 0 0 0)}
+#tvt #tvArena.w-go::after{transition:clip-path 3s cubic-bezier(.45,0,.35,1);clip-path:inset(0 0 0 0)}
 #tvt #tvArena.w-ice .ball,#tvt #tvArena.w-fire .ball,#tvt #tvArena .apill,#tvt #tvArena .tvstk{z-index:2}

@@ -711,7 +711,7 @@ async function tvPlay(forced) {
     else { logGame('TvT', p.amt, 0, t) }
   }));
   TV.phase = 'done'; save();
-  setTimeout(tvReset, 5000);
+  setTimeout(tvReset, 9000);   // g'olib rang 3 s yoyiladi + natija
 }
 let tvLast = 0;
 function tvRender(force) {

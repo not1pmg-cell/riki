@@ -24,7 +24,7 @@
     window.tvRound && window.tvRound({ id: d.id, win: d.win, i: Math.round(pl.filter(p => p.team === 'ice').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, f: Math.round(pl.filter(p => p.team === 'fire').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, pl });
   };
   setInterval(() => {
-    if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 1570) return;
+    if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 3700) return;   // g'olib rang 3 s da to'liq yoyilgach
     const all = TV.ice.map(p => ['ice', p]).concat(TV.fire.map(p => ['fire', p]));
     // 210132.mp4 231.5 s: natija varag'i tomoshabinga ham ochiladi (faqat botlar o'ynaganda ham)
     if (!all.length) return;

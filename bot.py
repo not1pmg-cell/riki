@@ -1550,6 +1550,7 @@ BET_TIME = 25.0   # 2+ o'yinchi bo'lgach kutish (s)
 SPIN_TIME = 8.0   # g'ildirak aylanishi (s)
 PVP_SPIN_TIME = 14.1   # PvP tasmasi: 2026-12-03 yozuvi — aylanish 12.67 s, oltin +13.17, Winner oynasi +14.07
 DONE_TIME = 5.0   # natija ko'rsatish (s)
+TVT_DONE = 9.0    # TvT: g'olib rang 3 s da maydonni egallaydi, +0.5 s keyin natija, so'ng yangi raund
 RK_WAIT = 5.0     # rocket sanoq (s) — Epic: 5→1, har biri 1 s
 RK_AFTER = 3.8    # crashdan keyin (s) — Epic: portlash 0.83 s + yozuv 1.1–2.65 s + pauza
 
@@ -1981,7 +1982,7 @@ async def live_loop() -> None:
                         store.save()
                 elif R["phase"] == "play" and t >= R["playAt"] + 8700:   # 210132.mp4: zaryad 1.5 s + uchish ~5.6 s + 0.7 s chaqnash ≈ 7.9 s, keyin "Fire wins"
                     R["phase"] = "done"; R["doneAt"] = t
-                elif R["phase"] == "done" and t >= R["doneAt"] + DONE_TIME * 1000:
+                elif R["phase"] == "done" and t >= R["doneAt"] + TVT_DONE * 1000:
                     LIVE["tvt"] = new_round("tvt", R["id"] + 1)
                 R = LIVE["race"]
                 if R["phase"] == "wait":
@@ -2260,7 +2261,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261204w"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261204x"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

@@ -1464,7 +1464,7 @@ setTimeout(() => { const sp = $id('splash'); sp && sp.remove() }, 1400);
 renderTasks();
 setInterval(() => {
   const r = $id('tvRes');
-  if (TV.phase === 'done' && TV.win) { if (!TV.doneAt) TV.doneAt = Date.now(); r.className = 'on ' + TV.win; r.querySelector('b').textContent = (TV.win === 'ice' ? 'Ice' : 'Fire') + ' wins'; r.querySelector('small').textContent = 'Next round in ' + Math.max(0, Math.ceil((TV.doneAt + 5000 - Date.now()) / 1000)) + 's' }
+  if (TV.phase === 'done' && TV.win) { if (!TV.doneAt) TV.doneAt = Date.now(); if (Date.now() - TV.doneAt < 3200) { r.className = ''; return } r.className = 'on ' + TV.win; r.querySelector('b').textContent = (TV.win === 'ice' ? 'Ice' : 'Fire') + ' wins'; r.querySelector('small').textContent = 'Next round in ' + Math.max(0, Math.ceil((TV.doneAt + 9000 - Date.now()) / 1000)) + 's' }
   else { TV.doneAt = 0; r.className = '' }
 }, 250);
 // =====================================================================
