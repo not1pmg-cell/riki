@@ -748,3 +748,65 @@ video{-webkit-touch-callout:none}
 .rwm.bxw .rwmd{background:#3b2e55!important;color:#a98cf0!important;border:1px solid #4e3d72;margin-top:8px!important}
 .rwm.bxw .rwmd.bk{background:#16171a!important;color:#9b9b9b!important;border:0}
 #boxp .btn-skip{background:linear-gradient(90deg,#eb9d11,#e3b710)!important;color:#fff!important}
+/* Sovg'a tanlash oynasi — IMG_0288/0289 (1188 px = 390 css) */
+.gp3 .mbox{background:#1d1c24!important;border-radius:22px 22px 0 0!important;height:84vh;padding:0!important;display:flex;flex-direction:column}
+.gp3 .grab{display:block;width:36px;height:4px;border-radius:2px;background:#4a4950;margin:12px auto 0}
+.gp3 .gp2h{padding:22px 16px 0 15px!important;display:flex;align-items:center}
+.gp3 .gp2h b{font-size:19px!important;font-weight:800;flex:1}
+.gp3 .gp2h .mx{position:static!important;width:29px;height:29px;border-radius:50%;background:#2b2a33;color:#ddd;font-size:14px;display:grid;place-items:center}
+.gp3tab{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 16px 0}
+.gp3tab button{height:33px;border-radius:10px;background:#2a2a32;color:#e5e5ea;font-size:14px;font-weight:700}
+.gp3tab button.on{background:#18c66b;color:#fff;box-shadow:0 0 0 2px #0f9b52}
+.gp3sort{align-self:flex-start;display:flex;align-items:center;gap:9px;height:33px;padding:0 12px;margin:11px 16px 0;border-radius:10px;background:#2a2a32;color:#e5e5ea;font-size:13.5px}
+.gp3q{display:flex;align-items:center;gap:9px;height:34px;margin:11px 16px 0;padding:0 12px;border-radius:10px;background:#22222a;border:1px solid #3a3a44;color:#8a8a94}
+.gp3q input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:14px}
+.gp3n{border-top:1px solid #2c2c34;margin-top:15px;padding:14px 12px 0;color:#9a9aa2;font-size:13px}
+.gp3 .gp2g{padding:12px 11px 14px!important;gap:8px!important;grid-template-columns:repeat(3,1fr)!important}
+.gc3{background:#2a2a2e!important;border:2px solid transparent!important;border-radius:14px!important;padding:8px 8px 10px!important;display:flex;flex-direction:column;align-items:center;box-shadow:none!important}
+.gc3.on{border-color:#19c37d!important}
+.gc3 .ck{display:none;position:absolute;left:6px;top:6px;width:18px;height:18px;border-radius:50%;background:#19c37d;z-index:3}
+.gc3 .ck::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gc3.on .ck{display:block}
+.gc3 .im{position:relative;width:88px;height:88px;margin-top:8px;border:2px solid #8a7520;border-radius:12px;background:#2f2f33;display:grid;place-items:center;box-sizing:border-box}
+.gc3 .im .gi-wrap{width:72px!important;height:72px!important}
+.gc3 .im em{position:absolute!important;top:-9px!important;right:-8px!important;height:22px;display:flex;align-items:center;gap:3px;padding:0 6px!important;border-radius:7px!important;background:#151417!important;font-size:12px!important;font-weight:700}
+.gc3 .im .pc{position:absolute;left:-6px;bottom:-7px;height:18px;padding:0 6px;border-radius:7px;background:#1fc16b;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.gc3 b{margin-top:11px;font-size:13px!important;font-weight:500!important;color:#fff}
+.gc3 small{margin-top:8px!important;height:22px;display:inline-flex!important;align-items:center;gap:6px;padding:0 9px!important;border-radius:7px!important;font-size:11.5px!important}
+.gc3 small.rnd{background:#3b2f63!important;color:#b09cff!important;border:1px solid #5a4a8f}
+.gc3 small.bk{background:#151518!important;color:#bdbdc2!important}
+.gc3 small.bk i{width:12px;height:12px;border-radius:50%;background:#3a3a3e}
+.gp3 .gp2b{flex-direction:column;align-items:stretch!important;gap:10px!important;background:#1d1c24!important;border-top:1px solid #2c2c34!important;padding:12px 15px calc(14px + env(safe-area-inset-bottom))!important}
+.gp3sum{display:flex;justify-content:space-between;align-items:center}
+.gp3sum small{font-size:14px!important;color:#a0a0a8!important}
+.gp3sum b{font-size:17px!important;color:#4aa8ff;font-weight:800}
+.gp3 #gp2Ok{margin:0!important;height:45px;border-radius:14px;background:linear-gradient(90deg,#22cc6a,#a2ef7e)!important;color:#173a20!important;font-size:16px;font-weight:800}
+.gp3 #gp2Ok.dim{opacity:.45}
+/* Upgrade chap kartasi — bir nechta sovg'a (IMG_0290) */
+#upgrade .eu-many{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:116px;margin-top:4px}
+#upgrade .eu-many span{width:34px;height:34px;border-radius:9px;background:#333338;display:grid;place-items:center}
+#upgrade .eu-many .gi-wrap{width:28px!important;height:28px!important}
+#upgrade #u2From em.blu{color:#4aa8ff!important}
+.gp3q input{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important}
+.gc3 .ck{border:0!important;box-shadow:none!important}
+/* IMG_0290–0292: Spins/Dice — tarix + ?; Upgrade — faqat ? (kubok yo'q) */
+body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"] #hTop,body[data-cur="upgrade"] #hHist{display:none!important}
+/* Upgrade kartalari to'lganda: nom oq 16px, qiymat ko'k (IMG_0290) */
+#upgrade .eu-c:not(:has(.eu-pl)) b{color:#fff!important;font-size:16px!important;font-weight:600!important}
+#upgrade .eu-c:not(:has(.eu-pl)) em{color:#4aa8ff!important;font-size:16px!important;font-weight:800!important}
+#upgrade .eu-c.tgt:not(:has(.eu-pl)) .gi-wrap{width:96px!important;height:96px!important;border-radius:14px;background:#333338}
+/* Dice tikish paneli — IMG_0291: toggle 97×39, tanlangan qism binafsha pill 43×32 (#a855f7), kichik olmos; qiymat oq, o'ngda olmos */
+#dice .bb3 .bbm{height:39px!important;padding:3.5px!important;border-radius:20px!important;background:#2a2a30!important;gap:4px!important;width:97px;box-sizing:border-box;display:flex!important}
+#dice .bb3 .bbm button{flex:1;height:32px!important;width:auto!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;display:grid;place-items:center}
+#dice .bb3 .bbm button.on{background:#a855f7!important}
+#dice .bb3 .bbm .tgg{width:16px!important;height:16px!important}
+#dice .bb3 .bbm .tgi{width:20px!important;height:20px!important;opacity:.75}
+#dice .bb3 .bbi{height:39px!important;border-radius:12px!important;background:#2a2a2e!important;border:1px solid #38383e!important}
+#dice .bb3 .bbi input{text-align:center;font-size:16px!important;font-weight:600;color:#fff}
+#dice .bb3 .bbi input::placeholder{color:#8a8a92}
+#dice #d2Go.on,#dice #d2Go:not(.dim):not([disabled]).ok{background:#a64ff8!important;color:#fff!important}
+#dice .go3.on{background:#a64ff8!important;box-shadow:none!important}
+#dice .bb3 .bbi{position:relative}
+#dice .bb3 .bbi .gm{display:grid!important;position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+#dice .bb3 .bbi .gm img{width:15px;height:15px}
+#dice .go3.pur{background:#a64ff8!important;box-shadow:none!important}

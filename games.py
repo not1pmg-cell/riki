@@ -330,9 +330,9 @@ class Games:
             stake, used = self._stake(uid, amount, items, "dice")
             bal_after = self.W._user(uid)["bal"]
             seed, client, nonce, h = self._next(uid)
-            ch = round(100 - t if over else t, 2)
+            ch = round(99.99 - t if over else t, 2)   # IMG_0291: Higher 49.99 → 50.00%
             m = self.rtp("dice") * 100 / ch
-            r = math.floor(next(pf_floats(seed, client, nonce)) * 10001) / 100
+            r = math.floor(next(pf_floats(seed, client, nonce)) * 10000) / 100   # 0.00–99.99
             win = r > t if over else r < t
             pay = int(stake * m) if win else 0
             got, cash = self._pay(uid, pay, "dice")
@@ -562,8 +562,8 @@ class Games:
         tg = self.C.by_sh.get(target_sh)
         if not tg:
             raise WalletError("bad", "Unknown target gift")
-        if len(items or []) > 1:
-            raise WalletError("bad", "Upgrade one gift at a time")
+        if len(items or []) > 10:
+            raise WalletError("bad", "Up to 10 gifts")
 
         def fn():
             stake, used = self._stake(uid, amount, items, "upgrade")
