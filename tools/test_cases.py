@@ -24,13 +24,13 @@ async def main():
         if not t.startswith('Open for 20'): bugs.append('open btn '+t)
         t0=await E("performance.now()")
         await E("document.getElementById('bxGo').click();document.getElementById('bxGo').click()")
-        await pg.wait_for_timeout(150); sk=await E("document.getElementById('bxGo').className"); print('during',sk)
+        await pg.wait_for_timeout(700); sk=await E("document.getElementById('bxGo').className"); print('during',sk)
         if 'skip' not in sk: bugs.append('no Skip during spin: '+sk)
-        for i in range(40):
+        for i in range(80):
             await pg.wait_for_timeout(100)
             if await E("['rwM','lsM'].some(i=>document.getElementById(i).classList.contains('on'))"): break
         dt=await E("performance.now()")-t0; print('sheet after ms',round(dt))
-        if dt>1600: bugs.append(f'result sheet too late {dt:.0f}ms (original ≈830 ms)')
+        if not 4500<dt<6500: bugs.append(f'result sheet at {dt:.0f}ms (093753.mp4: ≈0.5 s Processing + 4.4 s + 0.4 s)')
         bal=await E("S.bal"); print('bal',bal)
         if abs(bal-80)>1e-6 and not await E("document.getElementById('rwM').classList.contains('on')&&!document.querySelector('#rwM .rwt.bx')"): 
             if bal>80+1e-6 and await E("!!document.querySelector('#rwM .rwt.bx')"): bugs.append('gift win but balance changed')

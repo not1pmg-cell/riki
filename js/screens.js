@@ -686,8 +686,9 @@ function f24Tick() { const o = $id('f24cd'); if (!o) return; const left = S.dail
 f24Tick(); setInterval(f24Tick, 20000);
 sec('boxp');
 function openBox(id) { BX.cur = id === 'free' ? FREEBOX : BOXES.find(b => b.id === id); BX.boost = 1; go('boxp') }
-function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`;    // 578/580.mp4 lentasi: oddiy — oltin, ⚫Black/Onyx Black — qora, juda qimmat (≥100× quti narxi) — binafsha (UNCLEAR: aniq qoida)
-  const bp = (BX.cur && BX.cur.p) || 1, cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : o.v >= bp * 100 && o.tag !== undefined ? 'rare' : 'gf';
+function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`;    // 093753.mp4 (Heaven/Hell): narxi ≥ quti narxi — oltin (#f2c026); arzonroq — ko'k (#40a8ee→#5b6be9) yoki binafsha (#ca33ea→#8a4eee); Black/Onyx — qora; balans — yashil-moviy
+  const bp = (BX.cur && BX.cur.p) || 0, h = [...(o.g.sh || '')].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : !bp || o.v >= bp || cur === 'daily' ? 'gf' : h % 2 ? 'cb' : 'cp';
   return `<div class="tl ${cls}">${o.g.img ? bdImg(o) : o.ms ? GIM(o.g, o.ms) : GI(o.g)}</div>` }
 function boxRender() {
   const bx = BX.cur; if (!bx) return; const free = !bx.p;
@@ -739,7 +740,7 @@ function boxPay(win, game, cost) {
   else {
     const g = win.g; let it;
     if (win.tag !== undefined) {   // haqiqiy ro'yxatdagi aniq NFT: narx, model va rasm kartadagidek
-      it = addItem(g, win.v, null, win.tag && win.tag !== 'Random' ? win.tag : null, win.ms || null); if (win.img) { it.img = win.img; save() }
+      it = addItem(g, win.v, null, win.tag && win.tag !== 'Random' ? win.tag : null, win.ms || null); if (win.img && g.img) { it.img = win.img; save() }   // kesilgan rasm faqat katalogda yo'q sovg'alarga (boshqalariga shaffof rasm)
     } else { const mods = g.mods.filter(m => m[2] <= g.p * 1.6); const md = mods.length && Math.random() < .7 ? pick(mods) : null; it = addItem(g, g.p, null, md ? md[0] : null, md ? md[1] : null) }
     logGame(game, cost, it.v, itName(it)); balModal(it.v, { g, ms: it.ms, img: it.img }, 'You won a gift!');
   }
@@ -2212,6 +2213,22 @@ reelTile = function (o) {
   if (o.bal) return `<div class="tl bal" style="--rc:#38bdf8">${GEM}<em>${fmt(o.v)}</em></div>`;
   return `<div class="tl" style="--rc:${rarC(o.v)}">${GI(o.g)}<em>${fmt(o.v)}</em></div>`;
 };
+// 093753.mp4 (30 fps, Heaven 10.7–15.6 s): 0.22 s tezlashish, ≈1.2 s gacha bir xil tez, keyin eksponent sekinlashish (τ≈0.6 s), ≈4.4 s da to'xtaydi
+function rkProfile(T) { const N = 400, F = [0]; let v, acc = 0; for (let i = 1; i <= N; i++) { const t = T * i / N; v = t < .22 ? (t / .22) * (t / .22) * (3 - 2 * t / .22) : t < 1.2 ? 1 : Math.exp(-(t - 1.2) / .6); acc += v; F.push(acc) } return t => { const k = Math.max(0, Math.min(N, t / T * N)), i = Math.floor(k), f = k - i; return (F[i] + (F[Math.min(N, i + 1)] - F[i]) * f) / acc } }
+async function reelRunLong(tr, idx, skipRef, T = 4400) {
+  const mid = tr.parentElement.clientWidth / 2, c = tr.children[idx];
+  const x = -(c.offsetLeft + c.offsetWidth / 2 - mid) + rnd(-c.offsetWidth * .3, c.offsetWidth * .3);
+  tr.style.transition = 'none'; tr.parentElement.classList.add('run');
+  const P = rkProfile(T / 1000), w = c.offsetWidth + 12, t0 = performance.now(); let last = 0;
+  await new Promise(res => { const st = now => {
+    if (skipRef && skipRef.skip) { tr.style.transition = 'transform .25s ease-out'; tr.style.transform = `translateX(${x}px)`; setTimeout(res, 280); return }
+    const p = P((now - t0) / 1000), cx = x * p; tr.style.transform = `translateX(${cx}px)`;
+    const k = Math.floor(-cx / w); if (k !== last) { last = k; if (now - t0 > 1200) hap('light') }
+    if (now - t0 < T) requestAnimationFrame(st); else { tr.style.transform = `translateX(${x}px)`; res() }
+  }; requestAnimationFrame(st) });
+  tr.parentElement.classList.remove('run'); hapN('success');
+  await sleep(400);   // to'xtagach ≈0.4 s da natija oynasi
+}
 async function reelRun(tr, idx, dur, skipRef) {
   const mid = tr.parentElement.clientWidth / 2, c = tr.children[idx];
   const x = -(c.offsetLeft + c.offsetWidth / 2 - mid) + rnd(-c.offsetWidth * .35, c.offsetWidth * .35);
@@ -2231,10 +2248,11 @@ boxOpen = async function (outs, cost, free) {
   if (BX.busy) return; const bx = BX.cur;
   if (free) { if (!BX.promo) return; BX.promo = null } else { if (cost > S.bal) { go('topup'); return } setBal(-cost) }
   BX.busy = true; const win = rollOut(outs);
-  const items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
+  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null } await sleep(500);   // 093753.mp4: ≈0.5 s
+  const items = Array.from({ length: 100 }, () => dShow(outs)); items[92] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
-  await sleep(40); hap('medium'); await reelRun(tr, 44, 760, skip);
+  await sleep(40); hap('medium'); await reelRunLong(tr, 92, skip);
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost); BX.busy = false; boxRender(); save();
 };
 dailyOpen = async function (outs) {
@@ -2805,7 +2823,7 @@ $id('c2Go').onclick = async () => {
 };
 
 // ---------------------------------------------------------------- QUTILAR va DAILY BOX (yutuq — serverdan)
-const srvOut = o => o.none ? { none: true, v: 0 } : o.bal ? { bal: true, v: o.v } : o.tag !== undefined ? { g: GBS[o.sh] || BYPRICE[0], v: o.v, tag: o.tag, ms: o.ms || null, img: BDIMG[`${o.sh}|${o.tag}|${o.v}`] || '' } : { g: GBS[o.sh] || BYPRICE[0], v: o.v };
+const srvOut = o => o.none ? { none: true, v: 0 } : o.bal ? { bal: true, v: o.v } : o.tag !== undefined ? { g: GBS[o.sh] || BYPRICE[0], v: o.v, tag: o.tag, ms: o.ms || null, img: (GBS[o.sh] && GBS[o.sh].img) ? BDIMG[`${o.sh}|${o.tag}|${o.v}`] || '' : '' } : { g: GBS[o.sh] || BYPRICE[0], v: o.v };
 const _boxOpen = boxOpen;
 boxOpen = async function (outs, cost, free) {
   if (!wOn()) return _boxOpen(outs, cost, free); if (BX.busy) return; const bx = BX.cur;
@@ -2814,11 +2832,10 @@ boxOpen = async function (outs, cost, free) {
   const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null }   // 408.mp4 4:20.4–4:20.6: server javobini kutish
   const r = await gPlay('box', { id: free ? 'free' : bx.id, boost: BX.boost || 1 }); if (!r) { BX.busy = false; boxRender(); return }
   if (free) BX.promo = null; gStake(r);
-  const win = srvOut(r.o), items = Array.from({ length: 52 }, () => dShow(outs)); items[44] = win;
+  const win = srvOut(r.o), items = Array.from({ length: 100 }, () => dShow(outs)); items[92] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
   const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
-  await sleep(40); hap('medium'); await reelRun(tr, 44, 760, skip);   // 408.mp4 4:20.67–4:21.41 va 4:24.27–4:24.9: aylanish ≈750 ms, oyna +80 ms
-  await sleep(80);
+  await sleep(40); hap('medium'); await reelRunLong(tr, 92, skip);   // 093753.mp4: ≈4.4 s aylanish + 0.4 s
   const its = gFinish(r, 'Box', true);
   if (win.none) loseSheet(cost); else if (win.bal) balModal(win.v); else winFx((free ? 'Free' : bx.n) + ' Box', 0, its);
   logGame((free ? 'Free' : bx.n) + ' Box', cost, win.v, win.none ? '' : win.bal ? CUR : win.g.n); S.cnt.box = (S.cnt.box || 0) + 1;
@@ -2950,7 +2967,7 @@ function rwSheet(kind, it, ton) {
     // Box / Free / Daily — 408.mp4 4:21.7 ("Balance Increased!") va 4:25.5 ("Congratulations!"): narx qatori va "Sell for" bir xil qiymat
     const pv = isG ? sell : v;
     head = isG ? `<h3>Congratulations!</h3><p>You've received a special gift</p>` : `<h3>Balance Increased!</h3><p>Your balance has been updated</p>`;
-    body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b><span class="rwmd"><i></i>${it.m ? esc(it.m) : 'Random'}</span><div class="rwv">${GEM}${fmt(pv)}</div>`
+    body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b>${/^(Black|Onyx Black)$/.test(it.m || '') ? `<span class="rwmd bk"><i></i>${esc(it.m)}</span>` : `<span class="rwmd">${it.m ? esc(it.m) : 'Random'}</span>`}<div class="rwv">${GEM}${fmt(pv)}</div>`
       : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} GRAM Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
     btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/ui/rw_playhub.png" alt="">Play Hub</button></div>
       <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`

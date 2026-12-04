@@ -737,3 +737,14 @@ video{-webkit-touch-callout:none}
 /* uy: Farm narx tugmasi yashil, NEW — sariq→to'q sariq (578.mp4 f_0177) */
 #home .bx.farm .ft em,#boxGrid .bx.farm .ft em{background:linear-gradient(90deg,#0fb87d,#20c360)!important}
 #home .bx .rib.new,#boxGrid .bx .rib.new{background:linear-gradient(90deg,#f9b922,#f87516)!important;color:#fff!important}
+/* lenta: 093753.mp4 — oltin tekis #f2c026, ko'k, binafsha */
+#boxp .reel2 .tl.gf{background:#f2c026!important}
+#boxp .reel2 .tl.cb{background:linear-gradient(135deg,#2cc0f0,#5b6be9)!important}
+#boxp .reel2 .tl.cp{background:linear-gradient(135deg,#ca33ea,#8a4eee)!important}
+#boxp .reel2.run .dim{opacity:1}
+/* yutuq oynasi — 093753.mp4 7.5 s: plitka #443e55 (chegara #4d4858), model belgisi binafsha (#3b2e55 / #a98cf0); Black — qora nuqtali */
+.rwm.bxw .rwt.bx{background:#443e55!important;border:1.3px solid #4d4858!important;box-shadow:0 0 40px 8px #22c55e22!important}
+.rwm.bxw .rwt.bx .gi-wrap,.rwm.bxw .rwt.bx img{width:118px!important;height:118px!important}
+.rwm.bxw .rwmd{background:#3b2e55!important;color:#a98cf0!important;border:1px solid #4e3d72;margin-top:8px!important}
+.rwm.bxw .rwmd.bk{background:#16171a!important;color:#9b9b9b!important;border:0}
+#boxp .btn-skip{background:linear-gradient(90deg,#eb9d11,#e3b710)!important;color:#fff!important}
