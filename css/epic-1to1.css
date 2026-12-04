@@ -863,3 +863,12 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 .tvgb .dim{opacity:.45}
 .tvgc .ck{left:auto!important;right:7px!important;top:7px!important;border:0!important}
 #tvt.tv-empty #tvIx,#tvt.tv-empty #tvFx,#tvt.tv-empty #tvIp,#tvt.tv-empty #tvFp{visibility:hidden}
+/* 142912.mp4 40.0–40.4 s: g'olib rang butun maydonni egallaydi (tishli chegara chetga suriladi, 0.5 s), keyin xiralashadi */
+#tvt .tvcard .tvice{transition:width .55s cubic-bezier(.4,0,.2,1)}
+#tvt #tvArena.w-fire .ip,#tvt #tvArena.w-ice .fp{opacity:0;transition:opacity .3s}
+#tvt .tvice.lose,#tvt #tvFire.lose{filter:none!important}
+#tvt #tvArena::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background-size:100% 100%;border-radius:inherit}
+#tvt #tvArena.w-fire::after{background-image:url(../assets/tvt/fire_full.png);opacity:1;clip-path:inset(0 0 0 var(--we))}
+#tvt #tvArena.w-ice::after{background-image:url(../assets/tvt/ice_full.png);opacity:1;clip-path:inset(0 calc(100% - var(--we)) 0 0)}
+#tvt #tvArena.w-go::after{transition:clip-path .5s cubic-bezier(.4,0,.2,1);clip-path:inset(0 0 0 0)}
+#tvt #tvArena.w-ice .ball,#tvt #tvArena.w-fire .ball,#tvt #tvArena .apill,#tvt #tvArena .tvstk{z-index:2}

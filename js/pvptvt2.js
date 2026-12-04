@@ -36,16 +36,20 @@
 
   const play0 = window.tvPlay;
   window.tvPlay = async function (forced) {
-    ar.classList.remove('w-ice', 'w-fire');
+    ar.classList.remove('w-ice', 'w-fire', 'w-go');
     sec.classList.add('tvplay');
     const r = await play0.apply(this, arguments);
     const w = TV.win;
-    if (w) ar.classList.add('w-' + w);
+    if (w) {   // 142912.mp4 40.0–40.4 s: g'olib rangi chegaradan chetga qarab yoyiladi
+      const e = ($id('tvIce').getBoundingClientRect().width - 40) / ar.clientWidth * 100;
+      ar.style.setProperty('--we', Math.max(0, Math.min(100, e)).toFixed(1) + '%');
+      ar.classList.add('w-' + w); void ar.offsetWidth; ar.classList.add('w-go');
+    }
     return r;
   };
   const reset0 = window.tvReset;
   window.tvReset = function () {
-    ar.classList.remove('w-ice', 'w-fire'); sec.classList.remove('tvplay');
+    ar.classList.remove('w-ice', 'w-fire', 'w-go'); sec.classList.remove('tvplay');
     return reset0.apply(this, arguments);
   };
   // devorga urilish: arena "hit" klassini oladi — to'p joyida halqa chiqadi

@@ -661,10 +661,11 @@ async function tvPlay(forced) {
   // To'xtash nuqtasi g'olib tomonda bo'lishi uchun yo'l oldindan hisoblanadi (yo'nalish tanlanadi) — sakrash/teleport yo'q.
   // 210132.mp4 qayta o'lchandi (30 fps, 222.87–228.6 s, maydon 541 px): zaryad 1.35 s; otilgach tezlik silliq kamayadi —
   // 2300→1100 (1 s)→520 (2 s)→310 (3 s)→130 (4 s)→38 (5 s)→0 (5.75 s); jami yo'l ≈5.7× maydon kengligi. Doimiy tez bosqich yo'q.
-  const edge = tvEdge(), FPS = 60, CH = 1350, KS = W / 541;
-  const SPD = [[0, 2300], [.5, 1700], [1, 1100], [1.5, 700], [2, 520], [2.5, 420], [3, 310], [3.5, 200], [4, 130], [4.5, 80], [5, 38], [5.4, 12], [5.75, 0]];
+  // 142912.mp4 (30 fps, maydon 560 px): zaryad 1.7 s (yuqorida, y≈0.2H); otilgach 1300→900 (1 s)→520 (2 s)→280 (3 s)→160 (4 s)→40 (5 s)→0 (6 s)
+  const edge = tvEdge(), FPS = 60, CH = 1700, KS = W / 560;
+  const SPD = [[0, 1400], [.6, 1250], [1, 950], [1.5, 620], [2, 520], [2.5, 420], [3, 280], [3.5, 195], [4, 135], [4.5, 75], [5, 35], [5.5, 10], [6, 0]];
   const vAt = t => { for (let k = 1; k < SPD.length; k++) if (t <= SPD[k][0]) { const [t0, v0] = SPD[k - 1], [t1, v1] = SPD[k]; return (v0 + (v1 - v0) * (t - t0) / (t1 - t0)) * KS } return 0 };
-  const sx = W * rnd(.3, .8), sy = H * .88;
+  const sx = W * rnd(.35, .75), sy = H * .2;
   const sim = an => {
     let x = sx, y = sy, vx = Math.cos(an), vy = Math.sin(an); const pts = [], hits = [];
     for (let i = 0, t = 0; i < FPS * 7; i++, t += 1 / FPS) {
@@ -679,7 +680,7 @@ async function tvPlay(forced) {
   };
   let path = null;
   for (let tr = 0; tr < 400 && !path; tr++) {
-    const an = rnd(-Math.PI * .92, -Math.PI * .08);   // yuqoriga qarab otiladi
+    const an = rnd(Math.PI * .08, Math.PI * .92) * (Math.random() < .5 ? 1 : -1);   // yuqoridan istalgan tomonga
     const r = sim(an), n = r.pts.length, fx = r.pts[n - 2];
     if (win === 'ice' ? fx < edge - R * 1.5 : fx > edge + R * 1.5) path = r;
   }
@@ -719,7 +720,8 @@ function tvRender(force) {
   $('#tvIx').textContent = 'x' + (it ? (tot / it).toFixed(2) : '0'); $('#tvFx').textContent = 'x' + (ft ? (tot / ft).toFixed(2) : '0');
   $('#tvt').classList.toggle('tv-empty', !tot);   // ac3731e6: bo'sh raundda x0 / 50% ko'rinmaydi
   const ip = tot ? it / tot * 100 : 50;
-  $('#tvIp').textContent = Math.round(ip) + '%'; $('#tvFp').textContent = Math.round(100 - ip) + '%';
+  const pct = v => v > 0 && v < 1 ? '<1%' : v < 100 && v > 99 ? '99%' : Math.round(v) + '%';   // 142912.mp4: "<1%" / "99%"
+  $('#tvIp').textContent = pct(ip); $('#tvFp').textContent = pct(100 - ip);
   $('#tvIce').style.setProperty('--ip', clamp(ip, 12, 88) + '%');   // frames/06: 6% → ~12% (min), frames/02: 50% — tishli chegara aynan shu foizda (CSS: width = --ip + tish masofasi)
   const rem = TV.end && TV.phase === 'wait' ? Math.max(0, (TV.end - Date.now()) / 1000) : 0;
   $('#tvTimer').textContent = TV.phase === 'wait' ? (TV.end ? Math.ceil(rem) : 'VS') : '';
