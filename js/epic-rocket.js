@@ -48,20 +48,32 @@ function setGift(g) { if (!g || G._g === g) return; G._g = g; G._n = null; G._lo
 // 2026-12-03 11:14 yozuvi: har raundda boshqa Stellar Rocket MODELI uchadi (ko'k raketa, kristall kema, NLO, haydovchili, oltin…).
 // Manba — Telegram/Fragment NFT animatsiyasi (Lottie): nft.fragment.com/gift/stellarrocket-<N>.lottie.json; N raund raqamidan.
 // Yuklanmasa — oddiy Stellar Rocket rasmi qoladi.
+// Stellar Rocket modellari — Telegram'ning o'z .tgs (vektor Lottie) fayllari, repo ichida (assets/rocket/m).
+// webp 128 px edi → kattalashtirganda xira; .tgs vektor — har qanday o'lchamda tiniq.
+const RK_MODELS = ['alien_pizza','astro_peach','baby_carrot','banana','bitcoin','black_wing','cardboard','checkered','chrome','clever_bird','doomsday','fireworks','first_step','fishing_cat','flower_power','green_jelly','gunship','hornet','jet_bike','jewels','knowledge','laika','lava_lamp','little_journey','lollipop','malfunction','mega_death','mission_uranus','neon_fuel','normandy','nostromo','pencil','pepelatz','planet_express','police_box','popsicle','rocket_plush','ruby_sparkle','silver_ride','sky_ghost','soap_bubbles','space_bot','space_veggie','squirrel','submarine','telegram','to_the_moon','unicorn','vintage_toy','worm_gun'];
+const TGS = {};   // nom → Promise<animationData>
+function loadTgs(nm) {
+  if (TGS[nm]) return TGS[nm];
+  return TGS[nm] = fetch(`assets/rocket/m/${nm}.tgs`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => {
+    const u = new Uint8Array(b);
+    if (u[0] === 0x7b) return JSON.parse(new TextDecoder().decode(u));   // server o'zi ochib bergan bo'lsa
+    if (u[0] === 0x1f && u[1] === 0x8b && window.DecompressionStream) return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    throw 0;
+  }).catch(e => { delete TGS[nm]; throw e });
+}
+const modelFor = round => RK_MODELS[Math.abs(Math.imul((round | 0) + 7, 2654435761)) % RK_MODELS.length];
 function setRocketModel(round) {
-  const n = 1 + (Math.abs(Math.imul((round | 0) + 7, 2654435761)) % 9000);
-  if (G._n === n) return; G._n = n; G._g = 'lottie';
-  const g = typeof byName === 'function' ? byName('Stellar Rocket') : null;
-  G._lot && G._lot.destroy(); G._lot = null; G.classList.remove('lt');
-  G.innerHTML = g ? GI(g).replace(/loading="lazy"/g, '') : '';
+  const nm = modelFor(round);
+  if (G._n === nm) return; G._n = nm; G._g = 'lottie';
+  const old = G._lot;
+  if (!old) { const g = typeof byName === 'function' ? byName('Stellar Rocket') : null; G.innerHTML = g ? GI(g).replace(/loading="lazy"/g, '') : '' }
   if (!window.lottie) return;
-  fetch(`https://nft.fragment.com/gift/stellarrocket-${n}.lottie.json`).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
-    if (G._n !== n) return;
-    // fon qatlamlari (Pattern / Color Icon / Background) olib tashlanadi — faqat raketa (Gift) qoladi
-    data.layers = (data.layers || []).filter(l => !/^(pattern|color icon|background)$/i.test(l.nm || ''));
+  loadTgs(nm).then(data => {
+    if (G._n !== nm) return;
     const box = document.createElement('div'); box.className = 'lot';
-    const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data });
-    a.addEventListener('DOMLoaded', () => { if (G._n !== n) { a.destroy(); return } G.innerHTML = ''; G.appendChild(box); G._lot = a; G.classList.add('lt') });
+    const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data, rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+    a.addEventListener('DOMLoaded', () => { if (G._n !== nm) { a.destroy(); return } G._lot && G._lot.destroy(); G.innerHTML = ''; G.appendChild(box); G._lot = a; G.classList.add('lt') });
+    loadTgs(modelFor(round + 1)).catch(() => {});   // keyingi raund oldindan
   }).catch(() => {});
 }
 
@@ -107,9 +119,9 @@ function draw(now) {
     G.classList.remove('off'); G.classList.toggle('rkt', !mine);
     const bob = Math.sin(now / 230) * 3;
     // burilish — 11:14 yozuvi 114.6–124.0 s: ≈6.7°/s chiziqli, uchishdan 0.5 s keyin boshlanadi, ≈70° da to'xtaydi
-    const rot = Math.min(70, Math.max(0, (tf - .5) * 6.7));
-    const half = G._lot ? 80 : 56;   // Lottie maydoni 160 px (raketa ≈105–110 px, 11:14 yozuvi), oddiy rasm 112
-    G.style.transform = `translate(${tipX - half}px,${tipY - half + bob}px) rotate(${(-rot).toFixed(2)}deg)`;
+    const rot = Math.min(48, Math.max(0, (tf - .5) * 6.7));   // 568.jpg (41x): raketa deyarli tik — .tgs modeli o'zi ≈45° qiya chizilgan
+    const half = 57;   // 568.jpg: raketa ≈63×101 px → Lottie maydoni 114 px   // Lottie maydoni 160 px (raketa ≈105–110 px, 11:14 yozuvi), oddiy rasm 112
+    G.style.transform = `translate(${tipX - half + 6}px,${tipY - half + 12 + bob}px) rotate(${(-rot).toFixed(2)}deg)`;
     TX.classList.remove('on');
   } else {
     G.classList.add('off');
