@@ -15,34 +15,31 @@ import time
 
 TZ_OFF = 5 * 3600   # Toshkent — kunlik vazifalar 00:00 da yangilanadi
 
-# id, bo'lim, nomi (en / uz / ru), mukofot (ticket), kerak, manba, o'yin (Bet tugmasi)
+# Original (2026-12-04 skrinshotlari) bo'yicha: LIMITED / DAILY / EXTRA (depozit) / ONE-TIME
+# id, nomi (en / uz / ru), mukofot (ticket), kerak, manba, o'tish (go)
+LIMITED = [   # davr: har kuni 21:00 (Toshkent) da yangilanadi — original taymer 14:16 da "6h 44m" ko'rsatdi
+    {"id": "lf50", "n": ("Open 3 Farm Boxes with a x50 boost",) * 3, "r": 400, "need": 3, "src": "farm:50", "go": "farm", "ic": "box"},
+    {"id": "lf10", "n": ("Open 5 Farm Boxes with a x10 boost",) * 3, "r": 150, "need": 5, "src": "farm:10", "go": "farm", "ic": "box"},
+    {"id": "lf2", "n": ("Open 25 Farm Boxes with a x2 boost",) * 3, "r": 100, "need": 25, "src": "farm:2", "go": "farm", "ic": "box"},
+    {"id": "lf100", "n": ("Open 100 Farm Boxes",) * 3, "r": 200, "need": 100, "src": "farm:1", "go": "farm", "ic": "box"},
+]
 DAILY = [
-    {"id": "checkin", "n": ("Daily check-in", "Kunlik kirish", "Ежедневный вход"), "r": 10, "need": 0, "src": "none", "ic": "cal"},
-    {"id": "invite", "n": ("Invite friends", "Do'stlarni taklif qiling", "Пригласите друзей"), "r": 100, "need": 1, "src": "ref", "ic": "invite"},
-    {"id": "rk3", "n": ("Play 3 rocket rounds", "3 ta Rocket raund o'ynang", "Сыграйте 3 раунда Rocket"), "r": 25, "need": 3, "src": "live:rocket", "go": "rocket", "ic": "rocket"},
-    {"id": "pl10", "n": ("Drop 10 balls in Plinko", "Plinko'da 10 ta shar tashlang", "Бросьте 10 шаров в Plinko"), "r": 25, "need": 10, "src": "play:plinko", "go": "plinko", "ic": "plinko"},
-    {"id": "mn3", "n": ("Play 3 Mines rounds", "3 ta Mines raund o'ynang", "Сыграйте 3 раунда Mines"), "r": 25, "need": 3, "src": "play:mines", "go": "mines", "ic": "mines"},
-    {"id": "dc5", "n": ("Roll the dice 5 times", "Zarni 5 marta tashlang", "Бросьте кубик 5 раз"), "r": 25, "need": 5, "src": "play:dice", "go": "dice", "ic": "dice"},
-    {"id": "sp3", "n": ("Play 3 Spins", "3 marta Spins o'ynang", "Сыграйте 3 Spins"), "r": 25, "need": 3, "src": "play:spins", "go": "spins", "ic": "spins"},
-    {"id": "box1", "n": ("Open a gift box", "Sovg'a qutisini oching", "Откройте подарочную коробку"), "r": 15, "need": 1, "src": "play:cases,freecase", "go": "cases", "ic": "box"},
-    {"id": "pvp1", "n": ("Play a PvP round", "PvP raund o'ynang", "Сыграйте раунд PvP"), "r": 25, "need": 1, "src": "live:pvp", "go": "pvp", "ic": "pvp"},
-    {"id": "up1", "n": ("Play an Upgrade round", "Upgrade raund o'ynang", "Сыграйте раунд Upgrade"), "r": 15, "need": 1, "src": "play:upgrade", "go": "upgrade", "ic": "upgrade"},
+    {"id": "ref3", "n": ("Send your refferal link to 3 friends",) * 3, "r": 5, "need": 3, "src": "ref", "ic": "share"},
+    {"id": "story", "n": ("Share a Story",) * 3, "r": 5, "need": 0, "src": "none", "ic": "story", "act": "story"},
+    {"id": "open", "n": ("Open the app",) * 3, "r": 1, "need": 0, "src": "none", "ic": "cal"},
 ]
 ONCE = [
-    {"id": "chan", "n": ("Join our channel", "Kanalimizga obuna bo'ling", "Подпишитесь на наш канал"), "r": 100, "need": 0, "src": "chan", "ic": "chat"},
-    {"id": "dep5", "n": ("Deposit 5 TON in total", "Jami 5 TON depozit qiling", "Пополните на 5 TON всего"), "r": 250, "need": 5, "src": "dep", "ic": "wallet"},
-    {"id": "dep25", "n": ("Deposit 25 TON in total", "Jami 25 TON depozit qiling", "Пополните на 25 TON всего"), "r": 1000, "need": 25, "src": "dep", "ic": "wallet"},
-    {"id": "dep100", "n": ("Deposit 100 TON in total", "Jami 100 TON depozit qiling", "Пополните на 100 TON всего"), "r": 5000, "need": 100, "src": "dep", "ic": "wallet"},
-    {"id": "rkwin", "n": ("Win a rocket round", "Rocket raundda yuting", "Выиграйте раунд Rocket"), "r": 25, "need": 1, "src": "win:rocket", "go": "rocket", "ic": "rocket"},
-    {"id": "uptry", "n": ("Try the Upgrade game", "Upgrade o'yinini sinab ko'ring", "Попробуйте игру Upgrade"), "r": 25, "need": 1, "src": "ever:upgrade", "go": "upgrade", "ic": "upgrade"},
+    {"id": "chan", "n": ("Join our channel",) * 3, "r": 100, "need": 0, "src": "chan", "ic": "chat"},
+    {"id": "lim25", "n": ("Complete 25 limited tasks",) * 3, "r": 100, "need": 25, "src": "cnt:lim", "ic": "clock"},
 ]
-# VIP darajalari (aylanma, ilova birligida) — ilovadagi VIPS bilan bir xil
+# VIP darajalari (aylanma, ilova birligida) — ilovadagi VIPS bilan bir xil; ro'yxatda faqat navbatdagi daraja ko'rinadi
 VIP = [("Iron", 1000, 1000), ("Bronze", 5000, 2500), ("Silver", 10000, 5000), ("Gold", 25000, 10000),
        ("Platinum", 50000, 25000), ("Diamond", 250000, 100000), ("Obsidian", 1000000, 500000)]
 for _i, (_n, _need, _r) in enumerate(VIP):
-    ONCE.append({"id": "vip_" + _n.lower(), "n": (f"Reach the {_n} VIP level", f"{_n} VIP darajasiga yeting", f"Достигните уровня VIP {_n}"),
-                 "r": _r, "need": _i + 1, "src": "vip", "vneed": _need, "ic": "star"})
-ALL = {t["id"]: t for t in DAILY + ONCE}
+    ONCE.append({"id": "vip_" + _n.lower(), "n": (f"Reach VIP Level {_n}",) * 3, "r": _r, "need": _i + 1, "src": "vip", "vneed": _need, "ic": "star"})
+ONCE.append({"id": "day100", "n": ("Complete 100 daily tasks",) * 3, "r": 250, "need": 100, "src": "cnt:day", "ic": "cal"})
+LIM_OFF = 16 * 3600   # 21:00 Toshkent = 16:00 UTC
+ALL = {t["id"]: t for t in LIMITED + DAILY + ONCE}
 
 
 class Tasks:
@@ -70,6 +67,15 @@ class Tasks:
     def day_start(ts: float | None = None) -> int:
         t = (ts or time.time()) + TZ_OFF
         return int(t - t % 86400 - TZ_OFF)
+
+    @staticmethod
+    def lim_key(ts: float | None = None) -> str:
+        return "L" + time.strftime("%Y-%m-%d", time.gmtime((ts or time.time()) - LIM_OFF))
+
+    @staticmethod
+    def lim_start(ts: float | None = None) -> int:
+        t = (ts or time.time()) - LIM_OFF
+        return int(t - t % 86400 + LIM_OFF)
 
     # ------------------------------------------------------------ ticketlar
     def tix(self, uid: int) -> int:
@@ -113,12 +119,18 @@ class Tasks:
 
     # ------------------------------------------------------------ progress (serverdagi yozuvlardan)
     def _counts(self, uid: int) -> dict:
-        db, uid, ds = self.W.db, int(uid), self.day_start()
-        c = {"play": {}, "live": {}}
+        db, uid, ds = self.W.db, int(uid), self.day_start() * 1000   # plays/tx.ts — millisekund
+        c = {"play": {}, "live": {}, "farm": {}}
         for g, n in db.execute("SELECT game, COUNT(*) FROM plays WHERE uid=? AND ts>=? GROUP BY game", (uid, ds)).fetchall():
             c["play"][g] = n
         for g, n in db.execute("SELECT game, COUNT(*) FROM tx WHERE uid=? AND type='bet' AND ts>=? AND status='ok' GROUP BY game", (uid, ds)).fetchall():
             c["live"][g] = n
+        for bst, n in db.execute("SELECT CAST(json_extract(detail,'$.boost') AS INTEGER), COUNT(*) FROM plays WHERE uid=? AND game='cases' AND ts>=? "
+                                 "AND json_extract(detail,'$.box')='farm' GROUP BY 1", (uid, self.lim_start() * 1000)).fetchall():
+            c["farm"][int(bst or 1)] = n
+        c["n_lim"] = db.execute("SELECT COUNT(*) FROM tclaims WHERE uid=? AND period LIKE 'L%'", (uid,)).fetchone()[0]
+        c["n_day"] = db.execute("SELECT COUNT(*) FROM tclaims WHERE uid=? AND tid IN (%s) AND period NOT LIKE 'L%%' AND period!='once'"
+                                % ",".join("?" * len(DAILY)), (uid, *[t["id"] for t in DAILY])).fetchone()[0]
         c["dep_u"] = db.execute("SELECT COALESCE(SUM(delta),0) FROM tx WHERE uid=? AND type='deposit'", (uid,)).fetchone()[0]
         c["rkwin"] = bool(db.execute("SELECT 1 FROM tx WHERE uid=? AND type='win' AND game='rocket' LIMIT 1", (uid,)).fetchone())
         c["upever"] = bool(db.execute("SELECT 1 FROM plays WHERE uid=? AND game='upgrade' LIMIT 1", (uid,)).fetchone())
@@ -139,6 +151,13 @@ class Tasks:
             return 0, 0
         if s == "ref":
             return min(refs_today, t["need"]), t["need"]
+        if s.startswith("farm:"):
+            k = int(s[5:]); n = sum(v for b, v in c["farm"].items() if b >= k)
+            return min(n, t["need"]), t["need"]
+        if s == "cnt:lim":
+            return min(c["n_lim"], t["need"]), t["need"]
+        if s == "cnt:day":
+            return min(c["n_day"], t["need"]), t["need"]
         if s.startswith("play:"):
             n = sum(c["play"].get(g, 0) for g in s[5:].split(","))
             return min(n, t["need"]), t["need"]
@@ -176,16 +195,25 @@ class Tasks:
                 r["url"] = chan_url
             if t["src"] == "ref":
                 r["act"] = "invite"
+            if t.get("act"):
+                r["act"] = t["act"]
+            if period.startswith("L"):
+                r["end"] = self.lim_start() + 86400
             if t["src"] == "dep":
                 r["act"] = "dep"
             if t["src"] == "vip":
                 r["act"] = "vip"
             return r
 
+        lk = self.lim_key()
+        lim = [x for x in (row(t, lk) for t in LIMITED) if x]
         daily = [x for x in (row(t, dk) for t in DAILY) if x]
         once = [x for x in (row(t, "once") for t in ONCE) if x]
+        # VIP: faqat birinchi olinmagan daraja (original: "Reach VIP Level Iron")
+        vf = next((x for x in once if x["id"].startswith("vip_") and x["st"] != "done"), None)
+        once = [x for x in once if not x["id"].startswith("vip_") or x is vf]
         owed = int(self.dep_ton(c) * rate) - int(c["dep_tix"]) if rate > 0 else 0
-        return {"tix": self.tix(uid), "daily": daily, "once": once, "reset": self.day_start() + 86400,
+        return {"tix": self.tix(uid), "lim": lim, "daily": daily, "once": once, "reset": self.day_start() + 86400,
                 "dep": {"rate": rate, "owed": max(0, owed), "total": self.dep_ton(c)}}
 
     def claim(self, uid: int, tid: str, refs_today: int = 0, chan_ok: bool | None = None, chan_url: str = "") -> dict:
@@ -215,7 +243,7 @@ class Tasks:
             t = ALL.get(tid)
             if not t:
                 raise ValueError("unknown task")
-            period = self.day_key() if t in DAILY else "once"
+            period = self.lim_key() if t in LIMITED else self.day_key() if t in DAILY else "once"
             self.W._begin()
             try:
                 c = self._counts(uid)

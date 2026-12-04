@@ -865,7 +865,7 @@ logGame = function (game, bet, win, note) {
 const LIMEND = Date.now() + 12 * 36e5 + 32 * 6e4;
 const T5 = {
   lim: [{ id: 'pl20', n: 'Play Plinko 20 times', g: 'Plinko', need: 20, r: 50, go: 'plinko' }, { id: 'pl50', n: 'Play Plinko 50 times', g: 'Plinko', need: 50, r: 125, go: 'plinko' }, { id: 'pl100', n: 'Play Plinko 100 times', g: 'Plinko', need: 100, r: 250, go: 'plinko' }, { id: 'rk500', n: 'Play Rocket 500 times', g: 'Rocket', need: 500, r: 1000, go: 'rocket' }],
-  day: [{ id: 'ref3', n: 'Send your referral link to 3 friends', need: 3, r: 5, act: 'share' }, { id: 'story', n: 'Share a Story', r: 5, act: 'story' }, { id: 'open', n: `Open the ${BRAND} app`, r: 1, act: 'claim' }],
+  day: [{ id: 'ref3', n: 'Send your referral link to 3 friends', need: 3, r: 5, act: 'share' }, { id: 'story', n: 'Share a Story', r: 5, act: 'story' }, { id: 'open', n: 'Open the app', r: 1, act: 'claim' }],
   extra: [{ id: 'dep', n: 'Make Deposit', r: 10, act: 'dep' }],
   one: [{ id: 'l25', n: 'Complete 25 limited tasks', need: 25, r: 100, cnt: 'limDone' }, { id: 'vip1', n: 'Reach VIP Level Iron', r: 1000, act: 'vip' }, { id: 'd100', n: 'Complete 100 daily tasks', need: 100, r: 250, cnt: 'dayDone' }]
 };
@@ -880,7 +880,7 @@ function tState(t, kind) {
 }
 const E5 = { tab: 'earn', gt: 'active', gm: 'all', gs: 'end' };
 // ---- Earn vazifalari SERVERDA (progress, claim, ticketlar) — Epic uslubidagi kartalar
-const ET = { d: null, at: 0, busy: false };
+const ET = { d: null, at: 0, busy: false }; window.ET = ET; window.E5 = E5;
 const TKI = {
   cal: IC.cal, rocket: IC.rocket, plinko: IC.plinko, spins: IC.refresh, box: IC.gift, wallet: IC.wallet, star: IC.star,
   invite: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M19 8v6M16 11h6"/></svg>',
@@ -898,29 +898,41 @@ async function etPull(force) {
   return ET.d;
 }
 function etNum(x) { return (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) }
+// Earn kartasi — 2026-12-04 Epic skrinshotlari: Go (sovg'a belgisi), Share, Start, VIP, Claim (to'q sariq→sariq, ✦)
+const TKG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+const TKSP = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 15.5A2 2 0 0 0 8.5 14.1L2.4 12.5a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>';
+const TKSH = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const TKT = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>';
+const TKD = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6M2 9h20"/></svg>';
+function etNum(x) { return (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) }
 function etCard(t) {
-  const done = t.st === 'done', g = done;
-  const goLbl = t.go ? ({ rocket: 'Bet', plinko: 'Bet', mines: 'Bet', dice: 'Bet', spins: 'Bet', upgrade: 'Upgrade' })[t.go] || 'Go' : t.act === 'invite' ? 'Invite' : t.url ? 'Join' : 'Go';
-  const goIc = t.act === 'invite' ? TKI.invite : t.act === 'dep' ? IC.wallet : (TKI[t.ic] || '');
+  const done = t.st === 'done';
+  const lbl = t.act === 'invite' ? [TKSH, 'Share'] : t.act === 'story' ? [TKSH, 'Share story'] : t.act === 'dep' ? [IC.wallet, 'Deposit'] : t.act === 'vip' ? [TKD, 'VIP'] : t.go ? [TKG, 'Go'] : t.url ? ['', 'Join'] : ['', 'Start'];
   const btn = done ? `<button class="et-b dn">${IC.check || '✓'} Claimed</button>`
-    : t.st === 'claim' ? `<button class="et-b cl" data-tc="${t.id}">${IC.spark}Claim</button>`
-    : `<button class="et-b go" data-tg="${t.id}">${goIc}${goLbl}</button>`;
+    : t.st === 'claim' && t.act !== 'story' ? `<button class="et-b cl" data-tc="${t.id}">${TKSP}Claim</button>`
+    : `<button class="et-b go" data-tg="${t.id}">${lbl[0]}${lbl[1]}</button>`;
   const pg = t.need > 1 ? `<div class="et-pg"><b style="width:${Math.min(100, t.prog / t.need * 100)}%"></b></div><div class="et-pl"><span>Progress: ${etNum(t.prog)}/${etNum(t.need)}</span><span>${etNum(Math.max(0, t.need - t.prog))} remaining</span></div>` : '';
-  return `<div class="et"><div class="et-h"><i class="et-ic ${g ? 'g' : ''}">${TKI[t.ic] || IC.star}</i><b>${esc(t.n)}</b></div><div class="et-r"><span class="et-tk"><span class="tkic"></span>${t.r.toLocaleString('en-US').replace(/,/g, '')}</span>${btn}</div>${pg}</div>`;
+  const ic = t.ic === 'box' ? TKG : t.ic === 'share' || t.ic === 'story' ? TKSH : t.ic === 'clock' ? TKT : (TKI[t.ic] || IC.star);
+  const tm = t.end ? `<span class="et-tm">${TKT}${hms(t.end * 1000 - Date.now()).replace(/ \d+s$/, '')}</span>` : '';
+  return `<div class="et">${tm}<div class="et-h"><i class="et-ic">${ic}</i><b>${esc(t.n)}</b></div><div class="et-r"><span class="et-tk"><span class="tkic"></span>${t.r.toLocaleString('en-US').replace(/,/g, '')}</span>${btn}</div>${pg}</div>`;
 }
 function earnSrvRender(tabs) {
   const d = ET.d;
   if (!d) { $id('earn').innerHTML = tabs + `<div class="tix"><i><span class="tkic"></span></i><div><small>Your Tickets</small><b>${S.tix}<em>available</em></b></div><button id="tixQ">${IC.info}</button></div><div class="empty" style="padding:40px 0">Loading tasks…</div>`; bindEarn(); return }
   const dep = d.dep || {}, owed = dep.owed || 0;
   $id('earn').innerHTML = tabs + `<div class="tix"><i><span class="tkic"></span></i><div><small>Your Tickets</small><b>${(d.tix ?? S.tix).toLocaleString('en-US').replace(/,/g, '')}<em>available</em></b></div><button id="tixQ">${IC.info}</button></div>
-  <div class="tkc"><small>${IC.cal}DAILY TASKS<em class="et-rs">${IC.clock}${hms(d.reset * 1000 - Date.now()).replace(/ \d+s$/, '')}</em></small>${d.daily.map(etCard).join('')}</div>
+  ${(d.lim || []).length ? `<div class="tkc"><small>${TKT}LIMITED TASKS</small>${d.lim.map(etCard).join('')}</div>` : ''}
+  <div class="tkc"><small>${IC.cal}DAILY TASKS</small>${d.daily.map(etCard).join('')}</div>
   ${dep.rate ? `<div class="tkc"><div class="et et-dep"><div class="et-h"><i class="et-ic">${IC.spark}</i><div><b>Make Deposit</b><small>${dep.rate.toLocaleString('en-US').replace(/,/g, ' ')} tickets for every 1 TON deposited</small></div><span class="et-tk sm"><span class="tkic"></span>${owed}</span></div><div class="et-2"><button class="et-b go" data-dep>${IC.wallet}Deposit</button><button class="et-b ${owed > 0 ? 'cl' : 'off'}" data-tc="deposit" ${owed > 0 ? '' : 'disabled'}>${IC.spark}Claim</button></div></div></div>` : ''}
-  <div class="tkc"><small>◎ ONE-TIME TASKS</small>${d.once.map(etCard).join('')}</div>`;
+  <div class="tkc"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>ONE-TIME TASKS</small>${d.once.map(etCard).join('')}</div>`;
   bindEarn();
   $$('#earn [data-tc]').forEach(b => b.onclick = () => etClaim(b.dataset.tc, b));
   $$('#earn [data-tg]').forEach(b => b.onclick = () => {
-    const t = [...d.daily, ...d.once].find(x => x.id === b.dataset.tg); if (!t) return;
+    const t = [...(d.lim || []), ...d.daily, ...d.once].find(x => x.id === b.dataset.tg); if (!t) return;
+    if (t.go === 'farm') { go('home'); setTimeout(() => { const f = document.querySelector('[data-box=farm]'); f && f.click() }, 60); return }
     if (t.go) { go(t.go); return }
+    if (t.act === 'story') { try { tg.shareToStory && tg.shareToStory('https://cdn.jsdelivr.net/gh/ssamy2/TelegramGiftsAssests@main/webp/by_name/plush_pepe.webp', { text: BRAND, widget_link: { url: refLink(), name: BRAND } }) } catch (e) {} setTimeout(() => etClaim('story', b), 2000); return }
+    if (!t.go && !t.act && !t.url) { toast('Complete the task — progress is tracked automatically'); return }
     if (t.act === 'invite') { openLink(`https://t.me/share/url?url=${encodeURIComponent(refLink())}&text=${encodeURIComponent('🎁 ' + BRAND + ' — NFT gifts! Join:')}`); return }
     if (t.act === 'dep') { openDeposit(); return }
     if (t.act === 'vip') { go('profile'); return }
@@ -951,7 +963,7 @@ function earnRender() {
   $id('earn').innerHTML = tabs + `<div class="tix"><i><span class="tkic"></span></i><div><small>Your Tickets</small><b>${S.tix}<em>available</em></b></div><button id="tixQ">${IC.info}</button></div>
   <div class="tkc"><small>${IC.cal}DAILY TASKS</small>${T5.day.map(t => tkRow(t, 'day', t.act === 'share' ? IC.share : t.act === 'story' ? IC.refresh : IC.cal)).join('')}</div>
   <div class="tkc"><small>${IC.spark}EXTRA TASKS</small>${T5.extra.map(t => tkRow(t, 'extra', IC.wallet)).join('')}</div>
-  <div class="tkc"><small>◎ ONE-TIME TASKS</small>${T5.one.map(t => tkRow(t, 'one', t.act === 'vip' ? IC.star : IC.clock)).join('')}</div>`;
+  <div class="tkc"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>ONE-TIME TASKS</small>${T5.one.map(t => tkRow(t, 'one', t.act === 'vip' ? IC.star : IC.clock)).join('')}</div>`;
   bindEarn();
 }
 function bindEarn() {

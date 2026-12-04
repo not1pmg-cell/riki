@@ -816,3 +816,23 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #backpack .bpc .wd,#backpack .bpc .sl,#backpack .bpc .two2{width:80%!important}
 #backpack .bpc .two2{grid-template-columns:1fr 1fr!important}
 #playhub .hubg{grid-template-columns:1fr 1fr!important}
+/* Earn — 2026-12-04 Epic skrinshotlari (Desktop, 1.42×) */
+#earn .tkc{background:#272729!important;border:1px solid #2f2f33;border-radius:14px!important;padding:12px 10px 10px!important}
+#earn .tkc>small{display:flex;align-items:center;gap:8px;color:#a3a3a8;font-size:12px;font-weight:700;letter-spacing:.3px;margin:2px 2px 12px}
+#earn .tkc>small .ic,#earn .tkc>small svg{width:15px;height:15px}
+#earn .et{position:relative;background:#2f2f32!important;border-radius:12px!important;padding:14px 13px 12px!important;margin-bottom:8px!important}
+#earn .et-tm{position:absolute;right:13px;top:9px;display:flex;align-items:center;gap:4px;color:#f5a524;font-size:12.5px;font-weight:700}
+#earn .et-tm .ic{width:13px;height:13px}
+#earn .et-h{margin-top:6px}
+#earn .et-ic{width:36px!important;height:36px!important;border-radius:10px!important;background:#3a3a46!important;color:#9b87f5!important;display:grid;place-items:center}
+#earn .et-ic .ic{width:18px;height:18px}
+#earn .et-h b{font-size:15px!important;font-weight:600!important}
+#earn .et-tk{height:38px!important;padding:0 12px!important;border-radius:10px!important;background:#33313f!important;border:1px solid #444155;font-size:16px!important;font-weight:800}
+#earn .et-b{height:33px!important;min-width:82px!important;padding:0 14px!important;border-radius:10px!important;font-size:14px!important;font-weight:600!important;color:#fff!important;box-shadow:none!important}
+#earn .et-b.go{background:#8b75e0!important}
+#earn .et-b.cl{min-width:128px!important;height:40px!important;background:linear-gradient(90deg,#f59e0b,#eab308)!important;color:#fff!important;font-weight:700!important}
+#earn .et-b .ic{width:16px;height:16px}
+#earn .et-pg{height:6px!important;border-radius:3px;background:#3a3a3e!important;margin-top:14px!important}
+#earn .et-pg b{background:#8b75e0!important;border-radius:3px}
+#earn .et-pl{font-size:12px!important;color:#a0a0a6!important;margin-top:6px}
+#earn .tix{background:linear-gradient(90deg,#28263a,#24233a)!important;border:1px solid #39375a!important;border-radius:14px!important}

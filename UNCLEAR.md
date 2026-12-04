@@ -13,3 +13,8 @@
 - Arm, Heart, Perfume, Oscar, Ring, Gem, Peach, Kitty, Cap, Epic qutilari videoda ochilmagan → eski hisoblangan ro'yxat qoladi.
 - Lentada binafsha plitka qoidasi aniq emas (≥100× quti narxi deb olindi); Black/Onyx Black — qora plitka.
 - Ehtimollar videoda ko'rinmaydi: qiymatga teskari og'irlik, EV = RTP × narx (server va ilova bir xil).
+
+## Earn (2026-12-04)
+- LIMITED TASKS taymeri: 14:16 da "6h 44m" → 21:00 (Toshkent) da yangilanadi deb olindi; asl davr (kunlik/haftalik) noma'lum.
+- "x2 boost" — bizda x2 boost yo'q (1,3,10,20,50,100) → "x2 yoki undan katta boost" deb sanaladi.
+- Daily'da "Share a Story" va "Open the app" eski yozuvdan; yangi skrinshotda ro'yxat pastigacha ko'rinmagan.
