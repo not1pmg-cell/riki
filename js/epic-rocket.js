@@ -18,7 +18,7 @@ const COUNT_COL = { 5: '#5fa3f6', 4: '#32d196', 3: '#f9bd23', 2: '#f77115', 1: '
 const TRAIL_FLY = '#ded147', TRAIL_CRASH = '#d44242';   // crash: 408.mp4 353.3 s
 const Y0 = 224.4;   // kanvas sahifadan 6.4 px pastda — sahifada iz y = 230.8 (408.mp4 4:42)
 // iz rangi — ko'paytiruvchiga qarab silliq (409.mp4 641.1–643.5 s; 408.mp4 346–352 s)
-const TC = [[1, [0x2d, 0x84, 0x63]], [1.3, [0x28, 0x93, 0x7b]], [1.5, [0x2d, 0x8f, 0xa2]], [1.86, [0x31, 0x86, 0xc5]], [3.2, [0x58, 0x6c, 0xe7]], [4, [0x60, 0x67, 0xe5]], [5.2, [0x7e, 0x56, 0xdf]], [6.2, [0x94, 0x61, 0xa8]], [7.7, [0xc0, 0x7c, 0x50]], [10, [0xd8, 0x9e, 0x22]], [16, [0xe1, 0xc8, 0x0c]]];   // 568.jpg (41.09x): #e1c80c
+const TC = [[1, [0x24, 0xb1, 0x5f]], [1.07, [0x24, 0xb1, 0x5f]], [1.22, [0x26, 0xaa, 0x73]], [1.45, [0x2b, 0x9b, 0x8d]], [1.74, [0x31, 0x8d, 0xb3]], [1.98, [0x33, 0x81, 0xc4]], [2.29, [0x3c, 0x73, 0xdf]], [2.73, [0x48, 0x72, 0xe6]], [3.21, [0x52, 0x68, 0xdf]], [3.75, [0x5f, 0x63, 0xe2]], [4.35, [0x71, 0x5f, 0xe6]], [4.76, [0x75, 0x59, 0xdf]], [5.39, [0x84, 0x5a, 0xdc]], [6.08, [0x8f, 0x5d, 0xbb]], [6.82, [0x9c, 0x67, 0x98]], [7.62, [0xb3, 0x74, 0x7a]], [8.3, [0xbc, 0x7b, 0x58]], [8.78, [0xc9, 0x83, 0x48]], [9.6, [0xd4, 0x89, 0x24]], [10.04, [0xe1, 0x91, 0x10]], [13.12, [0xdf, 0x9f, 0x0d]], [41, [0xdf, 0xc5, 0x0c]]];   // 576.mp4: jonli chip chegarasi = iz rangi (31 kadr o'lchandi); 568.jpg 41x #e1c80c
 function trailCol(m) { let j = 1; while (j < TC.length - 1 && TC[j][0] < m) j++; const [m0, c0] = TC[j - 1], [m1, c1] = TC[j], k = Math.max(0, Math.min(1, (m - m0) / (m1 - m0))); return '#' + c0.map((v, i) => Math.round(v + (c1[i] - v) * k).toString(16).padStart(2, '0')).join('') }
 const TRAIL_COL = { red: '#c93346', grn: '#2fbf71', blu: '#4874e6', pur: '#9b5de5', yel: '#ded147' };   // grn/blu: 409.mp4 10:55/10:59; yel: desktop 80x; pur: chip rangidan (UNCLEAR)
 const W = 390, H = 300;
@@ -39,9 +39,10 @@ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.he
 
 // yulduzlar (pastel nuqtalar)
 const STAR_C = ['#cdb6ea', '#e9d3b8', '#ffffff', '#b9a3e3', '#d8c4f0'];
-const stars = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * (H - 50), r: 2.5 + Math.random() * 3,   // 568.jpg: 6–9 × 14–22 px cho'zinchoq
+const stars = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * (H - 50), r: 2.2 + Math.random() * 1.8,   // 576.mp4: nuqta d 4–8 px   // 568.jpg: 6–9 × 14–22 px cho'zinchoq
   c: STAR_C[Math.floor(Math.random() * STAR_C.length)] }));
 
+const rkHeading = tf => Math.max(0, Math.min(82, (tf - 1.5) * 7.5)) + 8 * Math.sin(tf * 1.8) * Math.min(1, tf / 3);
 let stAng = 0, trAng = 0, roundGift = null, lastRound = -1, lastPhase = '', boomAt = 0, tipX = 200, tipY = 144;
 function pickGift() { const pool = (typeof GIFTS !== 'undefined' ? GIFTS : []).filter(g => g && g.p > 3); return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null }
 function setGift(g) { if (!g || G._g === g) return; G._g = g; G._n = null; G._lot && G._lot.destroy(); G._lot = null; G.classList.remove('lt'); G.innerHTML = GI(g).replace(/loading="lazy"/g, '') }
@@ -92,7 +93,7 @@ function draw(now) {
   stars.slice(0, nst).forEach(s => {
     if (fly) { s.x -= ca * 1.6; s.y -= sa * 1.6 } else s.x -= .15;
     if (s.x < -8) { s.x = W + 8; s.y = Math.random() * (H - 50) } if (s.y > H + 8) { s.y = -8; s.x = Math.random() * W } if (s.y < -8) { s.y = H + 8 }
-    cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * (fly ? 2.3 : 1), s.r * (fly ? .85 : 1), fly ? stAng : 0, 0, 7); cx.fill() });
+    cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.ellipse(s.x, s.y, s.r * (fly ? 2.6 : 1), s.r * (fly ? .6 : 1), fly ? stAng : 0, 0, 7); cx.fill() });
   cx.globalAlpha = 1;
   // sanoq
   if (ph === 'wait') {
@@ -116,7 +117,7 @@ function draw(now) {
   path(); cx.strokeStyle = col; cx.lineWidth = 7.5; cx.shadowColor = col; cx.shadowBlur = S.gfx === 'low' ? 0 : 10; cx.stroke();
   if (!crashed) { cx.shadowColor = '#fff'; cx.shadowBlur = 12; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, yAt(tx), 5, 0, 7); cx.fill() }
   trAng = Math.atan2(yAt(tx) - yAt(Math.max(17, tx - 4)), Math.min(4, tx - 17) || 1);
-  stAng = Math.min(-0.56, Math.atan2(yAt(tx) - yAt(Math.max(17, tx - 4)), Math.min(4, tx - 17) || 1));   // 572.jpg (iz hali yotiq): ≈−32°; 568.jpg: tik
+  stAng = -rkHeading(tf) * Math.PI / 180;   // 576.mp4: yulduz izlari raketa yo'nalishida (1.0x yotiq, 13x tik)
   cx.shadowBlur = 0;
   tipX = 192; tipY = 151.2;   // sovg'a/raketa markazi — 408.mp4 4:56
   if (!crashed) {
@@ -125,10 +126,11 @@ function draw(now) {
     if (mine) setGift(mine); else setRocketModel(RK.round);
     G.classList.remove('off'); G.classList.toggle('rkt', !mine);
     // burilish — 11:14 yozuvi 114.6–124.0 s: ≈6.7°/s chiziqli, uchishdan 0.5 s keyin boshlanadi, ≈70° da to'xtaydi
-    // Lottie maydoni 124 px, markazi (203,148). Burilish iz qiyaligiga bog'liq:
-    // 572.jpg (3.23x, iz yotiq) — model o'z holicha 45° qiya; 568.jpg (41x, iz tik) — raketa tik (≈ −48°)
-    const rot = Math.max(-48, trAng * 180 / Math.PI * .55);
-    G.style.transform = `translate(${203 - 62}px,${148 - 62}px) rotate(${rot.toFixed(1)}deg)`;
+    // 576.mp4 (3 raund, 2 fps): raketa yo'nalishi 1.00x da o'ngga (0°), ≈1.5 s dan ≈7.5°/s ko'tariladi, ≈82° da to'xtaydi,
+    // ustiga ±8° sekin tebranish (80/92/104-kadrlar). .tgs modeli o'zi 45° qiya chizilgan → rotate(45° − yo'nalish).
+    const hd = rkHeading(tf);
+    G.style.transform = `translate(${199 - 62}px,${152 - 62 + Math.sin(now / 420) * 2.5}px) rotate(${(45 - hd).toFixed(1)}deg)`;
+    G.style.opacity = Math.min(1, tf / .4).toFixed(2);   // 31-kadr: paydo bo'lishda xira
     TX.classList.remove('on');
   } else {
     G.classList.add('off');
@@ -146,9 +148,12 @@ function boom(e, x, y) {
 }
 // ro'yxat, chiplar, tugma
 let listAt = 0;
+// 576.mp4: jonli chip rangi iz bilan bir xil, uzluksiz o'zgaradi; fon = shu rang ≈28% (#1a432c 1.07x, #263254 2.73x, #4f3915 10x)
+function liveChip(m) { const c = trailCol(m), n = [1, 3, 5].map(k => parseInt(c.substr(k, 2), 16)), bg = '#' + n.map(v => Math.round(0x19 + (v - 0x19) * .28).toString(16).padStart(2, '0')).join('');
+  return `<span class="live" style="background:${bg}!important;border-color:${c}!important;color:#fff!important;box-shadow:0 0 7px ${c}99!important">${m.toFixed(2)}x</span>` }
 function ui(now) {
   if (now - listAt < 200) return; listAt = now;
-  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? `<span class="${chipCls(RK.m)} live">${RK.m.toFixed(2)}x</span>` : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';   // 409.mp4 10:26 "BET", 408.mp4 4:56 jonli chip
+  const first = RK.phase === 'crash' ? '' : RK.phase === 'fly' ? liveChip(RK.m) : RK.phase === 'wait' ? `<span class="bet">BET</span>` : '';   // 409.mp4 10:26 "BET", 408.mp4 4:56 jonli chip
   HI.innerHTML = first + (RK.hist || []).slice(0, 12).map(m => `<span class="${chipCls(m)}">${chipTxt(m)}</span>`).join('');
   const L = document.getElementById('rkPl');
   const bets = [...RK.bets].sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0) || b.amt - a.amt);
