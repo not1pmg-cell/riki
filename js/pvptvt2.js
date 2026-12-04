@@ -69,7 +69,7 @@
     let h = items.slice(0, 3).map(nftThumb).join('');
     if (items.length > 3) h += `<span class="nt2 more">+${items.length - 3}</span>`;
     const ton = +(p.ton != null ? p.ton : (items.length ? 0 : p.amt)) || 0;
-    if (ton > 0 || !items.length) h += `<span class="tc2">${g$(ton || p.amt)}</span>`;
+    if (ton > 0 && items.length) h += `<span class="tc2">${g$(ton || p.amt)}</span>`;
     return h;
   }
 

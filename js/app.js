@@ -209,7 +209,7 @@ function showRes(win, g, title, sub) {
   hapN(win ? 'success' : 'error');
 }
 
-const PAL = ['#159881', '#44c6f8', '#8949ef', '#a37df5', '#7a30b6', '#e0631a',   // 2026-12-03 yozuvi (90 s): 6 o'yinchi rangi qo'shilish tartibida
+const PAL = ['#c085fd', '#159881', '#44c6f8', '#8949ef', '#a37df5', '#7a30b6', '#e0631a',   // 2026-12-03 yozuvi (90 s): 6 o'yinchi rangi qo'shilish tartibida
   '#83ca12', '#4f42e2',   // 409.mp4 9:42
   '#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ef4444', '#8b5cf6', '#14b8a6'];
 const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
@@ -370,7 +370,7 @@ function feedTick() {
 // =====================================================================
 //  1) ROCKET (Crash)
 // =====================================================================
-const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: [], round: 10231 };
+const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: (() => { try { return JSON.parse(localStorage.getItem('rk_hist') || '[]') } catch (e) { return [] } })(), round: 10231 };
 function rkCrashPoint() { const r = Math.random(); if (r < 0.03) return 1; return Math.min(1000, Math.max(1, Math.floor(0.97 / (1 - r) * 100) / 100)) }
 const RK_CURVE = [[0, 1.00], [0.55, 1.00], [1.07, 1.01], [1.54, 1.04], [2.54, 1.20], [3.06, 1.33], [3.56, 1.44], [4.04, 1.57], [4.56, 1.74], [5.05, 1.91], [5.54, 2.06], [6.07, 2.27], [6.57, 2.50], [7.07, 2.71], [7.57, 2.97], [8.04, 3.23], [8.57, 3.49], [9.05, 3.75]];   // 408.mp4 5:37–5:46 (bot.py bilan bir xil)
 function rkMult(t) { t = Math.min(Math.max(0, t), 400); let m; const L = RK_CURVE[RK_CURVE.length - 1];
@@ -403,7 +403,7 @@ function rkTick(now) {
     if (RK.m >= RK.crash) {
       RK.m = RK.crash; RK.phase = 'crash'; RK.crashAt = now;
       $('#rkStage').classList.remove('fly'); $('#rkStage').classList.add('boom');
-      RK.hist.unshift(RK.crash); if (RK.hist.length > 14) RK.hist.pop();
+      if (!(window.NET && NET.on)) { RK.hist.unshift(RK.crash); if (RK.hist.length > 14) RK.hist.pop() }   // serverga ulanganda soxta (lokal) tarix qo'shilmaydi
       if (RK.my && !RK.my.out) { logGame('Rocket', RK.my.amt, 0, '💥 ' + RK.crash.toFixed(2) + 'x'); if (cur === 'rocket') { hapN('error'); toast('💥 Crashed at ' + RK.crash.toFixed(2) + 'x') } }
       rkFrags();
     }

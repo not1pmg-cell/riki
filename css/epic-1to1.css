@@ -90,7 +90,7 @@ nav .in{margin-top:-1.3px}
 #tvt .tvice{--ip:20%;position:absolute;left:0;top:0;bottom:0;width:calc(var(--ip) + 39px);background:url(../assets/tvt/ice_layer_edge.png) right top/auto 100% no-repeat;transition:width .6s cubic-bezier(.2,.8,.2,1);flex:none!important;border:0!important}
 #tvt .tvice::before{content:"";position:absolute;inset:0 62px 0 0;background:url(../assets/tvt/ice_layer_fill.png) left top/auto 100% repeat-x}
 #tvt #tvFire{position:absolute;inset:0;pointer-events:none;background:none!important;border:0!important}
-#tvt .ip,#tvt .fp{position:absolute;top:83px;font-size:14px;font-weight:800;color:#fff;z-index:3}
+#tvt .ip,#tvt .fp{position:absolute;top:107px;font-size:14px;font-weight:800;color:#fff;z-index:3}
 #tvt .ip{left:5.3px}#tvt .fp{right:6px}
 #tvt .tvh{position:absolute;left:0;right:0;top:0;height:78px;display:flex;justify-content:space-between;padding:0 11.9px;z-index:4;background:none!important}
 #tvt .tvh .side{display:flex;flex-direction:column;gap:0;padding-top:13.2px;min-width:0;flex:1}
@@ -498,9 +498,6 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 /* 210132.mp4: PvP/TvT paneli — 4 tomoni yumaloq karta (r16), ichki chekka 14, nav dan 13 yuqorida */
 #pvp .dock,#tvt .dock{border-radius:16px!important;padding:14px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important}
 /* 210132.mp4: PvP/TvT/o'yinlar ichida ham Home faol (binafsha) — boshqa tab faol bo'lmasa */
-nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]{background:linear-gradient(180deg,#7f63d8,#785bcb)!important;border:0!important;color:#fff!important;font-weight:700!important;height:48px!important;flex:0 0 63px!important;border-radius:12px!important;position:relative}
-nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"] .nvi{background:#fff}
-nav .in:not(:has(button.on:not([data-go="home"]))) button[data-go="home"]:before{display:block!important;content:""!important;position:absolute;top:-10px;left:50%;width:28px;height:5px;margin-left:-14px;border-radius:2px 2px 0 0;background:#7c60d2!important}
 /* ===== SPINS — 210132.mp4 (48–110 s) ===== */
 #spInfo{display:none!important}
 #sGrid .tok.fall{animation:spfall var(--sd,.3s) cubic-bezier(.35,1.3,.55,1) both}
@@ -630,3 +627,40 @@ nav button{height:48px!important}
 #pvp.on,#tvt.on{padding-bottom:calc(var(--navh) + 13px + 150px)!important}
 .myav>svg.anv{width:100%;height:100%;display:block;border-radius:50%}
 #leader.on{padding-bottom:calc(var(--navh,61px) + 90px)!important}
+/* ===== Telefon skrinshotlari (2026-12-04, 1080 px = 390 css, ÷2.77) — TvT / PvP / header ===== */
+#hAv{width:40px!important;height:40px!important}
+#hHist,#hHelp,#hLb,.hdr .hb{width:40px!important;height:40px!important;border-radius:12px!important}
+#tvt #hHelp,body:has(#tvt.on) #hHelp{display:grid!important}
+/* TvT kartasi: 203 css (yuqori 93 + maydon 110) */
+#tvt .tvcard{height:203px!important;margin-left:1px;margin-right:1px}
+#tvt .side small{font-size:14px!important;line-height:17px!important}
+#tvt .side b,#tvIt,#tvFt{font-size:24px!important;line-height:28px!important}
+#tvIx,#tvFx{font-size:12px!important;height:16px!important;line-height:16px!important;padding:0 7px!important;border-radius:8px!important}
+#tvRing{width:65px!important;height:65px!important}
+#tvTimer{font-size:19px!important}
+#tvIp,#tvFp{font-size:17px!important}
+#tvt .tvstk img,#tvt .tvstk .av{width:26px!important;height:26px!important}
+#tvt .tabs3{height:40px!important}
+#tvt .tabs3 button{font-size:14.5px!important}
+#tvRows .nm b,#tvRows .n b{font-size:15px!important}
+/* yutuq pilli faqat natijada */
+#tvt #tvWin{display:none!important}   /* telefon skrinshoti: raund paytida arenada yutuq pilli yo'q */
+#tvTimer{color:#fff!important}
+/* pastki panel: 17 css chekka, yorqin tugmalar */
+#pvp .dock,#tvt .dock{left:17px!important;right:17px!important;width:auto!important;max-width:none!important}
+#tvt .jb .jice{background:linear-gradient(90deg,#26d4ee,#0d4a73)!important;border:0!important;font-size:16.5px!important;font-weight:800!important}
+#tvt .jb .jfire{background:linear-gradient(90deg,#8a2410,#f2893b)!important;border:0!important;font-size:16.5px!important;font-weight:800!important;color:#fff!important}
+#pvp .dock .inp input,#tvt .dock .inp input{font-size:17px!important;font-weight:800!important}
+#pvp .dock .inp input::placeholder,#tvt .dock .inp input::placeholder{color:#8e8e93!important}
+#pvp .dock .pvgo,#pvp .dock .jbtl,#pvp .dock button.big{font-size:17px!important;font-weight:800!important}
+/* PvP telefon skrinshoti (2026-12-04): spotlight bandi 146 css, markazda binafsha nur; 1-o'yinchi rangi #c085fd */
+#pvp .strip{height:146px!important;background:radial-gradient(42% 85% at 50% 50%,#4f4a63 0%,#3a3844 40%,#262628 75%,#232323 100%)!important}
+#pvWt{text-align:center;padding:14px 0 4px}
+#pvWt p{margin:0 0 14px;font-size:15px;color:#8e8e93}
+#pvWt .hs{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#8e8e93;font:700 15px Inter,sans-serif}
+#pvWt .hs svg{width:17px;height:17px}
+#pvp .strip{background:radial-gradient(42% 85% at 50% 50%,#55506a 0%,#3d3b47 40%,#2e2e31 75%,#2b2b2d 100%)!important}
+#pvWt p,#pvWt .hs{font-weight:400!important}
+#pvp .phead{font-size:17px!important;font-weight:700!important}
+#pvp .phead #pvCnt{font-size:17px!important}
+#pvJoin,#tvt .jb button{font-size:18px!important;font-weight:800!important}

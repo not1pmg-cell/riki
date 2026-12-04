@@ -2062,7 +2062,7 @@ def live_public(g: str) -> dict:
         out["top"] = pot_top(g, t)
         out.update({"endAt": R["endAt"], "players": pub_players(R["players"]), "spinAt": R["spinAt"],
                     "winner": R["winner"] if R["phase"] != "wait" else None,
-                    "seed": R["seed"] if R["phase"] != "wait" else None})
+                    "seed": R["seed"] if R["phase"] != "wait" else None, "hash": R.get("hash", "")})   # "Hash:: eaa4a…e2255" (commit)
     return out
 
 
@@ -2260,7 +2260,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261204b"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261204c"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

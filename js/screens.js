@@ -943,7 +943,7 @@ const API = (() => {
   if (pick && pick === q) { try { localStorage.setItem('riki_api' + (CFG.API_KEY_SFX || ''), pick) } catch (e) {} }
   return pick;
 })();
-const NET = { on: false, admin: false, lb: [], lbTs: 0, feed: [], ga: [], gaTs: 0 };
+const NET = { on: false, admin: false, lb: [], lbTs: 0, feed: [], ga: [], gaTs: 0 }; window.NET = NET;
 async function api(path, opt) {
   opt = opt || {};
   if (!API) throw new Error('offline');
@@ -1642,7 +1642,7 @@ function lvEnd(endAt, now) { return endAt ? Date.now() + (endAt - now) : 0 }
 function lvPvp(d) {
   if (d.phase === 'wait') {
     if (d.id !== PV.game && PV.phase !== 'wait') pvReset();
-    PV.phase = 'wait'; PV.game = d.id; PV.winner = null; PV.pl = lvPlayers(d.players); PV.end = lvEnd(d.endAt, d.now);
+    PV.phase = 'wait'; PV.game = d.id; PV.winner = null; PV.pl = lvPlayers(d.players); PV.end = lvEnd(d.endAt, d.now); PV.hash = d.hash || PV.hash;
   } else if (LV.played.pvp !== d.id) {
     LV.played.pvp = d.id; PV.game = d.id; PV.pl = lvPlayers(d.players);
     const w = PV.pl.find(p => p.uid === d.winner); if (w) pvSpin(w);
@@ -1702,7 +1702,7 @@ function lvRkTick(now) {
     $('#rkStage').classList.remove('fly'); $('#rkStage').classList.add('boom'); rkFrags();
     if (RK.my && !RK.my.out && LV.lostRk !== d.id) { LV.lostRk = d.id; if (cur === 'rocket') { hapN('error'); toast('💥 Crashed at ' + d.crash.toFixed(2) + 'x') } }
   }
-  RK.hist = (d.hist || []).slice(0, 14);
+  RK.hist = (d.hist || []).slice(0, 14); try { localStorage.setItem('rk_hist', JSON.stringify(RK.hist)) } catch (e) {}   // keyingi kirishda darhol haqiqiy tarix
   RK.bets = (d.bets || []).map(b => ({ name: b.name, amt: b.amt, auto: b.auto, out: b.out, gift: b.gift, photo: b.photo, bot: !!b.bot, me: isMe(b.uid) }));
   RK.my = RK.bets.find(b => b.me) || null;
   RK.next = LV.queue ? { amt: LV.queue.ton + sumV(LV.queue.items.map(x => x.v)) } : null;
@@ -3312,4 +3312,20 @@ async function cfFly(F, G) {
     const g = v > 0 && typeof byPriceGift === 'function' ? byPriceGift(v) : null;
     e.innerHTML = g ? `${GI(g)}${esc(g.n)}` : ''; e.style.display = g ? '' : 'none';
   };
+})();
+
+// telefon skrinshoti (2026-12-04): o'yinchilar ostida "Waiting for other players to join." va "Hash:: eaa4a…e2255 ⧉"
+(function () {
+  const pl = document.getElementById('pvPl'); if (!pl) return;
+  pl.insertAdjacentHTML('afterend', '<div class="pvwt" id="pvWt"></div>');
+  const W = document.getElementById('pvWt');
+  const draw = () => {
+    const wait = PV.phase === 'wait' && (PV.pl || []).length < 2, h = PV.hash || '';
+    const hs = h ? `${h.slice(0, 5)}...${h.slice(-5)}` : '';
+    const k = (wait ? 1 : 0) + '|' + hs;
+    if (W.dataset.k === k) return; W.dataset.k = k;
+    W.innerHTML = (wait ? '<p>Waiting for other players to join.</p>' : '') + (hs ? `<button class="hs" type="button">Hash:: ${hs}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>` : '');
+    const b = W.querySelector('.hs'); if (b) b.onclick = () => { try { navigator.clipboard.writeText(h) } catch (e) {} toast('Copied') };
+  };
+  setInterval(() => { if (document.getElementById('pvp').classList.contains('on')) draw() }, 500);
 })();
