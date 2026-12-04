@@ -659,13 +659,17 @@ async function tvPlay(forced) {
   // 210132.mp4 (219–230 s) o'lchovlari: to'p pastda paydo bo'ladi (0.73 W, 0.89 H) va 1.5 s "zaryad" halqasi bilan turadi;
   // keyin otiladi: 0.9 s ≈1250 css px/s, so'ng tezlik eksponent so'nadi (v·e^(−0.85 t)), devorlardan qaytadi, ~4.7 s da to'xtaydi.
   // To'xtash nuqtasi g'olib tomonda bo'lishi uchun yo'l oldindan hisoblanadi (yo'nalish tanlanadi) — sakrash/teleport yo'q.
-  const edge = tvEdge(), FPS = 60, CH = 1500, FAST = .9, V0 = 1250, K = .85;
-  const sx = W * rnd(.3, .8), sy = H * .89;
+  // 210132.mp4 qayta o'lchandi (30 fps, 222.87–228.6 s, maydon 541 px): zaryad 1.35 s; otilgach tezlik silliq kamayadi —
+  // 2300→1100 (1 s)→520 (2 s)→310 (3 s)→130 (4 s)→38 (5 s)→0 (5.75 s); jami yo'l ≈5.7× maydon kengligi. Doimiy tez bosqich yo'q.
+  const edge = tvEdge(), FPS = 60, CH = 1350, KS = W / 541;
+  const SPD = [[0, 2300], [.5, 1700], [1, 1100], [1.5, 700], [2, 520], [2.5, 420], [3, 310], [3.5, 200], [4, 130], [4.5, 80], [5, 38], [5.4, 12], [5.75, 0]];
+  const vAt = t => { for (let k = 1; k < SPD.length; k++) if (t <= SPD[k][0]) { const [t0, v0] = SPD[k - 1], [t1, v1] = SPD[k]; return (v0 + (v1 - v0) * (t - t0) / (t1 - t0)) * KS } return 0 };
+  const sx = W * rnd(.3, .8), sy = H * .88;
   const sim = an => {
     let x = sx, y = sy, vx = Math.cos(an), vy = Math.sin(an); const pts = [], hits = [];
-    for (let i = 0, t = 0; i < FPS * 9; i++, t += 1 / FPS) {
-      const v = t < FAST ? V0 : V0 * Math.exp(-K * (t - FAST));
-      if (v < 3) break;
+    for (let i = 0, t = 0; i < FPS * 7; i++, t += 1 / FPS) {
+      const v = vAt(t);
+      if (v <= 0) break;
       x += vx * v / FPS; y += vy * v / FPS;
       if (x < R) { x = 2 * R - x; vx = Math.abs(vx); hits.push(i) } if (x > W - R) { x = 2 * (W - R) - x; vx = -Math.abs(vx); hits.push(i) }
       if (y < R) { y = 2 * R - y; vy = Math.abs(vy); hits.push(i) } if (y > H - R) { y = 2 * (H - R) - y; vy = -Math.abs(vy); hits.push(i) }
@@ -692,7 +696,7 @@ async function tvPlay(forced) {
       for (let j = lastI + 1; j <= i; j++) if (hs.has(j)) { ar.classList.remove('hit'); void ar.offsetWidth; ar.classList.add('hit'); hap(); break }
       if (i > lastI && i < N * .8 && Math.random() < .6) { const tl = document.createElement('i'); tl.className = 'trail'; tl.style.left = x + 'px'; tl.style.top = y + 'px'; ar.appendChild(tl); setTimeout(() => tl.remove(), 400) }
       lastI = i;
-      if (i < N - 1) requestAnimationFrame(step); else { setTimeout(() => { ball.classList.add('stop'); res() }, 700) }   // 228.4 to'xtash → 229.1 chaqnash
+      if (i < N - 1) requestAnimationFrame(step); else { setTimeout(() => { ball.classList.add('stop'); res() }, 500) }   // 228.6 to'xtash → 229.1 chaqnash
     };
     requestAnimationFrame(step);
   });
