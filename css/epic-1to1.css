@@ -664,3 +664,20 @@ nav button{height:48px!important}
 #pvp .phead{font-size:17px!important;font-weight:700!important}
 #pvp .phead #pvCnt{font-size:17px!important}
 #pvJoin,#tvt .jb button{font-size:18px!important;font-weight:800!important}
+/* VIP Levels — phone 1:1 (1080px = 390css) */
+#profile .vipl{background:none!important;border:0!important;box-shadow:none!important;margin:22px 4px 0!important;padding:0!important}
+#profile .vipl .hd{align-items:center;font-size:19px!important;font-weight:700;margin:0 4px 16px!important}
+#profile .vipl .hd small{font-size:13px!important;font-weight:700;color:#8b8b8b!important}
+#profile .vl{background:#262626!important;border:0!important;border-radius:14px!important;min-height:83px;padding:0 22px 0 16px!important;margin-bottom:12.6px!important;gap:0!important}
+#profile .vl.open{padding-top:16px!important;padding-bottom:6px!important}
+#profile .vl .dm{width:51px!important;height:51px!important;margin-right:13px}
+#profile .vl:not(.got) img.dm,#profile .vl:not(.got):not(.open) .dm{filter:brightness(.42) saturate(.5)!important;opacity:1!important}
+#profile .vl b{font-size:21px!important;font-weight:700;gap:9px!important;line-height:1.15}
+#profile .vl:not(.got) b{color:#8a8a8a!important}
+#profile .vl b svg.ic{width:17px!important;height:17px!important}
+#profile .vl b svg.ic rect{fill:currentColor}
+#profile .vl small{font-size:15px!important;font-weight:700;color:#8a8a8a!important;gap:6px!important;margin-top:6px}
+#profile .vl small svg,#profile .vl small img{width:17px!important;height:17px!important}
+#profile .vl:not(.got) small svg,#profile .vl:not(.got) small img{opacity:.6}
+#profile .vl .ch{color:#8a8a8a!important}
+#profile .vl .ch svg{width:20px;height:20px}
