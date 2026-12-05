@@ -452,4 +452,16 @@
   } else { start(); }
 })();
 </script>
+<script id="riki-desktop-rocket-resize">
+(function () {
+  var el = document.getElementById('rkStage');
+  if (!el || typeof ResizeObserver !== 'function') return;
+  var observer = new ResizeObserver(function () {
+    if (document.documentElement.classList.contains('riki-desktop-client') &&
+        innerWidth >= 700 && el.clientWidth && el.clientHeight &&
+        typeof rkResize === 'function') rkResize();
+  });
+  observer.observe(el);
+})();
+</script>
 </body></html>
