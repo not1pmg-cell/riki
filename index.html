@@ -10,6 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/style.css?v=20261203-pvpfix">
+<style id="riki-desktop-layout">
+/* Wide desktop windows only; leave mobile layout intact. */
+@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+  :root { --desktop-content: 468px; }
+  .app { width: 100%; max-width: none !important; min-height: 100vh; margin: 0 auto; box-sizing: border-box; }
+  .app > .screen { width: 100%; max-width: var(--desktop-content); box-sizing: border-box; margin-inline: auto; }
+  #hMain, #hPill { position: sticky; top: 0; z-index: 40; width: 100%; min-height: 74px; box-sizing: border-box; padding: 12px 16px !important; align-items: center; border-radius: 0; }
+  #hMain .depbtn, #hPill .pill { margin-right: 64px !important; }
+  nav { left: 0 !important; right: 0 !important; bottom: 0; width: 100%; min-height: 72px; box-sizing: border-box; transform: none !important; border-radius: 0; }
+  nav .in { width: 100%; max-width: var(--desktop-content) !important; margin: 0 auto; }
+  #home .epic-home-banners { display: flex !important; flex-direction: column; gap: 12px; }
+  #home .boxes, #playhub .hubg, #backpack .bpg { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .modal .mbox { overscroll-behavior: contain; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
