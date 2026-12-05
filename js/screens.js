@@ -2970,12 +2970,12 @@ window.pvWinSheet = pvWinSheet;
 // =====================================================================
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 rwm" id="rwM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><div id="rwB"></div></div></div>`);
 function rwConf() {
-  const box = $id('rwM'); box.querySelectorAll('.cf').forEach(e => e.remove());
+  const box = $id('rwM'); box.querySelectorAll('i.cf').forEach(e => e.remove());
   const cols = ['#f472b6', '#facc15', '#34d399', '#60a5fa', '#a78bfa', '#fb923c', '#22d3ee'];
   for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.left = Math.random() * 100 + '%'; c.style.background = cols[i % cols.length];
     c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
     c.style.animationDelay = (Math.random() * .5) + 's'; c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's'; if (i % 3 === 0) c.style.borderRadius = '50%'; box.appendChild(c) }
-  setTimeout(() => box.querySelectorAll('.cf').forEach(e => e.remove()), 4500);
+  setTimeout(() => box.querySelectorAll('i.cf').forEach(e => e.remove()), 4500);
 }
 function rwSheet(kind, it, ton) {
   const isG = !!it, g = isG ? GIFTS[it.g] : null, v = isG ? it.v : ton, sell = r2(v);
@@ -2991,7 +2991,7 @@ function rwSheet(kind, it, ton) {
   } else if (kind === 'craft') {
     // 210132.mp4 153–157 s: "Craft Successful!" — markazdagi karta; Sell (binafsha), Upgrade (yashil) + Craft (binafsha), Keep Gift
     head = `<h3>Craft Successful!</h3><p>You've received a special gift</p>`;
-    body = `<div class="rwt glow cf">${tile}</div><b class="rwn cfn">${name}</b><span class="rwch">${it && it.m ? esc(it.m) : 'Random'}</span><div class="rwp">${fmt(v)} ${GEM}</div>`;
+    body = `<div class="rwt glow craft-result-tile">${tile}</div><b class="rwn cfn">${name}</b><span class="rwch">${it && it.m ? esc(it.m) : 'Random'}</span><div class="rwp">${fmt(v)} ${GEM}</div>`;
     btns = `<button class="rwb cfp" data-a="sell">Sell for ${fmt(v)} ${GEM}</button><div class="rw2"><button class="rwb cfg" data-a="upgrade">${IC.up || '↗'} Upgrade</button><button class="rwb cfp2" data-a="craft">${IC.shuffle || '⇄'} Craft</button></div><button class="rwb dark" data-a="keep">Keep Gift</button>`;
     $id('rwM').classList.add('cfw');
   } else if (kind === 'upgrade') {

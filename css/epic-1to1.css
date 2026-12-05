@@ -557,20 +557,20 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 #rwM.cfw .grab{display:none}
 #rwM.cfw .rwh h3{color:#c9b8ff!important;font-size:19px!important;font-weight:800}
 #rwM.cfw .rwh p{font-size:10.5px!important;color:#a6a4b3!important}
-#rwM.cfw .rwt.cf{width:140px;height:140px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#5d4f9c,#2c2742 70%)!important;box-shadow:0 0 30px rgba(130,110,240,.35)}
+#rwM.cfw .rwt.craft-result-tile{width:140px;height:140px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#5d4f9c,#2c2742 70%)!important;box-shadow:0 0 30px rgba(130,110,240,.35)}
 #rwM.cfw .rwn.cfn{color:#a996ff!important;font-size:17px!important;font-weight:800}
 #rwM.cfw .rwb.cfp{background:#7a68df!important;color:#fff!important}
 #rwM.cfw .rwb.cfg{background:#1f9d55!important;color:#fff!important}
 #rwM.cfw .rwb.cfp2{background:#8b5cf6!important;color:#fff!important}
 #rwM.cfw .rwb svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 #rwM.cfw .mbox{margin:auto 3px!important;padding:10px 12px 12px!important}
-#rwM.cfw .rwt.cf{display:grid!important;place-items:center;width:150px!important;height:150px!important;margin:12px auto 10px!important}
-#rwM.cfw .rwt.cf img,#rwM.cfw .rwt.cf .gi-wrap{width:88%!important;height:88%!important}
+#rwM.cfw .rwt.craft-result-tile{display:grid!important;place-items:center;width:150px!important;height:150px!important;margin:12px auto 10px!important}
+#rwM.cfw .rwt.craft-result-tile img,#rwM.cfw .rwt.craft-result-tile .gi-wrap{width:88%!important;height:88%!important}
 #rwM.cfw .rwb{height:42px!important;min-height:0!important;font-size:14px!important;border-radius:10px!important}
 #rwM.cfw .rwbtns{gap:8px!important}
 #rwM.cfw .rw2{gap:8px!important}
 #rwM.cfw .rwp{font-size:12.5px!important;padding:3px 10px!important;margin-top:6px}
-#rwM.cfw .rwt.cf{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+#rwM.cfw .rwt.craft-result-tile{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
 #rwM.cfw .mbox{height:auto!important;max-height:94vh!important}
 #rwM.cfw .rwbody,#rwM.cfw .rwh{position:relative!important;display:flex;flex-direction:column;align-items:center}
 /* 210132.mp4 120 s: Plinko maydoni yuqoridan 148 css (header ostidan ~73 css bo'sh joy) */
@@ -872,3 +872,57 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #tvt #tvArena.w-ice::after{background-image:url(../assets/tvt/ice_full.png);opacity:1;clip-path:inset(0 calc(100% - var(--we)) 0 0)}
 #tvt #tvArena.w-go::after{transition:clip-path 3s cubic-bezier(.45,0,.35,1);clip-path:inset(0 0 0 0)}
 #tvt #tvArena.w-ice .ball,#tvt #tvArena.w-fire .ball,#tvt #tvArena .apill,#tvt #tvArena .tvstk{z-index:2}
+
+/* 175155 reference — layout corrections, not monetary game logic. */
+#spins .spbox:not(.gold) {background:#24222b!important;}
+#spins .sgrid {min-width:0;grid-template-columns:repeat(5,minmax(0,1fr));}
+#spins .spbox:not(.gold) .sgrid {background:#18171e!important;}
+#spins .sgrid .tok {min-width:0;overflow:hidden;}
+#spins .spctl {grid-template-columns:47px minmax(0,1fr) 47px;}
+#spins .spctl .inp {min-width:0;}
+#spins .spctl input {min-width:0;text-align:center;}
+#spins .spinbtn {border-color:#191919;}
+#spins .spfeat button {min-width:0;overflow:hidden;}
+#dice .dc3-tk {height:27px;}
+#dice .dc3-trk {margin-inline:0;}
+#dice .dc3-bar {height:16px;border-radius:9px;}
+#dice .dc3-knob {width:31px;height:31px;margin:-15.5px 0 0 -15.5px;border-width:6px;}
+#dice .dc3-f .dc3-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+#dice .dc3-f .dc3-in {min-width:0;}
+#dice .dc3-f .dc3-in input {width:100%;min-width:0;}
+#dice .dc3-f .dc3-in em,#dice .dc3-f .dc3-in button {flex:none;}
+#rwM.cfw .mbox {
+  box-sizing:border-box;width:min(calc(100% - 12px),440px)!important;
+  max-width:440px!important;margin:auto!important;
+  background:#202020!important;border:1px solid #7963bc!important;
+  border-radius:14px!important;overflow:auto!important;
+  padding:12px 11px 11px!important;
+}
+#rwM.cfw .rwh h3 {color:#8a6cdb!important;font-size:20px!important;}
+#rwM.cfw .rwh p {font-size:11px!important;color:#a8a8a8!important;}
+#rwM.cfw .rwt.craft-result-tile {
+  position:relative!important;inset:auto!important;
+  width:168px!important;height:168px!important;margin:20px auto 12px!important;
+  background:#171717!important;border-radius:15px!important;
+  box-shadow:0 0 48px #7760ad30!important;
+  animation:none!important;pointer-events:none;
+}
+#rwM.cfw .rwn.cfn {color:#8a6cdb!important;font-size:20px!important;}
+#rwM.cfw .rwb {min-width:0;height:46px!important;border-radius:10px!important;}
+#rwM.cfw .rw2 {display:flex;gap:8px;}
+#rwM.cfw .rw2>* {flex:1 1 0;min-width:0;}
+#profile .vipl {margin-inline:0!important;}
+#profile .vl {box-sizing:border-box;background:#222!important;min-height:70px;padding:11px 15px!important;border-radius:12px!important;gap:0!important;margin-bottom:10px!important;}
+#profile .vl.open {padding-block:12px 10px!important;}
+#profile .vl .dm {width:43px!important;height:43px!important;object-fit:contain;margin-right:10px!important;}
+#profile .vl b {font-size:16px!important;line-height:20px!important;}
+#profile .vl small {font-size:12px!important;margin-top:3px!important;}
+#profile .vl.got small {color:#f1f1f1!important;}
+#profile .vl .bd2 {padding-top:13px;margin-top:12px;border-color:#ffffff0c;}
+#profile .vl .pk {font-size:12px;line-height:18px;margin-bottom:10px;}
+#profile .vl .ch {transition:transform .18s ease;}
+@media(max-width:350px){
+  #spins .spctl {grid-template-columns:38px minmax(0,1fr) 38px;}
+  #dice .dc3-f .dc3-in {padding-inline:9px;}
+}
+@media(prefers-reduced-motion:reduce){#profile .vl .ch{transition:none;}}

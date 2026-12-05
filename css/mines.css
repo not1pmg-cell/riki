@@ -96,3 +96,39 @@
 #mines .mx-t.gem .o{animation:mxbg2 .45s ease-out both!important}
 @keyframes mxbg2{0%{filter:brightness(.72)}100%{filter:brightness(1)}}
 #mines .mx-t.gem.flash::after{display:none}
+
+/* 175155 reference: square board with a proportional inset and stable
+   tiles, including narrow Telegram windows. No round or reward changes. */
+#mines .mx-card {
+  width:min(100%,356.9px)!important;
+  height:auto!important;aspect-ratio:1;
+  flex:none;align-self:center;margin-inline:auto!important;
+}
+#mines .mx-board {
+  inset:3.45%!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;gap:2.05%!important;
+}
+#mines .mx-t {
+  width:100%!important;height:100%!important;min-width:0;min-height:0;
+  border-radius:9px;overflow:hidden;
+  transition:filter .14s ease,transform .14s ease;
+}
+#mines .mx-t:not(.rv):active {transform:scale(.975);}
+#mines .mx-glow {inset:-5.6%!important;width:111.2%!important;height:111.2%!important;}
+#mines .mx-chips {width:min(100%,356.9px)!important;align-self:center;}
+#mines .mx-chips .s {width:calc(100% - 65px)!important;min-width:0;}
+#mines .mx-dock {width:min(100%,356.9px)!important;box-sizing:border-box;align-self:center;}
+#mines .mx-dock .mx-tog {flex-basis:96px;}
+#mines .mx-dock .mx-sel {flex-basis:66px!important;}
+#mines .mx-win {max-width:72%;box-sizing:border-box;}
+@media(max-width:350px){
+  #mines.on {padding-inline:10px!important;}
+  #mines .mx-dock .mx-tog {flex-basis:80px;}
+  #mines .mx-dock .mx-tog button[data-m="ton"] {flex-basis:36px;}
+  #mines .mx-dock .mx-sel {flex-basis:60px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  #mines .mx-t,#mines .mx-t .gm.pop,#mines .mx-t.gem .o,#mines .mx-win.on {transition:none!important;animation:none!important;}
+}
