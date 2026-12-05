@@ -25,7 +25,7 @@ const W = 390, H = 300;
 const P0 = [0, 218], PC = [230, 210], P2 = [W, 125];          // iz egri chizig'i (31, 36 kadrlar)
 const bz = t => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * PC[0] + t * t * P2[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * PC[1] + t * t * P2[1]];
 const chipCls = m => m < 1.2 ? 'red' : m < 2 ? 'grn' : m < 5 ? 'blu' : m < 10 ? 'pur' : 'yel';   // 408/409.mp4: 1.08 qizil, 1.20/1.52 yashil, 2.21/2.56/3.11 ko'k, 5.31/9.04 binafsha, 10.0/39.0 sariq
-const txtCol = m => m < 2 ? '#4181ef' : m < 10 ? '#21c35c' : '#ec9e12';   // 1.20x/1.48x → #4181ef, 2.21x (408.mp4 5:02) → #21c35c, 80.03x → #ec9e12 (UNCLEAR: 5–10 oralig'i)
+const txtCol = m => m < 1.2 ? '#ec434d' : m < 2 ? '#4181ef' : m < 10 ? '#21c35c' : '#ec9e12';   // 1.20x/1.48x → #4181ef, 2.21x (408.mp4 5:02) → #21c35c, 80.03x → #ec9e12 (UNCLEAR: 5–10 oralig'i)
 const chipTxt = m => (m >= 10 ? m.toFixed(1) : m.toFixed(2)) + 'x';   // "11.3x", "3.11x"
 
 const stage = document.getElementById('rkStage');
@@ -39,7 +39,7 @@ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.he
 let dsx = 1, dsy = 1, desktopWide = false;
 function desktopCanvas() {
   desktopWide = document.documentElement.classList.contains('riki-desktop-client') && window.innerWidth >= 700;
-  const w = desktopWide ? stage.clientWidth || W : W, h = desktopWide ? stage.clientHeight || H : H;
+  const w = stage.clientWidth || W, h = stage.clientHeight || H;
   const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
   if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
   dsx = w / W; dsy = h / H;
@@ -88,12 +88,14 @@ function setRocketModel(round) {
   }).catch(() => {});
 }
 
+let lastFrame = 0;
 function draw(now) {
   if (cur !== 'rocket') return;
   const ph = RK.phase;
   if (RK.round !== lastRound) { lastRound = RK.round; roundGift = pickGift() }
   if (ph === 'crash' && lastPhase !== 'crash') boomAt = (RK.crashAt && RK.crashAt <= now) ? RK.crashAt : now;
   lastPhase = ph;
+  const dt = lastFrame ? Math.min(2, Math.max(0, (now-lastFrame)/16.667)) : 1; lastFrame=now;
   desktopCanvas();
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
   cx.setTransform(dpr * dsx, 0, 0, dpr * dsy, 0, 0);
@@ -104,14 +106,14 @@ function draw(now) {
   // 570/574.jpg: kutish/crash — dumaloq nuqtalar (d 5–11 px); 572/568.jpg: uchishda iz yo'nalishi bo'ylab cho'zilgan (3.23x qiya, 41x tik)
   const fly = ph === 'fly', ca = Math.cos(stAng), sa = Math.sin(stAng);
   starPool.slice(0, nst).forEach(s => {
-    if (fly) { s.x -= ca * 1.6; s.y -= sa * 1.6 } else s.x -= .15;
+    if (fly) { s.x -= ca * 1.6 * dt / dsx; s.y -= sa * 1.6 * dt / dsy } else s.x -= .15 * dt / dsx;
     if (s.x < -8) { s.x = W + 8; s.y = Math.random() * (H - 50) } if (s.y > H + 8) { s.y = -8; s.x = Math.random() * W } if (s.y < -8) { s.y = H + 8 }
-    cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); if (desktopWide) { cx.save(); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.ellipse(s.x * dsx, s.y * dsy, s.r * (fly ? 1.4 : 1), s.r * (fly ? .8 : 1), fly ? stAng : 0, 0, 7); cx.restore(); } else cx.ellipse(s.x, s.y, s.r * (fly ? 2.6 : 1), s.r * (fly ? .6 : 1), fly ? stAng : 0, 0, 7); cx.fill() });
+    cx.fillStyle = s.c; cx.globalAlpha = .85; cx.beginPath(); cx.save(); cx.setTransform(dpr,0,0,dpr,0,0); cx.ellipse(s.x*dsx,s.y*dsy,s.r*(fly?2.1:1),s.r*(fly?.68:1),fly?stAng:0,0,Math.PI*2); cx.fill(); cx.restore(); });
   cx.globalAlpha = 1;
   // sanoq
   if (ph === 'wait') {
     const left = Math.max(0, (RK.waitEnd - now) / 1000), n = Math.min(5, Math.max(1, Math.ceil(left))), col = COUNT_COL[n];   // 409.mp4 634.61/635.67/636.61/637.67 → 638.61: har raqam 1000 ms
-    if (N.textContent != n) { C.classList.remove('pop'); void C.offsetWidth; C.classList.add('pop') } C.classList.add('on'); C.style.setProperty('--cc', col); A.style.stroke = col; A.style.strokeDashoffset = 301 * (1 - Math.max(0, left - (n - 1))); N.textContent = n;   // yoy har raqamda to'ladi va 1 s da soat yo'nalishida bo'shaydi
+    if (N.textContent !== String(n)) { N.textContent=String(n); C.classList.remove('pop'); void C.offsetWidth; C.classList.add('pop'); } C.classList.add('on'); C.style.setProperty('--cc', col); A.style.stroke = col; A.style.strokeDashoffset = 301 * (1 - Math.max(0, Math.min(1,left - (n - 1))));   // yoy har raqamda to'ladi va 1 s da soat yo'nalishida bo'shaydi
     rkHide(); TX.classList.remove('on');
     return;
   }
@@ -124,17 +126,18 @@ function draw(now) {
   const tx = Math.min(W - 6, 21.6 + 18.3 * Math.pow(Math.max(0, tf - 1.38), 1.0424));   // 408.mp4 5:37–5:47 + 409.mp4 10:39–10:43, xato ≈1.7 px
   const yAt = x => Y0 - 4.61e-9 * Math.pow(Math.max(0, x - 60), 4.55);
   cx.lineCap = 'round'; cx.lineJoin = 'round';
-  const path = () => { cx.beginPath(); cx.moveTo(17, yAt(17)); for (let x = 20; x <= tx; x += 3) cx.lineTo(x, yAt(x)); cx.lineTo(tx, yAt(tx)) };
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  const path = () => { cx.beginPath(); cx.moveTo(Math.min(17,tx)*dsx,yAt(Math.min(17,tx))*dsy); for(let x=20;x<=tx;x+=3)cx.lineTo(x*dsx,yAt(x)*dsy); cx.lineTo(tx*dsx,yAt(tx)*dsy); };
   // 568.jpg: yadro ≈7.5 px yorqin, atrofida ≈20 px xira nur (rang 35% → 0)
   // nur — shadowBlur'siz (telefonda har kadrda blur qotishga sabab bo'lardi): 2 ta keng yarim shaffof chiziq
   path(); cx.strokeStyle = col;
   if (S.gfx !== 'low') { cx.globalAlpha = .16; cx.lineWidth = 24; cx.stroke(); cx.globalAlpha = .3; cx.lineWidth = 15; cx.stroke() }
   cx.globalAlpha = 1; cx.lineWidth = 7.5; cx.stroke();
-  if (!crashed) { const ty = yAt(tx); cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.arc(tx, ty, 9, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx, ty, 5, 0, 7); cx.fill() }
+  if (!crashed) { const ty = yAt(tx)*dsy; cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.arc(tx*dsx, ty, 9, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx*dsx, ty, 5, 0, 7); cx.fill() }
   trAng = Math.atan2(yAt(tx) - yAt(Math.max(17, tx - 4)), Math.min(4, tx - 17) || 1);
   stAng = -rkHeading(tf) * Math.PI / 180;   // 576.mp4: yulduz izlari raketa yo'nalishida (1.0x yotiq, 13x tik)
   cx.shadowBlur = 0;
-  tipX = 192; tipY = 151.2;   // sovg'a/raketa markazi — 408.mp4 4:56
+  tipX = stage.clientWidth/2; tipY = stage.clientHeight*.50;   // sovg'a/raketa markazi — 408.mp4 4:56
   if (!crashed) {
     // 408.mp4 4:42 (tikishsiz): markazda Stellar Rocket sovg'asi; 4:56 (tikish bilan): mening yutug'imga mos sovg'a
     const mine = RK.my && !RK.my.out && typeof giftFor === 'function' ? (giftFor(RK.my.amt * RK.m) || {}).g : null;
@@ -144,8 +147,8 @@ function draw(now) {
     // 576.mp4 (3 raund, 2 fps): raketa yo'nalishi 1.00x da o'ngga (0°), ≈1.5 s dan ≈7.5°/s ko'tariladi, ≈82° da to'xtaydi,
     // ustiga ±8° sekin tebranish (80/92/104-kadrlar). .tgs modeli o'zi 45° qiya chizilgan → rotate(45° − yo'nalish).
     const hd = rkHeading(tf);
-    G.style.left = desktopWide ? '50%' : '';
-    G.style.transform = desktopWide ? `translate(-57px,${stage.clientHeight * .5 - 57 + Math.sin(now / 420) * 2.5}px) rotate(${(45 - hd).toFixed(1)}deg)` : `translate(${199 - 62}px,${152 - 62 + Math.sin(now / 420) * 2.5}px) rotate(${(45 - hd).toFixed(1)}deg)`;
+    G.style.left = '50%'; G.style.top = '50%';
+    G.style.transform = `translate(-50%,-50%) translateY(${Math.sin(now/420)*2.5}px) rotate(${(45-hd).toFixed(1)}deg)`;
     G.style.opacity = Math.min(1, tf / .4).toFixed(2);   // 31-kadr: paydo bo'lishda xira
     TX.classList.remove('on');
   } else {
@@ -158,9 +161,9 @@ function draw(now) {
 }
 function boom(e, x, y) {
   if (e >= BOOM_END) return; let k = 0; while (k < BOOM_T.length - 1 && BOOM_T[k + 1] <= e) k++;
-  const im = BOOM_IMG[k]; if (!im.complete) return;
+  const im = BOOM_IMG[k]; if (!im.complete || !im.naturalWidth || e < 0) return;
   // sprite 210×210 px kadr (588 px video) → 139 px (390 px); markaz = sovg'a markazi
-  if (desktopWide) { cx.save(); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.drawImage(im, stage.clientWidth / 2 - 60, stage.clientHeight / 2 - 60, 120, 120); cx.restore(); } else cx.drawImage(im, x - 70, y - 70, 139.3, 139.3);
+  const size = desktopWide ? 120 : Math.min(139.3,stage.clientWidth*.34); cx.drawImage(im,x-size/2,y-size/2,size,size);
 }
 // ro'yxat, chiplar, tugma
 let listAt = 0;
@@ -204,7 +207,21 @@ function ui(now) {
   else if (RK.my && !RK.my.out && RK.phase === 'wait') { cls = 'e-grey'; txt = 'Waiting' }
   B.className = 'bigbtn ' + cls; if (B.textContent !== txt) B.textContent = txt;
 }
-(function loop(now) { if (cur === 'rocket') { draw(now); ui(now) } requestAnimationFrame(loop) })(performance.now());
+(function loop(now) { if (cur === 'rocket' && !document.hidden) { draw(now); ui(now); } else { lastFrame=0; } requestAnimationFrame(loop); })(performance.now());
+// Local non-monetary practice only: reflect the existing click handler
+// immediately and suppress accidental duplicate clicks.
+const rkButton=document.getElementById('rkBtn');
+const isPointsPractice=()=>typeof CFG!=='undefined' && /^(points?|practice points)$/i.test(String(CFG.CUR||'').trim()) && !CFG.API_URL && !new URLSearchParams(location.search).has('api') && (typeof NET==='undefined'||!NET.on);
+let practiceClickUntil=0;
+rkButton.addEventListener('click',event=>{
+  if(!isPointsPractice())return;
+  const now=performance.now();
+  if(now<practiceClickUntil){event.preventDefault();event.stopImmediatePropagation();return;}
+  if(RK.phase==='fly'&&RK.my&&!RK.my.out){
+    practiceClickUntil=now+350;
+    queueMicrotask(()=>{listAt=-Infinity;ui(performance.now());});
+  }
+},true);
 // sarlavha: Rocket ekranida body.e-rk
 const _go = window.go;
 window.go = go = function (id, np) { _go(id, np); if (id !== 'rocket') rkHide(); document.body.classList.toggle('e-rk', id === 'rocket'); document.body.dataset.cur = id };
