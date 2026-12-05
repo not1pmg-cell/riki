@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/epic-1to1.css?v=20261204x">
 <link rel="stylesheet" href="css/race.css?v=20261204x">
 <link rel="stylesheet" href="css/mines.css?v=20261204x">
-<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-pvt-motion">
+<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-pvt-polish">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -309,13 +309,14 @@
 
 <!-- PVP BATTLE -->
 <section class="screen dockpad" id="pvp">
-  <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
+  <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
     <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
   <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
   <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
   <div id="pvPl"></div>
   <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"></div></div>
+    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="pvt-gem-suffix" src="assets/epic2/gram.svg" alt="" aria-hidden="true"></div></div>
+    <div class="pvt-amount-tools" data-pvt-amount="pv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
     <button class="bigbtn" id="pvJoin">Join the Battle</button>
   </div>
 </section>
@@ -323,7 +324,7 @@
 <!-- TVT -->
 <section class="screen dockpad" id="tvt">
   <div class="tvcard" id="tvArena">
-    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div>
+    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div>
     <div class="tvice" id="tvIce"><span class="ip" id="tvIp">50%</span></div>
     <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
     <div class="tvh">
@@ -338,7 +339,8 @@
   </div>
   <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
   <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><img class="tgs" src="assets/epic2/gram.svg" alt=""></div></div>
+    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="tgs" src="assets/epic2/gram.svg" alt=""></div></div>
+    <div class="pvt-amount-tools" data-pvt-amount="tv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
     <div class="jb"><button class="jice" data-team="ice"><img src="assets/hub2/ic_snow.png" alt=""><span>Join Ice</span></button><button class="jfire" data-team="fire"><img src="assets/hub2/ic_flame.png" alt=""><span>Join Fire</span></button></div>
   </div>
 </section>
@@ -508,7 +510,7 @@
 <script src="js/epic-rocket.js?v=20261205-rocket-desktop"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
-<script src="js/pvptvt2.js?v=20261205-pvt-motion"></script>
+<script src="js/pvptvt2.js?v=20261205-pvt-polish"></script>
 <script id="riki-desktop-fullscreen">
 (function () {
   var tg = window.Telegram && window.Telegram.WebApp;
