@@ -26,6 +26,7 @@
   function clearReveal() {
     if (reveal && reveal.animation) reveal.animation.cancel();
     reveal = null; pending = null;
+    ar.querySelectorAll('.tv-hit-glow,.tv2-ring,.trail').forEach(el=>el.remove());
     ar.classList.remove('w-ice','w-fire','w-go','tv-finish','tv-finish-complete');
     if (layer) { layer.removeAttribute('data-winner'); layer.style.removeProperty('clip-path'); }
   }
@@ -46,6 +47,8 @@
     };
     const final = polygon(isIce ? 104 : -4);
     layer.dataset.winner = winner;
+    $id('tvFinishIcePct').textContent = $id('tvIp').textContent;
+    $id('tvFinishFirePct').textContent = $id('tvFp').textContent;
     layer.style.clipPath = final;
     ar.classList.remove('w-ice','w-fire','w-go');
     ar.classList.add('tv-finish');
@@ -112,12 +115,24 @@
     return reset0.apply(this,arguments);
   };
   // devorga urilish: arena "hit" klassini oladi — to'p joyida halqa chiqadi
-  new MutationObserver(() => {
-    if (!ar.classList.contains('hit')) return;
-    const b = $id('tvBall'); if (!b) return;
-    const r = document.createElement('i'); r.className = 'tv2-ring'; r.style.left = b.style.left; r.style.top = b.style.top;
-    ar.appendChild(r); setTimeout(() => r.remove(), 600);
-  }).observe(ar, { attributes: true, attributeFilter: ['class'] });
+  // The reference shows a short wall flare, not a ring at every class change.
+  new MutationObserver(records => {
+    if (TV.phase !== 'play' || reduced.matches || !sec.classList.contains('on') || document.hidden) return;
+    if (!ar.classList.contains('hit') || !records.some(record=>!(record.oldValue||'').split(/\s+/).includes('hit'))) return;
+    const b = $id('tvBall'); if (!b || b.classList.contains('chg')) return;
+    const x=parseFloat(b.style.left), y=parseFloat(b.style.top), w=ar.clientWidth, h=ar.clientHeight;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !w || !h) return;
+    const distances=[x,w-x,y,h-y];
+    const side=distances.indexOf(Math.min(...distances));
+    const glow=document.createElement('i'); glow.className='tv-hit-glow '+['left','right','top','bottom'][side];
+    glow.style.left=(side===0?0:side===1?w:x)+'px';
+    glow.style.top=(side===2?0:side===3?h:y)+'px';
+    glow.setAttribute('aria-hidden','true');
+    ar.appendChild(glow);
+    const remove=()=>glow.remove();
+    glow.addEventListener('animationend',remove,{once:true});
+    setTimeout(remove,700);
+  }).observe(ar,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
 })();
 
 // =====================================================================
@@ -132,7 +147,7 @@
     let h = items.slice(0, 3).map(nftThumb).join('');
     if (items.length > 3) h += `<span class="nt2 more">+${items.length - 3}</span>`;
     const ton = +(p.ton != null ? p.ton : (items.length ? 0 : p.amt)) || 0;
-    if (ton > 0 && items.length) h += `<span class="tc2">${g$(ton || p.amt)}</span>`;
+    if (ton > 0) h += `<span class="tc2">${g$(ton)}</span>`;
     return h;
   }
 
@@ -179,8 +194,9 @@
       }
       // maydon burchaklari: jamoa avatarlari (3 ta + "+N")
       const stack = (arr, right) => {
-        const a = [...arr].sort((x, y) => y.amt - x.amt), more = a.length > 3 ? `<span class="mo2">+${a.length - 3}</span>` : '';
-        const av = a.slice(0, 3).map(p => pvAv(p)).join('');
+        const a = [...arr].sort((x, y) => y.amt - x.amt), n = right ? 3 : 1;
+        const more = a.length > n ? `<span class="mo2">+${a.length - n}</span>` : '';
+        const av = a.slice(0, n).map(p => pvAv(p)).join('');
         return right ? more + av : av + more;
       };
       const ia = $id('tvIav'), fa = $id('tvFav');

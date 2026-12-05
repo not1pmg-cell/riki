@@ -1297,3 +1297,72 @@ html.pvt-motion-paused #pvTimer.l::before { animation-play-state:paused!importan
 @media(prefers-reduced-motion:reduce) {
   #tvt #tvArena.tv-finish-complete #tvRes.on { animation:none; }
 }
+
+/* Frame-level detail pass: reference at 40s, 50s and 83–92s.
+   All effects are visual, with actual percentages and team data retained. */
+#tvt #tvArena .tv-finish-pcts {
+  display:none;position:absolute;inset:7px 10px auto;
+  justify-content:space-between;align-items:center;
+  pointer-events:none;z-index:6;color:#fff;
+  font-size:15px;font-weight:800;line-height:20px;
+  font-variant-numeric:tabular-nums;
+}
+#tvt #tvArena.tv-finish .tv-finish-pcts { display:flex; }
+#tvt #tvArena.tv-finish :is(.ip,.fp) { visibility:hidden!important; }
+#tvt #tvArena.tv-finish-complete:has(#tvWinnerSurface[data-winner="ice"]) #tvFav,
+#tvt #tvArena.tv-finish-complete:has(#tvWinnerSurface[data-winner="fire"]) #tvIav { opacity:.38; }
+#tvt #tvArena .tvstk { transition:opacity .4s ease; }
+#tvt #tvArena .tvstk .mo2 { font-size:11px;font-weight:800;color:#fff;margin-inline:4px;white-space:nowrap; }
+#tvt #tvArena .ball.chg::before,
+#tvt #tvArena .ball.chg::after {
+  display:block!important;position:absolute;left:50%;top:50%;
+  width:18px!important;height:18px!important;margin:-9px 0 0 -9px!important;
+  box-sizing:border-box;border:1px solid #ffffffe0!important;
+  box-shadow:0 0 7px #ffffff35,inset 0 0 3px #ffffff30!important;
+  background:none!important;border-radius:50%;
+  animation:tv-detail-charge .84s ease-out infinite!important;
+  pointer-events:none;
+}
+#tvt #tvArena .ball.chg::after { animation-delay:.42s!important; }
+@keyframes tv-detail-charge {
+  0% { transform:scale(.95);opacity:.85; }
+  85% { opacity:.22; }
+  100% { transform:scale(2.85);opacity:0; }
+}
+#tvt #tvArena .trail {
+  width:7px!important;height:7px!important;margin:-3.5px 0 0 -3.5px!important;
+  border-radius:50%;background:radial-gradient(circle,#fff9e9,#fff5db80 40%,transparent 74%)!important;
+  box-shadow:0 0 6px #fff6;z-index:2;
+  animation:tv-detail-trail .38s linear forwards!important;pointer-events:none;
+}
+@keyframes tv-detail-trail { from{opacity:.68;transform:scale(1)}to{opacity:0;transform:scale(.35)} }
+#tvt #tvArena .tv-hit-glow {
+  position:absolute;width:100px;height:40px;margin:-20px 0 0 -50px;
+  border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse,#fff9ddba 0%,#fff0cb40 24%,transparent 70%);
+  transform-origin:center;animation:tv-detail-impact .52s ease-out both;
+}
+#tvt #tvArena .tv-hit-glow:is(.left,.right) { width:40px;height:100px;margin:-50px 0 0 -20px; }
+@keyframes tv-detail-impact { from{opacity:.9;transform:scale(.75)}to{opacity:0;transform:scale(1.25)} }
+#tvt #tvArena.tv-finish .tv-hit-glow { display:none; }
+html.riki-pvt-active #pvp #pvStrip .sline { width:2px;margin-left:-1px;box-shadow:0 0 7px #2cc0ee88;background:#2cbce9; }
+html.riki-pvt-active #pvp #pvStrip .sline::before,
+html.riki-pvt-active #pvp #pvStrip .sline::after {
+  left:50%;margin-left:-7px;border-left:7px solid transparent;border-right:7px solid transparent;
+}
+html.riki-pvt-active #pvp #pvStrip .sline::before { border-top-color:#2cbce9; }
+html.riki-pvt-active #pvp #pvStrip .sline::after { border-bottom-color:#2cbce9; }
+html.riki-pvt-active #pvPl .vrow2 .tc2 {
+  white-space:nowrap;max-width:100%;overflow:hidden;
+  font-variant-numeric:tabular-nums;
+}
+html.riki-pvt-active #tvRows .trow2 .tc2 { white-space:nowrap;max-width:100%; }
+@media(max-width:390px) {
+  html.riki-pvt-active #tvRows .trow2 { gap:5px!important; }
+  html.riki-pvt-active #tvRows .trow2 .tt2 { font-size:11px!important; }
+  html.riki-pvt-active #tvRows .trow2 .tc2 { font-size:11px!important;padding-inline:5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #tvt #tvArena .ball.chg::before,#tvt #tvArena .ball.chg::after,
+  #tvt #tvArena .tv-hit-glow,#tvt #tvArena .trail { animation:none!important;display:none!important; }
+}
