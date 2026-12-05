@@ -1393,3 +1393,80 @@ html.pvt-motion-paused .pvt-light-wave::after {animation-play-state:paused!impor
   html.riki-pvt-active .pvt-ambient::before,
   html.riki-pvt-active .pvt-light-wave::after {animation:none!important;}
 }
+
+/* Reference frame geometry and final compositing, 48s / 90s / 140s. */
+html.riki-pvt-active {
+  --pvt-footer:var(--pvt-measured-footer,var(--navh,72px));
+  --pvt-dock-h:var(--pvt-measured-dock,139px);
+}
+html.riki-pvt-active body {
+  background:linear-gradient(180deg,#191919 0%,#171717 58%,#111111 100%)!important;
+}
+html.riki-pvt-active :is(#pvp,#tvt).on {
+  padding-bottom:calc(var(--pvt-footer) + var(--pvt-dock-gap) + var(--pvt-dock-h) + 8px)!important;
+}
+html.riki-pvt-active :is(#pvp,#tvt) .dock {
+  box-shadow:0 -12px 22px 4px #161616d9!important;
+  background:#1f1f1f!important;
+  border:0!important;
+  border-radius:18px!important;
+}
+html.riki-pvt-active #pvp .scard .av {
+  position:relative!important;overflow:visible!important;
+}
+html.riki-pvt-active #pvp .pvt-avatar-bot {
+  position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
+  padding:0 3px;background:#292929;border-radius:4px;
+  font:800 8px/10px Roboto,Arial,sans-serif;color:#fff;
+  white-space:nowrap;pointer-events:none;
+}
+html.riki-pvt-active #pvp .scard b {line-height:16px!important;}
+html.riki-pvt-active #pvp .scard em {line-height:18px!important;letter-spacing:0;}
+html.riki-pvt-active #pvp .atile .pvt-gram-original {
+  width:39px!important;height:33px!important;
+  margin-top:-6px!important;image-rendering:auto;
+}
+html.riki-pvt-active #pvp .atile.f b {margin-top:4px!important;}
+html.riki-pvt-active #pvp .pvst {overflow:hidden;}
+html.riki-pvt-active #pvp .pvst b {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html.riki-pvt-active #tvt .tvcard {
+  border-radius:19px!important;
+  height:auto!important;aspect-ratio:436/209;
+  min-height:0!important;
+}
+html.riki-pvt-active #tvt .tvcard.play {
+  height:auto!important;aspect-ratio:436/209;
+}
+html.riki-pvt-active #tvt #tvArena .pvt-orb-original {
+  animation:pvt-reference-orb 2.2s ease-in-out infinite!important;
+}
+@keyframes pvt-reference-orb {
+  0%,100%{transform:scale(.97);opacity:1}
+  50%{transform:scale(1.025);opacity:.96}
+}
+html.riki-pvt-active #tvt #tvArena .ball.stop .pvt-orb-original {
+  animation:none!important;transform:none!important;opacity:1;
+}
+html.riki-pvt-active #tvt #tvArena.tv-finish .ball {transition:opacity .25s ease;}
+html.riki-pvt-active #tvt #tvArena.tv-finish-complete .ball {opacity:.88;}
+html.riki-pvt-active #tvt .tvh .side {overflow:hidden;}
+html.riki-pvt-active #tvt .tvh .side b {width:100%;min-width:0;}
+html.riki-pvt-active #tvt .tvh .sfire b {justify-content:flex-end;}
+html.riki-pvt-active #tvt .tvh .side b img {flex-shrink:0;}
+html.riki-pvt-active #tvt .tvlist {overflow:hidden;}
+html.riki-pvt-active #tvRows .trow2 .tt2 {flex-shrink:0;}
+html.riki-pvt-active #tvRows .trow2 .tch {overflow:hidden;}
+html.riki-pvt-active #tvRows .trow2 .ti {flex:1 1 auto;min-width:0;}
+html.riki-pvt-active :is(#gdM,#rdM,#tvRM,#pfM) .mbox {
+  overscroll-behavior:contain;
+}
+html.riki-pvt-active #gdM .gd2-b {min-height:0;overflow-y:auto;}
+html.riki-pvt-active #gdM .gd2-rws {scrollbar-width:thin;overscroll-behavior-inline:contain;}
+@media(max-width:390px) {
+  html.riki-pvt-active #pvp .atile .pvt-gram-original {width:37px!important;height:31px!important;}
+  html.riki-pvt-active #tvt .tvh .side b {gap:3px!important;}
+}
+html.pvt-motion-paused #tvBall .pvt-orb-original {animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce) {
+  html.riki-pvt-active #tvt #tvArena .pvt-orb-original {animation:none!important;}
+}

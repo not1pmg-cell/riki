@@ -10,6 +10,7 @@
   if (!sec || !ar) return;
   function sync() {
     const playing = TV.phase === 'play' || TV.phase === 'done';
+    if (TV.phase === 'wait' && (reveal || ar.classList.contains('tv-finish'))) clearReveal();
     sec.classList.toggle('tvplay', playing);
     const ring = sec.querySelector('.ringc');
     if (ring) ring.classList.toggle('hot', TV.phase === 'wait' && TV.end > 0 && TV.end - Date.now() <= 5000);
@@ -360,6 +361,7 @@
     w += (target - w) * Math.min(1, dt / .17);   // ≈0.5 s da to'xtaydi (89.5→90.0 s)
     if (Math.abs(w) < .05 && !target) w = 0;
     th0 -= w * dt;
+    if (Math.abs(th0) > 36000) { th0 %= 360; els.forEach(e=>e.remove()); els.clear(); }
     if (dirty) {
       dirty = false;
       pl = (typeof PV !== 'undefined' ? PV.pl : []) || [];
@@ -629,3 +631,51 @@
   sync();
 })();
 
+
+/* Reference presentation: adapt to the measured viewport and show real avatar
+   labels. No changes to stake submission, rewards, odds or round selection. */
+(function () {
+  'use strict';
+  const root=document.documentElement;
+  const pvp=document.getElementById('pvp'), tvt=document.getElementById('tvt');
+  const track=document.getElementById('pvTrack'), nav=document.querySelector('nav');
+  const screens=[pvp,tvt].filter(Boolean);
+  let frame=0;
+  function layout() {
+    frame=0;
+    const active=screens.find(s=>s.classList.contains('on'));
+    if (!active) return;
+    const dock=active.querySelector('.dock');
+    if(nav && nav.getBoundingClientRect().height>0)root.style.setProperty('--pvt-measured-footer',Math.round(nav.getBoundingClientRect().height)+'px');
+    if(dock && dock.getBoundingClientRect().height>0)root.style.setProperty('--pvt-measured-dock',Math.ceil(dock.getBoundingClientRect().height)+'px');
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(layout);}
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
+  for(const s of screens) {
+    new MutationObserver(schedule).observe(s,{attributes:true,attributeFilter:['class']});
+    if(ro){ro.observe(s);const dock=s.querySelector('.dock');if(dock)ro.observe(dock);}
+  }
+  if(ro&&nav)ro.observe(nav);
+  window.addEventListener('resize',schedule,{passive:true});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
+  schedule();
+  if(!track)return;
+  function badges() {
+    if(typeof PV==='undefined'||!Array.isArray(PV.pl))return;
+    const participants=PV.pl;
+    Array.from(track.children).forEach((card,index)=>{
+      if(!card.classList.contains('scard'))return;
+      const avatar=card.querySelector('.av'),name=card.querySelector('b');
+      if(!avatar||!name)return;
+      const colour=card.style.getPropertyValue('--c').trim();
+      const matches=participants.filter(p=>String(p.name)===name.textContent.trim()&&(!colour||String(p.c)===colour));
+      const p=PV.phase==='wait'&&participants[index]&&String(participants[index].name)===name.textContent.trim()?participants[index]:matches.length===1?matches[0]:null;
+      let badge=avatar.querySelector('.pvt-avatar-bot');
+      if(p&&p.bot&&!p.me){
+        if(!badge){badge=document.createElement('span');badge.className='pvt-avatar-bot';badge.textContent='BOT';avatar.appendChild(badge);}
+      }else if(badge)badge.remove();
+    });
+  }
+  new MutationObserver(badges).observe(track,{childList:true});
+  badges();
+})();
