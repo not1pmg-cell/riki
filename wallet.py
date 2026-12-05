@@ -139,6 +139,8 @@ class Wallet:
             raise WalletError("no_user", "User not found")
         prev = u["bal"]
         new = prev + delta
+        if new > (2**63 - 1) or delta > (2**63 - 1) or delta < -(2**63):
+            raise WalletError("balance_limit", "Amount exceeds the wallet storage limit")
         if new < 0:
             if not allow_negative:
                 raise WalletError("insufficient", "Insufficient balance")

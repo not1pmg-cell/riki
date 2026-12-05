@@ -2591,7 +2591,7 @@ def fg(v) -> str:
 
 def fmt_amt(v) -> str:
     v = float(v or 0)
-    for d, suf in ((1e6, "M"), (1e3, "K")):
+    for d, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
         if v >= d and (v / d) == int(v / d):
             return f"{int(v / d)}{suf}"
     return f"{v:,.2f}".rstrip("0").rstrip(".")
@@ -2609,9 +2609,16 @@ def promo_prize_kb(code: str) -> InlineKeyboardMarkup:
 def parse_amount(x: str) -> float | None:
     try:
         x = x.lower().replace(",", ".").replace(" ", "")
-        mul = 1000 if x.endswith("k") else 1_000_000 if x.endswith("m") else 1
-        return round(float(x.rstrip("km")) * mul, 2)
-    except ValueError:
+        m = re.fullmatch(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))([kmbt]?)", x)
+        if not m:
+            return None
+        mul = {"": 1, "k": 10**3, "m": 10**6, "b": 10**9, "t": 10**12}[m.group(2)]
+        amount = float(m.group(1)) * mul
+        # SQLite stores micro-units in a signed 64-bit integer.
+        if not math.isfinite(amount) or abs(amount) > 9_000_000_000_000:
+            return None
+        return round(amount, 2)
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -2625,7 +2632,10 @@ async def admin_adjust(bot: Bot, admin_id: int, who: str, amount: float, sign: i
         if not W.user(int(uid)):
             W.ensure_user(int(uid), u.get("name", ""), u.get("username", ""), legacy_bal=float(u.get("bal", 0) or 0) if not u.get("w_mig") else None)
             u["w_mig"] = 1
-        push_reward(uid, {"kind": "gram", "p": val, "from": "Admin", "src": "admin", "reason": reason}, admin=admin_id)
+        reward = push_reward(uid, {"kind": "gram", "p": val, "from": "Admin", "src": "admin", "reason": reason}, admin=admin_id)
+        if not reward.get("paid"):
+            store.d["rewards"][uid].remove(reward)
+            return "❌ Balance adjustment rejected by the wallet"
         W.log(admin_id, "balance_add" if sign > 0 else "balance_sub", uid, f"{val:+g} TON · {reason}")
         u["adm"] = round(u.get("adm", 0) + val, 2)
         store.d.setdefault("admin_log", []).insert(0, {"uid": int(uid), "amount": val, "by": admin_id, "t": int(time.time())})
@@ -2649,7 +2659,7 @@ GROUP_HELP = (
     "<code>/bal</code> — show balance & gifts\n"
     "<code>/info</code> — full player card\n\n"
     "Without reply: <code>/add 123456789 1000</code> or <code>/add @username 1000</code>.\n"
-    "Amounts: <code>1000</code>, <code>50k</code>, <code>1.5m</code>."
+    "Amounts: <code>1000</code>, <code>50k</code>, <code>1.5m</code>, <code>1b</code>, <code>1t</code>."
 )
 
 

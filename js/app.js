@@ -32,7 +32,7 @@ const START_PARAM = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) |
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const fmt = n => (Math.round((+n || 0) * 100) / 100).toFixed(2);
 // 1 000 → 1K · 10 000 → 10K · 1 500 → 1.5K · 1 000 000 → 1M · 1e9 → 1B · 500 → 500 (faqat ko'rinish; haqiqiy qiymat o'zgarmaydi)
-const fmtK = n => { n = +n || 0; const a = Math.abs(n), f = (v, s) => (v >= 100 ? Math.floor(v) : Math.floor(v * 10) / 10) + s; return a >= 1e9 ? f(n / 1e9, 'B') : a >= 1e6 ? f(n / 1e6, 'M') : a >= 1e3 ? f(n / 1e3, 'K') : String(Math.round(n * 100) / 100) };
+const fmtK = n => { n = Number(n); if (!Number.isFinite(n)) return '0'; const a = Math.abs(n); const sign = n < 0 ? '-' : ''; for (const [d, suffix] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) { if (a >= d) { const v = a / d; return sign + (v >= 100 ? Math.floor(v) : Math.floor(v * 10 + 1e-9) / 10) + suffix; } } return String(Math.round(n * 100) / 100); };
 const rnd = (a, b) => a + Math.random() * (b - a);
 const ri = n => Math.floor(Math.random() * n);
 const pick = a => a[ri(a.length)];
