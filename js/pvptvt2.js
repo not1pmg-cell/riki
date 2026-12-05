@@ -376,10 +376,7 @@
     const width = active.clientWidth;
     if (!width || width === lastWidth) return;
     lastWidth = width;
-    const style = getComputedStyle(active);
-    const available = width - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
-    const reference = document.querySelector('#tvt .tvcard') ? 390 : 430;
-    const scale = Math.max(.68,Math.min(1.23,available/reference));
+    const scale = Math.max(.68,Math.min(1.2,width/390));
     active.style.setProperty('--riki-arc-scale', String(Math.round(scale*10000)/10000));
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(layout); }
@@ -472,7 +469,7 @@
     controls.forEach(box=>{
       const key = box.dataset.pvtAmount;
       const input = document.getElementById(key+'Amt');
-      const active = allowed && input && !input.readOnly && !input.disabled;
+      const active = allowed && input && !input.readOnly && !input.disabled && Boolean(input.closest('.screen.on'));
       box.hidden = !active;
       if (active) {
         const slider = box.querySelector('input[type=range]');
@@ -501,5 +498,49 @@
     input.addEventListener('input',refresh);
     new MutationObserver(refresh).observe(input,{attributes:true,attributeFilter:['readonly','disabled']});
   }
+  ['pvp','tvt'].forEach(id=>{const screen=document.getElementById(id);if(screen)new MutationObserver(refresh).observe(screen,{attributes:true,attributeFilter:['class']});});
   refresh();
+})();
+
+/* Fit the authoritative team amounts to the actual header width, including
+   long totals. Only presentation changes; values and formatting stay intact. */
+(function () {
+  'use strict';
+  const root=document.documentElement;
+  const arena=document.getElementById('tvArena');
+  const amountIds=['tvIt','tvFt'];
+  const amounts=amountIds.map(id=>document.getElementById(id)).filter(Boolean);
+  if(!arena || amounts.length!==2) return;
+  const canvas=document.createElement('canvas');
+  const context=canvas.getContext('2d');
+  if(!context) return;
+  let frame=0;
+  function fit() {
+    frame=0;
+    if(!arena.closest('.screen.on') || arena.classList.contains('play')) return;
+    for(const amount of amounts) {
+      const row=amount.closest('b');
+      if(!row || row.clientWidth===0) continue;
+      const style=getComputedStyle(amount);
+      const siblings=Array.from(row.children).filter(el=>el!==amount);
+      const gap=parseFloat(getComputedStyle(row).columnGap)||4;
+      const occupied=siblings.reduce((total,el)=>total+el.getBoundingClientRect().width+gap,0);
+      const available=Math.max(1,row.clientWidth-occupied);
+      const value=amount.textContent.trim();
+      let px=24;
+      context.font=(style.fontWeight||'800')+' '+px+'px '+style.fontFamily;
+      const measured=context.measureText(value).width;
+      if(measured>available) px=Math.max(10,Math.floor(px*available/measured*10)/10);
+      amount.style.setProperty('--pvt-amount-font',px+'px');
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+  for(const amount of amounts)new MutationObserver(schedule).observe(amount,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(schedule).observe(arena,{attributes:true,attributeFilter:['class']});
+  const screen=document.getElementById('tvt');
+  if(screen)new MutationObserver(schedule).observe(screen,{attributes:true,attributeFilter:['class']});
+  if(typeof ResizeObserver==='function')new ResizeObserver(schedule).observe(arena);
+  window.addEventListener('resize',schedule,{passive:true});
+  if(document.fonts && document.fonts.ready)document.fonts.ready.then(schedule);
+  schedule();
 })();
