@@ -25,6 +25,22 @@
   .modal .mbox { overscroll-behavior: contain; }
 }
 </style>
+<style id="riki-desktop-rocket">
+/* Desktop Telegram: Rocket uses the whole viewport; Home stays centered. */
+@media (min-width: 700px) {
+  html.riki-desktop-client .app { width: 100%; max-width: none !important; }
+  html.riki-desktop-client .app > #rocket { width: 100%; max-width: none !important; margin-inline: 0; box-sizing: border-box; }
+  html.riki-desktop-client #rocket.on { padding: 0 16px 96px !important; }
+  html.riki-desktop-client #rocket #rkStage { width: calc(100% + 32px); max-width: none !important; height: clamp(236px, 28vh, 320px) !important; margin: 0 -16px !important; }
+  html.riki-desktop-client #rocket #erkC { left: 50% !important; }
+  html.riki-desktop-client #rocket #erkH { top: auto !important; bottom: 0; left: 16px; right: 16px; }
+  html.riki-desktop-client #rocket #rkHist { max-width: none; }
+  html.riki-desktop-client #rocket #rkBtn { display: block; width: 100% !important; height: 62px !important; margin: 8px 0 0 !important; border-radius: 16px !important; box-sizing: border-box; }
+  html.riki-desktop-client #rocket #rkPl { width: 100%; max-width: none !important; margin: 8px 0 0 !important; padding: 12px !important; border-radius: 22px !important; box-sizing: border-box; }
+  html.riki-desktop-client #rocket #rkPl .prow,
+  html.riki-desktop-client #rocket #rkPl .er { min-height: 76px; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
