@@ -127,19 +127,84 @@
 </style>
 
 <style id="riki-desktop-rocket">
-/* Desktop Telegram: Rocket uses the whole viewport; Home stays centered. */
+/* Reference geometry: Rocket is a fullscreen stage + independently scrolling list. */
 @media (min-width: 700px) {
-  html.riki-desktop-client .app { width: 100%; max-width: none !important; }
-  html.riki-desktop-client .app > #rocket { width: 100%; max-width: none !important; margin-inline: 0; box-sizing: border-box; }
-  html.riki-desktop-client #rocket.on { padding: 0 16px 96px !important; }
-  html.riki-desktop-client #rocket #rkStage { width: calc(100% + 32px); max-width: none !important; height: clamp(236px, 28vh, 320px) !important; margin: 0 -16px !important; }
-  html.riki-desktop-client #rocket #erkC { left: 50% !important; }
-  html.riki-desktop-client #rocket #erkH { top: auto !important; bottom: 0; left: 16px; right: 16px; }
-  html.riki-desktop-client #rocket #rkHist { max-width: none; }
-  html.riki-desktop-client #rocket #rkBtn { display: block; width: 100% !important; height: 62px !important; margin: 8px 0 0 !important; border-radius: 16px !important; box-sizing: border-box; }
-  html.riki-desktop-client #rocket #rkPl { width: 100%; max-width: none !important; margin: 8px 0 0 !important; padding: 12px !important; border-radius: 22px !important; box-sizing: border-box; }
-  html.riki-desktop-client #rocket #rkPl .prow,
-  html.riki-desktop-client #rocket #rkPl .er { min-height: 76px; }
+  html.riki-desktop-client:has(#rocket.on) {
+    --rk-desktop-footer: clamp(60px, 7.5vh, 86px);
+    --rk-desktop-edge: 16px;
+    --rk-desktop-button: clamp(48px, 6.5vh, 70px);
+  }
+  html.riki-desktop-client:has(#rocket.on) .app {
+    width: 100%; max-width: none !important; height: 100vh !important;
+    min-height: 0 !important; padding: 0 !important; overflow: hidden !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) body {
+    overflow: hidden !important; background: #191919 !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) #hPill {
+    position: fixed !important; top: 0; left: 50%; right: auto;
+    transform: translateX(-50%); width: min(468px, calc(100% - 160px)) !important;
+    height: 70px !important; min-height: 0 !important; padding: 12px 0 !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    align-items: flex-start !important; justify-content: space-between !important;
+    z-index: 44; pointer-events: none;
+  }
+  html.riki-desktop-client:has(#rocket.on) #hPill > * { pointer-events: auto; }
+  html.riki-desktop-client:has(#rocket.on) #hPill .pill { margin: 0 !important; }
+  html.riki-desktop-client .app > #rocket.on {
+    display: flex !important; flex-direction: column; width: 100%; max-width: none !important;
+    height: calc(100vh - var(--rk-desktop-footer)); min-height: 0 !important;
+    margin: 0 !important; padding: 0 var(--rk-desktop-edge) !important;
+    box-sizing: border-box; overflow: hidden; background: #191919 !important;
+  }
+  html.riki-desktop-client #rocket.on #rkStage {
+    flex: 0 0 33.4vh; height: 33.4vh !important; width: calc(100% + 32px);
+    max-width: none !important; margin: 0 -16px !important; background: #191919 !important;
+    border-radius: 0 !important; overflow: hidden;
+  }
+  html.riki-desktop-client #rocket.on #rkStage:has(#erk) {
+    flex-basis: 37.0vh; height: 37.0vh !important;
+  }
+  html.riki-desktop-client #rocket.on #erkC { left: 50% !important; top: 50% !important; }
+  html.riki-desktop-client #rocket.on #erkT { top: 45% !important; }
+  html.riki-desktop-client #rocket.on #erkH {
+    top: auto !important; bottom: 0; left: 16px; right: 16px;
+    height: 3.5vh !important; align-items: center; gap: 7px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkHist {
+    flex: 0 0 3.5vh; min-height: 0; align-items: center;
+    max-width: none; margin: 0 !important; gap: 7px;
+  }
+  html.riki-desktop-client #rocket.on #rkHist span,
+  html.riki-desktop-client #rocket.on #erkH span {
+    height: 3.5vh !important; min-width: 56px !important;
+    box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+    padding: 0 8px !important; font-size: 13px !important; border-radius: 11px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkBtn {
+    flex: 0 0 var(--rk-desktop-button); display: block; width: 100% !important;
+    height: var(--rk-desktop-button) !important; min-height: 0;
+    margin: .8vh 0 0 !important; border-radius: 16px !important; box-sizing: border-box;
+  }
+  html.riki-desktop-client #rocket.on #rkPl {
+    flex: 1 1 0; min-height: 0 !important; width: 100%; max-width: none !important;
+    margin: .8vh 0 0 !important; padding: 12px !important; border-radius: 22px 22px 0 0 !important;
+    box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
+    background: #282828 !important; gap: 8px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkPl .prow,
+  html.riki-desktop-client #rocket.on #rkPl .er {
+    flex: 0 0 auto; height: 8vh !important; min-height: 58px !important;
+    box-sizing: border-box; border-radius: 17px !important; padding: 0 12px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkPl .av { width: 40px !important; height: 40px !important; }
+  html.riki-desktop-client #rocket.on #rkPl .prow:not(.win):not(.lose) { background: #233134 !important; border-color: #314c51 !important; }
+  html.riki-desktop-client #rocket.on #rkPl .prow.win { background: #2d493b !important; border-color: #46986a !important; }
+  html.riki-desktop-client:has(#rocket.on) nav {
+    height: var(--rk-desktop-footer) !important; min-height: 0 !important;
+    padding: 5px 6px !important; background: #1e1e1e !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) nav .in { max-width: 468px !important; }
 }
 </style>
 </head>
@@ -440,7 +505,7 @@
 <script src="js/app.js?v=20261204x"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
 <script src="js/screens.js?v=20261204x"></script>
-<script src="js/epic-rocket.js?v=20261204x"></script>
+<script src="js/epic-rocket.js?v=20261205-rocket-desktop"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
 <script src="js/pvptvt2.js?v=20261204x"></script>
