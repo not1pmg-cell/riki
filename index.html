@@ -341,4 +341,34 @@
 <script src="js/vendor/lottie.min.js"></script>
 <script src="js/app.js?v=20261126c"></script>
 <script src="js/screens.js?v=20261126c"></script>
+<script id="riki-desktop-fullscreen">
+(function () {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  var desktop = /^(tdesktop|macos|unigram)$/i.test(tg.platform || '');
+  if (!desktop) return;
+  document.documentElement.classList.add('riki-desktop-client');
+  function openWide() {
+    try {
+      if (tg.expand) tg.expand();
+      if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function' &&
+          (!tg.isVersionAtLeast || tg.isVersionAtLeast('8.0'))) {
+        tg.requestFullscreen();
+      }
+    } catch (err) { console.warn('Desktop fullscreen:', err); }
+  }
+  if (typeof tg.onEvent === 'function') {
+    tg.onEvent('fullscreenFailed', function (event) {
+      console.warn('Telegram desktop fullscreen unavailable:', event && event.error);
+    });
+  }
+  function start() {
+    try { tg.ready(); } catch (_) {}
+    openWide();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, {once:true});
+  } else { start(); }
+})();
+</script>
 </body></html>
