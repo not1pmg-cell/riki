@@ -19,13 +19,15 @@
   // Winner reveal is presentation only: the game/server supplies the winner.
   const FILL_MS = 3000, HOLD_MS = 1570;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const layer = $id('tvWinnerSurface');
+  const layer = $id('tvWinnerSurface'), edgeGlow = $id('tvWinnerEdge');
   let reveal = null, pending = null, playingId = null, rShown = null;
   const key = value => String(value);
   const winnerOK = w => w === 'ice' || w === 'fire';
 
   function clearReveal() {
     if (reveal && reveal.animation) reveal.animation.cancel();
+    if (reveal && reveal.edgeAnimation) reveal.edgeAnimation.cancel();
+    if(edgeGlow)edgeGlow.style.removeProperty('left');
     reveal = null; pending = null;
     ar.querySelectorAll('.tv-hit-glow,.tv2-ring,.trail').forEach(el=>el.remove());
     ar.classList.remove('w-ice','w-fire','w-go','tv-finish','tv-finish-complete');
@@ -35,9 +37,13 @@
     if (!layer || !winnerOK(winner) || key(TV.game) !== key(id) || TV.phase !== 'done') return;
     if (reveal && reveal.id === key(id)) return;
     if (reveal && reveal.animation) reveal.animation.cancel();
+    if (reveal && reveal.edgeAnimation) reveal.edgeAnimation.cancel();
     const width = ar.clientWidth || 390;
     const ice = $id('tvIce');
-    const edge = Math.max(0,Math.min(100,((ice ? ice.offsetWidth : width/2)-54)/width*100));
+    const measured = ice ? ice.getBoundingClientRect().width : 0;
+    const arenaWidth = ar.getBoundingClientRect().width || width;
+    const ratio = Number.parseFloat(ice ? ice.style.getPropertyValue('--ip') : '');
+    const edge = Math.max(0,Math.min(100,measured > 0 ? (measured - 54*arenaWidth/width)/arenaWidth*100 : Number.isFinite(ratio)?ratio:50));
     const isIce = winner === 'ice';
     const duration = reduced.matches ? 0 : FILL_MS;
     const polygon = x => {
@@ -50,22 +56,25 @@
     layer.dataset.winner = winner;
     $id('tvFinishIcePct').textContent = $id('tvIp').textContent;
     $id('tvFinishFirePct').textContent = $id('tvFp').textContent;
-    layer.style.clipPath = final;
+    layer.style.clipPath = duration ? polygon(edge) : final;
+    if(edgeGlow)edgeGlow.style.left=edge+'%';
     ar.classList.remove('w-ice','w-fire','w-go');
     ar.classList.add('tv-finish');
     ar.classList.remove('tv-finish-complete');
-    const state = { id:key(id), winner, start:performance.now(), duration, animation:null };
+    const state = { id:key(id), winner, start:performance.now(), duration, animation:null, edgeAnimation:null };
     reveal = state;
     function complete() {
       if (reveal !== state || key(TV.game) !== state.id || TV.phase !== 'done') return;
       layer.style.clipPath = 'inset(0)';
+      if(edgeGlow)edgeGlow.style.left=(isIce?104:-4)+'%';
       ar.classList.add('tv-finish-complete');
     }
     if (duration && typeof layer.animate === 'function') {
       const anim = layer.animate([{clipPath:polygon(edge)},{clipPath:final}],{
-        duration,easing:'cubic-bezier(.45,0,.35,1)',fill:'none'
+        duration,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'
       });
       state.animation = anim; anim.onfinish = complete;
+      if(edgeGlow && typeof edgeGlow.animate === 'function') state.edgeAnimation=edgeGlow.animate([{left:edge+'%'},{left:(isIce?104:-4)+'%'}],{duration,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'});
     } else complete();
   }
   function present(round) {
@@ -201,8 +210,9 @@
         return right ? more + av : av + more;
       };
       const ia = $id('tvIav'), fa = $id('tvFav');
-      if (ia) ia.innerHTML = stack(TV.ice, false);
-      if (fa) fa.innerHTML = stack(TV.fire, true);
+      const updateStack=(el,markup)=>{if(el && el._pvtStack!==markup){el.innerHTML=markup;el._pvtStack=markup;}};
+      updateStack(ia,stack(TV.ice,false));
+      updateStack(fa,stack(TV.fire,true));
     } catch (e) { console.warn('tv rows', e) }
     return r;
   };

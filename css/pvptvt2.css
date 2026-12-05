@@ -1470,3 +1470,50 @@ html.pvt-motion-paused #tvBall .pvt-orb-original {animation-play-state:paused!im
 @media(prefers-reduced-motion:reduce) {
   html.riki-pvt-active #tvt #tvArena .pvt-orb-original {animation:none!important;}
 }
+
+/* 172817 recording, presentation-only finish boundary and history geometry. */
+#tvt #tvWinnerSurface { z-index:3; }
+#tvt #tvWinnerEdge { display:none;position:absolute;top:0;bottom:0;height:100%;width:20px;transform:translateX(-50%);pointer-events:none;z-index:4;overflow:visible;filter:drop-shadow(0 0 3px #fff8); }
+#tvt #tvWinnerEdge polyline { stroke:#e7fbff;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round; }
+#tvt #tvArena.tv-finish:not(.tv-finish-complete) #tvWinnerEdge { display:block; }
+#tvt #tvArena.tv-finish-complete #tvWinnerEdge { display:none; }
+#tvt #tvArena.tv-finish #tvBall { z-index:5!important; }
+#tvt #tvArena.tv-finish .tvstk { z-index:5!important; }
+#tvt #tvArena .tv-finish-pcts { inset:7px 9px auto;font-size:15px!important;line-height:19px!important; }
+#tvt #tvArena.tv-finish-complete #tvBall { opacity:.85; }
+#tvt #tvArena .tv-hit-glow { background:radial-gradient(ellipse,#fff9d99e 0%,#fff1d239 24%,transparent 70%); }
+html.riki-pvt-active #pfM:has(.ph2s) .mbox {
+  display:flex;flex-direction:column;width:100%;max-width:min(468px,100vw)!important;
+  height:76dvh!important;max-height:76dvh!important;box-sizing:border-box;overflow:hidden!important;
+  background:#252525!important;border-radius:20px 20px 0 0!important;border:1px solid #ffffff0c!important;
+}
+html.riki-pvt-active #pfM:has(.ph2s) .mhead {
+  flex:0 0 56px;box-sizing:border-box;padding:0 18px!important;
+  display:flex;align-items:center;justify-content:space-between;
+  background:none!important;border:0!important;
+}
+html.riki-pvt-active #pfM #pfT { font-size:17px;font-weight:700; }
+html.riki-pvt-active #pfM:has(.ph2s) .mx { width:32px;height:32px;background:#323232;border-radius:50%; }
+html.riki-pvt-active #pfM:has(.ph2s) #pfB { min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 13px 16px!important; }
+html.riki-pvt-active #pfB .ph2s { height:38px!important;margin:8px 0 12px!important;padding:3px!important;border-radius:11px;background:#24222b; }
+html.riki-pvt-active #pfB .ph2s button { font-size:13px!important;line-height:18px; }
+html.riki-pvt-active #pfB .ph2s button.on { background:linear-gradient(90deg,#ffb000,#f7a907)!important;color:#251906!important; }
+html.riki-pvt-active #pfB .ph2r { height:56px!important;min-width:0;gap:8px;padding-left:10px!important;border-radius:11px!important;margin-bottom:6px!important;background:#303030!important;border:1px solid #ffffff0b!important; }
+html.riki-pvt-active #pfB .ph2r .n { min-width:0; }
+html.riki-pvt-active #pfB .ph2r .n b { font-size:13px!important;line-height:17px; }
+html.riki-pvt-active #pfB .ph2r .n b em { font-size:10px!important;font-weight:500; }
+html.riki-pvt-active #pfB .ph2r .n small { min-width:0;overflow:hidden;font-size:10px!important;line-height:13px; }
+html.riki-pvt-active #pfB .tvh2 .ti,html.riki-pvt-active #pfB .ph2r>.av { width:36px!important;height:36px!important;object-fit:contain;flex:none; }
+html.riki-pvt-active #pfB .ph2r .sh { width:36px!important;border:0!important; }
+html.riki-pvt-active #pfB .ph2r .sh img { width:16px!important;height:16px!important;opacity:.75; }
+html.riki-pvt-active #pfB .ph2r .mv { font-size:12px!important;white-space:nowrap; }
+html.riki-pvt-active #pvphub :is(.e-pv,.e-tv) { border-radius:16px!important;overflow:hidden; }
+html.riki-pvt-active #pvphub .e-lb { border-radius:16px!important; }
+html.riki-pvt-active #pvphub :is(.e-pv,.e-tv) .h { min-width:0; }
+html.riki-pvt-active #pvphub :is(.e-pv,.e-tv) .h .st { white-space:nowrap; }
+html.riki-pvt-active #pvphub .e-lb #phLb { min-width:0; }
+@media(max-width:360px){
+  html.riki-pvt-active #pfM:has(.ph2s) #pfB {padding-inline:8px!important;}
+  html.riki-pvt-active #pfB .ph2r .sh {width:29px!important;}
+}
+@media(prefers-reduced-motion:reduce){#tvt #tvWinnerEdge{display:none!important;}}
