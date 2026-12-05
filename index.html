@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/epic-1to1.css?v=20261204x">
 <link rel="stylesheet" href="css/race.css?v=20261204x">
 <link rel="stylesheet" href="css/mines.css?v=20261204x">
-<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-pvt-ref">
+<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-pvt-motion">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -309,7 +309,7 @@
 
 <!-- PVP BATTLE -->
 <section class="screen dockpad" id="pvp">
-  <div class="pvarc"><div class="arcring idle" id="pvRing"></div>
+  <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
     <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
   <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
   <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
@@ -323,7 +323,7 @@
 <!-- TVT -->
 <section class="screen dockpad" id="tvt">
   <div class="tvcard" id="tvArena">
-    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false">
+    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div>
     <div class="tvice" id="tvIce"><span class="ip" id="tvIp">50%</span></div>
     <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
     <div class="tvh">
@@ -508,7 +508,7 @@
 <script src="js/epic-rocket.js?v=20261205-rocket-desktop"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
-<script src="js/pvptvt2.js?v=20261205-pvt-ref"></script>
+<script src="js/pvptvt2.js?v=20261205-pvt-motion"></script>
 <script id="riki-desktop-fullscreen">
 (function () {
   var tg = window.Telegram && window.Telegram.WebApp;
