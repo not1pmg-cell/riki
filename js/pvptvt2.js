@@ -84,7 +84,7 @@
     const r = pv0.apply(this, arguments);
     try {
       const tot = pvTotal() || 1, pl = [...PV.pl].sort((a, b) => b.amt - a.amt);
-      const key = PV.phase + '|' + (PV.winner && PV.winner.uid) + '|' + pl.map(p => p.uid + ':' + p.amt).join(',');
+      const key = JSON.stringify([PV.phase,PV.winner && PV.winner.uid,pl.map(p => [p.uid,p.name,p.amt,p.c,p.me,p.bot,p.photo,p.ton,p.gifts])]);
       const box = $id('pvPl');
       if (box && (box.dataset.k2 !== key || !box.querySelector('.vrow2,.vwait'))) {
         box.dataset.k2 = key;
@@ -106,7 +106,7 @@
       const rows = [];
       ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
       rows.sort((a, b) => (!!b[1].me - !!a[1].me) || b[1].amt - a[1].amt);   // 409.mp4 9:19: o'z qatori tepada, keyin summa bo'yicha
-      const key = TV.filter + '|' + rows.map(([t, p]) => t + p.uid + ':' + p.amt).join(',');
+      const key = JSON.stringify([TV.filter,tvSum('ice'),tvSum('fire'),rows.map(([t,p]) => [t,p.uid,p.name,p.amt,p.me,p.bot,p.photo,p.ton,p.items,p.gifts])]);
       const box = $id('tvRows');
       if (box && (box.dataset.k2 !== key || (rows.length && !box.querySelector('.trow2')))) {
         box.dataset.k2 = key;
@@ -398,7 +398,7 @@
   'use strict';
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const timers = ['pvTimer','tvTimer','pvPool'];
+  const timers = ['pvTimer','tvTimer','pvPool','pvCnt','tvIt','tvFt','tvIx','tvFx','tvIp','tvFp','tcA','tcI','tcF','phPot','thI','thF','thIx','thFx'];
   const watches = [];
   function syncVisibility() {
     root.classList.toggle('pvt-motion-paused',document.hidden || reduce.matches);
@@ -426,4 +426,80 @@
   if (typeof reduce.addEventListener === 'function') reduce.addEventListener('change',syncVisibility);
   else if (typeof reduce.addListener === 'function') reduce.addListener(syncVisibility);
   syncVisibility();
+})();
+
+/* Numeric presentation and practice-only amount controls. No balance writes or
+   round logic; the existing game controller is the sole source of actual state. */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const selectors = {
+    pvTrack: '.scard em',
+    pvPl: '.vrow2 .vr b,.vrow2 .vr small,.vrow2 .tc2',
+    tvRows: '.trow2 .ti small,.trow2 .tt2,.trow2 .tc2',
+    phSlots: '.slot em',
+    hPill: '.balv'
+  };
+  for (const [id,selector] of Object.entries(selectors)) {
+    const container = document.getElementById(id);
+    if (!container) continue;
+    let previous = [];
+    const scan = () => {
+      const nodes = Array.from(container.querySelectorAll(selector));
+      const current = nodes.map(el=>el.textContent.trim());
+      const visible = Boolean(container.closest('.screen.on')) ||
+        (id === 'hPill' && root.classList.contains('riki-pvt-active'));
+      if (visible && !document.hidden && !reduce.matches) {
+        nodes.forEach((el,i)=>{
+          if (previous[i] === undefined || previous[i] === current[i] || !/\d/.test(current[i])) return;
+          if (typeof el.animate === 'function') el.animate([{opacity:.74},{opacity:1}],{duration:140,easing:'ease-out'});
+        });
+      }
+      previous=current;
+    };
+    new MutationObserver(scan).observe(container,{childList:true,characterData:true,subtree:true});
+    scan();
+  }
+  const practiceOnly = typeof CFG !== 'undefined' &&
+    /^(points?|practice points)$/i.test(String(CFG.CUR || '').trim()) &&
+    !CFG.API_URL && !new URLSearchParams(location.search).has('api') &&
+    (typeof NET === 'undefined' || !NET.on);
+  const controls = Array.from(document.querySelectorAll('.pvt-amount-tools'));
+  function refresh() {
+    const allowed = practiceOnly && (typeof NET === 'undefined' || !NET.on);
+    let any = false;
+    controls.forEach(box=>{
+      const key = box.dataset.pvtAmount;
+      const input = document.getElementById(key+'Amt');
+      const active = allowed && input && !input.readOnly && !input.disabled;
+      box.hidden = !active;
+      if (active) {
+        const slider = box.querySelector('input[type=range]');
+        slider.value = String(Math.max(0,Math.min(100,Number(input.value)||0)));
+        any = true;
+      }
+    });
+    root.classList.toggle('pvt-practice-controls',any);
+  }
+  for (const box of controls) {
+    const input = document.getElementById(box.dataset.pvtAmount+'Amt');
+    const slider = box.querySelector('input[type=range]');
+    if (!input || !slider) continue;
+    function setPoints(value) {
+      if (box.hidden || !practiceOnly || input.readOnly || input.disabled || (typeof NET !== 'undefined' && NET.on)) return;
+      const amount = Math.max(0,Math.min(100,Math.round(value*100)/100));
+      input.value = amount.toFixed(2);
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      refresh();
+    }
+    box.addEventListener('click',event=>{
+      const btn=event.target.closest('[data-pvt-step]');
+      if (btn) setPoints((Number(input.value)||0)+Number(btn.dataset.pvtStep));
+    });
+    slider.addEventListener('input',()=>setPoints(Number(slider.value)));
+    input.addEventListener('input',refresh);
+    new MutationObserver(refresh).observe(input,{attributes:true,attributeFilter:['readonly','disabled']});
+  }
+  refresh();
 })();
