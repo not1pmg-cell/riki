@@ -20,6 +20,131 @@
 <link rel="stylesheet" href="css/race.css?v=20261204x">
 <link rel="stylesheet" href="css/mines.css?v=20261204x">
 <link rel="stylesheet" href="css/pvptvt2.css?v=20261204x">
+
+<!-- Responsive desktop layout: keep the original mobile stylesheet cascade intact. -->
+<style id="riki-desktop-layout">
+@media (min-width: 700px) {
+  :root {
+    --desktop-shell: min(1180px, calc(100% - 32px));
+    --desktop-game: 480px;
+    --desktop-content: 820px;
+  }
+  .app {
+    width: var(--desktop-shell);
+    max-width: 1180px !important;
+    min-height: 100vh;
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+  .app > .screen {
+    width: 100%;
+    max-width: var(--desktop-game);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+  .app > #home,
+  .app > #playhub,
+  .app > #backpack {
+    max-width: none;
+    padding-inline: 20px !important;
+  }
+  .app > #leader,
+  .app > #invite,
+  .app > #earn {
+    max-width: var(--desktop-content);
+    padding-inline: 20px !important;
+  }
+  #hMain, #hPill {
+    padding-inline: 20px !important;
+    border-radius: 0 0 14px 14px;
+  }
+  nav {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: var(--desktop-shell);
+    box-sizing: border-box;
+    border-radius: 14px 14px 0 0;
+  }
+  nav .in {
+    max-width: 820px !important;
+    width: 100%;
+    margin-inline: auto;
+    gap: 12px;
+  }
+  nav button.on[data-go="home"] {
+    flex: 1 1 0 !important;
+  }
+  #home .epic-home-banners {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  #home .epic-home-banners > .epic-ban:first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 820px;
+    justify-self: center;
+  }
+  #home .epic-ban {
+    min-width: 0;
+    border-radius: 16px !important;
+  }
+  #playhub .hubimg.hv.wide {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto;
+  }
+  #playhub .hubg {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  #backpack .bpg {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  #backpack .bpg > *, #playhub .hubg > * {
+    min-width: 0;
+  }
+  #pvp .dock, #tvt .dock {
+    left: 50% !important;
+    right: auto !important;
+    width: calc(var(--desktop-game) - 34px) !important;
+    max-width: calc(100% - 34px) !important;
+    transform: translateX(-50%) !important;
+    margin-inline: 0 !important;
+  }
+  #leader .lbme {
+    width: min(780px, calc(100% - 72px));
+    max-width: 780px !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box;
+  }
+  #upgrade .eu-dial {
+    align-self: center !important;
+    margin-inline: 0 !important;
+  }
+  #mines .mx-card {
+    align-self: center;
+    margin-left: 0 !important;
+  }
+  #mines .mx-chips {
+    width: min(100%, 357px);
+    align-self: center;
+  }
+  .modal .mbox {
+    overscroll-behavior: contain;
+  }
+}
+@media (min-width: 1050px) {
+  #backpack .bpg {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
