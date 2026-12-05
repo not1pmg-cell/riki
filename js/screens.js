@@ -360,8 +360,8 @@ function tvHist(f) {
   f = f || 'all'; const all = S.tvh || [], l = all.filter(h => f === 'all' || h.me);
   $id('pfT').textContent = 'History';
   const res = h => { const me = (h.pl || []).filter(p => p.me); if (!me.length) return ''; const t = h.win === 'ice' ? h.i : h.f, o = h.win === 'ice' ? h.f : h.i; let v = 0; me.forEach(p => { v += p.team === h.win ? p.amt / (t || 1) * o : -p.amt }); return `<b class="mv ${v >= 0 ? 'p' : 'm'}">${v >= 0 ? '+' : ''}${fmt(v)}</b>` };
-  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="tvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div>` +
-    (l.length ? l.map(h => `<div class="ph2r tvh2" data-id="${h.id}"><img class="ti" src="assets/tvt/hist_${h.win}.png" alt=""><div class="n"><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small><i class="dt ${h.win}"></i>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${f === 'mine' ? res(h) : ''}<i class="sh" data-pf="${h.id}"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>`).join('') : '<div class="empty">No rounds yet</div>');
+  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="tvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div><div class="pvt-history-list">` +
+    (l.length ? l.map(h => `<div class="ph2r tvh2" data-id="${h.id}"><img class="ti" src="assets/tvt/hist_${h.win}.png" alt=""><div class="n"><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small><i class="pvt-history-dot" data-team="${h.win}" aria-hidden="true"></i>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${f === 'mine' ? res(h) : ''}<i class="sh" data-pf="${h.id}"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>`).join('') : '<div class="empty">No rounds yet</div>') + '</div>';
   $id('tvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) tvHist(b.dataset.f) };
   $$('#pfB .tvh2').forEach(r => r.onclick = e => { const h = all.find(x => String(x.id) === r.dataset.id); if (e.target.closest('.sh') && window.tvFair) return tvFair(h); tvRound(h) });
   openM('pfM');
@@ -2508,10 +2508,10 @@ const giftIt = x => { const g = GBS[x.sh] || GBN[x.n]; return g ? { g: g.i, v: +
 function pvHistory(f) {
   f = f || 'all'; const all = S.pvHist || [], l = all.filter(h => f === 'all' || h.me);
   $id('pfT').textContent = 'History';
-  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="pvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div>` +
+  $id('pfB').innerHTML = `<div class="seg2 ph2s" id="pvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div><div class="pvt-history-list">` +
     (l.length ? l.map(h => { const i = all.indexOf(h), ng = (h.pl || []).reduce((a, p) => a + ((p.gifts || []).length), 0);
       const r = f !== 'none' ? `${ng ? `<span class="ng"><img src="assets/ui/ic_gift_tog.png" alt="">${ng}</span>` : ''}${f === 'mine' ? `<b class="mv ${h.won ? 'p' : 'm'}">${fmt(h.won ? h.tot : h.my)}</b>` : ''}` : '';
-      return `<div class="ph2r" data-i="${i}">${avP(h.n, h.photo)}<div class="n"><b>${esc(h.n || '')}${(h.pl || []).some(p => p.bot && p.name === h.n) ? ' <span class="bt">BOT</span>' : ''} <em>#${h.id}</em></b><small><img class="pi" src="assets/ui/ic_players.png" alt="">${(h.pl || []).length} · ${fmt(h.tot)}${GEM} · ${(+h.ch).toFixed(1)}% chance</small></div>${r}<i class="sh"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>` }).join('') : '<div class="empty">No games yet</div>');
+      return `<div class="ph2r" data-i="${i}">${avP(h.n, h.photo)}<div class="n"><b>${esc(h.n || '')}${(h.pl || []).some(p => p.bot && p.name === h.n) ? ' <span class="bt">BOT</span>' : ''} <em>#${h.id}</em></b><small><img class="pi" src="assets/ui/ic_players.png" alt="">${(h.pl || []).length} · ${fmt(h.tot)}${GEM} · ${(+h.ch).toFixed(1)}% chance</small></div>${r}<i class="sh"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>` }).join('') : '<div class="empty">No games yet</div>') + '</div>';
   $id('pvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) pvHistory(b.dataset.f) };
   $$('#pfB .ph2r').forEach(r => r.onclick = () => { const h = all[+r.dataset.i]; window.pvGameSheet ? pvGameSheet(h, 'Game details') : roundSheet('pvp', h) });
   openM('pfM');
