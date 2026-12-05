@@ -132,3 +132,15 @@
 @media(prefers-reduced-motion:reduce){
   #mines .mx-t,#mines .mx-t .gm.pop,#mines .mx-t.gem .o,#mines .mx-win.on {transition:none!important;animation:none!important;}
 }
+
+/* Stable input/scroll states. Preserve the existing reveal artwork and timing. */
+#mines .mx-t {touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:center;}
+#mines .mx-t:focus-visible {outline:2px solid #9d86e6;outline-offset:1px;}
+#mines .mx-t .c,#mines .mx-t .o,#mines .mx-t .gm {object-fit:contain;}
+#mines .mx-chips .s {overscroll-behavior-inline:contain;}
+#mines .mx-t:not(.rv) .c {transition:filter .13s ease;}
+#mines .mx-t:not(.rv):active .c {filter:brightness(.93);}
+@media(prefers-reduced-motion:reduce) {
+  #mines .mx-t .c {transition:none!important;}
+  #mines .mx-t.flash::after,#mines .mx-card.lose .mx-glow.r {animation:none!important;opacity:0!important;}
+}

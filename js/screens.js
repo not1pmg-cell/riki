@@ -1944,9 +1944,18 @@ function m2Render() {
   // oltin chip = 1000x dan oshmaydigan eng katta koeffitsient (n=3: k22 = 2231x > 1000 → k21 = 560.62x; n=1: k24 = 24.37x) — ikkala kuzatuv bilan mos
   let top = safe; while (top > 1 && m2Mul(top) > 1000) top--;
   let c = '<div class="s">'; for (let i = 1; i < top; i++) c += `<span class="${(M2.on || M2.done) && i === k ? 'cur' : (M2.on || M2.done) && i < k ? 'past' : ''}">${m2Mul(i).toFixed(2)}x</span>`; c += `</div><span class="max">${m2Mul(top).toFixed(2)}x</span>`;
-  const C0 = $id('m2Chips'), sl = C0.firstChild ? C0.firstChild.scrollLeft : 0; C0.innerHTML = c; const S2 = C0.firstChild; S2.scrollLeft = sl;
-  // joriy chip — 3-o'ringa (75.6: 2 ta o'tgan chip chapda ko'rinadi)
-  const cc = S2.querySelector('.cur'); S2.scrollTo({ left: cc ? Math.max(0, cc.offsetLeft - 2 * 58.6) : 0, behavior: 'smooth' });
+  const C0 = $id('m2Chips');
+  // Reuse the existing strip when the visible values have not changed.
+  // Rebuilding on input events interrupts scrolling and image decoding.
+  if (C0._m2Markup !== c || !C0.firstElementChild) {
+    const sl = C0.firstElementChild ? C0.firstElementChild.scrollLeft : 0;
+    C0.innerHTML = c; C0._m2Markup = c;
+    const S2 = C0.firstElementChild; S2.scrollLeft = sl;
+    const cc = S2.querySelector('.cur');
+    const step = S2.firstElementChild ? S2.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(S2).columnGap)||8.2) : 58.6;
+    const left = cc ? Math.max(0, cc.offsetLeft - 2 * step) : 0;
+    S2.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
   const b = $id('m2Go'), v = BB.mn ? bbVal('mn') : 0;
   if (M2.boom) { b.className = 'mx-go'; b.textContent = '' }                                           // 76.3: bo'sh
   else if (M2.on && k) { b.className = 'mx-go grn'; const g = byPriceGift(M2.bet * m2Mul(k)); b.innerHTML = `Cash Out ${g ? `<span class="gi">${GI(g)}</span>` : ''}${fmt(M2.bet * m2Mul(k))}<img class="g" src="assets/epic2/gram.svg" alt="">` }
@@ -1962,7 +1971,7 @@ function m2Flip(i, kind, dim) {
   if (kind === 'gem') {
     t.querySelector('.o').src = 'assets/mines2/tile_gem_bg.png';
     let g = t.querySelector('.gm'); if (!g) { g = document.createElement('img'); g.className = 'gm'; g.alt = ''; g.draggable = false; t.appendChild(g) }
-    g.src = 'assets/mines2/tile_gem.png'; g.classList.remove('pop'); void g.offsetWidth; if (!dim) g.classList.add('pop');
+    g.src = 'assets/mines2/tile_gem.png'; if (!dim) g.classList.add('pop');
   } else t.querySelector('.o').src = 'assets/mines2/tile_mine.png';
   t.classList.add('rv', kind); if (dim) t.classList.add('dim');
 }

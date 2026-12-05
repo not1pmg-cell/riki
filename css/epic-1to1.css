@@ -926,3 +926,20 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
   #dice .dc3-f .dc3-in {padding-inline:9px;}
 }
 @media(prefers-reduced-motion:reduce){#profile .vl .ch{transition:none;}}
+
+/* Keep content bounded in the four portrait views. Existing game data and
+   server results are untouched. */
+#spins .sgrid {box-sizing:border-box;contain:layout paint;}
+#spins .sgrid .tok img {object-fit:contain;}
+#spins .spctl input,#dice .dc3-in input {font-variant-numeric:tabular-nums;}
+#dice .dc3-pin {max-width:100%;white-space:nowrap;z-index:2;}
+#dice .dc3-pin span {font-variant-numeric:tabular-nums;}
+#rwM.cfw .rwt.craft-result-tile {flex:none;overflow:hidden;}
+#rwM.cfw .rwbtns {min-width:0;max-width:100%;}
+#profile .vl>div:not(.bd2) {min-width:0;}
+#profile .vl .ch {flex:none;margin-left:auto;}
+@media(prefers-reduced-motion:reduce) {
+  #spins .tok.drop,#spins .tok.fall,#spins .tok.win,
+  #spins .tok.pop,#spins .spinbtn.busy svg,
+  .cf-orb .rg,.cf-orb span {animation:none!important;}
+}
