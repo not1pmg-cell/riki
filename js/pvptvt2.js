@@ -350,7 +350,7 @@
   const tileHTML = p => {
     if (!p) return `<img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span>`;
     const gf = p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
-    return `<img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : '<img class="pvt-gem-crop" src="assets/video-pvt/gem-slot.png" alt="Gem" draggable="false">' }<b>${fmt(p.amt)}</b>`;
+    return `<img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : '<img class="gem pvt-gram-original" src="assets/epic2/gram.png" alt="" draggable="false">' }<b>${fmt(p.amt)}</b>`;
   };
   window.pvRingData = function () { dirty = true };   // app.js har chizishda ma'lumot yangilanganini bildiradi
   function frame(now) {
@@ -620,35 +620,12 @@
   schedule();
 })();
 
-/* Texture selection follows actual per-player colours. No fabricated players,
-   altered outcomes, balance edits or replacement of the game controller. */
+/* Leaderboard layout state. */
 (function () {
-  'use strict';
-  const root=document.documentElement, track=document.getElementById('pvTrack'),
-        leader=document.getElementById('leader');
-  const ctx=document.createElement('canvas').getContext('2d');
-  let pending=0;
-  function tone(value) {
-    if(!ctx || !value)return '';
-    ctx.fillStyle='#000000';ctx.fillStyle=value;
-    const hex=ctx.fillStyle;
-    if(!/^#[0-9a-f]{6}$/i.test(hex))return '';
-    const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
-    if(g>r*1.18 && g>b*1.04)return 'green';
-    if(b>g*1.15 && r>g*1.05)return 'purple';
-    return '';
-  }
-  function paint() {
-    pending=0;
-    root.classList.toggle('riki-pvt-leader',Boolean(leader && leader.classList.contains('on')));
-    if(!track)return;
-    for(const card of track.querySelectorAll('.scard')) {
-      const t=tone(card.style.getPropertyValue('--c').trim());
-      if(t)card.dataset.pvtTone=t;else delete card.dataset.pvtTone;
-    }
-  }
-  function schedule(){if(!pending)pending=requestAnimationFrame(paint);}
-  if(track)new MutationObserver(schedule).observe(track,{childList:true,subtree:true});
-  if(leader)new MutationObserver(schedule).observe(leader,{attributes:true,attributeFilter:['class']});
-  schedule();
+  const leader=document.getElementById('leader');
+  if(!leader)return;
+  const sync=()=>document.documentElement.classList.toggle('riki-pvt-leader',leader.classList.contains('on'));
+  new MutationObserver(sync).observe(leader,{attributes:true,attributeFilter:['class']});
+  sync();
 })();
+
