@@ -228,11 +228,22 @@ function ui(now){
     if (mt) { if (!mo) { mo = document.createElement('div'); mo.className = 'more'; L.appendChild(mo) } if (mo.textContent !== mt) mo.textContent = mt } else if (mo) mo.remove();
   }
   const B = document.getElementById('rkBtn');
-  let cls = '', txt = 'Place bet';
-  if (RK.next && RK.phase !== 'wait') { cls = 'e-grey'; txt = 'Cancel Bet' }
+  // This renderer owns the button's appearance. Never alternate with the
+  // legacy renderer, and do not rebuild unchanged labels on every tick.
+  let cls = '', txt = 'Place bet', markup = null;
+  if (RK.next && RK.phase !== 'wait') {
+    cls = 'wait';
+    markup = `Next round · ${g$(RK.next.amt)} <small style="opacity:.7;font-weight:600">tap to cancel</small>`;
+  }
   else if (RK.my && !RK.my.out && RK.phase === 'fly') { cls = 'e-cash'; txt = 'Cash Out' }
   else if (RK.my && !RK.my.out && RK.phase === 'wait') { cls = 'e-grey'; txt = 'Waiting' }
-  B.className = 'bigbtn ' + cls; if (B.textContent !== txt) B.textContent = txt;
+  const buttonClass = ('bigbtn ' + cls).trim();
+  if (B.className.trim() !== buttonClass) B.className = buttonClass;
+  const labelKey = markup === null ? 'text:'+txt : 'html:'+markup;
+  if (B._erkLabelKey !== labelKey) {
+    if (markup === null) B.textContent = txt; else B.innerHTML = markup;
+    B._erkLabelKey = labelKey;
+  }
 }
 (function loop(now) { if (cur === 'rocket' && !document.hidden) { draw(now); ui(now); } else { lastFrame=0; } requestAnimationFrame(loop); })(performance.now());
 // Local non-monetary practice only: reflect the existing click handler

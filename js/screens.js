@@ -2390,7 +2390,7 @@ rkRender = function (f) {
   _rkR11(f);
   const b = $id('rkBtn'); if (!window.ERK_ON && b && RK.my && RK.my.out && RK.phase === 'fly') { b.className = 'bigbtn ok'; const nf = RK.my.nf || (typeof LV !== 'undefined' && LV.paidRk === RK.round ? LV.rkNf : null); b.innerHTML = nf ? `✓ Won ${esc(nf.g.n)} · ${g$(nf.p)}` : `✓ Cashed out ${g$(RK.my.amt * RK.my.out)}` }
   if (b && /^Place bet \(next round\)$/.test(b.textContent.trim())) b.textContent = 'Place bet';
-  if (b && RK.next && RK.phase !== 'wait') { b.className = 'bigbtn wait'; b.innerHTML = `Next round · ${g$(RK.next.amt)} <small style="opacity:.7;font-weight:600">tap to cancel</small>` }
+  if (!window.ERK_ON && b && RK.next && RK.phase !== 'wait') { b.className = 'bigbtn wait'; b.innerHTML = `Next round · ${g$(RK.next.amt)} <small style="opacity:.7;font-weight:600">tap to cancel</small>` }
   const h = $id('rkHist'); if (h && !h._v11) { h._v11 = 1 }
   $$('#rkHist span').forEach(e => { const v = parseFloat(e.textContent); if (!isNaN(v) && !e.classList.contains('bet')) { e.className = (e.classList.contains('now') ? 'now ' : '') + (v < 1.2 ? 'c-red' : v < 2 ? 'c-grn' : v < 5 ? 'c-blu' : v < 10 ? 'c-pur' : 'c-gld') } });
 };
