@@ -268,7 +268,8 @@
 // =====================================================================
 (function () {
   const STEP = 360 / 11, W = 16.7, R = 134.2;
-  let th0 = 30, last = performance.now(), w = 0, sig = '';
+  let th0 = 30, last = performance.now(), w = 0, sig = '', dirty = true, pl = [];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const ring = document.getElementById('pvRing'); if (!ring) return;
   const els = new Map();
   const tileHTML = p => {
@@ -276,18 +277,23 @@
     const gf = p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
     return `<img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b>`;
   };
-  window.pvRingData = function () { sig = '' };   // app.js har chizishda ma'lumot yangilanganini bildiradi
+  window.pvRingData = function () { dirty = true };   // app.js har chizishda ma'lumot yangilanganini bildiradi
   function frame(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    const target = (typeof PV !== 'undefined' && PV.phase === 'wait') ? W : 0;
+    if (document.hidden || !ring.closest('.screen.on')) { w = 0; requestAnimationFrame(frame); return; }
+    const target = (!reducedMotion.matches && typeof PV !== 'undefined' && PV.phase === 'wait') ? W : 0;
     w += (target - w) * Math.min(1, dt / .17);   // ≈0.5 s da to'xtaydi (89.5→90.0 s)
     if (Math.abs(w) < .05 && !target) w = 0;
     th0 -= w * dt;
-    const pl = (typeof PV !== 'undefined' ? PV.pl : []) || [], P = Math.max(6, pl.length);
+    if (dirty) {
+      dirty = false;
+      pl = (typeof PV !== 'undefined' ? PV.pl : []) || [];
+      const nextSig = JSON.stringify(pl.map(p => [p.name,p.amt,p.c,(p.gifts || []).map(g => [g.g,g.i,g.m,g.ms,g.v,g.p])]));
+      if (nextSig !== sig) { sig = nextSig; els.forEach(e => e.remove()); els.clear(); }
+    }
+    const P = Math.max(6, pl.length);
     // ko'rinadigan oraliq: θ ∈ [-60°, 240°]
     const kMin = Math.ceil((-60 - th0) / STEP), kMax = Math.floor((240 - th0) / STEP);
-    const s2 = pl.map(p => p.name + ':' + p.amt + ':' + p.c).join('|');
-    if (s2 !== sig) { sig = s2; els.forEach(e => e.remove()); els.clear() }
     for (const [k, e] of els) if (k < kMin || k > kMax) { e.remove(); els.delete(k) }
     for (let k = kMin; k <= kMax; k++) {
       let e = els.get(k);
@@ -372,7 +378,7 @@
     lastWidth = width;
     const style = getComputedStyle(active);
     const available = width - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
-    const reference = document.querySelector('#tvt .tvcard') ? 360 : 430;
+    const reference = document.querySelector('#tvt .tvcard') ? 390 : 430;
     const scale = Math.max(.68,Math.min(1.23,available/reference));
     active.style.setProperty('--riki-arc-scale', String(Math.round(scale*10000)/10000));
   }
@@ -385,4 +391,39 @@
   window.addEventListener('resize',schedule,{passive:true});
   if (window.visualViewport) window.visualViewport.addEventListener('resize',schedule,{passive:true});
   schedule();
+})();
+
+/* RIKI PVT animation pass 2026-12-05. Real DOM values only. */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = ['pvTimer','tvTimer','pvPool'];
+  const watches = [];
+  function syncVisibility() {
+    root.classList.toggle('pvt-motion-paused',document.hidden || reduce.matches);
+  }
+  function watchValue(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let last = el.textContent.trim(), animation = null;
+    const observer = new MutationObserver(function () {
+      const next = el.textContent.trim();
+      if (last === next) return;
+      last = next;
+      if (document.hidden || reduce.matches || !el.closest('.screen.on')) return;
+      if (typeof el.animate !== 'function') return;
+      if (animation) animation.cancel();
+      animation = el.animate([{opacity:.72},{opacity:1}],{
+        duration:140,easing:'cubic-bezier(.2,.8,.2,1)'
+      });
+    });
+    observer.observe(el,{childList:true,characterData:true,subtree:true});
+    watches.push(observer);
+  }
+  timers.forEach(watchValue);
+  document.addEventListener('visibilitychange',syncVisibility);
+  if (typeof reduce.addEventListener === 'function') reduce.addEventListener('change',syncVisibility);
+  else if (typeof reduce.addListener === 'function') reduce.addListener(syncVisibility);
+  syncVisibility();
 })();
