@@ -1264,3 +1264,36 @@ html.pvt-motion-paused #pvTimer.l::before { animation-play-state:paused!importan
   html.riki-pvt-active .pvt-ambient::before,
   html.riki-pvt-active .pvt-light-wave::after { animation:none!important; }
 }
+
+/* TvT finish: the confirmed winner takes over the complete arena.
+   A separate layer avoids clashes with legacy pseudo-elements and overlays. */
+#tvt #tvWinnerSurface {
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  display:none; border-radius:inherit; background-size:100% 100%;
+  background-position:center; background-repeat:no-repeat;
+}
+#tvt #tvArena.tv-finish #tvWinnerSurface { display:block; }
+#tvt #tvWinnerSurface[data-winner="ice"] {
+  background-color:#319ac3;
+  background-image:url(../assets/tvt/ice_full.png);
+}
+#tvt #tvWinnerSurface[data-winner="fire"] {
+  background-color:#b4441b;
+  background-image:url(../assets/tvt/fire_full.png);
+}
+#tvt #tvArena.tv-finish::after { opacity:0!important; }
+#tvt #tvArena.tv-finish #tvBall { z-index:5!important; }
+#tvt #tvArena.tv-finish .tvstk { z-index:4!important; }
+#tvt #tvArena.tv-finish .pvt-light-wave,
+#tvt #tvArena.tv-finish .pvt-ambient { opacity:0; transition:opacity .35s ease; }
+#tvt #tvArena.tv-finish #tvMsg { opacity:0!important; }
+#tvt #tvArena.tv-finish .ip,#tvt #tvArena.tv-finish .fp { transition:opacity .3s ease; }
+#tvt #tvArena.tv-finish:has(#tvWinnerSurface[data-winner="ice"]) .fp,
+#tvt #tvArena.tv-finish:has(#tvWinnerSurface[data-winner="fire"]) .ip,
+#tvt #tvArena.tv-finish-complete :is(.ip,.fp) { opacity:0!important; }
+#tvt #tvArena.tv-finish:not(.tv-finish-complete) #tvRes { visibility:hidden!important; }
+#tvt #tvArena.tv-finish-complete #tvRes.on { z-index:6!important; animation:tv-finish-label .24s ease-out both; }
+@keyframes tv-finish-label { from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translate(-50%,0)} }
+@media(prefers-reduced-motion:reduce) {
+  #tvt #tvArena.tv-finish-complete #tvRes.on { animation:none; }
+}

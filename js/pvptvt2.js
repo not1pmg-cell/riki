@@ -15,42 +15,101 @@
     if (ring) ring.classList.toggle('hot', TV.phase === 'wait' && TV.end > 0 && TV.end - Date.now() <= 5000);
   }
   setInterval(sync, 250);
-  // 409.mp4 9:25.42 arenada "Ice wins" → 9:26.99 natija varag'i (+1.57 s, bir kadrda); faqat ishtirok etgan bo'lsa (UNCLEAR: tomoshabinlar uchun)
-  let rShown = null;
-  // jonli rejim zaxirasi: server 'done' fazasini yuborganda (animatsiya o'tkazib yuborilgan bo'lsa ham) natija varag'i ochiladi
-  window.tvShowLive = function (d, pl) {
-    if (rShown === d.id || !pl.some(p => p.me)) return; rShown = d.id;
+  // Winner reveal is presentation only: the game/server supplies the winner.
+  const FILL_MS = 3000, HOLD_MS = 1570;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const layer = $id('tvWinnerSurface');
+  let reveal = null, pending = null, playingId = null, rShown = null;
+  const key = value => String(value);
+  const winnerOK = w => w === 'ice' || w === 'fire';
+
+  function clearReveal() {
+    if (reveal && reveal.animation) reveal.animation.cancel();
+    reveal = null; pending = null;
+    ar.classList.remove('w-ice','w-fire','w-go','tv-finish','tv-finish-complete');
+    if (layer) { layer.removeAttribute('data-winner'); layer.style.removeProperty('clip-path'); }
+  }
+  function beginReveal(id, winner) {
+    if (!layer || !winnerOK(winner) || key(TV.game) !== key(id) || TV.phase !== 'done') return;
+    if (reveal && reveal.id === key(id)) return;
+    if (reveal && reveal.animation) reveal.animation.cancel();
+    const width = ar.clientWidth || 390;
+    const ice = $id('tvIce');
+    const edge = Math.max(0,Math.min(100,((ice ? ice.offsetWidth : width/2)-54)/width*100));
+    const isIce = winner === 'ice';
+    const duration = reduced.matches ? 0 : FILL_MS;
+    const polygon = x => {
+      const a = x+'%', b = (x+(isIce?1.6:-1.6))+'%', d = (x+(isIce?-.8:.8))+'%';
+      return isIce
+        ? 'polygon(0 0,'+a+' 0,'+b+' 14%,'+d+' 28%,'+b+' 45%,'+a+' 61%,'+d+' 79%,'+b+' 91%,'+a+' 100%,0 100%)'
+        : 'polygon('+a+' 0,100% 0,100% 100%,'+a+' 100%,'+b+' 91%,'+d+' 79%,'+a+' 61%,'+b+' 45%,'+d+' 28%,'+b+' 14%)';
+    };
+    const final = polygon(isIce ? 104 : -4);
+    layer.dataset.winner = winner;
+    layer.style.clipPath = final;
+    ar.classList.remove('w-ice','w-fire','w-go');
+    ar.classList.add('tv-finish');
+    ar.classList.remove('tv-finish-complete');
+    const state = { id:key(id), winner, start:performance.now(), duration, animation:null };
+    reveal = state;
+    function complete() {
+      if (reveal !== state || key(TV.game) !== state.id || TV.phase !== 'done') return;
+      layer.style.clipPath = 'inset(0)';
+      ar.classList.add('tv-finish-complete');
+    }
+    if (duration && typeof layer.animate === 'function') {
+      const anim = layer.animate([{clipPath:polygon(edge)},{clipPath:final}],{
+        duration,easing:'cubic-bezier(.45,0,.35,1)',fill:'none'
+      });
+      state.animation = anim; anim.onfinish = complete;
+    } else complete();
+  }
+  function present(round) {
+    if (!round || !reveal || reveal.id !== key(round.id) || rShown === reveal.id) return;
     if (typeof cur !== 'undefined' && cur !== 'tvt') return;
-    window.tvRound && window.tvRound({ id: d.id, win: d.win, i: Math.round(pl.filter(p => p.team === 'ice').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, f: Math.round(pl.filter(p => p.team === 'fire').reduce((a, p) => a + (+p.amt || 0), 0) * 100) / 100, pl });
+    if (performance.now()-reveal.start < reveal.duration+HOLD_MS) return;
+    if (!ar.classList.contains('tv-finish-complete')) {
+      layer.style.clipPath = 'inset(0)';
+      ar.classList.add('tv-finish-complete');
+    }
+    if (typeof window.tvRound !== 'function') return;
+    rShown = reveal.id; window.tvRound(round);
+  }
+  window.tvShowLive = function (d, pl) {
+    if (!d || !winnerOK(d.win) || key(d.id) !== key(TV.game) || rShown === key(d.id)) return;
+    if (TV.phase !== 'play' && TV.phase !== 'done') return;
+    pending = {id:d.id,win:d.win,
+      i:Math.round(pl.filter(p=>p.team==='ice').reduce((a,p)=>a+(+p.amt||0),0)*100)/100,
+      f:Math.round(pl.filter(p=>p.team==='fire').reduce((a,p)=>a+(+p.amt||0),0)*100)/100,pl};
+    if (TV.phase === 'done' && playingId !== key(d.id)) beginReveal(d.id,d.win);
   };
   setInterval(() => {
-    if (TV.phase !== 'done' || !TV.win || !TV.doneAt || rShown === TV.game || Date.now() - TV.doneAt < 3700) return;   // g'olib rang 3 s da to'liq yoyilgach
-    const all = TV.ice.map(p => ['ice', p]).concat(TV.fire.map(p => ['fire', p]));
-    // 210132.mp4 231.5 s: natija varag'i tomoshabinga ham ochiladi (faqat botlar o'ynaganda ham)
+    if (TV.phase !== 'done' || !winnerOK(TV.win)) return;
+    if (playingId === key(TV.game)) return;
+    beginReveal(TV.game,TV.win);
+    if (pending && key(pending.id) === key(TV.game)) { present(pending); return; }
+    const all=TV.ice.map(p=>['ice',p]).concat(TV.fire.map(p=>['fire',p]));
     if (!all.length) return;
-    rShown = TV.game;
-    if (typeof cur !== 'undefined' && cur !== 'tvt') return;
-    const sum = t => TV[t].reduce((a, p) => a + (+p.amt || 0), 0);
-    window.tvRound && window.tvRound({ id: TV.game, win: TV.win, i: Math.round(sum('ice') * 100) / 100, f: Math.round(sum('fire') * 100) / 100, pl: all.map(([team, p]) => ({ name: p.name, photo: p.photo, bot: p.bot, me: !!p.me, team, amt: +p.amt || 0 })) });
-  }, 100);
+    const sum=t=>TV[t].reduce((a,p)=>a+(+p.amt||0),0);
+    present({id:TV.game,win:TV.win,i:Math.round(sum('ice')*100)/100,f:Math.round(sum('fire')*100)/100,
+      pl:all.map(([team,p])=>({name:p.name,photo:p.photo,bot:p.bot,me:!!p.me,team,amt:+p.amt||0}))});
+  },100);
 
   const play0 = window.tvPlay;
   window.tvPlay = async function (forced) {
-    ar.classList.remove('w-ice', 'w-fire', 'w-go');
+    clearReveal();
+    const id = key(TV.game); playingId=id;
     sec.classList.add('tvplay');
-    const r = await play0.apply(this, arguments);
-    const w = TV.win;
-    if (w) {   // 142912.mp4 40.0–40.4 s: g'olib rangi chegaradan chetga qarab yoyiladi
-      const e = ($id('tvIce').getBoundingClientRect().width - 40) / ar.clientWidth * 100;
-      ar.style.setProperty('--we', Math.max(0, Math.min(100, e)).toFixed(1) + '%');
-      ar.classList.add('w-' + w); void ar.offsetWidth; ar.classList.add('w-go');
+    try { return await play0.apply(this,arguments); }
+    finally {
+      if (playingId === id) playingId=null;
+      if (key(TV.game) === id && TV.phase === 'done') beginReveal(TV.game,TV.win);
     }
-    return r;
   };
   const reset0 = window.tvReset;
   window.tvReset = function () {
-    ar.classList.remove('w-ice', 'w-fire', 'w-go'); sec.classList.remove('tvplay');
-    return reset0.apply(this, arguments);
+    playingId=null; clearReveal(); sec.classList.remove('tvplay');
+    return reset0.apply(this,arguments);
   };
   // devorga urilish: arena "hit" klassini oladi — to'p joyida halqa chiqadi
   new MutationObserver(() => {
