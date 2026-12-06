@@ -2647,7 +2647,7 @@ async def admin_adjust(bot: Bot, admin_id: int, who: str, amount: float, sign: i
             await bot.send_message(int(uid), f"✅ Balance topped up: <b>+{fg(amount)} TON</b>")
     except Exception as e:  # noqa: BLE001
         log.info("admin xabari yuborilmadi: %s", e)
-    return f"✅ {'+' if sign > 0 else '−'}{fg(amount)} TON → <b>{u.get('name', uid)}</b> (<code>{uid}</code>)\nApplied when they open the app."
+    return f"✅ {'+' if sign > 0 else '−'}{fg(amount)} TON → <b>{_html.escape(str(u.get('name') or uid))}</b> (<code>{uid}</code>)\nApplied when they open the app."
 
 
 GROUP_HELP = (
@@ -2686,7 +2686,7 @@ async def cmd_target(message: Message, command: CommandObject):
 
 
 def who(uid: str, u: dict) -> str:
-    return f"<b>{u.get('name', uid)}</b>{(' @' + u['username']) if u.get('username') else ''} (<code>{uid}</code>)"
+    return f"<b>{_html.escape(str(u.get('name') or uid))}</b>{(' @' + u['username']) if u.get('username') else ''} (<code>{uid}</code>)"
 
 
 async def admin_cmd(message: Message, command: CommandObject, bot: Bot, kind: str) -> None:
@@ -3103,7 +3103,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         await edit(admin_home_text(), reply_markup=admin_kb())
     elif act == "users":
         us = sorted(store.d["users"].items(), key=lambda kv: kv[1].get("seen", 0), reverse=True)[:30]
-        lines = [f"<code>{k}</code> {v.get('name', '')} {('@' + v['username']) if v.get('username') else ''}" for k, v in us]
+        lines = [f"<code>{k}</code> {_html.escape(str(v.get('name') or ''))} {('@' + v['username']) if v.get('username') else ''}" for k, v in us]
         await edit("<b>👥 Players (last active)</b>\n" + ("\n".join(lines) or "—"), reply_markup=back_kb())
     elif act in ("add", "sub"):
         ADMIN_WAIT[uid] = act
@@ -3311,7 +3311,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
         await edit("🚫 Send player ID or @username to ban / unban (toggle).", reply_markup=back_kb())
     elif act == "topbal":
         us = sorted(store.d["users"].items(), key=lambda kv: kv[1].get("bal", 0), reverse=True)[:25]
-        lines = [f"<code>{k}</code> {v.get('name', '')} — <b>{fg(v.get('bal', 0))}</b> TON · 🎁 {v.get('inv', 0)} ({fg(v.get('invv', 0))}){' 🚫' if v.get('banned') else ''}" for k, v in us if v.get("bal", 0) or v.get("inv", 0)]
+        lines = [f"<code>{k}</code> {_html.escape(str(v.get('name') or ''))} — <b>{fg(v.get('bal', 0))}</b> TON · 🎁 {v.get('inv', 0)} ({fg(v.get('invv', 0))}){' 🚫' if v.get('banned') else ''}" for k, v in us if v.get("bal", 0) or v.get("inv", 0)]
         await edit("<b>💰 Top balances</b> (as reported by players' apps)\n" + ("\n".join(lines) or "—"), reply_markup=back_kb())
     elif act == "ga":
         act_g = [g for g in store.d["giveaways"] if g.get("status") == "active"]
@@ -3539,11 +3539,11 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
                 if cb > 0:
                     W.credit(int(k), -cb, "admin", "Admin: balance set to 0", src="admin", admin=uid)
                 W.log(uid, "balance_zero", k, f"-{fg(cb)} TON")
-                txt = f"✅ Balance of <b>{v.get('name', k)}</b> (<code>{k}</code>) is now 0."
+                txt = f"✅ Balance of <b>{_html.escape(str(v.get('name') or k))}</b> (<code>{k}</code>) is now 0."
             else:
                 v["banned"] = not v.get("banned")
                 W.set_status(int(k), "banned" if v["banned"] else "active")
-                txt = f"{'🚫 Banned' if v['banned'] else '✅ Unbanned'}: <b>{v.get('name', k)}</b> (<code>{k}</code>)"
+                txt = f"{'🚫 Banned' if v['banned'] else '✅ Unbanned'}: <b>{_html.escape(str(v.get('name') or k))}</b> (<code>{k}</code>)"
             store.save()
         await message.answer(txt, reply_markup=admin_kb())
     elif act == "find":
@@ -3554,7 +3554,7 @@ async def on_admin_input(message: Message, bot: Bot) -> None:
         k, v = f
         deps = [x for x in store.d.get("deposits", []) if str(x["uid"]) == k and x.get("src") in ("TON", "Stars")]
         await message.answer(
-            f"👤 <b>{v.get('name', '')}</b> {('@' + v['username']) if v.get('username') else ''}\nID: <code>{k}</code>\n"
+            f"👤 <b>{_html.escape(str(v.get('name') or ''))}</b> {('@' + v['username']) if v.get('username') else ''}\nID: <code>{k}</code>\n"
             f"Deposits: <b>{len(deps)}</b> · {round(sum(x['amount'] for x in deps), 2)} TON\n"
             f"Balance (app): <b>{fg(v.get('bal', 0))}</b> TON · 🎁 {v.get('inv', 0)} gifts ({fg(v.get('invv', 0))})\n"
             f"Admin adjustments: {v.get('adm', 0)}\nPvP score: {v.get('pvp', 0)} · points: {v.get('points', 0)}"
@@ -3590,7 +3590,7 @@ async def cmd_users(message: Message) -> None:
     if not message.from_user or message.from_user.id not in ADMIN_IDS:
         return
     us = sorted(store.d["users"].items(), key=lambda kv: kv[1].get("seen", 0), reverse=True)[:30]
-    lines = [f"<code>{k}</code> {v.get('name', '')} {('@' + v['username']) if v.get('username') else ''}" for k, v in us]
+    lines = [f"<code>{k}</code> {_html.escape(str(v.get('name') or ''))} {('@' + v['username']) if v.get('username') else ''}" for k, v in us]
     await message.answer("<b>Players</b>\n" + ("\n".join(lines) or "—"))
 
 
@@ -3719,7 +3719,7 @@ def a2_user_card(uid: int) -> tuple[str, InlineKeyboardMarkup]:
     plays = W.db.execute("SELECT COUNT(*) FROM plays WHERE uid=?", (uid,)).fetchone()[0]
     dep = to_t(W.db.execute("SELECT COALESCE(SUM(delta),0) FROM tx WHERE uid=? AND type='deposit'", (uid,)).fetchone()[0])
     rank = W.rank(uid)
-    txt = t("uc", name=u["name"] or su.get("name", "Player"), un=("@" + u["username"]) if u["username"] else "", id=uid,
+    txt = t("uc", name=_html.escape(str(u["name"] or su.get("name") or "Player")), un=("@" + u["username"]) if u["username"] else "", id=uid,
             status=t("st_banned") if u["status"] == "banned" else t("st_active"), bal=_num(to_t(u["bal"])),
             prev=_num(to_t(last[0]["prev"])) if last else "—", rank=f"#{rank}" if rank else t("no_rank"),
             ni=len(items), iv=_num(round(sum(x["v"] for x in items), 2)), turn=_num(to_t(u["turnover"])), plays=plays, dep=_num(dep),
@@ -3734,9 +3734,9 @@ def a2_user_card(uid: int) -> tuple[str, InlineKeyboardMarkup]:
 def _tx_line(r) -> str:
     nm = store.d["users"].get(str(r["uid"]), {}).get("name", r["uid"])
     adm = f" 👮{r['admin']}" if r.get("admin") else ""
-    return (f"<code>{time.strftime('%d.%m %H:%M', time.localtime(r['ts'] / 1000))}</code> {nm} · {ty(r['type'])}"
+    return (f"<code>{time.strftime('%d.%m %H:%M', time.localtime(r['ts'] / 1000))}</code> {_html.escape(str(nm))} · {ty(r['type'])}"
             f"{(' ' + r['game']) if r['game'] else ''} <b>{to_t(r['delta']):+g}</b> → {fg(to_t(r['new']))}{adm}"
-            + (f"\n      <i>{r['reason'][:60]}</i>" if r["type"] in ("admin", "bonus", "transfer_in", "transfer_out") and r["reason"] else ""))
+            + (f"\n      <i>{_html.escape(str(r['reason'])[:60])}</i>" if r["type"] in ("admin", "bonus", "transfer_in", "transfer_out") and r["reason"] else ""))
 
 
 async def a2_apply_adjust(bot: Bot, admin: int, uid: int, amount: float, reason: str) -> str:
@@ -3855,7 +3855,7 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
         await edit((t("ban_ok") if ban else t("unban_ok")) + "\n\n" + txt, kb)
     elif act == "ut":
         tu = int(a[1]); rows = W.history(tu, 25)
-        await edit(f"📜 <b>{(W.user(tu) or {}).get('name', tu)}</b>\n" + ("\n".join(_tx_line(r) for r in rows) or t("tx_none")), _kb([_back_row(f"a2:uc:{tu}")]))
+        await edit(f"📜 <b>{_html.escape(str((W.user(tu) or {}).get('name') or tu))}</b>\n" + ("\n".join(_tx_line(r) for r in rows) or t("tx_none")), _kb([_back_row(f"a2:uc:{tu}")]))
     elif act == "ug":
         tu = int(a[1]); h = G.history(tu, None, 20)
         lines = [f"<code>{time.strftime('%d.%m %H:%M', time.localtime(x['t'] / 1000))}</code> {x['game']} · {fg(x['bet'])} → <b>{fg(x['pay'])}</b>" + (f" (x{fg(x['mult'])})" if x["mult"] else "") for x in h]
@@ -3897,7 +3897,7 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
         off = int(a[1]); rows = W.leaderboard(20, off)
         n = W.db.execute("SELECT COUNT(*) FROM users WHERE bal>0 AND status='active'").fetchone()[0]
         last = W.db.execute("SELECT MAX(ts) FROM tx").fetchone()[0]
-        lines = [f"{off + i + 1}. {r['name']} — <b>{_num(r['bal'])}</b>" for i, r in enumerate(rows)]
+        lines = [f"{off + i + 1}. {_html.escape(str(r['name'] or ''))} — <b>{_num(r['bal'])}</b>" for i, r in enumerate(rows)]
         nav = []
         if off:
             nav.append((t("prev"), f"a2:lb:{max(0, off - 20)}"))
@@ -3987,7 +3987,7 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
                 store.d.setdefault("roles", {}).pop(a[1], None); store.save()
             W.log(uid, "role_remove", a[1])
         roles = store.d.get("roles", {})
-        lst = "\n".join(f"• <code>{k}</code> {store.d['users'].get(k, {}).get('name', '')} — <b>{v}</b>" for k, v in roles.items()) or "—"
+        lst = "\n".join(f"• <code>{k}</code> {_html.escape(str(store.d['users'].get(k, {}).get('name') or ''))} — <b>{v}</b>" for k, v in roles.items()) or "—"
         rows = [[(f"🗑 {k} ({v})", f"a2:rl-:{k}")] for k, v in roles.items()]
         await edit(t("roles_title", owners=", ".join(map(str, ADMIN_IDS)) or "—", list=lst), _kb(rows + [[(t("roles_add"), "a2:rl+")], _back_row()]))
     elif act == "rl+":
@@ -4004,7 +4004,7 @@ async def a2_input(message: Message, bot: Bot, act: str) -> None:
             await message.answer(t("not_found"), reply_markup=_kb([_back_row()])); return
         if act == "a2txu":
             tu = res[0]["id"]; rows = W.history(tu, 25)
-            await message.answer(f"📜 <b>{res[0]['name'] or tu}</b>\n" + ("\n".join(_tx_line(r) for r in rows) or t("tx_none")), reply_markup=_kb([_back_row(f"a2:uc:{tu}")]))
+            await message.answer(f"📜 <b>{_html.escape(str(res[0]['name'] or tu))}</b>\n" + ("\n".join(_tx_line(r) for r in rows) or t("tx_none")), reply_markup=_kb([_back_row(f"a2:uc:{tu}")]))
             return
         if len(res) == 1:
             c, kb = a2_user_card(res[0]["id"])
