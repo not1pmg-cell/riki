@@ -264,7 +264,11 @@ function go(id, noPush) {
   cur = id;
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   const NAVT = [...document.querySelectorAll('nav button')].map(b => b.dataset.go); // IMG_0290–0292: o'yin ekranlarida ham Home pill binafsha
-  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id || (b.dataset.go === 'home' && !NAVT.includes(id))));
+  $('nav button').forEach(b => {
+    const active = b.dataset.go === id || (b.dataset.go === 'home' && !NAVT.includes(id));
+    b.classList.toggle('on', active);
+    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   const main = MAIN_HDR.includes(id);
   $('#hMain').style.display = main ? 'flex' : 'none';
   $('#hPill').style.display = main ? 'none' : 'flex';

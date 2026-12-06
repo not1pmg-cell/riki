@@ -1845,7 +1845,10 @@ nav{background:#2a2a2a;border-top:1px solid #303030}
 #profile .pfn2{display:none}
 /* bottom sheets like the video */
 .modal.sheet2{align-items:flex-end;padding:0;background:#000000a6}
-.modal.sheet2 .mbox{width:100%;max-width:480px;border-radius:24px 24px 0 0;margin:0 auto;max-height:86vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom));animation:shUp .28s cubic-bezier(.2,.9,.3,1)}
+/* V6 main-C7ry6fwC: stable viewport and largest safe-area inset for sheets. */
+.modal.sheet2 .mbox{width:100%;max-width:480px;border-radius:24px 24px 0 0;margin:0 auto;max-height:86vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom));animation:shUp .28s cubic-bezier(.2,.9,.3,1);box-sizing:border-box;overscroll-behavior:contain}
+@supports(height:100dvh){.modal.sheet2 .mbox{max-height:min(86dvh,calc(var(--tg-viewport-stable-height,100dvh) - 16px));padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--tg-viewport-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px),var(--safe-area-bottom,0px)))}}
+@media(prefers-reduced-motion:reduce){.modal.sheet2 .mbox{animation:none}}
 @keyframes shUp{from{transform:translateY(60%);opacity:.4}to{transform:none;opacity:1}}
 #tvRT .tvhic{position:static!important;transform:none!important}
 #tvt .arena{height:128px}
