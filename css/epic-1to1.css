@@ -1045,3 +1045,36 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
  .app>#backpack.on,.app>#invite.on,.app>#leader.on{max-width:var(--desktop-content,468px)!important}
  #leader .lbme{width:calc(var(--desktop-content,468px) - 32px);max-width:calc(100% - 32px)!important}
 }
+
+
+/* Capture V6 source class geometry: epic-backpack-C9QCE_Zn,
+   epic-invite-CJop0GuI, epic-leaderboard-BZj2EGgj.
+   Visual rules only; no external scripts or payment behavior. */
+#backpack .sendc{background:linear-gradient(90deg,#2c2c2c,#363636)!important;border-color:#8774e133!important;border-radius:12px!important}
+#backpack .sendc button,#invite .ivb .btn-p,#ivHow .ivok{background:linear-gradient(90deg,#8774e1,#7b68d4)!important;transition:transform .2s,opacity .2s}
+#backpack .sendc button:active,#invite .ivb button:active,#ivHow .ivok:active{transform:scale(.98)}
+#backpack .bpc{border-color:#8774e1!important}
+#backpack .bpc .im em{background:#0009;border:1px solid #ffffff1a;backdrop-filter:blur(4px);border-radius:8px}
+#backpack .bpc .im .gi-wrap{width:min(118px,calc(100% - 40px));max-width:100%}
+#backpack .bpe{background:#2c2c2c;border-color:#4444444d;border-radius:16px}
+#backpack .bphelp{background:#2c2c2c;border:1px solid #4444444d;border-radius:12px}
+#invite .ivc,#invite .ivb,#invite .ivs,#invite .ivm{background:#2c2c2c!important}
+#invite .ivc{margin-top:12px!important}
+#invite .ivc .ivt{width:48px;height:48px}
+#invite .ivb,#invite .ivs,#invite .ivm{border-radius:12px!important;margin-top:24px!important}
+#invite .ivb .btn-d{background:#363636!important}
+#invite .ivm .ne{padding:24px 0;color:#ffffff66}
+#invite .iv-empty-icon{width:48px;height:48px;border-radius:50%;background:#363636;color:#ffffff33;display:grid;place-items:center;margin:0 auto 12px;font-size:24px}
+#invite .iv-empty-icon svg{width:24px;height:24px}
+#ivHow .mbox{background:#2c2c2c!important}
+#leader .lbc{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#111222,#171a2b,#0f101c)!important;border-color:#ffffff1a!important;border-radius:16px!important;padding:16px!important}
+#leader .lbc::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 0,#93c5fd33,transparent 48%),radial-gradient(ellipse at 0 100%,#fde68a26,transparent 45%)}
+#leader .lbc p{text-align:center;color:#ffffffb3!important;font-weight:500!important;font-size:14px!important}
+#leader .lbc .t button{width:44px!important;height:44px!important;flex:none}
+#leader .lbc .ends{border-color:#f59e0b4d!important;background:linear-gradient(90deg,#f59e0b33,#f9731633)!important}
+#leader .lr .pz{background:#363636!important;border:1px solid #ffffff1a;box-sizing:border-box}
+#leader .lr .lpt,#leader .lbme .lpt{background:#8774e133!important;border:1px solid #8774e14d!important;color:#8774e1!important}
+#leader .lbme{background:#2c2c2ce6;backdrop-filter:blur(4px);border-radius:12px}
+@media(prefers-reduced-motion:reduce){
+ #backpack .sendc button,#invite .ivb button,#ivHow .ivok{transition:none!important;transform:none!important}
+}
