@@ -165,15 +165,80 @@
     if (card && event.target === card) { event.preventDefault(); card.click(); }
   });
 
+
+  // riki-reference-ui-motion: neutral interface transitions adapted from the
+  // supplied CSS keyframes (fade-up-mobile, fade-in-mobile, slide-up, pop).
+  // Prefix keyframes to avoid collisions with the existing application.
+  visualStyle.textContent += `
+    @keyframes riki-ref-fade-up {0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes riki-ref-fade-in {0%{opacity:0}to{opacity:1}}
+    @keyframes riki-ref-slide-up {0%{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+    @keyframes riki-ref-pop {0%{transform:scale(.8);opacity:0}50%{transform:scale(1.1)}to{transform:scale(1);opacity:1}}
+    @keyframes riki-ref-dots {0%{content:"."}33%{content:".."}66%{content:"..."}to{content:"."}}
+    html.riki-local-visual-20261206 #profile .pfhero {min-width:0;}
+    html.riki-local-visual-20261206 #profile .pfhero > b {max-width:100%;overflow-wrap:anywhere;}
+    html.riki-local-visual-20261206 #profile #lgDd.on {animation:riki-ref-fade-in 180ms ease both;}
+    html.riki-local-visual-20261206 #profile #lgDd button {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+    html.riki-local-visual-20261206 #profile .pfhero .pfc {touch-action:manipulation;max-width:35%;}
+    html.riki-local-visual-20261206 #backpack.on .bph {animation:riki-ref-fade-up 220ms ease both;}
+    html.riki-local-visual-20261206 :is(#anM,#infoM).on {animation:riki-ref-fade-in 160ms ease both;}
+    html.riki-local-visual-20261206 :is(#anM,#infoM).on .mbox {animation:riki-ref-slide-up 240ms cubic-bezier(.2,.7,.25,1) both;}
+    html.riki-local-visual-20261206 #anM .an-id {min-width:0;overflow-wrap:anywhere;}
+    html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) .dots:after {content:".";animation:riki-ref-dots 1.35s infinite steps(1,end);}
+    @media(min-width:425px){
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:size-4"]{width:1rem;height:1rem;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:size-[18px]"]{width:18px;height:18px;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:w-auto"]{width:auto;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:flex-row"]{flex-direction:row;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:gap-1"]{gap:.25rem;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:px-2.5"]{padding-inline:.625rem;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:text-[13px]"]{font-size:13px;}
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) [class~="xsm:text-xs"]{font-size:.75rem;line-height:1rem;}
+      html.riki-local-visual-20261206 #profile #lgDd button {padding-inline:10px;font-size:13px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html.riki-local-visual-20261206 :is(#anM,#infoM).on,
+      html.riki-local-visual-20261206 :is(#anM,#infoM).on .mbox,
+      html.riki-local-visual-20261206 #profile #lgDd.on,
+      html.riki-local-visual-20261206 #backpack.on .bph,
+      html.riki-local-visual-20261206 :is(#profile,#backpack,#anM,#infoM) .dots:after {animation:none!important;}
+    }
+  `;
+  // Keep accessible menu state in sync with the existing navigation handler.
+  const profileRoot = document.getElementById('profile');
+  function syncProfileMenu() {
+    const toggle = document.getElementById('pfLang');
+    const menu = document.getElementById('lgDd');
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-controls','lgDd');
+    toggle.setAttribute('aria-expanded',String(menu.classList.contains('on')));
+    menu.querySelectorAll('button[data-l]').forEach(button => {
+      button.setAttribute('aria-pressed',String(button.classList.contains('on')));
+    });
+  }
+  if (profileRoot) {
+    const profileObserver = new MutationObserver(syncProfileMenu);
+    profileObserver.observe(profileRoot,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    syncProfileMenu();
+  }
+  document.addEventListener('keydown',event => {
+    if(event.key !== 'Escape') return;
+    const menu = document.querySelector('#profile #lgDd.on');
+    if (!menu) return;
+    menu.classList.remove('on');
+    document.getElementById('pfLang')?.focus();
+    event.preventDefault();
+  });
+
   document.head.appendChild(visualStyle);
 
   const explain = () => info('Local Points preview', '<div class="helpb">Free local test Points and virtual items have no real value. Deposits, withdrawals, transfers, wallets and external links are disabled.</div>');
   const label = document.querySelector('#hMain .bal small');
-  if (label) label.textContent = 'Local Points · no cash value';
+  if (label) label.textContent = 'Local demo · no cash value';
   const pill = document.querySelector('#hPill .pill');
   if (pill) {
     const marker = document.createElement('small');
-    marker.textContent = 'Points';
+    marker.textContent = 'Demo';
     marker.style.fontSize = '10px';
     pill.prepend(marker);
   }
