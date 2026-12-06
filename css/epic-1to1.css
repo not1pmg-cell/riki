@@ -200,16 +200,19 @@ html,body,button,input,select,textarea,*{font-family:Roboto,system-ui,-apple-sys
 #hMain .depbtn .dpi{width:18.6px;height:17.3px}
 /* --- LEADERBOARD (frames2/54 qatorlar; frames/10 yuqori karta ×1.176 telefon masshtabi) --- */
 #leader.on{padding:0 15.9px 120px!important}
-#leader .lbc{margin-top:16px;background:linear-gradient(160deg,#1c1d33,#151523)!important;border:1px solid #2b2c45!important;border-radius:18px!important;padding:14px 15px 16px!important;height:auto}
+/* V5 epic-leaderboard: bg-gradient-to-br #111222 / #171a2b / #0f101c. */
+#leader .lbc{margin-top:16px;background:linear-gradient(135deg,#111222,#171a2b,#0f101c)!important;border:1px solid #ffffff1a!important;border-radius:16px!important;padding:16px!important;height:auto}
 #leader .lbc .t{font-size:21px!important;font-weight:700!important;gap:15px!important}
 #leader .lbc .t .lbti{width:40.8px;height:40.8px}
 #leader .lbc .t button{width:45.5px!important;height:45.5px!important;background:none!important;padding:0;border-radius:0!important}
 #leader .lbc .t button img{width:100%;height:100%}
-#leader .lbc .r{margin-top:13px!important}
+#leader .lbc .r{margin-top:13px!important;gap:8px;min-width:0}
+#leader .lbc .r>div:first-child{flex:1 1 60%;max-width:60%;min-width:0}
+#leader .lbc .pw{min-width:0;flex:0 1 auto}
 #leader .lbc .r small{color:#f3d58a!important;font-size:13px!important;font-weight:700;margin-bottom:6px!important}
 #leader .lbc .pw small{color:#9c9cb0!important}
-#leader .lbc .ends{width:197px;height:47px;box-sizing:border-box;border-radius:11px!important;background:linear-gradient(90deg,#3d2b17,#43281a)!important;border:1px solid #6b4a1c!important;color:#f6bf2e!important;font-size:19px!important;font-weight:700!important;gap:9px!important;padding:0 13px!important}
-#leader .lbc .ends img{width:19.6px;height:19.6px}
+#leader .lbc .ends{width:auto;max-width:100%;min-width:0;height:47px;box-sizing:border-box;border-radius:12px!important;background:linear-gradient(90deg,#f59e0b33,#f9731633)!important;border:1px solid #f59e0b4d!important;color:#fbbf24!important;font-size:clamp(13px,4vw,18px)!important;font-weight:700!important;gap:6px!important;padding:0 12px!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+#leader .lbc .ends img{width:16px;height:16px;flex:none}
 #leader .lbc .pw b{font-size:19px!important;font-weight:700}
 #leader .lbc .pw b img{width:19.6px;height:19px}
 #leader .lbc p{font-size:14.5px!important;color:#c9c9d6!important;margin-top:20px!important;font-weight:600}

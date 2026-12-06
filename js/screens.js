@@ -1430,10 +1430,12 @@ ENTER.profile = () => {
   
   $id('pfAnon').onclick = anonOpen; $id('pfLang').onclick = e => { e.stopPropagation(); $id('lgDd').classList.toggle('on') };
   $id('lgDd').onclick = e => { const b = e.target.closest('[data-l]'); if (b && b.dataset.l !== LANG()) setLang(b.dataset.l); else $id('lgDd').classList.remove('on') };
-  document.addEventListener('click', ev => { const d = $id('lgDd'); if (d && !ev.target.closest('#lgDd,#pfLang')) d.classList.remove('on') });
   $id('vipQ').onclick = () => openM('vipHM');
   $id('pbC').onclick = () => { if (!silver) return; const c = pb; if (c <= 0) { toast('No bonus yet'); return } S.pbClaimed = pbTot; wWith({ game: 'pb', why: 'pb' }, () => setBal(c)); if (NET.wallet) NET.wallet.pb = r2((NET.wallet.pb || 0) + c); balModal(c); ENTER.profile && ENTER.profile() };
 };
+
+// A single delegated listener, rather than one on every Profile render.
+document.addEventListener('click', ev => { const d = $id('lgDd'); if (d && ev.target.closest && !ev.target.closest('#lgDd,#pfLang')) d.classList.remove('on') });
 
 // =====================================================================
 //  Tarix / yordam tugmalari
