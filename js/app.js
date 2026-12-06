@@ -743,14 +743,14 @@ function tvRender(force) {
   if (!force && Date.now() - tvLast < 400) return; tvLast = Date.now();
   // avatar to'plami: 1 ta avatar + "+N" (frames/06: chapda "+2", o'ngda 3 ta ustma-ust)
   const stk = (arr, side) => { if (!arr.length) return ''; const sh = [...arr].sort((a, b) => b.amt - a.amt); const n = side === 'r' ? Math.min(3, sh.length) : 1; const av = sh.slice(0, n).map(p => pvAv(p)).join(''); const more = sh.length - n; return side === 'r' ? `${more > 0 ? `<em>+${more}</em>` : ''}${av}` : `${av}${more > 0 ? `<em>+${more}</em>` : ''}` };
-  $('#tvIav').innerHTML = stk(TV.ice, 'l'); $('#tvFav').innerHTML = stk(TV.fire, 'r');
+  if (!window.TV_ROWS2) { $('#tvIav').innerHTML = stk(TV.ice, 'l'); $('#tvFav').innerHTML = stk(TV.fire, 'r'); }
   const lastJ = [...TV.ice, ...TV.fire].sort((a, b) => (b.t || 0) - (a.t || 0))[0];
   $('#tvBub').innerHTML = lastJ ? `${pvAv(lastJ)}<b>${esc(lastJ.name)}</b><em><img src="assets/epic2/gram.svg" alt="">+${fmt(lastJ.amt)}</em>` : ''; $('#tvBub').classList.toggle('on', !!lastJ && TV.phase === 'wait');
   $('#tcA').textContent = TV.ice.length + TV.fire.length; $('#tcI').textContent = TV.ice.length; $('#tcF').textContent = TV.fire.length;
   const rows = [];
   ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
   rows.sort((a, b) => (b[1].me ? 1 : 0) - (a[1].me ? 1 : 0) || b[1].amt - a[1].amt);   // frames/06: o'zim birinchi
-  $('#tvRows').innerHTML = rows.map(([t, p]) => {
+  if (!window.TV_ROWS2) $('#tvRows').innerHTML = rows.map(([t, p]) => {
     const ts = tvSum(t) || 1;
     const chips = p.gifts && p.gifts.length ? `<div class="gch">${p.gifts.slice(0, 3).map(gi => `<span>${GI(GIFTS[gi])}</span>`).join('')}</div>` : `<div class="gch"><span><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
     const pc = (p.amt / ts * 100), pcs = (Math.round(pc * 10) / 10).toFixed(1).replace(/\.0$/, '');
