@@ -135,9 +135,11 @@ function draw(now) {
   // nur — shadowBlur'siz (telefonda har kadrda blur qotishga sabab bo'lardi): 2 ta keng yarim shaffof chiziq
   path();
   if (crashed && now-boomAt<420 && tx>18) { const g=cx.createLinearGradient(17*dsx,0,Math.max(18,tx)*dsx,0); const edge=Math.max(0,1-(now-boomAt)/420); const base=trailCol(m); g.addColorStop(0,base);g.addColorStop(Math.max(0,edge-.13),base);g.addColorStop(edge,col);g.addColorStop(1,col);cx.strokeStyle=g; } else cx.strokeStyle=col;
-  if (S.gfx !== 'low') { for (const [w,a] of [[25,.09],[20,.12],[15,.21],[11,.30]]) {cx.globalAlpha=a;cx.lineWidth=w*dsx;cx.stroke();} }
-  cx.globalAlpha = 1; cx.lineWidth = 7.1*dsx; cx.stroke();
-  if (crashed) { const x=tx*dsx,y=yAt(tx)*dsy; if(S.gfx!=='low'){for(const [radius,alpha] of [[17,.08],[13,.12],[10,.20],[8,.30]]){cx.fillStyle=`rgba(214,66,66,${alpha})`;cx.beginPath();cx.arc(x,y,radius*dsx,0,Math.PI*2);cx.fill();}}cx.fillStyle='#ed5050';cx.beginPath();cx.arc(x,y,6.1*dsx,0,Math.PI*2);cx.fill(); }
+  // Path coordinates follow the viewport, but stroke and glow remain in CSS pixels.
+  const inkScale = Math.max(.85, Math.min(1.08, dsx));
+  if (S.gfx !== 'low') { cx.save(); cx.globalAlpha=.48; cx.lineWidth=7*inkScale; cx.shadowColor=col; cx.shadowBlur=12*dpr*inkScale; cx.stroke(); cx.restore(); }
+  cx.globalAlpha = 1; cx.lineWidth = 6.5*inkScale; cx.stroke();
+  if (crashed) { const x=tx*dsx,y=yAt(tx)*dsy; cx.save(); if(S.gfx!=='low'){cx.shadowColor='#ed5050';cx.shadowBlur=14*dpr*inkScale;} cx.fillStyle='#ed5050';cx.beginPath();cx.arc(x,y,5.8*inkScale,0,Math.PI*2);cx.fill();cx.restore(); }
   if (!crashed) { const ty = yAt(tx)*dsy; cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.arc(tx*dsx, ty, 9, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx*dsx, ty, 5, 0, 7); cx.fill() }
   trAng = Math.atan2(yAt(tx) - yAt(Math.max(17, tx - 4)), Math.min(4, tx - 17) || 1);
   stAng = -rkHeading(tf) * Math.PI / 180;   // 576.mp4: yulduz izlari raketa yo'nalishida (1.0x yotiq, 13x tik)
