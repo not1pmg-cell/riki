@@ -2603,3 +2603,8 @@ nav button[data-go="home"],nav button[data-go="home"].on{background:#242424!impo
 #boxp .bxopen{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:60.4px;border:0;border-radius:12px;background:#8266d9;color:#fff;font-size:17px;font-weight:700}
 #boxp .bxopen.g{background:linear-gradient(90deg,#0db77f,#1fc25d)}
 #boxp .bxopen .gem{width:15px;height:15px}
+
+/* Captured source: limited collection leaf. Existing label position and layout retained. */
+#home .bx .rib.lim .capture-leaf{width:14px;height:14px;object-fit:contain;flex:none;filter:drop-shadow(0 0 10px rgba(255,186,110,.9));animation:capture-autumn-sway 3.4s ease-in-out infinite}
+@keyframes capture-autumn-sway{0%,to{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(9deg) translateY(1px)}}
+@media(prefers-reduced-motion:reduce){#home .bx .rib.lim .capture-leaf{animation:none}}

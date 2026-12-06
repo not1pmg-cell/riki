@@ -658,7 +658,7 @@ function boxArt(bx) {
   return `<div class="art cover gart" style="--bc:${bx.c}"><img src="assets/box/${bx.id}.png" alt="${esc(bx.n)}" decoding="async" draggable="false"></div>`;
 }
 function boxCard(bx) {
-  const rib = bx.tag === 'lim' ? `<span class="rib lim">${IC.flame}LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
+  const rib = bx.tag === 'lim' ? `<span class="rib lim"><img class="capture-leaf" src="assets/imported/capture/epic/images/leaf-icon.svg" alt="" draggable="false">LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
   return `<button class="bx ${bx.tag === 'farm' ? 'farm' : ''}" data-box="${bx.id}">
     ${bx.id === 'autumn' || bx.id === 'winter' ? '' : rib}${boxArt(bx)}
     <div class="ft"><b>${esc(bx.n)}</b><em>${fmt(bx.p).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')} ${GEM}</em></div>
