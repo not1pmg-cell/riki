@@ -2420,7 +2420,7 @@ function winSheet(from, ton, items, game) {
   $id('pvWG').textContent = `${from || 'Game'}${game ? ' · Game #' + game : ''}`;
   const cards = (ton > 0 ? [`<div class="pwr gram" style="--d:0"><em>${fmt(ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map((it, i) => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]};--d:${i + 1}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
-  $id('pvWB').innerHTML = `<div class="pwin me wnew">${avP(pubName(), pubPhoto())}<div class="n"><b>${esc(pubName())}</b><small>You won! 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${items.length ? (ton > 0 ? 'Backpack + balance' : '→ Backpack') : 'added to balance'}</small></div></div>
+  $id('pvWB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin me wnew">${avP(pubName(), pubPhoto())}<div class="n"><b>${esc(pubName())}</b><small>You won! 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${items.length ? (ton > 0 ? 'Backpack + balance' : '→ Backpack') : 'added to balance'}</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('')}</div>`;
   openM('pvWM'); hapN('success');
   const box = $id('pvWM').querySelector('.mbox'); box.classList.remove('wfx'); void box.offsetWidth; box.classList.add('wfx');
@@ -2433,7 +2433,7 @@ function pvWinner(w, pl, game) {
   $id('pvWG').textContent = 'Game #' + (game || PV.game || '');
   const cards = (ton > 0 ? [`<div class="pwr gram"><em>${fmt(ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map(it => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
-  $id('pvWB').innerHTML = `<div class="pwin ${w.me ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>${w.me ? 'You won! 🏆' : 'Winner'}</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${(w.amt / tot * 100).toFixed(1)}% chance</small></div></div>
+  $id('pvWB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin ${w.me ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>${w.me ? 'You won! 🏆' : 'Winner'}</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${(w.amt / tot * 100).toFixed(1)}% chance</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('') || `<div class="empty">—</div>`}</div>`;
   openM('pvWM');
 }
@@ -2548,7 +2548,7 @@ function roundSheet(game, h) {
   const cards = (h.ton > 0 ? [`<div class="pwr gram"><em>${fmt(h.ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map(it => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
   const rows = pl.map(p => { const win = p.uid === h.wuid; return `<div class="rdr ${win ? 'w' : ''} ${isMe(p.uid) ? 'me' : ''}">${avP(p.name, p.photo)}<div class="n"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${isMe(p.uid) ? ' <span class="bt you">YOU</span>' : ''}</b><small>${(p.amt / tot * 100).toFixed(1)}% chance</small></div><span class="gs">${(p.gifts || []).slice(0, 3).map(x => { const it = giftIt(x); return it ? GII(it) : '' }).join('')}</span><span class="bt2">${GEM}${fmt(p.amt)}</span><span class="rs ${win ? 'g' : 'r'}">${win ? '+' + fmt(tot - p.amt) : '−' + fmt(p.amt)}</span></div>` }).join('');
-  $id('rdB').innerHTML = `<div class="pwin ${isMe(w.uid) ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>Winner 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${h.ch}% chance</small></div></div>
+  $id('rdB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin ${isMe(w.uid) ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>Winner 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${h.ch}% chance</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('') || '<div class="empty">—</div>'}</div>
     <div class="pwl">Players <small style="color:#8b8b95;font-weight:600">${pl.length}</small></div>${rows || '<div class="empty">No player data</div>'}`;
   openM('rdM');
