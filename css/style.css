@@ -1166,12 +1166,11 @@ img.gsvg{width:1.2em;height:1.2em}
 
 /* ---------- Backpack ---------- */
 .bph{font-size:24px;font-weight:800;margin:3.8px 0 15px}
-/* V5 epic-backpack empty state: rounded-2xl p-6, bg-[#2C2C2C], border-[#444444]/30. */
-.bpe{background:#2c2c2c;border:1px solid #4444444d;border-radius:16px;padding:24px;text-align:center}
-.bpe .gi0{width:64px;height:64px;border-radius:50%;background:#363636;display:grid;place-items:center;margin:0 auto 16px}
-.bpe .gi0 .gem{width:32px;height:32px;opacity:.6}
+.bpe{background:#303030;border-radius:20px;padding:22px 16px;text-align:center}
+.bpe .gi0{width:50px;height:50px;border-radius:50%;background:#373737;display:grid;place-items:center;margin:0 auto 12px}
+.bpe .gi0 .gem{width:26px;height:26px}
 .bpe h3{margin:0 0 8px;font-size:20px}
-.bpe p{color:#d1d5db;font-size:14px;line-height:20px;margin:0 0 16px}
+.bpe p{color:#b4b4bc;font-size:14px;line-height:1.45;margin:0 0 15px}
 .bpe .nt{color:#8b8b94;font-size:11px;margin-top:11px}
 
 /* ---------- Profile / VIP ---------- */
@@ -1845,10 +1844,7 @@ nav{background:#2a2a2a;border-top:1px solid #303030}
 #profile .pfn2{display:none}
 /* bottom sheets like the video */
 .modal.sheet2{align-items:flex-end;padding:0;background:#000000a6}
-/* V6 main-C7ry6fwC: stable viewport and largest safe-area inset for sheets. */
-.modal.sheet2 .mbox{width:100%;max-width:480px;border-radius:24px 24px 0 0;margin:0 auto;max-height:86vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom));animation:shUp .28s cubic-bezier(.2,.9,.3,1);box-sizing:border-box;overscroll-behavior:contain}
-@supports(height:100dvh){.modal.sheet2 .mbox{max-height:min(86dvh,calc(var(--tg-viewport-stable-height,100dvh) - 16px));padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--tg-viewport-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px),var(--safe-area-bottom,0px)))}}
-@media(prefers-reduced-motion:reduce){.modal.sheet2 .mbox{animation:none}}
+.modal.sheet2 .mbox{width:100%;max-width:480px;border-radius:24px 24px 0 0;margin:0 auto;max-height:86vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom));animation:shUp .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes shUp{from{transform:translateY(60%);opacity:.4}to{transform:none;opacity:1}}
 #tvRT .tvhic{position:static!important;transform:none!important}
 #tvt .arena{height:128px}
@@ -1887,11 +1883,8 @@ button svg.ic{vertical-align:-3px}
 .fi.ton .fton{width:30px;height:30px;filter:drop-shadow(0 2px 4px #0004)}
 .fi.nw{animation:fiIn .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes fiIn{from{transform:translateX(-24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
-/* V5 epic-leaderboard: p-8, text-white/60 and 32px loader. */
-.lbload{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 0;color:rgba(255,255,255,.6);font-size:14px}
-.lbload .spin{width:32px;height:32px;box-sizing:border-box;border:2px solid #8774e1;border-top-color:transparent;border-radius:50%;animation:riki-v5-lb-spin 1s linear infinite}
-@keyframes riki-v5-lb-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.lbload .spin{animation:none}}
+.lbload{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 0;color:#a1a1aa;font-size:15px}
+.lbload .spin{width:30px;height:30px}
 /* leaderboard rank-2 row shared the Mines ".t2" tile class — reset it */
 .lr.t2,.lrow.t2{aspect-ratio:auto!important;transform:none!important;transform-style:flat!important;transition:none;border-radius:12px}
 /* How VIP Status Works (video 176719 0:06) */
