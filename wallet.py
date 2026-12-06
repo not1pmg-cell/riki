@@ -486,7 +486,20 @@ class Wallet:
         now = int(time.time())
         ms = now * 1000
         with self.lock:
-            q = lambda s, a=(): self.db.execute(s, a).fetchone()[0] or 0  # noqa: E731
+            def q(s, a=()):
+                try:
+                    return self.db.execute(s, a).fetchone()[0] or 0
+                except sqlite3.OperationalError as exc:
+                    # SQLite SUM has a signed 64-bit accumulator. For report-only
+                    # totals that exceed it, sum the same rows using Python ints.
+                    if "integer overflow" not in str(exc).lower() or not s.startswith("SELECT SUM("):
+                        raise
+                    col, tail = s[len("SELECT SUM("):].split(") FROM ", 1)
+                    if col not in {"delta", "bal", "v"}:
+                        raise
+                    return sum(row[0] for row in self.db.execute(
+                        f"SELECT {col} FROM {tail}", a
+                    ) if row[0] is not None)
             per = {}
             for k, sec in (("day", 86400), ("week", 7 * 86400), ("month", 30 * 86400)):
                 since = ms - sec * 1000
