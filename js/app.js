@@ -264,11 +264,7 @@ function go(id, noPush) {
   cur = id;
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   const NAVT = [...document.querySelectorAll('nav button')].map(b => b.dataset.go); // IMG_0290–0292: o'yin ekranlarida ham Home pill binafsha
-  $('nav button').forEach(b => {
-    const active = b.dataset.go === id || (b.dataset.go === 'home' && !NAVT.includes(id));
-    b.classList.toggle('on', active);
-    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-  });
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id || (b.dataset.go === 'home' && !NAVT.includes(id))));
   const main = MAIN_HDR.includes(id);
   $('#hMain').style.display = main ? 'flex' : 'none';
   $('#hPill').style.display = main ? 'none' : 'flex';
@@ -743,14 +739,14 @@ function tvRender(force) {
   if (!force && Date.now() - tvLast < 400) return; tvLast = Date.now();
   // avatar to'plami: 1 ta avatar + "+N" (frames/06: chapda "+2", o'ngda 3 ta ustma-ust)
   const stk = (arr, side) => { if (!arr.length) return ''; const sh = [...arr].sort((a, b) => b.amt - a.amt); const n = side === 'r' ? Math.min(3, sh.length) : 1; const av = sh.slice(0, n).map(p => pvAv(p)).join(''); const more = sh.length - n; return side === 'r' ? `${more > 0 ? `<em>+${more}</em>` : ''}${av}` : `${av}${more > 0 ? `<em>+${more}</em>` : ''}` };
-  if (!window.TV_ROWS2) { $('#tvIav').innerHTML = stk(TV.ice, 'l'); $('#tvFav').innerHTML = stk(TV.fire, 'r'); }
+  $('#tvIav').innerHTML = stk(TV.ice, 'l'); $('#tvFav').innerHTML = stk(TV.fire, 'r');
   const lastJ = [...TV.ice, ...TV.fire].sort((a, b) => (b.t || 0) - (a.t || 0))[0];
   $('#tvBub').innerHTML = lastJ ? `${pvAv(lastJ)}<b>${esc(lastJ.name)}</b><em><img src="assets/epic2/gram.svg" alt="">+${fmt(lastJ.amt)}</em>` : ''; $('#tvBub').classList.toggle('on', !!lastJ && TV.phase === 'wait');
   $('#tcA').textContent = TV.ice.length + TV.fire.length; $('#tcI').textContent = TV.ice.length; $('#tcF').textContent = TV.fire.length;
   const rows = [];
   ['ice', 'fire'].forEach(t => { if (TV.filter === 'all' || TV.filter === t) TV[t].forEach(p => rows.push([t, p])) });
   rows.sort((a, b) => (b[1].me ? 1 : 0) - (a[1].me ? 1 : 0) || b[1].amt - a[1].amt);   // frames/06: o'zim birinchi
-  if (!window.TV_ROWS2) $('#tvRows').innerHTML = rows.map(([t, p]) => {
+  $('#tvRows').innerHTML = rows.map(([t, p]) => {
     const ts = tvSum(t) || 1;
     const chips = p.gifts && p.gifts.length ? `<div class="gch">${p.gifts.slice(0, 3).map(gi => `<span>${GI(GIFTS[gi])}</span>`).join('')}</div>` : `<div class="gch"><span><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
     const pc = (p.amt / ts * 100), pcs = (Math.round(pc * 10) / 10).toFixed(1).replace(/\.0$/, '');

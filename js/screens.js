@@ -2449,7 +2449,7 @@ pvSpin = function (forced) {
 // =====================================================================
 //  HQ NFT: modellarning webp rasmi 128px — kattada xira. Vektor .tgs (Lottie) bilan almashtiramiz.
 // =====================================================================
-const HQ = { cache: Object.create(null), live: 0, MAX_LIVE: 4, list: [], MAX_CACHE: 24 };
+const HQ = { cache: {}, live: 0, MAX_LIVE: 4, list: [] };
 // Kuchsiz telefon: foydalanuvchi grafikani o'zi tanlamagan bo'lsa — avtomatik "Low"
 if (!S.gfxSet && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3)) S.gfx = 'low';
 // Animatsiyalar faqat "High" rejimda va faqat ekranda ko'rinib turganda o'ynaydi; boshqa paytda to'xtatiladi (CPU tejash)
@@ -2457,60 +2457,38 @@ function hqVis(el) { return el.isConnected && el.offsetParent !== null && !docum
 function hqTick() {
   HQ.list = HQ.list.filter(o => { if (!o.box.isConnected) { try { o.an.destroy() } catch (e) {} return false } return true });
   let live = 0;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  HQ.list.forEach(o => { const want = !reduceMotion && S.gfx === 'high' && live < HQ.MAX_LIVE && hqVis(o.box); if (want) { live++; if (o.an.isPaused) o.an.play() } else if (!o.an.isPaused) o.an.pause() });
+  HQ.list.forEach(o => { const want = S.gfx === 'high' && live < HQ.MAX_LIVE && hqVis(o.box); if (want) { live++; if (o.an.isPaused) o.an.play() } else if (!o.an.isPaused) o.an.pause() });
 }
 function hqGfx() { hqTick() }
 window.RIKI_HQS = HQ; window.RIKI_GFX = g => { S.gfx = g; hqTick() };
 setInterval(hqTick, 1000); document.addEventListener('visibilitychange', hqTick);
 async function tgsData(path) {
   if (HQ.cache[path]) return HQ.cache[path];
-  // V6 animated-gift reference: bounded cache. Do not grow forever while browsing gifts.
-  while (Object.keys(HQ.cache).length >= HQ.MAX_CACHE) delete HQ.cache[Object.keys(HQ.cache)[0]];
-  const pending = (async () => {
+  HQ.cache[path] = (async () => {
     if (!window.DecompressionStream || !window.lottie) throw new Error('no-hq');
     for (const base of [ASSET, RAWB]) {
       try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 12000);
-        try {
-          const r = await fetch(base + path, {signal:controller.signal}); if (!r.ok || !r.body) continue;
-          const txt = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
-          return JSON.parse(txt);
-        } finally { clearTimeout(timeout); }
+        const r = await fetch(base + path); if (!r.ok) continue;
+        const txt = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+        return JSON.parse(txt);
       } catch (e) {}
     }
     throw new Error('tgs not found');
   })();
-  HQ.cache[path] = pending;
-  pending.catch(() => { if (HQ.cache[path] === pending) delete HQ.cache[path]; });
-  return pending;
+  HQ.cache[path].catch(() => {});
+  return HQ.cache[path];
 }
 async function hqImg(img) {
-  if (img.dataset.hq) return;
-  if (LOCAL_POINTS_PREVIEW || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  img.dataset.hq = 1;
+  if (img.dataset.hq) return; img.dataset.hq = 1;
   const m = (img.getAttribute('src') || '').match(/models\/([^/]+)\/([^/?]+)\.webp/); if (!m) return;
   const wrap = img.parentElement; if (!wrap || !wrap.isConnected) return;
-  let box, an;
   try {
     const data = await tgsData(`models/${m[1]}/${m[2]}.tgs`);
     if (!wrap.isConnected || !img.isConnected) return;
-    box = document.createElement('span'); box.className = 'lt'; wrap.appendChild(box);
-    an = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: false, animationData: JSON.parse(JSON.stringify(data)), rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true } });
-    HQ.list.push({ an, box });
-    an.addEventListener('DOMLoaded', () => {
-      if (!box.isConnected || !img.isConnected) { hqTick(); return; }
-      img.style.opacity = '0'; wrap.classList.remove('ld'); an.goToAndStop(0, true); hqTick();
-    });
-    an.addEventListener('data_failed', () => {
-      img.style.opacity = ''; box.remove(); hqTick();
-    });
-  } catch (e) {
-    if (box) box.remove();
-    if (an) { try { an.destroy(); } catch (_) {} }
-    img.style.opacity = '';
-  }
+    const box = document.createElement('span'); box.className = 'lt'; wrap.appendChild(box);
+    const an = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: false, animationData: JSON.parse(JSON.stringify(data)), rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true } });
+    an.addEventListener('DOMLoaded', () => { img.style.opacity = '0'; wrap.classList.remove('ld'); an.goToAndStop(0, true); HQ.list.push({ an, box }); hqTick() });
+  } catch (e) { /* webp qoladi */ }
 }
 let hqT = 0;
 function hqScan() {

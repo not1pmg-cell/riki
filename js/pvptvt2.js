@@ -163,8 +163,6 @@
 
   // ---------- PvP ----------
   const pv0 = window.pvRender;
-  const seenPreviewPlayers = new Set();
-  let seenPreviewRound = null;
   window.PV_ROWS2 = true;   // app.js dagi eski #pvPl chizishini o'chiradi (aks holda har tikda NFT rasmlari qayta yuklanib, bo'sh plitka ko'rinardi)
   window.pvRender = function () {
     const r = pv0.apply(this, arguments);
@@ -174,14 +172,11 @@
       const box = $id('pvPl');
       if (box && (box.dataset.k2 !== key || !box.querySelector('.vrow2,.vwait'))) {
         box.dataset.k2 = key;
-        if (seenPreviewRound !== PV.game) { seenPreviewPlayers.clear(); seenPreviewRound = PV.game; }
-        const isNew = p => LOCAL_POINTS_PREVIEW && !seenPreviewPlayers.has(String(p.uid ?? p.name));
-        box.innerHTML = pl.map(p => `<div class="vrow2 ${isNew(p) ? 'v6-row-in' : ''} ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#8b5cf6'}">
+        box.innerHTML = pl.map(p => `<div class="vrow2 ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#8b5cf6'}">
           ${pvAv(p)}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b>
           <div class="vch">${stakeChips(p, p.gifts)}</div></div>
           <div class="vr"><b>${(p.amt / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`).join('')
           + (!pl.length ? `<div class="vwait pb">Place Bet</div>` : '');   // 409.mp4 10:18: bo'sh ro'yxatda faqat xira "Place Bet"; 1 o'yinchida qo'shimcha matn yo'q (9:36)
-        if (LOCAL_POINTS_PREVIEW) pl.forEach(p => seenPreviewPlayers.add(String(p.uid ?? p.name)));
       }
     } catch (e) { console.warn('pv rows', e) }
     return r;
@@ -189,8 +184,6 @@
 
   // ---------- TvT ----------
   const tv0 = window.tvRender;
-  // The modern roster owns its DOM in preview. Avoid legacy redraw on every tick.
-  if (LOCAL_POINTS_PREVIEW) window.TV_ROWS2 = true;
   window.tvRender = function () {
     const r = tv0.apply(this, arguments);
     try {

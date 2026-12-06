@@ -611,10 +611,8 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 #plinko.on>.dock{margin-bottom:-1px!important}   /* 210132.mp4 120 s: dock osti → nav 15 css */
 /* 210132.mp4: nav balandligi ~59 css (desktop, safe-area yo'q) — tugmalar 48, ustida/ostida 6–7 px; telefonda pastki safe-area qo'shiladi */
 :root{--navh:calc(61px + env(safe-area-inset-bottom))}
-nav{padding:6px 6px calc(7px + max(env(safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px),var(--tg-viewport-safe-area-inset-bottom,0px)))!important}
-nav button{height:48px!important;min-width:0}
-nav button:focus-visible{outline:2px solid #a99bff;outline-offset:-2px}
-@media(max-width:360px){nav button:not([data-go="home"]){font-size:10px!important;min-width:0}nav button[data-go="home"]{margin-inline:2px;padding-inline:5px}nav .nvi{width:24px;height:25px}}
+nav{padding:6px 6px calc(7px + env(safe-area-inset-bottom))!important}
+nav button{height:48px!important}
 .screen.dockpad.on,#mines.on{min-height:calc(100vh - 65.7px - var(--navh))!important}
 #pvp .dock,#tvt .dock{bottom:calc(var(--navh) + 13px)!important}
 /* Spins — ko'paytiruvchi tosh (binafsha kristall + "5x"), Pepe scatter, "+5 free spins!" */
