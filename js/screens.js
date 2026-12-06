@@ -53,7 +53,7 @@ const sec = (id, html) => { let s = $id(id); if (!s) { s = document.createElemen
 window.copyTxt = (...a) => copyTxt(...a); window.openLink = (...a) => openLink(...a);
 function copyTxt(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied ✓')).catch(() => prompt('Nusxa oling:', t)) }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://t.me/"]'); if (a) { e.preventDefault(); openLink(a.href) } });
-function openLink(u) { if (CFG.PRACTICE_ONLY) { toast('External services are disabled in practice mode'); return } if (tg && u.startsWith('https://t.me/') && tg.openTelegramLink) tg.openTelegramLink(u); else if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank') }
+function openLink(u) { if (tg && u.startsWith('https://t.me/') && tg.openTelegramLink) tg.openTelegramLink(u); else if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank') }
 
 // ---------- holat qo'shimchalari ----------
 const D5 = { tix: 4, cnt: {}, daily: 0, freeBox: 0, mh: [], tvh: [], ga: {}, dep: 0, invEarn: 0, clientSeed: '', nonce: 0, tasks5: {}, gfx: 'med', limDone: 0, dayDone: 0 };
@@ -995,8 +995,6 @@ function bindEarn() {
 // =====================================================================
 // Server manzili: bot havolasidagi ?api= (avto) → CFG.API_URL → oxirgi saqlangan. Faqat ruxsat etilgan domenlar.
 const API = (() => {
-  // Never connect a practice session to a real account or accept a URL override.
-  if (CFG.PRACTICE_ONLY) return '';
   const ok = u => { try { const x = new URL(u); if (x.protocol !== 'https:' && x.hostname !== 'localhost' && x.hostname !== '127.0.0.1') return false; const cfg = CFG.API_URL ? new URL(CFG.API_URL).host : ''; return x.host === cfg || /\.trycloudflare\.com$/i.test(x.hostname) || (CFG.API_HOSTS || []).includes(x.hostname) || x.hostname === 'localhost' || x.hostname === '127.0.0.1' } catch (e) { return false } };
   let q = ''; try { q = new URLSearchParams(location.search).get('api') || '' } catch (e) {}
   let saved = ''; try { saved = localStorage.getItem('riki_api' + (CFG.API_KEY_SFX || '')) || '' } catch (e) {}
@@ -1007,7 +1005,7 @@ const API = (() => {
 const NET = { on: false, admin: false, lb: [], lbTs: 0, feed: [], ga: [], gaTs: 0 }; window.NET = NET;
 async function api(path, opt) {
   opt = opt || {};
-  if (CFG.PRACTICE_ONLY || !API) throw new Error('Practice mode: server operations disabled');
+  if (!API) throw new Error('offline');
   const r = await fetch(API + path, { method: opt.method || 'GET', headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '', 'X-Dev-User': tg && tg.initData ? '' : String(TGU.id || 0) + ':' + ME }, body: opt.body ? JSON.stringify(opt.body) : undefined });
   if (!r.ok) { let m = 'HTTP ' + r.status; try { m = (await r.json()).error || m } catch (e) {} if (m === 'subscribe') setTimeout(() => subCheck(true), 0); throw new Error(m === 'subscribe' ? 'Subscribe to our channel first' : m) }
   return r.json();
@@ -1361,8 +1359,7 @@ $id('trGo').onclick = async () => {
 const LIVE_G = ['pvp', 'tvt', 'rocket'];
 document.body.insertAdjacentHTML('beforeend', `<div class="offlv" id="offLv"><span class="csp"></span><small>Checking system status...</small></div>`);   // video: B 25.0 / 58.5 / 104.5 s
 function offSync() {
-  // The local preview intentionally has no server; never cover it with a connection spinner.
-  const show = !CFG.PRACTICE_ONLY && LIVE_G.includes(cur) && !NET.on;
+  const show = LIVE_G.includes(cur) && !NET.on;
   $id('offLv').classList.toggle('on', show);
   if (!show) return;
 
@@ -1563,7 +1560,6 @@ function loadTC() {
   return DEP.loading;
 }
 async function tcInit() {
-  if (CFG.PRACTICE_ONLY) throw new Error('Wallet connection disabled in practice mode');
   if (DEP.tc) return DEP.tc;
   await loadTC();
   const manifest = CFG.TC_MANIFEST || new URL('tonconnect-manifest.json', location.href).href;
@@ -1582,7 +1578,6 @@ async function tcSync(w) {
   if (cur === 'topup' && TU.t === 'ton') tuRender();
 }
 async function tonPay(amount) {
-  if (CFG.PRACTICE_ONLY) { toast('Payments are disabled in practice mode'); return }
   const info = await depInfo();
   if (!info || !info.ton) { toast('TON deposits are not configured'); return }
   const tc = await tcInit();
@@ -1594,7 +1589,6 @@ async function tonPay(amount) {
   } catch (e) { toast('Cancelled') }
 }
 async function starsPay(stars) {
-  if (CFG.PRACTICE_ONLY) { toast('Payments are disabled in practice mode'); return }
   const info = await depInfo();
   if (!info || !info.stars) { toast('Stars payments need the server'); return }
   try {

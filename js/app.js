@@ -3,13 +3,12 @@
 //  RIKI — Telegram Mini App (demo). Barcha o'yinlar shu faylda.
 // =====================================================================
 const CFG = {
-  PRACTICE_ONLY: true, // ui-from-video: isolated, non-redeemable local preview
   BOT_USERNAME: 'riki_gamebot',             // @ belgisisiz — referal havola shu bot orqali
   CHANNEL_URL: 'https://t.me/your_channel',
-  START_BALANCE: 100,                    // free local practice points, no monetary value
+  START_BALANCE: 0,                      // birinchi kirish bonusi (demo TON)
   DAILY_BONUS: 10,                          // kunlik bonus (demo TON)
-  STORAGE_KEY: 'riki_points_preview_v1',
-  CUR: 'Points',                           // non-redeemable local preview units
+  STORAGE_KEY: 'riki_v5',
+  CUR: 'TON',                              // valyuta nomi (demo)
   BRAND: (new URLSearchParams(location.search).get('brand') || 'RIKI').slice(0, 24),                           // ilova nomi
   GIFT_BOT: 'Sewentyzz_riki',              // NFT sovg'a depoziti — o'yinchilar sovg'ani shu akkauntga yuboradi (@ belgisisiz)
   API_URL: '',                             // bot.py server manzili, masalan 'https://xxxx.trycloudflare.com' (bo'sh = offline)
@@ -176,7 +175,7 @@ function save() {
   saveT = setTimeout(() => {
     const j = JSON.stringify(S);
     try { localStorage.setItem(CFG.STORAGE_KEY, j) } catch (e) {}
-    try { if (!CFG.PRACTICE_ONLY && tg && tg.CloudStorage && j.length < 4000) tg.CloudStorage.setItem(CFG.STORAGE_KEY, j) } catch (e) {}
+    try { if (tg && tg.CloudStorage && j.length < 4000) tg.CloudStorage.setItem(CFG.STORAGE_KEY, j) } catch (e) {}
   }, 250);
 }
 function setBal(d) { S.bal = Math.max(0, Math.round((S.bal + d) * 100) / 100); renderBal(); save() }
