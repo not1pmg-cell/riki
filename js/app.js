@@ -2,6 +2,8 @@
 // =====================================================================
 //  RIKI — Telegram Mini App (demo). Barcha o'yinlar shu faylda.
 // =====================================================================
+// Explicit loopback-only test mode; never changes production wallet configuration.
+const LOCAL_POINTS_PREVIEW = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('practice') === '1';
 const CFG = {
   BOT_USERNAME: 'riki_gamebot',             // @ belgisisiz — referal havola shu bot orqali
   CHANNEL_URL: 'https://t.me/your_channel',
@@ -22,7 +24,10 @@ const CFG = {
   if (gb) CFG.GIFT_BOT = gb } catch (e) {} })();
 
 // ---------- Telegram ----------
-const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (LOCAL_POINTS_PREVIEW) {
+  Object.assign(CFG, { CUR: 'Points', START_BALANCE: 100, STORAGE_KEY: 'riki_local_points_v5', API_URL: '', ADMIN_IDS: [], BOT_USERNAME: '', GIFT_BOT: '' });
+}
+const tg = !LOCAL_POINTS_PREVIEW && window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#2a2a2d'); tg.setBackgroundColor('#1e1e20'); tg.disableVerticalSwipes && tg.disableVerticalSwipes() } catch (e) {} }
 const TGU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: 'Guest' };
 const ME = TGU.username || TGU.first_name || 'Siz';
@@ -371,7 +376,7 @@ function feedTick() {
 // =====================================================================
 //  1) ROCKET (Crash)
 // =====================================================================
-const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: (() => { try { return JSON.parse(localStorage.getItem('rk_hist') || '[]') } catch (e) { return [] } })(), round: 10231 };
+const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: (() => { try { return JSON.parse(localStorage.getItem(LOCAL_POINTS_PREVIEW ? 'riki_local_points_rk_hist' : 'rk_hist') || '[]') } catch (e) { return [] } })(), round: 10231 };
 function rkCrashPoint() { const r = Math.random(); if (r < 0.03) return 1; return Math.min(1000, Math.max(1, Math.floor(0.97 / (1 - r) * 100) / 100)) }
 const RK_CURVE = [[0, 1.00], [0.55, 1.00], [1.07, 1.01], [1.54, 1.04], [2.54, 1.20], [3.06, 1.33], [3.56, 1.44], [4.04, 1.57], [4.56, 1.74], [5.05, 1.91], [5.54, 2.06], [6.07, 2.27], [6.57, 2.50], [7.07, 2.71], [7.57, 2.97], [8.04, 3.23], [8.57, 3.49], [9.05, 3.75]];   // 408.mp4 5:37–5:46 (bot.py bilan bir xil)
 function rkMult(t) { t = Math.min(Math.max(0, t), 400); let m; const L = RK_CURVE[RK_CURVE.length - 1];

@@ -547,7 +547,7 @@
   }
   const practiceOnly = typeof CFG !== 'undefined' &&
     /^(points?|practice points)$/i.test(String(CFG.CUR || '').trim()) &&
-    !CFG.API_URL && !new URLSearchParams(location.search).has('api') &&
+    (LOCAL_POINTS_PREVIEW || (!CFG.API_URL && !new URLSearchParams(location.search).has('api'))) &&
     (typeof NET === 'undefined' || !NET.on);
   const controls = Array.from(document.querySelectorAll('.pvt-amount-tools'));
   function refresh() {
