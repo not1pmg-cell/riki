@@ -35,3 +35,7 @@
 /* Clear, persistent no-value designation on the compact game header. */
 .riki-practice #hPill .pill::before { content:"Points"; font-size:10px; font-weight:600; opacity:.85; }
 .riki-practice #hMain .bal small { font-size:10px; white-space:normal; }
+
+/* Practice is deliberately disconnected from live accounts. */
+.riki-practice #offLv { display:none!important; }
+.riki-practice #pvp .pvarc, .riki-practice #tvt #tvArena, .riki-practice #rocket #rkStage { isolation:isolate; }

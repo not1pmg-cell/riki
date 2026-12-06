@@ -1361,7 +1361,8 @@ $id('trGo').onclick = async () => {
 const LIVE_G = ['pvp', 'tvt', 'rocket'];
 document.body.insertAdjacentHTML('beforeend', `<div class="offlv" id="offLv"><span class="csp"></span><small>Checking system status...</small></div>`);   // video: B 25.0 / 58.5 / 104.5 s
 function offSync() {
-  const show = LIVE_G.includes(cur) && !NET.on;
+  // The local preview intentionally has no server; never cover it with a connection spinner.
+  const show = !CFG.PRACTICE_ONLY && LIVE_G.includes(cur) && !NET.on;
   $id('offLv').classList.toggle('on', show);
   if (!show) return;
 

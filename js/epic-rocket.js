@@ -249,7 +249,7 @@ function ui(now){
 // Local non-monetary practice only: reflect the existing click handler
 // immediately and suppress accidental duplicate clicks.
 const rkButton=document.getElementById('rkBtn');
-const isPointsPractice=()=>typeof CFG!=='undefined' && /^(points?|practice points)$/i.test(String(CFG.CUR||'').trim()) && !CFG.API_URL && !new URLSearchParams(location.search).has('api') && (typeof NET==='undefined'||!NET.on);
+const isPointsPractice=()=>typeof CFG!=='undefined' && /^(points?|practice points)$/i.test(String(CFG.CUR||'').trim()) && CFG.PRACTICE_ONLY === true && (typeof NET==='undefined'||!NET.on);
 let practiceClickUntil=0;
 rkButton.addEventListener('click',event=>{
   if(!isPointsPractice())return;

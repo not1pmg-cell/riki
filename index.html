@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/race.css?v=20261204x">
 <link rel="stylesheet" href="css/mines.css?v=20261205-stable-visuals">
 <link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
-<link rel="stylesheet" href="css/riki-layout.css?v=2">
+<link rel="stylesheet" href="css/riki-layout.css?v=3">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -316,7 +316,7 @@
   <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
   <div id="pvPl"></div>
   <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="pvt-gem-suffix" src="assets/epic2/gram.png" alt="" aria-hidden="true"></div></div>
+    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="Points amount" step="0.01"><img class="pvt-gem-suffix" src="assets/epic2/gram.png" alt="" aria-hidden="true"></div></div>
     <div class="pvt-amount-tools" data-pvt-amount="pv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
     <button class="bigbtn" id="pvJoin">Join the Battle</button>
   </div>
@@ -341,7 +341,7 @@
   </div>
   <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
   <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
+    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="Points amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
     <div class="pvt-amount-tools" data-pvt-amount="tv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
     <div class="jb"><button class="jice" data-team="ice"><img src="assets/hub2/ic_snow.png" alt=""><span>Join Ice</span></button><button class="jfire" data-team="fire"><img src="assets/hub2/ic_flame.png" alt=""><span>Join Fire</span></button></div>
   </div>
@@ -356,7 +356,7 @@
       <div class="ubolt" data-icon="bolt"></div>
       <div class="ubox off" id="upTo"></div>
     </div>
-    <div class="upmode"><div class="tog" data-tog="up"><button data-m="gift" data-icon="gift" class="on"></button><button data-m="coin"><span class="gm"></span></button></div><div class="inp" id="upAmtW" style="display:none"><input id="upAmt" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+    <div class="upmode"><div class="tog" data-tog="up"><button data-m="gift" data-icon="gift" class="on"></button><button data-m="coin"><span class="gm"></span></button></div><div class="inp" id="upAmtW" style="display:none"><input id="upAmt" type="number" inputmode="decimal" placeholder="Points amount" step="0.01"><span class="gm"></span></div></div>
   </div>
   <div class="uwheel"><div class="uwo" id="uwo"></div><div class="uwi" id="uwi"></div>
     <svg class="uptr" viewBox="0 0 28 44"><path d="M14 44 L3 18 Q2 8 14 2 Q26 8 25 18Z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/><circle cx="14" cy="15" r="4" fill="#fef3c7"/></svg>
@@ -394,7 +394,7 @@
   <div class="plboard"><canvas id="plCv"></canvas></div>
   <div class="dock">
     <div class="seg" id="plDiff"><button data-d="easy">Easy</button><button data-d="med" class="on">Medium</button><button data-d="hard">Hard</button></div>
-    <div class="brow"><div class="tog" data-tog="pl"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="plBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+    <div class="brow"><div class="tog" data-tog="pl"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="plBet" type="number" inputmode="decimal" placeholder="Points amount" step="0.01"><span class="gm"></span></div></div>
     <button class="bigbtn" id="plBtn">Place Bet</button>
   </div>
 </section>
@@ -411,7 +411,7 @@
     <div class="dlab" style="margin-top:12px">Chance Of Winning</div><div class="dfield"><input id="dCh" type="number" inputmode="decimal" step=".01"><span data-icon="pct"></span></div>
   </div>
   <div class="dock">
-    <div class="brow"><div class="tog" data-tog="dc"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="dBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+    <div class="brow"><div class="tog" data-tog="dc"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="dBet" type="number" inputmode="decimal" placeholder="Points amount" step="0.01"><span class="gm"></span></div></div>
     <button class="bigbtn" id="dBtn">Place Bet</button>
   </div>
 </section>
@@ -508,11 +508,11 @@
 <script src="js/avatars2.js?v=20261204x"></script>
 <script src="js/app.js?v=points-preview-1"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
-<script src="js/screens.js?v=points-preview-1"></script>
-<script src="js/epic-rocket.js?v=20261205-rk-stable-button"></script>
+<script src="js/screens.js?v=points-preview-2"></script>
+<script src="js/epic-rocket.js?v=points-preview-2"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
-<script src="js/pvptvt2.js?v=20261205-pvt-frame-172817"></script>
+<script src="js/pvptvt2.js?v=points-preview-2"></script>
 <script src="js/practice-guard.js?v=1"></script>
 <script id="riki-desktop-fullscreen">
 (function () {
