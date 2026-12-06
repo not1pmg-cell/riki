@@ -1,0 +1,29 @@
+/* Original battle visual layer; preserve the engine's measured ring and track geometry. */
+.riki-battle-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px 12px;min-width:0;}
+.riki-battle-heading>div {min-width:0;}
+.riki-battle-heading>div>span {display:block;color:#b9abd6;font-size:10px;letter-spacing:.13em;font-weight:800;}
+.riki-battle-heading h1 {margin:4px 0 0;font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.2;}
+.riki-mode-tag {flex:none;border:1px solid #b6a4ff38;color:#d6cbff;background:#302b43;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700;}
+.riki-battle-caption {display:flex;align-items:baseline;justify-content:space-between;margin:13px 0 8px;gap:8px;}
+.riki-battle-caption b {font-size:14px;color:#f3efff;}
+.riki-battle-caption span {font-size:10px;color:#aba2bc;}
+html.riki-practice #pvphub .e-pv {border:1px solid #e3b45288!important;box-shadow:0 8px 24px #0003;min-height:156px;}
+html.riki-practice #pvphub .e-tv {border:1px solid #a6c9e54a!important;box-shadow:0 8px 24px #0003;min-height:156px;}
+html.riki-practice #pvphub .e-lb {background:linear-gradient(140deg,#2f2923,#211e2a)!important;box-shadow:0 6px 18px #0003;}
+html.riki-practice.riki-pvt-active #pvp .pvarc {border-radius:20px 20px 10px 10px!important;background:#191724 url("../assets/imported/original/pvp-field.svg") center bottom/cover no-repeat!important;box-shadow:inset 0 0 0 1px #b3a2ff28;}
+html.riki-practice.riki-pvt-active #pvp .pvt-ambient::before {opacity:.28;}
+html.riki-practice.riki-pvt-active #pvp .arcc small {color:#b5accb!important;letter-spacing:.13em;}
+html.riki-practice.riki-pvt-active #pvp .arcc b {color:#faf7ff!important;text-shadow:0 3px 16px #b49aff30;font-variant-numeric:tabular-nums;}
+html.riki-practice.riki-pvt-active #pvp #pvTimer:not(.l) {background:#2d2741!important;border:1px solid #aa96ff70!important;box-shadow:0 0 0 4px #a995ff0d,0 5px 20px #09081266!important;}
+html.riki-practice #pvp #pvTimer.l {font-variant-numeric:tabular-nums;}
+html.riki-practice.riki-pvt-active #pvp .strip {margin:0!important;border-radius:15px!important;background:radial-gradient(ellipse at 50% 20%,#403653,#282431 65%,#221f2a)!important;box-shadow:inset 0 0 0 1px #ffffff12;}
+html.riki-practice.riki-pvt-active #pvp .scard:not(.w) {border:1px solid #ffffff12!important;background:linear-gradient(155deg,#3e354d,#262430)!important;box-shadow:0 5px 12px #0003!important;}
+html.riki-practice.riki-pvt-active #pvp .scard.w {border:1px solid #e8c268!important;background:linear-gradient(160deg,#544424,#312b28)!important;box-shadow:0 0 16px #e8c26840!important;}
+html.riki-practice.riki-pvt-active #pvp .scard .av {box-shadow:0 0 0 2px #e8ddff36!important;}
+html.riki-practice.riki-pvt-active #pvPl .vrow {background:linear-gradient(115deg,#302b3b,#25232d)!important;border-top:1px solid #ffffff0e!important;border-right:1px solid #ffffff0e!important;border-bottom:1px solid #ffffff0e!important;}
+html.riki-practice #pvp .phead {letter-spacing:-.02em;}
+html.riki-practice.riki-pvt-active #pvp .dock {background:#26232f!important;box-shadow:0 -6px 25px #13111a99,inset 0 0 0 1px #ffffff12!important;}
+html.riki-practice #pvp .dock .inp {background:#1c1a25!important;border:1px solid #ffffff17!important;border-radius:12px!important;}
+html.riki-practice #pvp .pvt-amount-tools:not([hidden]) {padding-block:5px;}
+@media(max-width:360px){.riki-battle-heading h1{font-size:20px;}.riki-mode-tag{font-size:10px;padding:5px 8px;}.riki-battle-caption{margin-top:9px;}}
+@media(prefers-reduced-motion:reduce){html.riki-practice #pvp .scard{transition:none!important;}html.riki-practice #pvp .pvt-ambient::before{animation:none!important;}}

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
 <link rel="stylesheet" href="css/riki-layout.css?v=3">
 <link rel="stylesheet" href="css/riki-home.css?v=1">
+<link rel="stylesheet" href="css/riki-battle.css?v=1">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -292,16 +293,17 @@
 
 <!-- PVP HUB -->
 <section class="screen" id="pvphub">
+  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>Battle rooms</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="e-pv" data-go="pvp">
     <div class="h"><img src="assets/hub2/ic_pvp_swords.png" alt=""><b>PvP</b><span class="st" id="phStarts"></span></div>
-    <small>Winner takes all</small>
+    <small>Solo practice round</small>
     <div class="slots" id="phSlots"></div>
     <div class="f"><span>Total pot</span><span class="gm"></span><b id="phPot"></b><span class="phavs" id="phAvs"></span><button class="joinb">Join <i>›</i></button></div>
   </div>
   <div class="e-tv dyn" data-go="tvt">
     <div class="tvbg"><i class="bi"></i><i class="bf"></i><svg class="bz" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,12 14,24 5,37 15,50 6,63 14,76 4,88 11,100" fill="none"/></svg></div>
     <div class="h"><img src="assets/hub2/ic_tvt_shield.png" alt=""><b>TvT</b><span class="livep st"></span></div>
-    <small>Winning team splits the pot</small>
+    <small>Team practice round</small>
     <div class="r"><div class="l"><img src="assets/hub2/ic_snow.png" alt="">Ice <i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thIn"></span></i><i class="c" id="thIx"></i></div>
       <div class="rr"><i class="c" id="thFx"></i><i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thFn"></span></i>Fire <img src="assets/hub2/ic_flame.png" alt=""></div></div>
     <div class="v"><b><span class="gm"></span><span id="thI"></span></b><b><span id="thF"></span><span class="gm"></span></b></div>
@@ -316,8 +318,10 @@
 
 <!-- PVP BATTLE -->
 <section class="screen dockpad" id="pvp">
+  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>PvP arena</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
-    <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
+    <div class="arcc"><div class="livepill" id="pvTimer" aria-label="Round timer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
+  <div class="riki-battle-caption"><b>Round track</b><span>Local simulation</span></div>
   <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
   <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
   <div id="pvPl"></div>
