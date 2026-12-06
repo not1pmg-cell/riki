@@ -222,7 +222,7 @@ const avHTML = (name, cls = '') => {
 const bot = () => ({ name: pick(BOTN), bot: true });
 // Bot tikishi: ko'pincha kichik, ba'zan katta — eng ko'pi 1000
 function botAmt(cap) { const r = Math.random(); const v = r < .55 ? rnd(.1, 3) : r < .85 ? rnd(3, 60) : r < .97 ? rnd(60, 300) : rnd(300, 1000); return Math.round(Math.min(cap || 1000, v) * 100) / 100 }
-const BOTAV = { PvP: '<img src="assets/bots/pvp.png" alt="">', Ice: '<img src="assets/bots/ice.png" alt="">', Fire: '<img src="assets/bots/fire.png" alt="">' };   // Epic skrinshotlaridan kesilgan robotlar
+const BOTAV = { PvP: '<img src="assets/bots/pvp.png" alt="">', Ice: '<img src="assets/imported/capture/epic/avatars/bots/ice.webp" alt="">', Fire: '<img src="assets/imported/capture/epic/avatars/bots/ember.webp" alt="">' };   // Epic skrinshotlaridan kesilgan robotlar
 
 function fillStatic() {
   $$('.gm').forEach(e => e.innerHTML = GEM);
