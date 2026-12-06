@@ -1428,14 +1428,48 @@ ENTER.profile = () => {
   <div class="vipl"><div class="hd">VIP Levels<small>${CUR} Turnover</small></div>${VIPS.map(v => `<div class="vl ${t >= v[1] ? 'got' : ''}">${dmd(v[2])}<div><b>${v[0]} ${t >= v[1] ? '✓' : IC.lock}</b><small>${GEM}${v[1].toLocaleString('ru-RU')} ${CUR}</small></div><span class="ch">${IC.down}</span><div class="bd2">${(VIP_PERKS[v[0]] || []).map(x => `<div class="pk">${CHK}${x}</div>`).join('')}</div></div>`).join('')}</div>`);
   $$('#profile .vl').forEach(e => e.onclick = () => e.classList.toggle('open'));
   
-  $id('pfAnon').onclick = anonOpen; $id('pfLang').onclick = e => { e.stopPropagation(); $id('lgDd').classList.toggle('on') };
-  $id('lgDd').onclick = e => { const b = e.target.closest('[data-l]'); if (b && b.dataset.l !== LANG()) setLang(b.dataset.l); else $id('lgDd').classList.remove('on') };
+  $id('pfAnon').onclick = anonOpen;
+  const langButton = $id('pfLang'), langMenu = $id('lgDd');
+  langButton.setAttribute('aria-controls','lgDd');
+  langButton.setAttribute('aria-label','Language');
+  langButton.setAttribute('aria-expanded','false');
+  langMenu.querySelectorAll('button[data-l]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.l === LANG())));
+  langButton.onclick = e => {
+    e.stopPropagation();
+    const expanded = langMenu.classList.toggle('on');
+    langButton.setAttribute('aria-expanded',String(expanded));
+  };
+  langMenu.onclick = e => {
+    const b = e.target.closest('[data-l]');
+    if (!b) return;
+    langMenu.classList.remove('on');
+    langButton.setAttribute('aria-expanded','false');
+    if (b.dataset.l !== LANG()) setLang(b.dataset.l);
+    else langButton.focus();
+  };
   $id('vipQ').onclick = () => openM('vipHM');
   $id('pbC').onclick = () => { if (!silver) return; const c = pb; if (c <= 0) { toast('No bonus yet'); return } S.pbClaimed = pbTot; wWith({ game: 'pb', why: 'pb' }, () => setBal(c)); if (NET.wallet) NET.wallet.pb = r2((NET.wallet.pb || 0) + c); balModal(c); ENTER.profile && ENTER.profile() };
 };
 
 // A single delegated listener, rather than one on every Profile render.
-document.addEventListener('click', ev => { const d = $id('lgDd'); if (d && ev.target.closest && !ev.target.closest('#lgDd,#pfLang')) d.classList.remove('on') });
+function closeProfileLanguage(returnFocus = false) {
+  const menu = $id('lgDd'), button = $id('pfLang');
+  if (!menu || !menu.classList.contains('on')) return;
+  menu.classList.remove('on');
+  if (button) {
+    button.setAttribute('aria-expanded','false');
+    if (returnFocus) button.focus();
+  }
+}
+document.addEventListener('click', ev => {
+  if (ev.target.closest && !ev.target.closest('#lgDd,#pfLang')) closeProfileLanguage();
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && $id('profile')?.classList.contains('on') && $id('lgDd')?.classList.contains('on')) {
+    ev.preventDefault();
+    closeProfileLanguage(true);
+  }
+});
 
 // =====================================================================
 //  Tarix / yordam tugmalari
