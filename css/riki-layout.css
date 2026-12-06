@@ -31,3 +31,7 @@
   .screen.on, .modal .mbox, .epic-ban { animation:none!important; transition:none!important; }
   #tvt .pvt-ambient::before, #tvt .pvt-light-wave::after { animation:none!important; }
 }
+
+/* Clear, persistent no-value designation on the compact game header. */
+.riki-practice #hPill .pill::before { content:"Points"; font-size:10px; font-weight:600; opacity:.85; }
+.riki-practice #hMain .bal small { font-size:10px; white-space:normal; }

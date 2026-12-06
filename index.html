@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/race.css?v=20261204x">
 <link rel="stylesheet" href="css/mines.css?v=20261205-stable-visuals">
 <link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
-<link rel="stylesheet" href="css/riki-layout.css?v=1">
+<link rel="stylesheet" href="css/riki-layout.css?v=2">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -222,8 +222,8 @@
 
 <header id="hMain">
   <div class="avw"><span class="av big me-av myav"></span><img class="avb2" src="assets/ui/av_badge.png" alt=""></div>
-  <div class="bal"><small>Your balance</small><div class="bv"><span class="gm"></span><span class="balv">0</span></div></div>
-  <button class="depbtn" data-dep><img class="dpi" src="assets/ui/ic_wallet_dep.png" alt="">Deposit</button>
+  <div class="bal"><small>Practice Points · no cash value</small><div class="bv"><span class="gm"></span><span class="balv">0</span></div></div>
+  <button class="depbtn" data-dep aria-label="Practice mode information">Practice</button>
 </header>
 <header id="hPill">
   <div class="hic" id="hIcons">
@@ -232,7 +232,7 @@
     <button class="ib" id="hHelp"><img src="assets/hub2/ic_help.png" alt=""></button>
     <button class="ib" id="hTop"><img src="assets/hub2/ic_trophy.png" alt=""><b id="hRank">-</b></button>
   </div>
-  <div class="pill"><span class="gw"><span class="gm"></span></span><span class="balv">0</span><button class="plus" data-dep>+</button></div>
+  <div class="pill"><span class="gw"><span class="gm"></span></span><span class="balv">0</span><button class="plus" data-dep aria-label="Practice mode information">i</button></div>
 </header>
 
 <!-- HOME (1:1 Epic Gift) -->
@@ -506,13 +506,14 @@
 <script src="js/i18n.js?v=20261204x"></script>
 <script src="js/vendor/lottie.min.js"></script>
 <script src="js/avatars2.js?v=20261204x"></script>
-<script src="js/app.js?v=20261205-amount-bt"></script>
+<script src="js/app.js?v=points-preview-1"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
-<script src="js/screens.js?v=20261205-stable-visuals"></script>
+<script src="js/screens.js?v=points-preview-1"></script>
 <script src="js/epic-rocket.js?v=20261205-rk-stable-button"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
 <script src="js/pvptvt2.js?v=20261205-pvt-frame-172817"></script>
+<script src="js/practice-guard.js?v=1"></script>
 <script id="riki-desktop-fullscreen">
 (function () {
   var tg = window.Telegram && window.Telegram.WebApp;
