@@ -1,0 +1,22 @@
+/* Reference CSS: neutral profile/settings interface only. */
+@keyframes riki-settings-fade-up {
+  0% { opacity:0; transform:translateY(10px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@keyframes riki-settings-fade-in {
+  0% { opacity:0 }
+  to { opacity:1 }
+}
+#profile .pfhero > b { animation:riki-settings-fade-up 220ms ease both; }
+#profile #lgDd.on { animation:riki-settings-fade-in 180ms ease both; }
+#profile #lgDd button { min-height:40px; gap:8px; touch-action:manipulation; }
+#profile #lgDd button:focus-visible, #profile #pfLang:focus-visible {
+  outline:2px solid #b9aef8; outline-offset:2px;
+}
+#profile .pfhero > b { max-width:100%; overflow-wrap:anywhere; }
+@media (min-width:425px) {
+  #profile #lgDd button { font-size:13px; padding-inline:.625rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #profile .pfhero > b, #profile #lgDd.on { animation:none; }
+}
