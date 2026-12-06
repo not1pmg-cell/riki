@@ -318,7 +318,7 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
 /* Reference 682/680: existing artwork, exact proportional portrait layout.
    Presentation only; no balance, payment, rank or game state changes. */
 @media(max-width:699px){
-  #hMain{display:grid!important;grid-template-columns:11.6vw minmax(0,1fr) 27vw;align-items:center!important;gap:3.05vw!important;height:17vw!important;padding:0 4.23vw 2.7vw!important;background:#232323!important;border-bottom:1px solid #424242!important;box-shadow:none!important}
+  #hMain:not([style*="display: none"]){display:grid!important;grid-template-columns:11.6vw minmax(0,1fr) 27vw;align-items:center!important;gap:3.05vw!important;height:17vw!important;padding:0 4.23vw 2.7vw!important;background:#232323!important;border-bottom:1px solid #424242!important;box-shadow:none!important}
   #hMain .avw{width:11.6vw!important;height:11.6vw!important}
   #hMain .av.big{width:100%!important;height:100%!important;border-radius:50%!important}
   #hMain .bal{min-width:0!important;margin:0!important;align-self:center!important}
@@ -420,7 +420,7 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
  body:has(#home.on,#leader.on) nav button[data-go="home"]{width:16vw!important}
  body:has(#home.on) nav button[data-go="home"].on{color:#fff!important}
  body:has(#leader.on) nav button[data-go="leader"].on{width:16vw!important;color:#9480e6!important}
- #leader .lbme{position:fixed!important;left:50%!important;right:auto!important;width:91.54vw!important;min-width:0!important;max-width:none!important;transform:translateX(-50%)!important;margin:0!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;height:17.6vw!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw;gap:3vw!important;align-items:center!important;padding:0 3.1vw!important}
+ #leader .lbme{min-width:0!important;max-width:none!important;margin:0!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;height:17.6vw!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw;gap:3vw!important;align-items:center!important;padding:0 3.1vw!important}
  #leader .lbme .r9,#leader .lbme .av,#leader .lbme .x,#leader .lbme .lpt{margin:0!important;box-sizing:border-box!important}
  #leader .lbme .you{justify-self:start!important;white-space:nowrap}
  #leader .lbme .x img{width:4vw!important;height:4vw!important;object-fit:contain}
@@ -452,9 +452,13 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
  #leader #lbRows::-webkit-scrollbar{display:none}
  #leader .lr{flex:none!important;height:18vw!important;min-height:18vw!important;margin-bottom:2.5vw!important;gap:2.65vw!important;box-sizing:border-box!important}
  #leader .lr b{font-size:4.15vw!important;font-family:Roboto,Arial,sans-serif!important;font-weight:600!important}
- #leader .lbme{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;flex:0 0 17.6vw!important;height:17.6vw!important;min-height:17.6vw!important;margin:0!important;padding:0 3.1vw!important;box-sizing:border-box!important;z-index:auto!important;box-shadow:0 2px 0 #191919!important}
+ #leader.on > .lbme{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw!important;align-self:stretch!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 17.6vw!important;height:17.6vw!important;min-height:17.6vw!important;margin:0!important;padding:0 3.1vw!important;box-sizing:border-box!important;z-index:auto!important;box-shadow:0 2px 0 #191919!important}
  #leader .lbme .lpt{flex:none!important}
 }
+</style>
+<style id="riki-header-visibility-690">
+/* Honor the active screen controller, including mobile layouts. */
+#hMain[style*="display: none"],#hPill[style*="display: none"]{display:none!important}
 </style>
 </head>
 <body>
