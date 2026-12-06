@@ -47,6 +47,7 @@ from aiohttp import web
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import (
     FSInputFile,
@@ -2508,7 +2509,7 @@ def admin_home_text() -> str:
     prof = " · ".join(fmt_(round(p[x]["bets"] - p[x]["wins"], 2)) for x in ("day", "week", "month"))
     recent = W.history(None, 5)
     names = store.d["users"]
-    rec = "\n".join(f"   {time.strftime('%H:%M', time.localtime(r['ts'] / 1000))} {names.get(str(r['uid']), {}).get('name', r['uid'])}: {ty(r['type'])} "
+    rec = "\n".join(f"   {time.strftime('%H:%M', time.localtime(r['ts'] / 1000))} {_html.escape(str(names.get(str(r['uid']), {}).get('name') or r['uid']))}: {ty(r['type'])} "
                     f"{to_t(r['delta']):+g}" for r in recent) or "   —"
     return (f"{t('panel', brand=BRAND)}   {t('st_maint') if cfg('maint') else t('st_online')}\n━━━━━━━━━━━━━━━━━━\n"
             f"{t('h_users')}\n   {t('h_users_l', **st)}\n\n"
@@ -3081,8 +3082,20 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
     if not can(uid, need_for(act)):
         await cq.answer(t("no_perm"), show_alert=True)
         return
+    if not isinstance(cq.message, Message):
+        await cq.answer("This panel is no longer available. Open /admin again.", show_alert=True)
+        return
     await cq.answer()
-    edit = cq.message.edit_text if cq.message else None
+
+    async def edit(text, **kwargs):
+        try:
+            return await cq.message.edit_text(text, **kwargs)
+        except TelegramBadRequest as exc:
+            # Refreshing an unchanged panel is a successful no-op, not an error.
+            if "message is not modified" in str(exc).lower():
+                return None
+            raise
+
     if act == "home":
         ADMIN_WAIT.pop(uid, None)
         await edit(admin_home_text(), reply_markup=admin_kb())
@@ -3762,13 +3775,22 @@ async def on_admin2(cq: CallbackQuery, bot: Bot) -> None:
     if not can(uid, need):
         await cq.answer(t("no_perm"), show_alert=True)
         return
+    if not isinstance(cq.message, Message):
+        await cq.answer("This panel is no longer available. Open /admin again.", show_alert=True)
+        return
     await cq.answer()
 
     async def edit(text, kb=None):
+        markup = kb or _kb([_back_row()])
         try:
-            await cq.message.edit_text(text, reply_markup=kb or _kb([_back_row()]), disable_web_page_preview=True)
-        except Exception:  # noqa: BLE001
-            await cq.message.answer(text, reply_markup=kb or _kb([_back_row()]), disable_web_page_preview=True)
+            await cq.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
+        except TelegramBadRequest as exc:
+            reason = str(exc).lower()
+            if "message is not modified" in reason:
+                return
+            if "message can't be edited" not in reason and "message to edit not found" not in reason:
+                raise
+            await cq.message.answer(text, reply_markup=markup, disable_web_page_preview=True)
 
     if act == "lang":
         d = store.d.setdefault("adm_lang", {})
