@@ -1,0 +1,18 @@
+/* Original flight backdrop; the canvas continues to render the existing flight. */
+html.riki-practice #rocket.on #rkStage {background:#171522!important;isolation:isolate;}
+html.riki-practice #rocket #erk {isolation:isolate;background:transparent!important;}
+#rocket .riki-rk-sky {display:none;}
+html.riki-practice #rocket .riki-rk-sky {display:block;position:absolute;inset:0;z-index:-1;background:#171522 url("../assets/imported/original/flight-horizon.svg") center/cover no-repeat;pointer-events:none;}
+html.riki-practice #rocket .riki-rk-sky::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 22%,#a49aff22,transparent 55%);animation:riki-sky-breathe 8s ease-in-out infinite alternate;}
+@keyframes riki-sky-breathe {from{opacity:.25;}to{opacity:1;}}
+#rocket .riki-rk-label {display:none;}
+html.riki-practice #rocket .riki-rk-label {position:absolute;top:8px;left:12px;display:block;padding:5px 8px;border-radius:8px;color:#ded5ff;background:#2c273cbb;border:1px solid #b6a5ff30;font-size:9px;font-weight:800;letter-spacing:.06em;pointer-events:none;}
+html.riki-practice #rocket #erkC {filter:drop-shadow(0 4px 14px #120f2466);}
+html.riki-practice #rocket #erkT {text-shadow:0 4px 18px #0a0913b3;}
+html.riki-practice #rocket #erkH span {border-radius:10px!important;}
+html.riki-practice #rocket #rkPl .er {border-radius:12px;background:#292632;border:1px solid #ffffff0c;margin-bottom:6px;}
+html.riki-practice #rocket #rkPl .er .nm {min-width:0;}
+html.riki-practice #rocket #rkBtn {border-radius:14px!important;}
+@media(min-width:700px){html.riki-practice.riki-desktop-client #rocket .riki-rk-label{top:74px;left:18px;}}
+@media(max-width:360px){html.riki-practice #rocket .riki-rk-label{font-size:8px;left:6px;}}
+@media(prefers-reduced-motion:reduce){html.riki-practice #rocket .riki-rk-sky::after{animation:none;}}

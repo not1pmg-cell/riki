@@ -30,9 +30,9 @@ const chipTxt = m => (m >= 10 ? m.toFixed(1) : m.toFixed(2)) + 'x';   // "11.3x"
 
 const stage = document.getElementById('rkStage');
 if (!stage) return;
-stage.insertAdjacentHTML('beforeend', `<div id="erk"><canvas id="erkCv"></canvas><div id="erkG" class="off"></div>
+stage.insertAdjacentHTML('beforeend', `<div id="erk"><div class="riki-rk-sky" aria-hidden="true"></div><canvas id="erkCv"></canvas><div id="erkG" class="off"></div>
   <div id="erkC"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.9" fill="none" stroke="#333a39" stroke-width="4.25"/><circle id="erkA" cx="50" cy="50" r="47.9" fill="none" stroke-width="4.25" stroke-linecap="round" stroke-dasharray="301" stroke-dashoffset="0"/></svg><b id="erkN">5</b><i class="halo"></i></div>
-  <div id="erkT"></div><div id="erkH"></div></div>`);
+  <div id="erkT"></div><div id="erkH"></div><span class="riki-rk-label">FLIGHT PRACTICE · POINTS ONLY</span></div>`);
 const cv = document.getElementById('erkCv'), cx = cv.getContext('2d');
 const G = document.getElementById('erkG'), C = document.getElementById('erkC'), A = document.getElementById('erkA'), N = document.getElementById('erkN'), TX = document.getElementById('erkT'), HI = document.getElementById('erkH');
 const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
