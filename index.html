@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/riki-layout.css?v=3">
 <link rel="stylesheet" href="css/riki-home.css?v=1">
 <link rel="stylesheet" href="css/riki-battle.css?v=1">
+<link rel="stylesheet" href="css/riki-team.css?v=1">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -334,6 +335,7 @@
 
 <!-- TVT -->
 <section class="screen dockpad" id="tvt">
+  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>Team arena</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="tvcard" id="tvArena">
     <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div>
     <div class="tv-winner-surface" id="tvWinnerSurface" aria-hidden="true"></div><svg id="tvWinnerEdge" aria-hidden="true" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,14 14,28 5,45 11,61 15,79 4,91 10,100" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="tv-finish-pcts" aria-hidden="true"><span id="tvFinishIcePct"></span><span id="tvFinishFirePct"></span></div>
@@ -341,7 +343,7 @@
     <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
     <div class="tvh">
       <div class="side sice"><small><img src="assets/hub2/ic_snow.png" alt="">Ice</small><b><img class="tgs" src="assets/epic2/gram.png" alt=""><span id="tvIt">0.00</span></b><i id="tvIx">x0</i></div>
-      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer">VS</b></div>
+      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer" aria-label="Round timer">VS</b></div>
       <div class="side sfire"><small>Fire<img src="assets/hub2/ic_flame.png" alt=""></small><b><span id="tvFt">0.00</span><img class="tgs" src="assets/epic2/gram.png" alt=""></b><i id="tvFx">x0</i></div>
     </div>
     <div class="tvstk l" id="tvIav"></div><div class="tvstk r" id="tvFav"></div>
@@ -349,6 +351,7 @@
     <div class="apill top" id="tvMsg"></div><div class="tvbub" id="tvBub"></div><div class="apill bot" id="tvWin"></div>
     <span id="tvIa" hidden></span><span id="tvFa" hidden></span>
   </div>
+  <div class="riki-battle-caption"><b>Team roster</b><span>Ice / Fire</span></div>
   <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
   <div class="dock">
     <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="Points amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
