@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
-<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#201d30"/><stop offset="1" stop-color="#100f18"/></linearGradient><radialGradient id="r"><stop stop-color="#a894ff" stop-opacity=".32"/><stop offset="1" stop-color="#a894ff" stop-opacity="0"/></radialGradient><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24 24 0" stroke="#cfc5ff" stroke-opacity=".045"/></pattern></defs>
-<rect width="480" height="300" fill="#171522"/><rect width="480" height="300" fill="url(#bg)"/><ellipse cx="240" cy="285" rx="220" ry="220" fill="url(#r)"/><rect width="480" height="300" fill="url(#p)"/>
-<g fill="none" stroke="#c4b4ff" stroke-opacity=".23"><circle cx="240" cy="298" r="182" stroke-dasharray="4 8"/><circle cx="240" cy="298" r="203"/><circle cx="240" cy="298" r="216" stroke-dasharray="2 14"/><path d="M16 78h40l18 18h54M464 78h-40l-18 18h-54M18 215h29l12-12h24M462 215h-29l-12-12h-24"/></g>
-<g fill="#bdaaff"><circle cx="16" cy="78" r="2"/><circle cx="464" cy="78" r="2"/><circle cx="18" cy="215" r="2"/><circle cx="462" cy="215" r="2"/></g></svg>

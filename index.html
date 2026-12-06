@@ -21,12 +21,6 @@
 <link rel="stylesheet" href="css/mines.css?v=20261205-stable-visuals">
 <link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
 <link rel="stylesheet" href="css/riki-layout.css?v=3">
-<link rel="stylesheet" href="css/riki-home.css?v=1">
-<link rel="stylesheet" href="css/riki-battle.css?v=1">
-<link rel="stylesheet" href="css/riki-team.css?v=1">
-<link rel="stylesheet" href="css/riki-backpack.css?v=1">
-<link rel="stylesheet" href="css/riki-results.css?v=1">
-<link rel="stylesheet" href="css/riki-rocket.css?v=1">
 
 <!-- Desktop reference: full-width chrome, centered portrait content. -->
 <style id="riki-desktop-layout">
@@ -243,24 +237,19 @@
 
 <!-- HOME (1:1 Epic Gift) -->
 <section class="screen on" id="home">
-  <div class="riki-home-intro"><div><span class="riki-home-kicker">RIKI / LOCAL PRACTICE</span><h1>Explore the arena</h1><p>Free Points. No real rewards or payments.</p></div></div>
-  <div class="live"><div class="lbl">Local activity</div><div class="feed" id="feed"><div class="fempty">Loading live drops...</div></div></div>
+  <div class="live"><div class="lbl">Live</div><div class="feed" id="feed"><div class="fempty">Loading live drops...</div></div></div>
 
-  <div class="riki-section-heading"><h2>Game rooms</h2><span>Practice only</span></div>
   <div class="epic-home-banners">
     <button class="epic-ban" data-go="rocket" aria-label="Rocket">
       <video class="bv" src="assets/home/v/ban_rocket.mp4" poster="assets/home/v/ban_rocket.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-      <span class="riki-banner-caption"><span><strong>Rocket</strong><small>Flight simulator</small></span><span class="riki-banner-arrow" aria-hidden="true">›</span></span>
     </button>
 
     <button class="epic-ban" data-go="pvphub" aria-label="PvP and TvT">
       <video class="bv" src="assets/home/v/ban_pvp.mp4" poster="assets/home/v/ban_pvp.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-      <span class="riki-banner-caption"><span><strong>Battle arena</strong><small>Solo & teams</small></span><span class="riki-banner-arrow" aria-hidden="true">›</span></span>
     </button>
 
     <button class="epic-ban" data-go="playhub" aria-label="Games">
       <video class="bv" src="assets/home/v/ban_playhub.mp4" poster="assets/home/v/ban_playhub.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-      <span class="riki-banner-caption"><span><strong>Play hub</strong><small>Explore all games</small></span><span class="riki-banner-arrow" aria-hidden="true">›</span></span>
     </button>
   </div>
 </section>
@@ -297,17 +286,16 @@
 
 <!-- PVP HUB -->
 <section class="screen" id="pvphub">
-  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>Battle rooms</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="e-pv" data-go="pvp">
     <div class="h"><img src="assets/hub2/ic_pvp_swords.png" alt=""><b>PvP</b><span class="st" id="phStarts"></span></div>
-    <small>Solo practice round</small>
+    <small>Winner takes all</small>
     <div class="slots" id="phSlots"></div>
     <div class="f"><span>Total pot</span><span class="gm"></span><b id="phPot"></b><span class="phavs" id="phAvs"></span><button class="joinb">Join <i>›</i></button></div>
   </div>
   <div class="e-tv dyn" data-go="tvt">
     <div class="tvbg"><i class="bi"></i><i class="bf"></i><svg class="bz" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,12 14,24 5,37 15,50 6,63 14,76 4,88 11,100" fill="none"/></svg></div>
     <div class="h"><img src="assets/hub2/ic_tvt_shield.png" alt=""><b>TvT</b><span class="livep st"></span></div>
-    <small>Team practice round</small>
+    <small>Winning team splits the pot</small>
     <div class="r"><div class="l"><img src="assets/hub2/ic_snow.png" alt="">Ice <i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thIn"></span></i><i class="c" id="thIx"></i></div>
       <div class="rr"><i class="c" id="thFx"></i><i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thFn"></span></i>Fire <img src="assets/hub2/ic_flame.png" alt=""></div></div>
     <div class="v"><b><span class="gm"></span><span id="thI"></span></b><b><span id="thF"></span><span class="gm"></span></b></div>
@@ -322,10 +310,8 @@
 
 <!-- PVP BATTLE -->
 <section class="screen dockpad" id="pvp">
-  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>PvP arena</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
-    <div class="arcc"><div class="livepill" id="pvTimer" aria-label="Round timer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
-  <div class="riki-battle-caption"><b>Round track</b><span>Local simulation</span></div>
+    <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
   <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
   <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
   <div id="pvPl"></div>
@@ -338,7 +324,6 @@
 
 <!-- TVT -->
 <section class="screen dockpad" id="tvt">
-  <div class="riki-battle-heading"><div><span>LOCAL PRACTICE</span><h1>Team arena</h1></div><span class="riki-mode-tag">Points only</span></div>
   <div class="tvcard" id="tvArena">
     <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div>
     <div class="tv-winner-surface" id="tvWinnerSurface" aria-hidden="true"></div><svg id="tvWinnerEdge" aria-hidden="true" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,14 14,28 5,45 11,61 15,79 4,91 10,100" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="tv-finish-pcts" aria-hidden="true"><span id="tvFinishIcePct"></span><span id="tvFinishFirePct"></span></div>
@@ -346,7 +331,7 @@
     <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
     <div class="tvh">
       <div class="side sice"><small><img src="assets/hub2/ic_snow.png" alt="">Ice</small><b><img class="tgs" src="assets/epic2/gram.png" alt=""><span id="tvIt">0.00</span></b><i id="tvIx">x0</i></div>
-      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer" aria-label="Round timer">VS</b></div>
+      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer">VS</b></div>
       <div class="side sfire"><small>Fire<img src="assets/hub2/ic_flame.png" alt=""></small><b><span id="tvFt">0.00</span><img class="tgs" src="assets/epic2/gram.png" alt=""></b><i id="tvFx">x0</i></div>
     </div>
     <div class="tvstk l" id="tvIav"></div><div class="tvstk r" id="tvFav"></div>
@@ -354,7 +339,6 @@
     <div class="apill top" id="tvMsg"></div><div class="tvbub" id="tvBub"></div><div class="apill bot" id="tvWin"></div>
     <span id="tvIa" hidden></span><span id="tvFa" hidden></span>
   </div>
-  <div class="riki-battle-caption"><b>Team roster</b><span>Ice / Fire</span></div>
   <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
   <div class="dock">
     <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="Points amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
@@ -524,11 +508,11 @@
 <script src="js/avatars2.js?v=20261204x"></script>
 <script src="js/app.js?v=points-preview-1"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
-<script src="js/screens.js?v=results-rebuild-1"></script>
-<script src="js/epic-rocket.js?v=rocket-visual-1"></script>
+<script src="js/screens.js?v=points-preview-2"></script>
+<script src="js/epic-rocket.js?v=points-preview-2"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
 <script src="js/race.js?v=20261204x"></script>
-<script src="js/pvptvt2.js?v=results-rebuild-1"></script>
+<script src="js/pvptvt2.js?v=points-preview-2"></script>
 <script src="js/practice-guard.js?v=1"></script>
 <script id="riki-desktop-fullscreen">
 (function () {

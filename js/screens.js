@@ -672,7 +672,7 @@ const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"
   <button class="bx fre" data-box="free"><div class="art cover"><img src="assets/box/free.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
 if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
-  anchor.insertAdjacentHTML('afterend', `<div class="riki-section-heading riki-collection-heading"><h2>Virtual collections</h2><span>Local only</span></div><div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
+  anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-box]');
@@ -830,7 +830,7 @@ ENTER.topup = tuRender;
 //  BACKPACK
 // =====================================================================
 const _bpRender = bpRender;
-function bpEmpty() { if (CFG.PRACTICE_ONLY) return `<div class="bph">Virtual backpack</div><div class="bpe riki-bp-empty"><img class="riki-bp-art" src="assets/imported/original/collection-vault.svg" alt=""><h3>No virtual items yet</h3><p>Collect practice items from the local collection screens. These items have no monetary or NFT value.</p><button class="btn-p" id="bpBuy">Explore collections</button><button class="riki-bp-info" id="bpSend" data-dep>About practice mode</button></div>`; return `<div class="bph">Backpack</div><div class="bpe"><div class="gi0">${GEM}</div><h3>Your backpack is empty</h3><p>Send your Telegram gifts to <a class="lnk" href="https://t.me/${GBOT}">our bot</a> and they will appear here.</p><button class="btn-p" id="bpSend">${IC.ext}Send a gift</button><div class="nt">Your gifts will appear here within a minute</div><div class="orsep">OR</div><p>Open boxes and win gifts right in the app.</p><button class="btn-p" id="bpBuy">Buy gifts</button></div>` }   // frames/14 (A 59.5 s)
+function bpEmpty() { return `<div class="bph">Backpack</div><div class="bpe"><div class="gi0">${GEM}</div><h3>Your backpack is empty</h3><p>Send your Telegram gifts to <a class="lnk" href="https://t.me/${GBOT}">our bot</a> and they will appear here.</p><button class="btn-p" id="bpSend">${IC.ext}Send a gift</button><div class="nt">Your gifts will appear here within a minute</div><div class="orsep">OR</div><p>Open boxes and win gifts right in the app.</p><button class="btn-p" id="bpBuy">Buy gifts</button></div>` }   // frames/14 (A 59.5 s)
 const bpOrig = $id('backpack').innerHTML;
 bpRender = function () {
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) }; return }
@@ -1529,11 +1529,11 @@ const _goRL = go; go = function (id, np) { _goRL(id, np); offSync(); blockSync()
 
 // ---------------------------------------------------------------- BACKPACK (skrinshotdagidek)
 bpRender = function () {
-  const head = CFG.PRACTICE_ONLY ? `<div class="bph">Virtual backpack</div><div class="sendc riki-bp-summary"><img src="assets/imported/original/collection-vault.svg" alt=""><div><b>${S.inv.length} virtual items</b><small>${fmt(sumV(S.inv.map(x=>x.v)))} practice Points · no cash value</small></div><button id="bpSendB" data-dep>Info</button></div>` : `<div class="bph">Backpack</div><div class="sendc"><div><b>Send gifts to <a class="lnk2" href="https://t.me/${GBOT}">our gift bot</a></b><small>Use them in upgrades and games</small></div><button id="bpSendB"><img src="assets/bp/ic_send.png" alt="">Send</button></div>`;
+  const head = `<div class="bph">Backpack</div><div class="sendc"><div><b>Send gifts to <a class="lnk2" href="https://t.me/${GBOT}">our gift bot</a></b><small>Use them in upgrades and games</small></div><button id="bpSendB"><img src="assets/bp/ic_send.png" alt="">Send</button></div>`;
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid') && $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) } }
   else {
     const tot = sumV(S.inv.map(x => x.v));
-    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b>${CFG.PRACTICE_ONLY ? '' : '<button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button>'}<button class="sl" data-a="sell">${CFG.PRACTICE_ONLY ? 'Convert to Points' : 'Sell for'} <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">${CFG.PRACTICE_ONLY ? 'Virtual items cannot be withdrawn or transferred.' : `Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a>`}</div>`;
+    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? `<i></i>${esc(it.m)}` : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
     const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v))); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
   }
   const sb = $id('bpSendB'); if (sb) sb.onclick = () => openLink(`https://t.me/${GBOT}`);
@@ -2420,7 +2420,7 @@ function winSheet(from, ton, items, game) {
   $id('pvWG').textContent = `${from || 'Game'}${game ? ' · Game #' + game : ''}`;
   const cards = (ton > 0 ? [`<div class="pwr gram" style="--d:0"><em>${fmt(ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map((it, i) => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]};--d:${i + 1}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
-  $id('pvWB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin me wnew">${avP(pubName(), pubPhoto())}<div class="n"><b>${esc(pubName())}</b><small>You won! 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${items.length ? (ton > 0 ? 'Backpack + balance' : '→ Backpack') : 'added to balance'}</small></div></div>
+  $id('pvWB').innerHTML = `<div class="pwin me wnew">${avP(pubName(), pubPhoto())}<div class="n"><b>${esc(pubName())}</b><small>You won! 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${items.length ? (ton > 0 ? 'Backpack + balance' : '→ Backpack') : 'added to balance'}</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('')}</div>`;
   openM('pvWM'); hapN('success');
   const box = $id('pvWM').querySelector('.mbox'); box.classList.remove('wfx'); void box.offsetWidth; box.classList.add('wfx');
@@ -2433,7 +2433,7 @@ function pvWinner(w, pl, game) {
   $id('pvWG').textContent = 'Game #' + (game || PV.game || '');
   const cards = (ton > 0 ? [`<div class="pwr gram"><em>${fmt(ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map(it => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
-  $id('pvWB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin ${w.me ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>${w.me ? 'You won! 🏆' : 'Winner'}</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${(w.amt / tot * 100).toFixed(1)}% chance</small></div></div>
+  $id('pvWB').innerHTML = `<div class="pwin ${w.me ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>${w.me ? 'You won! 🏆' : 'Winner'}</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${(w.amt / tot * 100).toFixed(1)}% chance</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('') || `<div class="empty">—</div>`}</div>`;
   openM('pvWM');
 }
@@ -2548,7 +2548,7 @@ function roundSheet(game, h) {
   const cards = (h.ton > 0 ? [`<div class="pwr gram"><em>${fmt(h.ton)}${GEM}</em><div class="ic">${GEM.replace('class="gem"', 'class="gem" style="width:46px;height:46px"')}</div><span class="lb">${CUR} Prize</span><b>${CUR}</b></div>`] : [])
     .concat(items.map(it => `<div class="pwr" style="--rc:${TIER_C[tierOf(it.v)]}"><em>${fmt(it.v)}${GEM}</em><div class="ic">${GII(it)}</div><span class="lb">${it.m ? esc(it.m) : 'Random'}</span><b>${esc(GIFTS[it.g].n)}</b></div>`));
   const rows = pl.map(p => { const win = p.uid === h.wuid; return `<div class="rdr ${win ? 'w' : ''} ${isMe(p.uid) ? 'me' : ''}">${avP(p.name, p.photo)}<div class="n"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${isMe(p.uid) ? ' <span class="bt you">YOU</span>' : ''}</b><small>${(p.amt / tot * 100).toFixed(1)}% chance</small></div><span class="gs">${(p.gifts || []).slice(0, 3).map(x => { const it = giftIt(x); return it ? GII(it) : '' }).join('')}</span><span class="bt2">${GEM}${fmt(p.amt)}</span><span class="rs ${win ? 'g' : 'r'}">${win ? '+' + fmt(tot - p.amt) : '−' + fmt(p.amt)}</span></div>` }).join('');
-  $id('rdB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="pwin ${isMe(w.uid) ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>Winner 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${h.ch}% chance</small></div></div>
+  $id('rdB').innerHTML = `<div class="pwin ${isMe(w.uid) ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>Winner 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${h.ch}% chance</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('') || '<div class="empty">—</div>'}</div>
     <div class="pwl">Players <small style="color:#8b8b95;font-weight:600">${pl.length}</small></div>${rows || '<div class="empty">No player data</div>'}`;
   openM('rdM');

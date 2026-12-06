@@ -282,7 +282,7 @@
     $id('gdT').textContent = title || 'Game details';
     $id('gdS').textContent = 'Game #' + h.id;
     const wMe = (w.uid != null && isMe(w.uid)) || w.me, prize = (+h.ton || 0) + items.reduce((a, it) => a + (+it.v || 0), 0) || tot;   // 409.mp4 10:14: o'zi yutsa "You", summa = sovrin (403.58 → 402.92)
-    $id('gdB').innerHTML = `${CFG.PRACTICE_ONLY ? '<div class="riki-result-notice">LOCAL RESULT · NO REAL PRIZE</div>' : ''}<div class="gd2-win">${pvAv({ name: w.name, photo: w.photo })}<div class="n"><b>${wMe ? 'You' : esc(w.name)}</b><small>Winner</small></div><div class="r"><span>${g$(prize)}</span><small>${(h.ch != null ? +h.ch : (w.amt / tot * 100)).toFixed(1)}% chance</small></div></div>
+    $id('gdB').innerHTML = `<div class="gd2-win">${pvAv({ name: w.name, photo: w.photo })}<div class="n"><b>${wMe ? 'You' : esc(w.name)}</b><small>Winner</small></div><div class="r"><span>${g$(prize)}</span><small>${(h.ch != null ? +h.ch : (w.amt / tot * 100)).toFixed(1)}% chance</small></div></div>
       <div class="gd2-sec"><b>Rewards</b><small>${items.length + (h.ton > 0 ? 1 : 0)} items</small></div><div class="gd2-rws">${cards.join('') || '<div class="empty">—</div>'}</div>
       <div class="gd2-acc on" id="gdPl"><button class="gd2-ah"><span class="gd2-ai">${ICO.users}</span>Players (${pl.length})<i>${CHV}</i></button><div class="gd2-ab">${rows || '<div class="empty">No player data</div>'}</div></div>
       ${fair}`;
