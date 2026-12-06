@@ -1,0 +1,33 @@
+/* RIKI layout hardening: original artwork, existing controls and assets. */
+:root { --riki-focus: #b5a5ff; }
+.app > .screen, .modal .mbox, nav .in { min-width: 0; box-sizing: border-box; }
+#home .epic-home-banners > *, #playhub .hubimg, #backpack .grid > *, #upgrade .ubox { min-width: 0; }
+#home .epic-ban video, #home .epic-ban img, #playhub .hubimg video { display:block; max-width:100%; }
+#home .epic-ban, #playhub .hubimg { isolation:isolate; }
+#home .epic-ban:focus-visible, nav button:focus-visible, .screen button:focus-visible, .modal button:focus-visible {
+  outline:2px solid var(--riki-focus); outline-offset:-3px;
+}
+#tvArena { background-image:url("../assets/imported/original/team-atmosphere.svg"); background-size:cover; background-position:center; }
+#tvArena .tvbase { opacity:.88; }
+#tvt .tvh .side, #pvp .scard, #leader .lbme, #backpack .box > div { min-width:0; }
+#tvt .tvh .side b, #pvp .scard b { overflow-wrap:anywhere; }
+#rocket #rkStage { min-width:0; }
+#rocket #rkHist { max-width:100%; min-width:0; }
+.modal .mbox { max-width:min(100%,480px); overscroll-behavior:contain; }
+@supports (height: 100dvh) {
+  .modal .mbox { max-height: min(86dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)); }
+}
+#gdM .gd2-b, #rdM .mbody, #tvRM .mbody, #pfM .mbody { min-width:0; overflow-wrap:anywhere; }
+#backpack .grid, #home .boxes, #playhub .hubg { min-width:0; }
+@media (max-width: 360px) {
+  nav .in { gap:2px; }
+  nav button { min-width:0; font-size:10px; }
+  nav button[data-go="home"] { margin-inline:1px; padding-inline:9px; }
+  #backpack .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #home .boxes, #playhub .hubg { gap:8px; }
+  #pvp .dock, #tvt .dock { min-width:0; box-sizing:border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.on, .modal .mbox, .epic-ban { animation:none!important; transition:none!important; }
+  #tvt .pvt-ambient::before, #tvt .pvt-light-wave::after { animation:none!important; }
+}
