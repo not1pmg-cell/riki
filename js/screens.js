@@ -672,7 +672,7 @@ const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"
   <button class="bx fre" data-box="free"><div class="art cover"><img src="assets/box/free.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
 if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
-  anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
+  anchor.insertAdjacentHTML('afterend', `<div class="riki-section-heading riki-collection-heading"><h2>Virtual collections</h2><span>Local only</span></div><div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-box]');
