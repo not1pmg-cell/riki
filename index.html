@@ -404,6 +404,36 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
  #leader .lbme{bottom:calc(25vw + env(safe-area-inset-bottom))!important}
 }
 </style>
+<style id="riki-motion-layout-686">
+/* Restore the original moving banner assets; keep all video pixels in frame. */
+#home .epic-home-banners .epic-ban > video.bv{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;object-fit:fill!important;
+ object-position:center!important;transform:none!important;border-radius:inherit;
+}
+@media(max-width:699px){
+ body:has(#home.on,#leader.on) nav{height:calc(22vw + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;padding:2vw 0 calc(5vw + env(safe-area-inset-bottom))!important}
+ body:has(#home.on,#leader.on) nav .in{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center!important;gap:0!important}
+ body:has(#home.on,#leader.on) nav button{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;font-size:2.95vw!important;height:14.4vw!important;font-weight:500!important;color:#999!important}
+ body:has(#home.on,#leader.on) nav button .nvi{width:6.5vw!important;height:6.5vw!important;background:currentColor!important;opacity:1!important}
+ body:has(#home.on,#leader.on) nav button[data-go="home"]{width:16vw!important}
+ body:has(#home.on) nav button[data-go="home"].on{color:#fff!important}
+ body:has(#leader.on) nav button[data-go="leader"].on{width:16vw!important;color:#9480e6!important}
+ #leader .lbme{position:fixed!important;left:50%!important;right:auto!important;width:91.54vw!important;min-width:0!important;max-width:none!important;transform:translateX(-50%)!important;margin:0!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;height:17.6vw!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw;gap:3vw!important;align-items:center!important;padding:0 3.1vw!important}
+ #leader .lbme .r9,#leader .lbme .av,#leader .lbme .x,#leader .lbme .lpt{margin:0!important;box-sizing:border-box!important}
+ #leader .lbme .you{justify-self:start!important;white-space:nowrap}
+ #leader .lbme .x img{width:4vw!important;height:4vw!important;object-fit:contain}
+ #leader .lr b{font-family:Roboto,Arial,sans-serif!important;font-size:4vw!important;font-weight:500!important}
+ #leader .lr .pz,#leader .lr .lpt{flex:none!important}
+ #leader.on{padding-bottom:calc(46vw + env(safe-area-inset-bottom))!important}
+ /* Adapt to phones where Telegram/system chrome reduces the usable height. */
+ @media(max-aspect-ratio: 5/9){
+  #leader .lbc{min-height:0!important;height:46vw!important}
+  #leader .tph{margin-top:6.5vw!important;height:10vw!important}
+ }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -437,11 +467,11 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
 
   <div class="epic-home-banners">
     <button class="epic-ban" data-go="rocket">
-      <img class="ref-banner-art" src="assets/home/ban_rocket.png?v=20261206-ref682" alt="Rocket" draggable="false">
+      <video class="bv" src="assets/home/v/ban_rocket.mp4?v=20261206-motion3" poster="assets/home/ban_rocket.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Rocket"></video>
     </button>
 
     <button class="epic-ban" data-go="pvphub">
-      <img class="ref-banner-art" src="assets/home/ban_pvp.png?v=20261206-ref682" alt="PvP Hub" draggable="false">
+      <video class="bv" src="assets/home/v/ban_pvp.mp4?v=20261206-motion3" poster="assets/home/ban_pvp.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="PvP Hub"></video>
     </button>
 
     <button class="epic-ban" data-go="playhub">
