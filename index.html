@@ -434,6 +434,28 @@ body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
  }
 }
 </style>
+<style id="riki-leader-flow-686">
+/* Keep leaderboard rankings in their own scroll area; personal row never overlaps a rank. */
+@media(max-width:699px){
+ :root{--riki-ref-nav:calc(22vw + env(safe-area-inset-bottom,0px))}
+ body:has(#home.on,#leader.on) nav button .nvi{width:7.5vw!important;height:7.5vw!important}
+ body:has(#leader.on) .app{min-height:100dvh!important;padding-bottom:0!important;box-sizing:border-box}
+ #leader.on{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;animation:none!important;transform:none!important;overflow:hidden!important;height:calc(100dvh - 17vw - var(--riki-ref-nav))!important;min-height:0!important;padding:0 4.23vw 2.8vw!important}
+ #leader .lbc{flex:0 0 auto!important;height:clamp(35vw,calc(100dvh - 135vw - env(safe-area-inset-bottom,0px)),49.65vw)!important;min-height:0!important;margin:4.23vw 0 0!important;padding:3.8vw 4.2vw!important}
+ #leader .lbc .t{flex:none}
+ #leader .lbc .r{margin-top:1.8vw!important;align-items:center!important}
+ #leader .lbc .pw{margin-bottom:0!important;align-self:center!important}
+ #leader .lbc .ends{height:11.7vw!important}
+ #leader .lbc p{margin:1.5vw 0 0!important;line-height:1.2!important}
+ #leader .tph{flex:0 0 11vw!important;height:11vw!important;margin:clamp(2.5vw,calc(100dvh - 178vw),10vw) 0 2vw!important;padding:0 4.2vw 1vw!important}
+ #leader #lbRows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scrollbar-width:none}
+ #leader #lbRows::-webkit-scrollbar{display:none}
+ #leader .lr{flex:none!important;height:18vw!important;min-height:18vw!important;margin-bottom:2.5vw!important;gap:2.65vw!important;box-sizing:border-box!important}
+ #leader .lr b{font-size:4.15vw!important;font-family:Roboto,Arial,sans-serif!important;font-weight:600!important}
+ #leader .lbme{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;flex:0 0 17.6vw!important;height:17.6vw!important;min-height:17.6vw!important;margin:0!important;padding:0 3.1vw!important;box-sizing:border-box!important;z-index:auto!important;box-shadow:0 2px 0 #191919!important}
+ #leader .lbme .lpt{flex:none!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
