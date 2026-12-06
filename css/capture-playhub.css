@@ -1,0 +1,31 @@
+/* Captured Play Hub: source Jp component and ehb animation timings.
+   Existing button, position, size, click handler and video are preserved. */
+#home .epic-ban[data-go="playhub"] .capture-hub {position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none;isolation:isolate;background:#1d0e5b;}
+#home .epic-ban[data-go="playhub"].capture-ready .capture-hub {visibility:visible;}
+#home .epic-ban[data-go="playhub"].capture-ready video.bv {visibility:hidden;}
+#home .capture-hub-stage {position:absolute;left:0;top:0;height:100px;overflow:hidden;transform-origin:0 0;background:linear-gradient(132deg,rgb(29,14,91) 0%,rgb(169,21,255) 100%);color:#fff;text-align:left;font-family:Onest,Roboto,system-ui,sans-serif;}
+#home .capture-hub-stage :is(.ch-decoration,.ch-glow,.ch-shadow,.ch-card,.ch-swirl,.ch-mask,.ch-shine,.ch-rise,.ch-ball,.ch-craft-glow) {position:absolute;pointer-events:none;}
+#home .capture-hub-stage .ch-glow {border-radius:50%;mix-blend-mode:lighten;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 68%);}
+#home .capture-hub-stage .ch-shadow {width:80px;height:62px;background:radial-gradient(50% 50%,rgba(16,0,46,.55) 0%,rgba(16,0,46,0) 68%);}
+#home .capture-hub-stage .ch-card {transform-origin:left top;}
+#home .capture-hub-stage .ch-float {position:relative;display:block;will-change:transform;}
+#home .capture-hub-stage .ch-card img {position:static!important;display:block;width:100%;height:auto!important;max-width:none;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25));}
+#home .capture-hub-stage .ch-mask {inset:0;overflow:hidden;mask-size:100% 100%;-webkit-mask-size:100% 100%;}
+#home .capture-hub-stage .ch-shine {left:-65%;top:-30%;bottom:-30%;width:55%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 100%);transform:rotate(18deg);}
+#home .capture-hub-stage .ch-rise {opacity:0;}
+#home .capture-hub-stage .ch-craft-glow {left:28%;top:38%;width:52px;height:52px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 65%);animation:ehb-craft-glow 2.8s ease-in-out infinite;}
+#home .capture-hub-stage .ch-ball {left:47%;top:16%;width:9px;height:9px;border-radius:50%;opacity:0;background:radial-gradient(circle at 35% 30%,rgb(255,255,255) 0%,rgb(200,107,255) 45%,rgb(122,43,214) 80%);box-shadow:rgba(200,120,255,.75) 0 0 8px 2px;animation:ehb-ball 3.4s ease-in .9s infinite;}
+#home .capture-hub-stage img.ch-swirl {height:auto!important;max-width:none;mix-blend-mode:lighten;}
+#home .capture-hub-stage .ch-badge {position:absolute;top:16px;left:16px;display:flex;gap:4px;align-items:center;padding:4px 8px;border-radius:6px;background:#fff;color:#22a85a;font-weight:600;font-size:12px;line-height:16px;box-shadow:0 10px 15px -3px #0002;}
+#home .capture-hub-stage .ch-title {position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:6px;color:#fff;font-size:22px;font-weight:900;line-height:1;letter-spacing:.025em;}
+#home .capture-hub-stage .ch-title svg,#home .capture-hub-stage .ch-badge svg {flex:none;}
+#home .capture-hub:not(.capture-running) .capture-hub-stage * {animation-play-state:paused!important;}
+@keyframes ehb-float-a{0%,to{transform:translateZ(0) rotate(0)}50%{transform:translate3d(0,-4px,0) rotate(-1.6deg)}}
+@keyframes ehb-float-b{0%,to{transform:translateZ(0) rotate(0)}50%{transform:translate3d(0,3px,0) rotate(1.2deg)}}
+@keyframes ehb-swirl{0%,to{opacity:.75;transform:scaleZ(1)}50%{opacity:1;transform:scale3d(1.04,1.04,1)}}
+@keyframes ehb-swirl-flip{0%,to{opacity:1;transform:scale3d(1,-1,1)}50%{opacity:.65;transform:scale3d(1.04,-1.04,1)}}
+@keyframes ehb-shine{0%,55%{transform:translateZ(0) rotate(18deg)}75%,to{transform:translate3d(340%,0,0) rotate(18deg)}}
+@keyframes ehb-rise{0%{transform:translate3d(0,8px,0);opacity:0}30%{opacity:.85}70%{opacity:.4}to{transform:translate3d(0,-16px,0);opacity:0}}
+@keyframes ehb-craft-glow{0%,to{opacity:.12;transform:scale3d(.92,.92,1)}50%{opacity:.4;transform:scale3d(1.12,1.12,1)}}
+@keyframes ehb-ball{0%{transform:translateZ(0);opacity:0}8%{opacity:1}25%{transform:translate3d(9px,26px,0)}45%{transform:translate3d(-7px,52px,0)}65%{transform:translate3d(10px,78px,0)}82%{transform:translate3d(-2px,100px,0);opacity:1}92%,to{transform:translate3d(-4px,112px,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#home .capture-hub-stage *{animation:none!important;}}
