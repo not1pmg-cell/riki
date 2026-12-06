@@ -1,0 +1,29 @@
+/* Visual values from uploaded ZIP / leaderboard.css / #boot-loader.
+   Adapted to existing RIKI splash nodes; no timing, navigation or API changes. */
+#splash {
+  background: linear-gradient(to bottom, #1a1a1a, #121212) !important;
+  justify-content: center !important;
+  align-items: center;
+  padding-top: 0 !important;
+  gap: 0 !important;
+}
+#splash .spin2 {
+  width: 48px;
+  height: 48px;
+  box-sizing: content-box;
+  border: 2px solid #8774E1;
+  border-top-color: transparent;
+  border-radius: 50%;
+  margin-bottom: 16px;
+  animation: capture-nav-loader-spin 1s linear infinite;
+}
+#splash small {
+  color: rgba(255,255,255,0.6) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px !important;
+  margin: 0;
+}
+@keyframes capture-nav-loader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #splash .spin2 { animation: none; }
+}
