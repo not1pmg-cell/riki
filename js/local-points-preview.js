@@ -52,6 +52,61 @@
       html.riki-local-visual-20261206 #home #boxGrid {gap:3.2vw!important;}
       html.riki-local-visual-20261206 #earn.on {padding-inline:4.23vw!important;}
     }
+    /* profile-reference-660: geometry of the reference, using real local state. */
+    html.riki-local-visual-20261206 #profile.on {
+      background:#191919!important;font-family:Roboto,Arial,sans-serif!important;
+      box-sizing:border-box;
+    }
+    html.riki-local-visual-20261206 #profile .pbc,
+    html.riki-local-visual-20261206 #profile .vl {
+      box-sizing:border-box;background:#202020!important;box-shadow:none!important;border:0!important;
+    }
+    html.riki-local-visual-20261206 #profile .pbc .hd {color:#fff!important;}
+    html.riki-local-visual-20261206 #profile .pbc .hd span {display:flex;align-items:center;}
+    html.riki-local-visual-20261206 #profile .pbc .hd svg {color:#929292!important;flex:none;}
+    html.riki-local-visual-20261206 #profile .pbc .v {color:white;letter-spacing:-.025em;font-variant-numeric:tabular-nums;}
+    html.riki-local-visual-20261206 #profile #pbC {width:100%!important;max-width:none!important;box-sizing:border-box;}
+    html.riki-local-visual-20261206 #profile #pbC.btn-d {
+      background:#353535!important;color:#777!important;box-shadow:none!important;border:0!important;
+    }
+    html.riki-local-visual-20261206 #profile .vl .dm {flex:none;object-fit:contain;}
+    html.riki-local-visual-20261206 #profile .vl:not(.got) .dm {filter:brightness(.43) saturate(.55)!important;}
+    html.riki-local-visual-20261206 #profile .vl:not(.got) b,
+    html.riki-local-visual-20261206 #profile .vl:not(.got) small {color:#737373!important;}
+    html.riki-local-visual-20261206 #profile .vl .ch {transition:transform 180ms ease;}
+    html.riki-local-visual-20261206 #profile .vl.open .bd2 {min-width:0;}
+    html.riki-local-visual-20261206 #home #boxGrid .bx .art.cover {padding:0!important;}
+    html.riki-local-visual-20261206 #home #boxGrid .bx .ft {position:relative!important;flex:none;box-sizing:border-box;}
+    html.riki-local-visual-20261206 #home #boxGrid .bx .ft em {flex:none;}
+    @media(max-width:699px){
+      html.riki-local-visual-20261206 #profile.on {padding-inline:4.23vw!important;}
+      html.riki-local-visual-20261206 #profile .pbc {
+        min-height:58vw!important;margin:3.1vw 0 0!important;padding:4.1vw!important;border-radius:3.3vw!important;
+        display:flex;flex-direction:column;justify-content:space-between;
+      }
+      html.riki-local-visual-20261206 #profile .pbc .hd {font-size:4.2vw!important;line-height:5.3vw;}
+      html.riki-local-visual-20261206 #profile .pbc .hd svg {width:4.8vw!important;height:4.8vw!important;}
+      html.riki-local-visual-20261206 #profile .pbc .hd span {gap:1.5vw!important;}
+      html.riki-local-visual-20261206 #profile .pbc .v {font-size:10.2vw!important;line-height:1.1!important;gap:2vw!important;margin:4vw 0!important;}
+      html.riki-local-visual-20261206 #profile .pbc .v .gem {width:8vw!important;height:7.3vw!important;object-fit:contain;}
+      html.riki-local-visual-20261206 #profile #pbC {height:14.9vw!important;border-radius:4vw!important;font-size:4.2vw!important;line-height:1.15!important;}
+      html.riki-local-visual-20261206 #profile #pbC svg {width:4vw!important;height:4vw!important;}
+      html.riki-local-visual-20261206 #profile .pbc p {font-size:3.12vw!important;color:#929292!important;line-height:1.28!important;margin:3vw 0 0!important;font-weight:600!important;}
+      html.riki-local-visual-20261206 #profile .vipl {margin:5.1vw 0 0!important;padding:0!important;}
+      html.riki-local-visual-20261206 #profile .vipl .hd {font-size:4.2vw!important;line-height:5vw!important;margin:0 1vw 4vw!important;}
+      html.riki-local-visual-20261206 #profile .vipl .hd small {font-size:3vw!important;color:#8b8b8b!important;}
+      html.riki-local-visual-20261206 #profile .vl {min-height:21.4vw!important;margin-bottom:3.1vw!important;border-radius:3.2vw!important;padding:3.1vw 5.4vw 3.1vw 4.2vw!important;}
+      html.riki-local-visual-20261206 #profile .vl .dm {width:13vw!important;height:13vw!important;margin-right:3.1vw!important;}
+      html.riki-local-visual-20261206 #profile .vl b {font-size:4.5vw!important;line-height:1.15!important;gap:1.1vw!important;}
+      html.riki-local-visual-20261206 #profile .vl b svg {width:3.3vw!important;height:3.3vw!important;}
+      html.riki-local-visual-20261206 #profile .vl small {font-size:3.5vw!important;margin-top:1.7vw!important;gap:1.2vw!important;}
+      html.riki-local-visual-20261206 #profile .vl small img {width:4vw!important;height:3.6vw!important;}
+      html.riki-local-visual-20261206 #profile .vl .ch svg {width:3.7vw!important;height:3.7vw!important;}
+      html.riki-local-visual-20261206 #home #boxGrid .bx {border-radius:5.5vw!important;}
+      html.riki-local-visual-20261206 #home #boxGrid .bx .ft {height:auto!important;min-height:12vw;padding:2vw 1.7vw!important;gap:1vw;}
+      html.riki-local-visual-20261206 #home #boxGrid .bx .ft b {font-size:3.7vw!important;}
+      html.riki-local-visual-20261206 #home #boxGrid .bx .ft em {font-size:3.1vw!important;padding-inline:1.7vw!important;}
+    }
     @media(prefers-reduced-motion:reduce){
       html.riki-local-visual-20261206 #mines .mx-t,
       html.riki-local-visual-20261206 #mines .mx-t > img {transition:none!important;}
