@@ -1,5 +1,5 @@
 // Isolated training UI: only local React runtime; no original app/API imports.
-import {r as React, c as Client, d as DOM} from '../assets/vendor-react-CveKqH3L.js';
+import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
 const tabs = [['backpack','Backpack'],['invite','Invite'],['home','Home'],['leader','Leaderboard'],['earn','Earn']];

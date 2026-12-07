@@ -1,5 +1,5 @@
 // Local React-owned screens. No external accounts or monetary operations.
-import {r as React} from '../assets/vendor-react-CveKqH3L.js';
+import {r as React} from './vendor/react-runtime.js';
 const h=React.createElement;
 const t=(en,uz)=>typeof LANG==='function'&&LANG()==='uz'?uz:en;
 const points=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' Points';
