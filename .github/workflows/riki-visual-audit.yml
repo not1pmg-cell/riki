@@ -9,6 +9,10 @@ on:
       - 'js/**'
       - 'assets/**'
       - 'tools/local_points_preview.py'
+      - 'tools/training_pixel_diff.py'
+      - 'frames/**'
+      - 'frames2/**'
+      - 'frames4/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -121,6 +125,11 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node .riki-audit.cjs
+      - name: Compute reference pixel differences
+        if: always()
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 tools/training_pixel_diff.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
