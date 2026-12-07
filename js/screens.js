@@ -3052,7 +3052,7 @@ function rwSheet(kind, it, ton) {
     const pv = isG ? sell : v;
     head = isG ? `<h3>Congratulations!</h3><p>You've received a special gift</p>` : `<h3>Balance Increased!</h3><p>Your balance has been updated</p>`;
     body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b>${/^(Black|Onyx Black)$/.test(it.m || '') ? `<span class="rwmd bk"><i></i>${esc(it.m)}</span>` : `<span class="rwmd">${it.m ? esc(it.m) : 'Random'}</span>`}<div class="rwv">${GEM}${fmt(pv)}</div>`
-      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} GRAM Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
+      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} ${CUR} Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
     btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/ui/rw_playhub.png" alt="">Play Hub</button></div>
       <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
       : `<button class="rwb green" data-a="keep">Continue</button>`;
