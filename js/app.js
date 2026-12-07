@@ -159,7 +159,7 @@ async function loadLivePrices() {
   return false;
 }
 // model narxini jonli tekshirish (yutilgan NFT uchun)
-async function liveModelPrice(g, m) { try { const r = await fetch(RAWB + `models/${g.sh}/prices.json?t=` + Math.floor(Date.now() / 6e5)); const d = await r.json(); const v = d.models && (d.models[m] ?? d.models[m.replace(/'/g, '’')]); return v > 0 ? +v : null } catch (e) { return null } }
+async function liveModelPrice(g, m) { if (LOCAL_POINTS_PREVIEW) return null; try { const r = await fetch(RAWB + `models/${g.sh}/prices.json?t=` + Math.floor(Date.now() / 6e5)); const d = await r.json(); const v = d.models && (d.models[m] ?? d.models[m.replace(/'/g, '’')]); return v > 0 ? +v : null } catch (e) { return null } }
 const priceDate = () => new Date(PRICE_TS).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 // =====================================================================
@@ -1201,4 +1201,4 @@ window.addEventListener('resize', () => { if (cur === 'plinko') { plSize(); plDr
 
 if (START_PARAM.startsWith('ref_') && !S.refUsed && !CFG.API_URL && !/[?&]api=/.test(location.search)) { S.refUsed = START_PARAM; setBal(5); toast('Referral bonus: +5 TON') }
 renderTasks(); save();
-if (!CFG.API_URL && !/[?&]api=/.test(location.search)) loadLivePrices();   // server bilan ishlaganda narxlar serverdan (/api/catalog)
+if (!LOCAL_POINTS_PREVIEW && !CFG.API_URL && !/[?&]api=/.test(location.search)) loadLivePrices();   // server bilan ishlaganda narxlar serverdan (/api/catalog)

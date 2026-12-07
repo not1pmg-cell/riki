@@ -1969,7 +1969,7 @@ const BOMBI = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" c
 sec('mines', `<div class="mn3-hid"><b id="m2Next"></b><b id="m2Prof"></b><b id="m2Left"></b><button id="m2Rand"></button><div id="m2N"></div></div>
   <div class="mx-chips" id="m2Chips"></div>
   <div class="mx-card" id="m2Card"><img class="mx-glow r" src="assets/mines2/glow_red.png" alt=""><img class="mx-glow g" src="assets/mines2/glow_green.png" alt="">
-    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" alt="" draggable="false"></button>`).join('')}</div>
+    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" src="assets/mines2/tile_closed.png" alt="" draggable="false"></button>`).join('')}</div>
     <div class="mx-win" id="m2Win"></div></div>
   <button class="mx-go" id="m2Go">Enter a bet amount</button>
   <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/epic2/gram.svg" alt=""></button></div>
@@ -2015,7 +2015,7 @@ function m2Flip(i, kind, dim) {
   } else t.querySelector('.o').src = 'assets/mines2/tile_mine.png';
   t.classList.add('rv', kind); if (dim) t.classList.add('dim');
 }
-function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').removeAttribute('src'); const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
+function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').src = 'assets/mines2/tile_closed.png'; const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
 function m2End(pay, mult) {
   M2.on = false; M2.done = true; M2.endAt = Date.now();
   if (pay > 0) { for (const j of M2.mines) m2Flip(j, 'bomb'); M2.boom = true; setTimeout(() => { M2.boom = false; m2Render() }, 920) }   // frames/55: faqat minalar ochiladi, tugma bo'sh (UNCLEAR: davomiyligi — mina holatidagi 0.92 s olindi)

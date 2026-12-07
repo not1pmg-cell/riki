@@ -234,15 +234,23 @@
 
   const explain = () => info('Local Points preview', '<div class="helpb">Free local test Points and virtual items have no real value. Deposits, withdrawals, transfers, wallets and external links are disabled.</div>');
   const label = document.querySelector('#hMain .bal small');
-  if (label) label.textContent = 'Local demo · no cash value';
+  if (label) label.textContent = 'Local Points · no cash value';
   const pill = document.querySelector('#hPill .pill');
   if (pill) {
     const marker = document.createElement('small');
-    marker.textContent = 'Demo';
+    marker.textContent = 'Points';
     marker.style.fontSize = '10px';
     pill.prepend(marker);
   }
   const originalGo = go;
+  document.title = 'RIKI Training — virtual Points';
+  const depositButton = document.querySelector('#hMain [data-dep]');
+  if (depositButton) { depositButton.textContent = 'Demo info'; depositButton.setAttribute('aria-label','Virtual Points information'); }
+  const currencyMarker = document.createElement('span');
+  currencyMarker.textContent = 'RIKI TRAINING · NO CASH VALUE';
+  currencyMarker.setAttribute('role','note');
+  currencyMarker.style.cssText = 'display:block;text-align:center;padding:4px 8px;color:#d5cafa;background:#282435;font:600 10px/1.3 system-ui;letter-spacing:.04em';
+  document.querySelector('.app')?.prepend(currencyMarker);
   go = window.go = function (id, noPush) {
     if (['topup','withdraw','transfer'].includes(id)) { explain(); return; }
     return originalGo(id, noPush);

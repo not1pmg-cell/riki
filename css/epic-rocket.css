@@ -362,3 +362,13 @@ body.e-rk #betM.bm2 .mbox,body.e-rk #rwM.rwm .mbox {
 @media(prefers-reduced-motion:reduce) {
   #rocket.on #erkT.on,#rocket.on #erkH .erk-chip-in,body.e-rk #betM.bm2 .mbox,body.e-rk #rwM.rwm .mbox { animation:none!important;transition:none!important; }
 }
+
+/* Keep decorative effects and long chip rows inside the mobile Rocket viewport. */
+@media(max-width:699px){
+  body.e-rk .app, #rocket.on {max-width:100%;min-width:0;overflow-x:clip;}
+  body.e-rk #hPill {width:100%;max-width:100%;box-sizing:border-box;min-width:0;overflow-x:clip;}
+  body.e-rk #hRk {min-width:0;max-width:100%;}
+  #rocket.on #rkStage,#rocket.on #rkPl,#rocket.on #rkBtn {box-sizing:border-box;max-width:100%;min-width:0;}
+  #rocket.on #rkPl .er {max-width:100%;box-sizing:border-box;}
+  #rocket.on #erkH {min-width:0;max-width:100%;}
+}
