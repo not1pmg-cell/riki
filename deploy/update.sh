@@ -10,7 +10,8 @@ if [[ "${1:-}" == "--preview" ]]; then
   PREVIEW=/opt/riki-preview
   STAGE="$(mktemp -d /opt/.riki-preview.XXXXXX)"
   trap 'rm -rf -- "$STAGE"' EXIT
-  install -d "$STAGE/tools"
+  chmod 755 "$STAGE"
+  install -d -m 755 "$STAGE/tools"
   for f in index.html catalog.json icon.png; do
     install -m 644 "$SRC/$f" "$STAGE/$f"
   done
