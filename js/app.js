@@ -280,8 +280,11 @@ function go(id, noPush) {
 function back() { const p = stack.pop(); go(p || 'home', true) }
 if (tg && tg.BackButton) tg.BackButton.onClick(back);
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-go]'); if (b && !e.target.closest('.modal')) { go(b.dataset.go) }
-  if (e.target.closest('[data-dep]')) openDeposit();
+  const target = e.target instanceof Element ? e.target : e.target?.parentElement;
+  if (!target) return;
+  const b = target.closest('[data-go]');
+  if (b && !target.closest('.modal') && !b.matches(':disabled,[aria-disabled="true"]')) { go(b.dataset.go); }
+  if (target.closest('[data-dep]')) openDeposit();
 });
 
 // =====================================================================
