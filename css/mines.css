@@ -30,7 +30,7 @@
 #mines .mx-card.win .mx-glow.g{opacity:1;transition:opacity .2s linear}
 /* yutuq qutisi — frames/55 (desktop ×0.784): 200 × 233.6, chegara yashil, markazda */
 #mines .mx-win{position:absolute;left:50%;top:50%;width:200px;height:233.6px;margin:-116.8px 0 0 -100px;box-sizing:border-box;border:1.5px solid #3ad46a;border-radius:15.7px;background:rgba(14,44,25,.55);display:none;flex-direction:column;align-items:center;z-index:4}
-#mines .mx-win.on{display:flex;animation:mxWin .25s ease-out}
+#mines .mx-win.on{display:flex;animation:mines-cashout-in .25s ease-out}
 @keyframes mxWin{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 #mines .mx-win b{margin-top:22px;font-size:31px;font-weight:700;color:#fff;line-height:1}
 #mines .mx-win i{width:172px;height:1.5px;margin-top:16px;background:#3ad46a;opacity:.55}
@@ -86,12 +86,12 @@
 #mines .mx-t.dim .gm{opacity:.45}
 #mines .mx-t.flash::after{content:"";position:absolute;inset:0;border-radius:12px;background:#fff;pointer-events:none;animation:mxflash .38s ease-out forwards}
 @keyframes mxflash{0%{opacity:.78}100%{opacity:0}}
-#mines .mx-t.bomb:not(.hit) .o{animation:mxin .22s ease-out both}
+#mines .mx-t.bomb:not(.hit) .o{animation:mines-bomb-pop .22s ease-out both}
 @keyframes mxin{from{opacity:0;transform:scale(.92)}}
 /* 09-50-33.mp4 (60 fps): toshcha darhol katta (≈1.32×) chiqadi va ≈0.4 s da silliq kichrayib joyiga tushadi; fon nuri asta yonadi; oq chaqnash yo'q */
 #mines .mx-t{overflow:hidden}
 #mines .mx-t .gm{-webkit-mask:none!important;mask:none!important}
-#mines .mx-t .gm.pop{animation:mxgem2 .42s cubic-bezier(.22,.75,.3,1) both!important}
+#mines .mx-t .gm.pop{animation:mines-gem-pop .42s cubic-bezier(.22,.75,.3,1) both!important}
 @keyframes mxgem2{0%{transform:scale(1.32);opacity:.85}25%{opacity:1}100%{transform:scale(1);opacity:1}}
 #mines .mx-t.gem .o{animation:mxbg2 .45s ease-out both!important}
 @keyframes mxbg2{0%{filter:brightness(.72)}100%{filter:brightness(1)}}
@@ -144,3 +144,6 @@
   #mines .mx-t .c {transition:none!important;}
   #mines .mx-t.flash::after,#mines .mx-card.lose .mx-glow.r {animation:none!important;opacity:0!important;}
 }
+
+/* Imported ZIP motion curves; existing RIKI layout and event timing retained. */
+@media(prefers-reduced-motion:reduce){#mines .mx-t.bomb:not(.hit) .o{animation:none!important;}}
