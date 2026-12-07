@@ -952,3 +952,29 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
   #spins .tok.pop,#spins .spinbtn.busy svg,
   .cf-orb .rg,.cf-orb span {animation:none!important;}
 }
+
+
+/* Imported reference modules: backpack card fade/stagger and profile progress.
+   The original modules remain unchanged. Scope to the existing RIKI DOM. */
+#backpack .bpg .bpc {
+  animation-name:riki-ref-fade-in-mobile;
+  animation-duration:.3s;
+  animation-timing-function:ease-out;
+  animation-fill-mode:both;
+  animation-delay:.3s;
+}
+#backpack .bpg .bpc:nth-child(1){animation-delay:0s}
+#backpack .bpg .bpc:nth-child(2){animation-delay:.05s}
+#backpack .bpg .bpc:nth-child(3){animation-delay:.1s}
+#backpack .bpg .bpc:nth-child(4){animation-delay:.15s}
+#backpack .bpg .bpc:nth-child(5){animation-delay:.2s}
+#backpack .bpg .bpc:nth-child(6){animation-delay:.25s}
+@keyframes riki-ref-fade-in-mobile{0%{opacity:0}to{opacity:1}}
+#profile .vipc .bar b{border-radius:999px;transition:width 1s ease}
+#profile .pfhero>b,#backpack .bpc>b{min-width:0;max-width:100%}
+#invite .ivc>div{min-width:0;overflow-wrap:anywhere}
+#leader .lr>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  #backpack .bpg .bpc{animation:none!important;opacity:1!important}
+  #profile .vipc .bar b{transition:none!important}
+}
