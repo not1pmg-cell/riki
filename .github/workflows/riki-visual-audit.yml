@@ -1,0 +1,73 @@
+name: RIKI visual audit
+on:
+  push:
+    branches: [ui-from-video]
+    paths:
+      - '.github/workflows/riki-visual-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Capture actual RIKI screens in isolated practice mode
+        run: |
+          mkdir -p visual-audit
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/riki-http.log 2>&1 &
+          cat > .riki-audit.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const screens=['home','playhub','race','rocket','pvphub','pvp','tvt','upgrade','mines','spins','plinko','dice','crafts','backpack','invite','leader','earn','profile'];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const results=[];
+            for(const [width,height] of [[360,800],[390,844],[430,932],[1280,800]]){
+              const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<700,hasTouch:width<700});
+              await context.route('**/*',route=>{const u=new URL(route.request().url());return u.origin==='http://127.0.0.1:8765'?route.continue():route.abort()});
+              for(const screen of screens){
+                const page=await context.newPage();
+                const errors=[],missing=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1:8765/'))missing.push(r.url()+' '+r.status())});
+                try{
+                  await page.goto('http://127.0.0.1:8765/index.html?practice=1',{waitUntil:'domcontentloaded',timeout:20000});
+                  await page.waitForFunction(()=>typeof window.go==='function',{timeout:10000});
+                  await page.evaluate(async id=>{if(id!=='home')await window.go(id)},screen);
+                  await page.waitForSelector('#'+screen+'.on',{state:'visible',timeout:5000});
+                  await page.waitForTimeout(500);
+                  const metrics=await page.evaluate(id=>{
+                    const el=document.getElementById(id),r=el.getBoundingClientRect(),s=getComputedStyle(el);
+                    return {width:r.width,height:r.height,x:r.x,y:r.y,background:s.backgroundColor,documentOverflow:document.documentElement.scrollWidth>innerWidth+2,brokenImages:[...el.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src'))};
+                  },screen);
+                  await page.screenshot({path:'visual-audit/'+width+'-'+screen+'.png',timeout:10000});
+                  results.push({width,height,screen,captured:true,metrics,errors,missing:[...new Set(missing)]});
+                }catch(e){results.push({width,height,screen,captured:false,error:e.message,errors,missing:[...new Set(missing)]});}
+                finally{await page.close();}
+              }
+              await context.close();
+            }
+            await browser.close();
+            fs.writeFileSync('visual-audit/report.json',JSON.stringify({note:'Screenshots and structural smoke check only. Pixel equality needs independently supplied matching reference screenshots.',results},null,2));
+            const passed=results.filter(x=>x.captured&&!x.errors.length&&!x.missing.length&&!x.metrics.documentOverflow&&!x.metrics.brokenImages.length).length;
+            console.log('Captured '+results.filter(x=>x.captured).length+'/'+results.length+'; clean smoke checks '+passed+'/'+results.length);
+            for(const r of results.filter(x=>!x.captured||x.errors.length||x.missing.length||x.metrics?.documentOverflow||x.metrics?.brokenImages.length))console.log(JSON.stringify(r));
+            if(passed!==results.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node .riki-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riki-visual-audit
+          path: visual-audit/
+          if-no-files-found: warn
