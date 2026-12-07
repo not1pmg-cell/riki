@@ -37,7 +37,7 @@ jobs:
           cat > .riki-audit.cjs <<'JS'
           const {chromium}=require('playwright');
           const fs=require('node:fs');
-          const screens=['home','playhub','race','rocket','pvphub','pvp','tvt','upgrade','mines','spins','plinko','dice','crafts','backpack','invite','leader','earn','profile'];
+          const screens=['home','playhub','race','rocket','pvphub','pvp','tvt','upgrade','mines','spins','plinko','dice','crafts','backpack','invite','leader','earn','profile','daily','settings'];
           (async()=>{
             const browser=await chromium.launch({headless:true});
             const results=[];
@@ -51,10 +51,23 @@ jobs:
                 page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1:8765/'))missing.push(r.url()+' '+r.status())});
                 try{
                   await page.goto('http://127.0.0.1:8765/index.html?practice=1',{waitUntil:'domcontentloaded',timeout:20000});
-                  await page.waitForFunction(()=>typeof window.go==='function',{timeout:10000});
+                  await page.waitForFunction(()=>typeof window.go==='function'&&window.__rikiTrainingReact===true,{timeout:10000});
                   await page.evaluate(async id=>{if(id!=='home')await window.go(id)},screen);
                   await page.waitForSelector('#'+screen+'.on',{state:'visible',timeout:5000});
                   await page.waitForTimeout(500);
+                  if(screen==='settings'){
+                    await page.locator('#settings [data-build]').waitFor({state:'visible'});
+                    await page.waitForFunction(()=>/^[a-f0-9]{40}$/.test(document.querySelector('#settings [data-build]')?.dataset.build||''));
+                    await page.locator('#settings input[type=checkbox]').check();
+                    if(!await page.evaluate(()=>document.documentElement.classList.contains('riki-training-reduced')))throw Error('Reduced motion toggle did not apply');
+                    await page.locator('#settings input[type=checkbox]').uncheck();
+                  }
+                  if(screen==='home'){
+                    await page.locator('nav [data-go=backpack]').click();
+                    await page.waitForSelector('#backpack.on',{state:'visible'});
+                    await page.locator('nav [data-go=home]').click();
+                    await page.waitForSelector('#home.on',{state:'visible'});
+                  }
                   const metrics=await page.evaluate(id=>{
                     const el=document.getElementById(id),r=el.getBoundingClientRect(),s=getComputedStyle(el);
                     return {width:r.width,height:r.height,x:r.x,y:r.y,background:s.backgroundColor,documentOverflow:document.documentElement.scrollWidth>innerWidth+2,brokenImages:[...el.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src'))};

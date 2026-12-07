@@ -19,6 +19,7 @@ if [[ "${1:-}" == "--preview" ]]; then
     cp -a "$SRC/$d" "$STAGE/"
   done
   install -m 644 "$SRC/tools/local_points_preview.py" "$STAGE/tools/local_points_preview.py"
+  git -C "$SRC" rev-parse --verify HEAD > "$STAGE/.riki-build" 2>/dev/null || rm -f "$STAGE/.riki-build"
   # No .env, bot token, user database or wallet backend is copied.
   if [[ -e "$PREVIEW" ]]; then
     mv "$PREVIEW" "$PREVIEW.backup.$(date +%Y%m%d-%H%M%S)-$"

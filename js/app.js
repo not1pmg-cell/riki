@@ -275,6 +275,7 @@ function go(id, noPush) {
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) { try { id === 'home' ? tg.BackButton.hide() : tg.BackButton.show() } catch (e) {} }
   ENTER[id] && ENTER[id]();
+  if (LOCAL_POINTS_PREVIEW) window.dispatchEvent(new CustomEvent('riki:routechange', {detail:{id}}));
   hap();
 }
 function back() { const p = stack.pop(); go(p || 'home', true) }

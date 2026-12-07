@@ -1,6 +1,9 @@
 """Serve the existing RIKI interface on loopback, without the production backend."""
 import argparse
 import mimetypes
+import json
+import re
+import subprocess
 import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,6 +31,17 @@ def public_file(root, path):
     return candidate
 
 
+def build_sha(root):
+    try:
+        if (root / ".riki-build").is_file():
+            value = (root / ".riki-build").read_text(encoding="ascii").strip()
+        else:
+            value = subprocess.check_output(["git", "-C", str(root), "rev-parse", "--verify", "HEAD"], stderr=subprocess.DEVNULL, text=True, timeout=2).strip()
+        return value if re.fullmatch(r"[0-9a-f]{40}", value) else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
 class Handler(BaseHTTPRequestHandler):
     root = ROOT
 
@@ -39,6 +53,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve(self, send_body):
         url = urlsplit(self.path)
+        if url.path == '/build.json':
+            payload = json.dumps({'sha': build_sha(self.root)}).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(payload)))
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
         if url.path in {"/", "/index.html"} and parse_qs(url.query).get("practice") != ["1"]:
             self.send_response(302)
             self.send_header("Location", "/?practice=1")
