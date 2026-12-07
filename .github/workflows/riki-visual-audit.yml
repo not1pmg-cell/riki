@@ -4,6 +4,11 @@ on:
     branches: [ui-from-video]
     paths:
       - '.github/workflows/riki-visual-audit.yml'
+      - 'index.html'
+      - 'css/**'
+      - 'js/**'
+      - 'assets/**'
+      - 'tools/local_points_preview.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +28,12 @@ jobs:
       - name: Capture actual RIKI screens in isolated practice mode
         run: |
           mkdir -p visual-audit
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/riki-http.log 2>&1 &
+          python3 tools/local_points_preview.py --port 8765 > /tmp/riki-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS 'http://127.0.0.1:8765/index.html?practice=1' -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS 'http://127.0.0.1:8765/index.html?practice=1' -o /dev/null
           cat > .riki-audit.cjs <<'JS'
           const {chromium}=require('playwright');
           const fs=require('node:fs');
