@@ -302,8 +302,7 @@ nav button.on[data-go="home"] .nvi{background:#fff}
 /* V5 epic-backpack: grid-cols-2 gap-3. Flexible tracks prevent overflow. */
 #backpack .bpg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13.2px!important}
 /* V5 epic-backpack: rounded-[24px], p-[1px], #1E1E1E. Keep original buttons/handlers. */
-#backpack .bpc{height:auto;min-width:0;box-sizing:border-box;padding:0 0 12px!important;border-radius:24px!important;background:linear-gradient(#1e1e1e,#1e1e1e) padding-box,linear-gradient(135deg,#8774e1,#7b68d4) border-box!important;border:1px solid transparent!important;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:none!important;animation:riki-v5-card-in .3s ease-out forwards}
-@keyframes riki-v5-card-in{0%{opacity:0}to{opacity:1}}
+#backpack .bpc{height:auto;min-width:0;box-sizing:border-box;padding:0 0 12px!important;border-radius:24px!important;background:linear-gradient(#1e1e1e,#1e1e1e) padding-box,linear-gradient(135deg,#8774e1,#7b68d4) border-box!important;border:1px solid transparent!important;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:none!important;animation:fade-in-mobile .3s ease-out forwards}
 @media(prefers-reduced-motion:reduce){#backpack .bpc{animation:none}}
 #backpack .bpc .im{position:relative;width:100%;height:auto;aspect-ratio:1/1;flex:none;background:linear-gradient(#2c2c2c,#262626)!important;display:grid;place-items:center;border-radius:23px 23px 0 0!important;margin:0!important}
 #backpack .bpc .im .gi-wrap{width:min(118px,calc(100% - 32px));height:auto;aspect-ratio:1}
@@ -957,7 +956,7 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 /* Imported reference modules: backpack card fade/stagger and profile progress.
    The original modules remain unchanged. Scope to the existing RIKI DOM. */
 #backpack .bpg .bpc {
-  animation-name:riki-ref-fade-in-mobile;
+  animation-name:fade-in-mobile;
   animation-duration:.3s;
   animation-timing-function:ease-out;
   animation-fill-mode:both;
@@ -969,7 +968,6 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 #backpack .bpg .bpc:nth-child(4){animation-delay:.15s}
 #backpack .bpg .bpc:nth-child(5){animation-delay:.2s}
 #backpack .bpg .bpc:nth-child(6){animation-delay:.25s}
-@keyframes riki-ref-fade-in-mobile{0%{opacity:0}to{opacity:1}}
 #profile .vipc .bar b{border-radius:999px;transition:width 1s ease}
 #profile .pfhero>b,#backpack .bpc>b{min-width:0;max-width:100%}
 #invite .ivc>div{min-width:0;overflow-wrap:anywhere}
