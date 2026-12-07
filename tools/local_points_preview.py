@@ -1,4 +1,4 @@
-"""Serve the existing RIKI interface on loopback, without the production backend."""
+"""Serve the isolated training frontend on loopback, optionally behind a dedicated HTTPS reverse proxy."""
 import argparse
 import mimetypes
 import json
@@ -49,6 +49,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", CSP)
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
         super().end_headers()
 
     def serve(self, send_body):
@@ -73,6 +74,23 @@ class Handler(BaseHTTPRequestHandler):
             target = None
         if target is None:
             self.send_error(404)
+            return
+        if target == self.root / "index.html":
+            html = target.read_text(encoding="utf-8")
+            html = html.replace('<html lang="en">', '<html lang="en" data-riki-training="isolated">', 1)
+            if 'data-riki-training="isolated"' not in html:
+                self.send_error(500, "Training entry marker missing")
+                return
+            # No external script/font bootstrap in the isolated deployment.
+            html = re.sub(r'<link[^>]+href="https?://[^"]+"[^>]*>', '', html, flags=re.I)
+            html = re.sub(r'<script[^>]+src="https?://[^"]+"[^>]*></script>', '', html, flags=re.I)
+            payload = html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
             return
         with target.open("rb") as stream:
             self.send_response(200)

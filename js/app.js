@@ -2,8 +2,8 @@
 // =====================================================================
 //  RIKI — Telegram Mini App (demo). Barcha o'yinlar shu faylda.
 // =====================================================================
-// Explicit loopback-only test mode; never changes production wallet configuration.
-const LOCAL_POINTS_PREVIEW = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('practice') === '1';
+// Isolated training host marks the HTML; a query parameter alone cannot enable training on production.
+const LOCAL_POINTS_PREVIEW = (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || document.documentElement.dataset.rikiTraining === 'isolated') && new URLSearchParams(location.search).get('practice') === '1';
 const CFG = {
   BOT_USERNAME: 'riki_gamebot',             // @ belgisisiz — referal havola shu bot orqali
   CHANNEL_URL: 'https://t.me/your_channel',

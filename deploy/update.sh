@@ -28,6 +28,7 @@ if [[ "${1:-}" == "--preview" ]]; then
   trap - EXIT
   echo "Training preview staged: $PREVIEW"
   echo "Run as a non-root user: python3 $PREVIEW/tools/local_points_preview.py --port 8765"
+  echo "Optional dedicated service: install -m 644 $SRC/deploy/riki-training.service /etc/systemd/system/riki-training.service"
   exit 0
 fi
 [ -d "$APP" ] || { echo "❌ $APP topilmadi. Avval: sudo bash deploy/install.sh"; exit 1; }
