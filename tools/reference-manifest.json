@@ -1,0 +1,1723 @@
+{
+  "source": "RIKI_52_original_codes(2).zip",
+  "method": "Git blob SHA-1 calculated from supplied ZIP; compared to GitHub contents listing. Import list is literal relative JS references including dynamic imports, not full transitive graph. Export names are compiled aliases. Candidate screens are not proof of integration.",
+  "checked_branch": "ui-from-video",
+  "checked_base": "a7fc727d046262c71ed9ae1cd11303a1b1bc34be",
+  "file_count": 52,
+  "matching_count": 52,
+  "extra_direct_dependency_count": 58,
+  "extra_direct_dependencies": [
+    {
+      "path": "assets/app-CDANR2L2.js",
+      "present": true,
+      "repository_blob_sha": "e6013d38754b52402920e074fe80cdca3f77a563"
+    },
+    {
+      "path": "assets/arena-C5E9BxNz.js",
+      "present": true,
+      "repository_blob_sha": "3f714101c26fc9b23638c774a76d6cf61ff41eba"
+    },
+    {
+      "path": "assets/arena-history-CLjbDHLr.js",
+      "present": true,
+      "repository_blob_sha": "07445515855895743f94618019e8df66224ed475"
+    },
+    {
+      "path": "assets/arena-round-details-X8ISHq5s.js",
+      "present": true,
+      "repository_blob_sha": "aea4b1b8aaf5a622b92f285f0df21e6b6ae03e14"
+    },
+    {
+      "path": "assets/balls-race-YDDMSxn0.js",
+      "present": true,
+      "repository_blob_sha": "655aeb9b33d9df4114b2e6bb936e1bd57ac9c557"
+    },
+    {
+      "path": "assets/buy-detail-BDMC8jVj.js",
+      "present": true,
+      "repository_blob_sha": "6f578e5abc20d0603c38ac1dd2ccfd6d85ec08d3"
+    },
+    {
+      "path": "assets/confetti.module-C94ZD2ww.js",
+      "present": true,
+      "repository_blob_sha": "143453f5460468413e8485477c798cbeef090330"
+    },
+    {
+      "path": "assets/developer-D-uRGGRB.js",
+      "present": true,
+      "repository_blob_sha": "bb5de4ae523a1bb4e816773e12a333e289332970"
+    },
+    {
+      "path": "assets/epic-dice-Dscx5N5s.js",
+      "present": true,
+      "repository_blob_sha": "33fda758757d9efd315709cd1536938e32b30d7c"
+    },
+    {
+      "path": "assets/epic-miner-Dm5vPSIb.js",
+      "present": true,
+      "repository_blob_sha": "c5135effb9b5a7764448696d380909014829d770"
+    },
+    {
+      "path": "assets/epic-tg-upgrade-DNq6aIYH.js",
+      "present": true,
+      "repository_blob_sha": "c7f255c8ab86ff7338ef8ddc8bbd758c64e23b5e"
+    },
+    {
+      "path": "assets/gift-box-daily-DmV8T0Zz.js",
+      "present": true,
+      "repository_blob_sha": "3734b64a9c3a1fba25fbf18bb92fafb85a0f5c03"
+    },
+    {
+      "path": "assets/gift-box-detail-DNmV9-ZE.js",
+      "present": true,
+      "repository_blob_sha": "2c1e382de484a78d6a14e38e57adc23d2ad398c0"
+    },
+    {
+      "path": "assets/giveaway-BSMw2Nji.js",
+      "present": true,
+      "repository_blob_sha": "bc3b5934821a7cbf26e127b2023f1b0c59c4327d"
+    },
+    {
+      "path": "assets/giveaway-admin-BMhQvgM8.js",
+      "present": true,
+      "repository_blob_sha": "8f7b4844864d35e686abb801e0e6cd008e4e9f35"
+    },
+    {
+      "path": "assets/helper-account-setup-zLrZWCKf.js",
+      "present": true,
+      "repository_blob_sha": "331db72faad6ae4fc06457dfc9a04c16ba889a03"
+    },
+    {
+      "path": "assets/index-AobHeWUN.js",
+      "present": true,
+      "repository_blob_sha": "116b78e2ddad3b7a64005d43c0ad2788a91e9c0a"
+    },
+    {
+      "path": "assets/index-B28ESo7S.js",
+      "present": true,
+      "repository_blob_sha": "270fd1b1d3983581b799b004a949f1dbf640ccbc"
+    },
+    {
+      "path": "assets/index-Bp-k7mYk.js",
+      "present": true,
+      "repository_blob_sha": "218438a6c5a7337fa40d69e39310af06173fcf26"
+    },
+    {
+      "path": "assets/index-Cc1cdcEP.js",
+      "present": true,
+      "repository_blob_sha": "b8f1b32cf5db7a3ceacb47ea355cea0e96b5f70e"
+    },
+    {
+      "path": "assets/index-CotroOeE.js",
+      "present": true,
+      "repository_blob_sha": "730c587e1a99ab583d0c73a561b16090863093ca"
+    },
+    {
+      "path": "assets/index-DCjxmV25.js",
+      "present": true,
+      "repository_blob_sha": "8ccd33d3b9ac6a43e87c9d68815ab251c22d97ec"
+    },
+    {
+      "path": "assets/index-JjAg9Rbg.js",
+      "present": true,
+      "repository_blob_sha": "5e42ff41d24e62342d4e97c2abcdf0abf27bc642"
+    },
+    {
+      "path": "assets/launch-entry-BH2cZwcg.js",
+      "present": true,
+      "repository_blob_sha": "524c80144ebe52b46ddb2ae43f90f22f43ee19f6"
+    },
+    {
+      "path": "assets/lazy-lottie-vV0ZYZ3E.js",
+      "present": true,
+      "repository_blob_sha": "6035f5b020e5a6869091d3d9a3facc216282d3fe"
+    },
+    {
+      "path": "assets/not-found-BBHn5p-6.js",
+      "present": true,
+      "repository_blob_sha": "cd703238c84b34c7c17d80fef9c9ea640ad4b5e0"
+    },
+    {
+      "path": "assets/p2p-market-BXj71H0s.js",
+      "present": true,
+      "repository_blob_sha": "87fa0b7df401751a01ee9e14d5002b4dcd3bfb7d"
+    },
+    {
+      "path": "assets/play-hub-Bw45AWp5.js",
+      "present": true,
+      "repository_blob_sha": "91033d311f13e1b28947d3b65d2e66baea5bc5c7"
+    },
+    {
+      "path": "assets/profile-switch-BHbesXK1.js",
+      "present": true,
+      "repository_blob_sha": "79fa54f6286802122b790d38aa90a2e441d67091"
+    },
+    {
+      "path": "assets/rolls-p2p-market-DOkP77FW.js",
+      "present": true,
+      "repository_blob_sha": "5271524dc80297b4831431194cdc704201d7d7f6"
+    },
+    {
+      "path": "assets/rooms-BlIj3PSW.js",
+      "present": true,
+      "repository_blob_sha": "d1eaaabbd7f5b6d9a4aaeda00bd5dcdaf895ee07"
+    },
+    {
+      "path": "assets/roulette-DptaoTu7.js",
+      "present": true,
+      "repository_blob_sha": "be72963c6f95275b523e15f13d64b2ffa559c1ea"
+    },
+    {
+      "path": "assets/roulette-history-Ry9Nx02J.js",
+      "present": true,
+      "repository_blob_sha": "72c591de1d624d5bd4b0e3882e5464507030fade"
+    },
+    {
+      "path": "assets/shop-vucgWGAi.js",
+      "present": true,
+      "repository_blob_sha": "044637238cfe175fdfca073019135e4947cda28a"
+    },
+    {
+      "path": "assets/telegram-only-BDBrz3iA.js",
+      "present": true,
+      "repository_blob_sha": "7b12a7c1f35e697c4e8f571622fc0309c3f4fc3b"
+    },
+    {
+      "path": "assets/topup-BcvdFKgy.js",
+      "present": true,
+      "repository_blob_sha": "7a0ddf6494ecc6574683d8f72624acc73b79afc4"
+    },
+    {
+      "path": "assets/tvt-B8M_beeN.js",
+      "present": true,
+      "repository_blob_sha": "dcf3d9c58dd2a724d2c8dab0de9ce4ae8e31e180"
+    },
+    {
+      "path": "assets/vendor-lottie-zFzcxRc5.js",
+      "present": true,
+      "repository_blob_sha": "08391d54a4f590e5c4ffbf84dffb837708f41ac4"
+    },
+    {
+      "path": "assets/virus-arena-bXLXTEYW.js",
+      "present": true,
+      "repository_blob_sha": "aa19fd1baa4ad9f7286dc016322559440d3992b4"
+    },
+    {
+      "path": "assets/virus-black-roulette-SxOPL5qx.js",
+      "present": true,
+      "repository_blob_sha": "2a7c766e6f28fd777c4b75871e80061b812e8e80"
+    },
+    {
+      "path": "assets/virus-cases-Cmgf2T4U.js",
+      "present": true,
+      "repository_blob_sha": "0712b661dbdfb40fc4fa0a3d582d31da6541ce4f"
+    },
+    {
+      "path": "assets/virus-giftcrash-CXaMVRZy.js",
+      "present": true,
+      "repository_blob_sha": "49a436ecf20ba8b0a5abea6e317e78a61ff1d443"
+    },
+    {
+      "path": "assets/virus-giveaways-sCrTSVBQ.js",
+      "present": true,
+      "repository_blob_sha": "c91b2a1ab4f61a553101ee2dc267a86648a50103"
+    },
+    {
+      "path": "assets/virus-history-CIOZQoqW.js",
+      "present": true,
+      "repository_blob_sha": "27b0a5666c079575bc0c39e1b52402993157fb8f"
+    },
+    {
+      "path": "assets/virus-home-C9XQLoOU.js",
+      "present": true,
+      "repository_blob_sha": "da38a64e40a5c3e3165bb39209d98016c4d43022"
+    },
+    {
+      "path": "assets/virus-inventory-SY4l8oag.js",
+      "present": true,
+      "repository_blob_sha": "ea27217183baf287a95119db3ca1e8b446927ed9"
+    },
+    {
+      "path": "assets/virus-leaders-ymJy6A_a.js",
+      "present": true,
+      "repository_blob_sha": "a7c3d2a9fbc8ba1bc98f1d8273a5ecb9a8fb4ac4"
+    },
+    {
+      "path": "assets/virus-main-CiPZFZ3S.js",
+      "present": true,
+      "repository_blob_sha": "bec49615180bade39bf310910cae0cfcdc8ff2e8"
+    },
+    {
+      "path": "assets/virus-minecraft-DTHIwFz-.js",
+      "present": true,
+      "repository_blob_sha": "cd1de7d9bd8663f1c80b045d0493d56e466605cc"
+    },
+    {
+      "path": "assets/virus-mines-Bkt_y-J7.js",
+      "present": true,
+      "repository_blob_sha": "c537fad64b412dad4ea4661d774ecf8937fbf64a"
+    },
+    {
+      "path": "assets/virus-roulette-pjx_tK57.js",
+      "present": true,
+      "repository_blob_sha": "a9a2c7331130d0c99e26c3b59fb43e1eb9751a33"
+    },
+    {
+      "path": "assets/virus-russian-roulette-DxkbN20m.js",
+      "present": true,
+      "repository_blob_sha": "0f7f5b0bbe0713d4ca51b463d2ee5e411f5a7139"
+    },
+    {
+      "path": "assets/virus-store-C7bT1SbP.js",
+      "present": true,
+      "repository_blob_sha": "0f5b24e7aa9938dd22d92ff3527ef9ddd976ab6a"
+    },
+    {
+      "path": "assets/virus-tasks-D2oqCJrT.js",
+      "present": true,
+      "repository_blob_sha": "5e75eec4746e5e1568199aa5f84f7b6de45fbea4"
+    },
+    {
+      "path": "assets/virus-topup-D44srCFt.js",
+      "present": true,
+      "repository_blob_sha": "d6a83b9587698754ac26c72ce7cfbf0e02962806"
+    },
+    {
+      "path": "assets/virus-upgrade-DGUrroJx.js",
+      "present": true,
+      "repository_blob_sha": "fc6c1e1c78f43c82e0ba15f864da8e6780045d1e"
+    },
+    {
+      "path": "assets/virus-upgrades-D1CUDVqH.js",
+      "present": true,
+      "repository_blob_sha": "6198a3cfac71132ce31708356703c043fe6f6071"
+    },
+    {
+      "path": "assets/wallet-BKtAaruI.js",
+      "present": true,
+      "repository_blob_sha": "8cd13b5a5e022706ad5fc4feff488db7fd2cf37f"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/LeagueRoomPills-DaSnOKdd.js",
+      "zip_blob_sha": "f50694dacdb81c895cffe460e0fed5b6ee670e9a",
+      "repository_blob_sha": "f50694dacdb81c895cffe460e0fed5b6ee670e9a",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/features-CYXk0TeH.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "L",
+        "t",
+        "u"
+      ],
+      "candidate_screen": "Leaderboard / rooms",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/TonIcon-C-A2sgnX.js",
+      "zip_blob_sha": "b2bbd5e3db210e196e84f317ce5bcd4bbc9a7683",
+      "repository_blob_sha": "b2bbd5e3db210e196e84f317ce5bcd4bbc9a7683",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "T"
+      ],
+      "candidate_screen": "Currency display",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/animated-gift-yIYwdcBz.js",
+      "zip_blob_sha": "3b9ad39db9e398515e1f4cf15919ca618d812a42",
+      "repository_blob_sha": "3b9ad39db9e398515e1f4cf15919ca618d812a42",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/gift-lottie-CWMW07M3.js",
+        "assets/vendor-lottie-zFzcxRc5.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "A"
+      ],
+      "candidate_screen": "Virtual collection",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/arrow-right-DMaRL19g.js",
+      "zip_blob_sha": "91d5ba6516bb138db29f7e9f07b81fa5db16ef67",
+      "repository_blob_sha": "91d5ba6516bb138db29f7e9f07b81fa5db16ef67",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "A"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/arrow-up-BJhHvOYS.js",
+      "zip_blob_sha": "fbb1afbd7ffe5ffc5d0de886e813ec2cc1a6bfb3",
+      "repository_blob_sha": "fbb1afbd7ffe5ffc5d0de886e813ec2cc1a6bfb3",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "A",
+        "a",
+        "b"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/bet-defaults-CVtDQcaU.js",
+      "zip_blob_sha": "a3d2ff6fa9025d443958550b9aac6216d3dbb56f",
+      "repository_blob_sha": "a3d2ff6fa9025d443958550b9aac6216d3dbb56f",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/denomination-B3KUcwAM.js"
+      ],
+      "named_exports": [
+        "M",
+        "c",
+        "d"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/bot-DKx380Wi.js",
+      "zip_blob_sha": "2f9af25fc1318cb19d43b6fd9e8c66e7cccdcf85",
+      "repository_blob_sha": "2f9af25fc1318cb19d43b6fd9e8c66e7cccdcf85",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "B"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/check-DKzRAZYT.js",
+      "zip_blob_sha": "3cf70e5e504b97cc6b163c3da0ae75ab00e84057",
+      "repository_blob_sha": "3cf70e5e504b97cc6b163c3da0ae75ab00e84057",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "C"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/chevron-down-G1y69x3v.js",
+      "zip_blob_sha": "ec576ab46e79192ddecc47e872b360f4cd6899c5",
+      "repository_blob_sha": "ec576ab46e79192ddecc47e872b360f4cd6899c5",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "C"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/chevron-right-BGoIGvRY.js",
+      "zip_blob_sha": "c6ab2949df70d16d95b70dae7d58bca3999f507f",
+      "repository_blob_sha": "c6ab2949df70d16d95b70dae7d58bca3999f507f",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "C"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/chevron-up-Cmo65wuM.js",
+      "zip_blob_sha": "2b61a4635ce5cd44367105c85d2f0f1b20ee7ec1",
+      "repository_blob_sha": "2b61a4635ce5cd44367105c85d2f0f1b20ee7ec1",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "C"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/classic-route-DYu8dEB1.js",
+      "zip_blob_sha": "a3858c744a05f3a2a1469afefa97c9fd0da119fb",
+      "repository_blob_sha": "a3858c744a05f3a2a1469afefa97c9fd0da119fb",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/bot-DKx380Wi.js",
+        "assets/check-DKzRAZYT.js",
+        "assets/chevron-down-G1y69x3v.js",
+        "assets/chevron-right-BGoIGvRY.js",
+        "assets/chevron-up-Cmo65wuM.js",
+        "assets/deps-BMO43k9-.js",
+        "assets/download-CJzkF-Xz.js",
+        "assets/features-CYXk0TeH.js",
+        "assets/flame-BBgLkiXt.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/lock-Crn1aMTY.js",
+        "assets/lottie-url-Iaxm-0Au.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/production-DhiPPGEw.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/shield-check-X8UPNRSx.js",
+        "assets/snowflake-DlHMO2HP.js",
+        "assets/swords-BxOEcGVf.js",
+        "assets/timer-Bb2uLVjl.js",
+        "assets/trophy-CDFcQP0N.js",
+        "assets/use-anonymous-mode-D-WtRAVx.js",
+        "assets/useMutation-BYebK0yY.js",
+        "assets/users-DX-tSdRh.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "PvP",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/denomination-B3KUcwAM.js",
+      "zip_blob_sha": "2153848e5a78e67f5f115ee3490800bc66d75cc2",
+      "repository_blob_sha": "2153848e5a78e67f5f115ee3490800bc66d75cc2",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [
+        "D",
+        "n"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/deps-BMO43k9-.js",
+      "zip_blob_sha": "4248d7d20481543ef4f026d2e3e8ba40912fdb11",
+      "repository_blob_sha": "4248d7d20481543ef4f026d2e3e8ba40912fdb11",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/check-DKzRAZYT.js",
+        "assets/features-CYXk0TeH.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/use-anonymous-mode-D-WtRAVx.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "G",
+        "M",
+        "P",
+        "S",
+        "U",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "p",
+        "s",
+        "u",
+        "v"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/download-CJzkF-Xz.js",
+      "zip_blob_sha": "94872af39f4e037b8e8ccd3117ef8d8f54977a90",
+      "repository_blob_sha": "94872af39f4e037b8e8ccd3117ef8d8f54977a90",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "D"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/epic-backpack-C9QCE_Zn.js",
+      "zip_blob_sha": "d07de23e1d90bceb69c2cc8f318f22b9aa900c26",
+      "repository_blob_sha": "d07de23e1d90bceb69c2cc8f318f22b9aa900c26",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/gift-backdrop-chip-C0QwNkSv.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "BackpackGrid",
+        "default"
+      ],
+      "candidate_screen": "Backpack",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/epic-invite-CJop0GuI.js",
+      "zip_blob_sha": "08c625b23b76cc01e30540c07bdbf282d79b5bd9",
+      "repository_blob_sha": "08c625b23b76cc01e30540c07bdbf282d79b5bd9",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/TonIcon-C-A2sgnX.js",
+        "assets/animated-gift-yIYwdcBz.js",
+        "assets/gift-lottie-CWMW07M3.js",
+        "assets/giveaway-admin-BMhQvgM8.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/player-avatar-D9ES2lxc.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/useInfiniteQuery-Bm886EoK.js",
+        "assets/users-DX-tSdRh.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Invite",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/epic-leaderboard-BZj2EGgj.js",
+      "zip_blob_sha": "f3d4d1f0b24dddaaf2f739a089e24768d93504aa",
+      "repository_blob_sha": "f3d4d1f0b24dddaaf2f739a089e24768d93504aa",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/LeagueRoomPills-DaSnOKdd.js",
+        "assets/animated-gift-yIYwdcBz.js",
+        "assets/features-CYXk0TeH.js",
+        "assets/gift-lottie-CWMW07M3.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/player-avatar-D9ES2lxc.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/use-anonymous-mode-D-WtRAVx.js",
+        "assets/useMutation-BYebK0yY.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Leaderboard",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/epic-plinko-B-WcxpJS.js",
+      "zip_blob_sha": "ca7dd1f37222774ad79bfb3e235e03718ab5d18b",
+      "repository_blob_sha": "ca7dd1f37222774ad79bfb3e235e03718ab5d18b",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/bet-defaults-CVtDQcaU.js",
+        "assets/denomination-B3KUcwAM.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/use-telegram-back-DcztL9Hg.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Plinko",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/epic-upgrade-CT4_XlrI.js",
+      "zip_blob_sha": "e05c246cc9e27af0167d3252c54bd9e087fc41a9",
+      "repository_blob_sha": "e05c246cc9e27af0167d3252c54bd9e087fc41a9",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/arrow-up-BJhHvOYS.js",
+        "assets/check-DKzRAZYT.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/search-VSjV_yR7.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/use-telegram-back-DcztL9Hg.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Upgrade",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/features-CYXk0TeH.js",
+      "zip_blob_sha": "9f71895a38625e09d7c23300f2e2d1477d2cf9bd",
+      "repository_blob_sha": "9f71895a38625e09d7c23300f2e2d1477d2cf9bd",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [
+        "D",
+        "L",
+        "M",
+        "R",
+        "S",
+        "T",
+        "a",
+        "b"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/flame-BBgLkiXt.js",
+      "zip_blob_sha": "d3f99d0c27f2e3e9ec50bbc54dfdd6cf82329d23",
+      "repository_blob_sha": "d3f99d0c27f2e3e9ec50bbc54dfdd6cf82329d23",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "F"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/gift-backdrop-chip-C0QwNkSv.js",
+      "zip_blob_sha": "b714f01f7593d30a3c91f7de27e6dc878df29332",
+      "repository_blob_sha": "b714f01f7593d30a3c91f7de27e6dc878df29332",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "G"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/gift-lottie-CWMW07M3.js",
+      "zip_blob_sha": "610d5041323197f51da746d402b8df0695656184",
+      "repository_blob_sha": "610d5041323197f51da746d402b8df0695656184",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [
+        "g"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/index-Cm4ZVu8n.js",
+      "zip_blob_sha": "7aca2455e798456676f1147cf6326d1f08ac3d7f",
+      "repository_blob_sha": "7aca2455e798456676f1147cf6326d1f08ac3d7f",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "$",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "_",
+        "a",
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "aA",
+        "aB",
+        "aC",
+        "aD",
+        "aE",
+        "aF",
+        "aG",
+        "aH",
+        "aI",
+        "aJ",
+        "aK",
+        "aL",
+        "aM",
+        "aN",
+        "aO",
+        "aP",
+        "aQ",
+        "aR",
+        "aS",
+        "aT",
+        "aU",
+        "aV",
+        "aW",
+        "aX",
+        "aY",
+        "aa",
+        "ab",
+        "ac",
+        "ad",
+        "ae",
+        "af",
+        "ag",
+        "ah",
+        "ai",
+        "aj",
+        "ak",
+        "al",
+        "am",
+        "an",
+        "ao",
+        "ap",
+        "aq",
+        "ar",
+        "as",
+        "at",
+        "au",
+        "av",
+        "aw",
+        "ax",
+        "ay",
+        "az",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/index-F4DsjwiX.js",
+      "zip_blob_sha": "02b814d797040b74c671f92b87b26103dcc456e0",
+      "repository_blob_sha": "02b814d797040b74c671f92b87b26103dcc456e0",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/bot-DKx380Wi.js",
+        "assets/check-DKzRAZYT.js",
+        "assets/chevron-down-G1y69x3v.js",
+        "assets/chevron-right-BGoIGvRY.js",
+        "assets/deps-BMO43k9-.js",
+        "assets/features-CYXk0TeH.js",
+        "assets/flame-BBgLkiXt.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/lock-Crn1aMTY.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/production-DhiPPGEw.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/shield-check-X8UPNRSx.js",
+        "assets/snowflake-DlHMO2HP.js",
+        "assets/swords-BxOEcGVf.js",
+        "assets/timer-Bb2uLVjl.js",
+        "assets/trophy-CDFcQP0N.js",
+        "assets/use-anonymous-mode-D-WtRAVx.js",
+        "assets/useMutation-BYebK0yY.js",
+        "assets/users-DX-tSdRh.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "PvP",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/index-pm9Wy-5z.js",
+      "zip_blob_sha": "ed6bf4ec8123c3269f141362d27a67d27da7863f",
+      "repository_blob_sha": "ed6bf4ec8123c3269f141362d27a67d27da7863f",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/arrow-right-DMaRL19g.js",
+        "assets/arrow-up-BJhHvOYS.js",
+        "assets/chevron-down-G1y69x3v.js",
+        "assets/chevron-up-Cmo65wuM.js",
+        "assets/flame-BBgLkiXt.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/info-0-KhYCAq.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/target-CM5JQHvC.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Rocket (candidate; inspect route)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/info-0-KhYCAq.js",
+      "zip_blob_sha": "e01793bb6a449e7ca5aa9ea0d7d648e2c4ca3426",
+      "repository_blob_sha": "e01793bb6a449e7ca5aa9ea0d7d648e2c4ca3426",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "I"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/lock-Crn1aMTY.js",
+      "zip_blob_sha": "baf831a31338bc72de1ff4771b5472b1eedf6d54",
+      "repository_blob_sha": "baf831a31338bc72de1ff4771b5472b1eedf6d54",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "L"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "SVG geometry adapted in training-react.js; original JS not executed",
+      "adaptation": "Local presentational SVG; bypass API-linked factory",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/lottie-url-Iaxm-0Au.js",
+      "zip_blob_sha": "96ff7c98a50436614be439c94cf0fd069cf8db15",
+      "repository_blob_sha": "96ff7c98a50436614be439c94cf0fd069cf8db15",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/vendor-lottie-zFzcxRc5.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "L",
+        "l"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/main-C7ry6fwC.js",
+      "zip_blob_sha": "1c00f28898089a416b598d70a830e06ab0cab555",
+      "repository_blob_sha": "1c00f28898089a416b598d70a830e06ab0cab555",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/app-CDANR2L2.js",
+        "assets/arena-C5E9BxNz.js",
+        "assets/arena-history-CLjbDHLr.js",
+        "assets/arena-round-details-X8ISHq5s.js",
+        "assets/balls-race-YDDMSxn0.js",
+        "assets/buy-detail-BDMC8jVj.js",
+        "assets/classic-route-DYu8dEB1.js",
+        "assets/confetti.module-C94ZD2ww.js",
+        "assets/developer-D-uRGGRB.js",
+        "assets/epic-backpack-C9QCE_Zn.js",
+        "assets/epic-dice-Dscx5N5s.js",
+        "assets/epic-invite-CJop0GuI.js",
+        "assets/epic-leaderboard-BZj2EGgj.js",
+        "assets/epic-miner-Dm5vPSIb.js",
+        "assets/epic-plinko-B-WcxpJS.js",
+        "assets/epic-tg-upgrade-DNq6aIYH.js",
+        "assets/epic-upgrade-CT4_XlrI.js",
+        "assets/gift-box-daily-DmV8T0Zz.js",
+        "assets/gift-box-detail-DNmV9-ZE.js",
+        "assets/giveaway-BSMw2Nji.js",
+        "assets/helper-account-setup-zLrZWCKf.js",
+        "assets/index-AobHeWUN.js",
+        "assets/index-B28ESo7S.js",
+        "assets/index-Bp-k7mYk.js",
+        "assets/index-Cc1cdcEP.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/index-CotroOeE.js",
+        "assets/index-DCjxmV25.js",
+        "assets/index-F4DsjwiX.js",
+        "assets/index-JjAg9Rbg.js",
+        "assets/index-pm9Wy-5z.js",
+        "assets/launch-entry-BH2cZwcg.js",
+        "assets/lazy-lottie-vV0ZYZ3E.js",
+        "assets/not-found-BBHn5p-6.js",
+        "assets/p2p-market-BXj71H0s.js",
+        "assets/play-hub-Bw45AWp5.js",
+        "assets/profile-BWJypYu8.js",
+        "assets/profile-switch-BHbesXK1.js",
+        "assets/rolls-p2p-market-DOkP77FW.js",
+        "assets/rooms-BlIj3PSW.js",
+        "assets/roulette-DptaoTu7.js",
+        "assets/roulette-history-Ry9Nx02J.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/shop-vucgWGAi.js",
+        "assets/telegram-only-BDBrz3iA.js",
+        "assets/topup-BcvdFKgy.js",
+        "assets/tvt-B8M_beeN.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js",
+        "assets/virus-arena-bXLXTEYW.js",
+        "assets/virus-black-roulette-SxOPL5qx.js",
+        "assets/virus-cases-Cmgf2T4U.js",
+        "assets/virus-giftcrash-CXaMVRZy.js",
+        "assets/virus-giveaways-sCrTSVBQ.js",
+        "assets/virus-history-CIOZQoqW.js",
+        "assets/virus-home-C9XQLoOU.js",
+        "assets/virus-inventory-SY4l8oag.js",
+        "assets/virus-leaders-ymJy6A_a.js",
+        "assets/virus-main-CiPZFZ3S.js",
+        "assets/virus-minecraft-DTHIwFz-.js",
+        "assets/virus-mines-Bkt_y-J7.js",
+        "assets/virus-roulette-pjx_tK57.js",
+        "assets/virus-russian-roulette-DxkbN20m.js",
+        "assets/virus-store-C7bT1SbP.js",
+        "assets/virus-tasks-D2oqCJrT.js",
+        "assets/virus-topup-D44srCFt.js",
+        "assets/virus-upgrade-DGUrroJx.js",
+        "assets/virus-upgrades-D1CUDVqH.js",
+        "assets/wallet-BKtAaruI.js"
+      ],
+      "named_exports": [
+        "$",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "_",
+        "a",
+        "a$",
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "aA",
+        "aB",
+        "aC",
+        "aD",
+        "aE",
+        "aF",
+        "aG",
+        "aH",
+        "aI",
+        "aJ",
+        "aK",
+        "aL",
+        "aM",
+        "aN",
+        "aO",
+        "aP",
+        "aQ",
+        "aR",
+        "aS",
+        "aT",
+        "aU",
+        "aV",
+        "aW",
+        "aX",
+        "aY",
+        "aZ",
+        "a_",
+        "aa",
+        "ab",
+        "ac",
+        "ad",
+        "ae",
+        "af",
+        "ag",
+        "ah",
+        "ai",
+        "aj",
+        "ak",
+        "al",
+        "am",
+        "an",
+        "ao",
+        "ap",
+        "aq",
+        "ar",
+        "as",
+        "at",
+        "au",
+        "av",
+        "aw",
+        "ax",
+        "ay",
+        "az",
+        "b",
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "candidate_screen": "Application entry",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/player-avatar-D9ES2lxc.js",
+      "zip_blob_sha": "6007a02ba6d6c4891ea87c81acaaac10a7855947",
+      "repository_blob_sha": "6007a02ba6d6c4891ea87c81acaaac10a7855947",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/main-C7ry6fwC.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "P"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/production-DhiPPGEw.js",
+      "zip_blob_sha": "ac3cc29a78cc5699c7d6390005def7478c579d9a",
+      "repository_blob_sha": "ac3cc29a78cc5699c7d6390005def7478c579d9a",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/bot-DKx380Wi.js",
+        "assets/check-DKzRAZYT.js",
+        "assets/chevron-down-G1y69x3v.js",
+        "assets/chevron-right-BGoIGvRY.js",
+        "assets/deps-BMO43k9-.js",
+        "assets/flame-BBgLkiXt.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/lock-Crn1aMTY.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/shield-check-X8UPNRSx.js",
+        "assets/snowflake-DlHMO2HP.js",
+        "assets/swords-BxOEcGVf.js",
+        "assets/timer-Bb2uLVjl.js",
+        "assets/trophy-CDFcQP0N.js",
+        "assets/users-DX-tSdRh.js"
+      ],
+      "named_exports": [
+        "B",
+        "G",
+        "P",
+        "S",
+        "T",
+        "a",
+        "b",
+        "c",
+        "u"
+      ],
+      "candidate_screen": "Game shell",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/profile-BWJypYu8.js",
+      "zip_blob_sha": "20fe631e5b0008ba189bac882fe272faee4ba85a",
+      "repository_blob_sha": "20fe631e5b0008ba189bac882fe272faee4ba85a",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/check-DKzRAZYT.js",
+        "assets/index-Cm4ZVu8n.js",
+        "assets/main-C7ry6fwC.js",
+        "assets/shield-BBwUmK-w.js",
+        "assets/use-anonymous-mode-D-WtRAVx.js",
+        "assets/use-telegram-back-DcztL9Hg.js",
+        "assets/useMutation-BYebK0yY.js",
+        "assets/vendor-motion-CBFLkJfo.js",
+        "assets/vendor-react-CveKqH3L.js",
+        "assets/vendor-three-D2Sh4oaB.js"
+      ],
+      "named_exports": [
+        "default"
+      ],
+      "candidate_screen": "Profile",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/search-VSjV_yR7.js",
+      "zip_blob_sha": "0fbc1694081c8ec34edaa29c77b38a935d55c1d8",
+      "repository_blob_sha": "0fbc1694081c8ec34edaa29c77b38a935d55c1d8",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "S"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/shield-BBwUmK-w.js",
+      "zip_blob_sha": "10e977a6bb9912a1813b9aa932232452b1ee4ac8",
+      "repository_blob_sha": "10e977a6bb9912a1813b9aa932232452b1ee4ac8",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "S"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/shield-check-X8UPNRSx.js",
+      "zip_blob_sha": "6487b4ab7c75a13d8e90e127808b0ee96d36d671",
+      "repository_blob_sha": "6487b4ab7c75a13d8e90e127808b0ee96d36d671",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "S"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "SVG geometry adapted in training-react.js; original JS not executed",
+      "adaptation": "Local presentational SVG; bypass API-linked factory",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/snowflake-DlHMO2HP.js",
+      "zip_blob_sha": "947e903d26bdfb9ff57d0a2766d343242520a6f3",
+      "repository_blob_sha": "947e903d26bdfb9ff57d0a2766d343242520a6f3",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "B",
+        "S"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/swords-BxOEcGVf.js",
+      "zip_blob_sha": "03a9ac0323b5579f5c304109830e6e29d172c190",
+      "repository_blob_sha": "03a9ac0323b5579f5c304109830e6e29d172c190",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "S"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/target-CM5JQHvC.js",
+      "zip_blob_sha": "e78d2b3efdb92d4bac6759ca8d7558a7025e4a6d",
+      "repository_blob_sha": "e78d2b3efdb92d4bac6759ca8d7558a7025e4a6d",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "S",
+        "T"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/timer-Bb2uLVjl.js",
+      "zip_blob_sha": "8039d2ffaab3323030a2df78cebba0be640a1404",
+      "repository_blob_sha": "8039d2ffaab3323030a2df78cebba0be640a1404",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "T"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/trophy-CDFcQP0N.js",
+      "zip_blob_sha": "37bf51ec0140bf30ebc1b15ca880646d3603420e",
+      "repository_blob_sha": "37bf51ec0140bf30ebc1b15ca880646d3603420e",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "T"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/use-anonymous-mode-D-WtRAVx.js",
+      "zip_blob_sha": "27f2e6284b69e93aafb306cf0a08a00ed5a03e9d",
+      "repository_blob_sha": "27f2e6284b69e93aafb306cf0a08a00ed5a03e9d",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js",
+        "assets/useMutation-BYebK0yY.js"
+      ],
+      "named_exports": [
+        "A",
+        "a",
+        "b",
+        "u"
+      ],
+      "candidate_screen": "Profile settings",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/use-telegram-back-DcztL9Hg.js",
+      "zip_blob_sha": "7ca400f77e570d75cbb1d048ac6972a4fe176842",
+      "repository_blob_sha": "7ca400f77e570d75cbb1d048ac6972a4fe176842",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "u"
+      ],
+      "candidate_screen": "Back navigation",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/useInfiniteQuery-Bm886EoK.js",
+      "zip_blob_sha": "904e30604eda32bddf4fdc0a2548662b7664a14f",
+      "repository_blob_sha": "904e30604eda32bddf4fdc0a2548662b7664a14f",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "u"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/useMutation-BYebK0yY.js",
+      "zip_blob_sha": "9f3aff4c1c45d94dd4c391e6910d5008d13217ba",
+      "repository_blob_sha": "9f3aff4c1c45d94dd4c391e6910d5008d13217ba",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js",
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "u"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/users-DX-tSdRh.js",
+      "zip_blob_sha": "8ce229091d1274f16e395c4543e3fce7352442e2",
+      "repository_blob_sha": "8ce229091d1274f16e395c4543e3fce7352442e2",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/index-Cm4ZVu8n.js"
+      ],
+      "named_exports": [
+        "U"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/vendor-motion-CBFLkJfo.js",
+      "zip_blob_sha": "8a8f2090b8125c930764518c87a0df1e344276e8",
+      "repository_blob_sha": "8a8f2090b8125c930764518c87a0df1e344276e8",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "A",
+        "M",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "m",
+        "u"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/vendor-react-CveKqH3L.js",
+      "zip_blob_sha": "e3af2299231cff89b77fe8566e8200b9871d79d4",
+      "repository_blob_sha": "e3af2299231cff89b77fe8566e8200b9871d79d4",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [
+        "R",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "r",
+        "s"
+      ],
+      "candidate_screen": "Navigation and Settings",
+      "runtime": "imported by training-react.js; browser verification pending",
+      "adaptation": "Local React runtime",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/vendor-three-D2Sh4oaB.js",
+      "zip_blob_sha": "3d5fe1182d6e3f7c1a4480b5009ec2a30348c60a",
+      "repository_blob_sha": "3d5fe1182d6e3f7c1a4480b5009ec2a30348c60a",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [
+        "assets/vendor-react-CveKqH3L.js"
+      ],
+      "named_exports": [
+        "$",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "_",
+        "a",
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "aa",
+        "ab",
+        "ac",
+        "ad",
+        "ae",
+        "af",
+        "ag",
+        "ah",
+        "ai",
+        "aj",
+        "ak",
+        "al",
+        "am",
+        "an",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "candidate_screen": "Shared component / utility (not assigned)",
+      "runtime": "not verified as active",
+      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/main-B0n9evPi.css",
+      "zip_blob_sha": "0f8a0972ef4d3a63d9ca0e674385654881f78b90",
+      "repository_blob_sha": "0f8a0972ef4d3a63d9ca0e674385654881f78b90",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [],
+      "candidate_screen": "Shared animation CSS",
+      "runtime": "linked in existing index.html; per-keyframe usage unverified",
+      "adaptation": "Existing stylesheet link",
+      "test": "Per-module browser test not completed"
+    },
+    {
+      "path": "assets/production-D5sIX2pN.css",
+      "zip_blob_sha": "2d21b35864800c19c084441907e9d48d4dd33ab0",
+      "repository_blob_sha": "2d21b35864800c19c084441907e9d48d4dd33ab0",
+      "exact_match": true,
+      "direct_relative_js_dependencies": [],
+      "named_exports": [],
+      "candidate_screen": "Shared animation CSS",
+      "runtime": "linked in existing index.html; per-keyframe usage unverified",
+      "adaptation": "Existing stylesheet link",
+      "test": "Per-module browser test not completed"
+    }
+  ]
+}
