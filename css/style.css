@@ -1882,7 +1882,7 @@ button svg.ic{vertical-align:-3px}
 /* Live feed tiles */
 .fi.ton{background:linear-gradient(160deg,#2fd3c6,#14a8a0);display:grid;place-items:center}
 .fi.ton .fton{width:30px;height:30px;filter:drop-shadow(0 2px 4px #0004)}
-.fi.nw{animation:fiIn .5s cubic-bezier(.2,1.4,.4,1)}
+.fi.nw{animation:livefeed-drop .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes fiIn{from{transform:translateX(-24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
 /* V5 epic-leaderboard: p-8, text-white/60 and 32px loader. */
 .lbload{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 0;color:rgba(255,255,255,.6);font-size:14px}
@@ -2645,3 +2645,5 @@ nav button[data-go="home"],nav button[data-go="home"].on{background:#242424!impo
 #profile .pfhero>b{max-width:100%;overflow-wrap:anywhere}
 @media(min-width:425px){#profile #lgDd button{font-size:13px;padding-inline:.625rem}}
 @media(prefers-reduced-motion:reduce){#profile #lgDd.on{animation:none}}
+
+@media(prefers-reduced-motion:reduce){.feed .fi.nw{animation:none!important;}}
