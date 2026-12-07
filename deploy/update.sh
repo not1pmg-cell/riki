@@ -22,7 +22,7 @@ if [[ "${1:-}" == "--preview" ]]; then
   git -C "$SRC" rev-parse --verify HEAD > "$STAGE/.riki-build" 2>/dev/null || rm -f "$STAGE/.riki-build"
   # No .env, bot token, user database or wallet backend is copied.
   if [[ -e "$PREVIEW" ]]; then
-    mv "$PREVIEW" "$PREVIEW.backup.$(date +%Y%m%d-%H%M%S)-$"
+    mv "$PREVIEW" "$PREVIEW.backup.$(date +%Y%m%d-%H%M%S)-$$"
   fi
   mv "$STAGE" "$PREVIEW"
   trap - EXIT
