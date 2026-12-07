@@ -617,9 +617,9 @@
         "default"
       ],
       "candidate_screen": "Backpack",
-      "runtime": "not verified as active",
-      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
-      "test": "Per-module browser test not completed"
+      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "adaptation": "Backpack uses local-only state and omits external account and money features",
+      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
     },
     {
       "path": "assets/epic-invite-CJop0GuI.js",
@@ -645,9 +645,9 @@
         "default"
       ],
       "candidate_screen": "Invite",
-      "runtime": "not verified as active",
-      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
-      "test": "Per-module browser test not completed"
+      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "adaptation": "Invite uses local-only state and omits external account and money features",
+      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
     },
     {
       "path": "assets/epic-leaderboard-BZj2EGgj.js",
@@ -1329,9 +1329,9 @@
         "default"
       ],
       "candidate_screen": "Profile",
-      "runtime": "not verified as active",
-      "adaptation": "Review dependencies; isolate local presentational parts, do not execute external-service modules",
-      "test": "Per-module browser test not completed"
+      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "adaptation": "Profile uses local-only state and omits external account and money features",
+      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
     },
     {
       "path": "assets/search-VSjV_yR7.js",
@@ -1598,9 +1598,9 @@
         "s"
       ],
       "candidate_screen": "Navigation and Settings",
-      "runtime": "imported by training-react.js; browser verification pending",
+      "runtime": "Active local React runtime",
       "adaptation": "Local React runtime",
-      "test": "Per-module browser test not completed"
+      "test": "92/92 smoke checks passed in run 47830978563"
     },
     {
       "path": "assets/vendor-three-D2Sh4oaB.js",
@@ -1719,5 +1719,18 @@
       "adaptation": "Existing stylesheet link",
       "test": "Per-module browser test not completed"
     }
-  ]
+  ],
+  "runtime_checkpoint": {
+    "verified_commit": "f00a9edff2f6ed15552a3763a563876e45710d09",
+    "workflow_run": 47830978563,
+    "react_owned_screens": [
+      "backpack",
+      "invite",
+      "profile",
+      "settings"
+    ],
+    "react_owned_navigation": true,
+    "original_application_bundle_executed": false,
+    "all_modules_integrated": false
+  }
 }
