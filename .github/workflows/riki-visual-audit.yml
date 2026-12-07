@@ -64,6 +64,25 @@ jobs:
                   const target=modalId||screen;
                   await page.waitForSelector('#'+target+'.on',{state:'visible',timeout:5000});
                   await page.waitForTimeout(500);
+                  if(['backpack','invite','profile'].includes(screen)){
+                    if(!await page.locator('#'+screen+'[data-react-mounted="1"]').count())throw Error('Expected React-owned route');
+                    if(screen==='backpack')await page.locator('#backpack [data-go=home]').waitFor({state:'visible'});
+                    if(screen==='invite'){
+                      await page.locator('#invite .q').click();
+                      await page.locator('#invite [role=dialog]').waitFor({state:'visible'});
+                      await page.locator('#invite .ivok').click();
+                      await page.locator('#invite [role=dialog]').waitFor({state:'hidden'});
+                    }
+                    if(screen==='profile'){
+                      const b=page.locator('#profile .pfc.l'),prev=await b.getAttribute('aria-pressed');
+                      await b.click();await page.waitForFunction(v=>document.querySelector('#profile .pfc.l')?.getAttribute('aria-pressed')!==v,prev);
+                      await b.click();await page.waitForFunction(v=>document.querySelector('#profile .pfc.l')?.getAttribute('aria-pressed')===v,prev);
+                      await page.locator('#profile [data-go=settings]').click();
+                      await page.waitForSelector('#settings.on',{state:'visible'});
+                      await page.locator('#settings [data-go=profile]').click();
+                      await page.waitForSelector('#profile.on',{state:'visible'});
+                    }
+                  }
                   if(screen==='settings'){
                     await page.locator('#settings [data-build]').waitFor({state:'visible'});
                     await page.waitForFunction(()=>/^[a-f0-9]{40}$/.test(document.querySelector('#settings [data-build]')?.dataset.build||''));

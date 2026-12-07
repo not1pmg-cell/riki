@@ -1,6 +1,7 @@
 // Isolated training UI: only local React runtime; no original app/API imports.
 import {r as React, c as Client, d as DOM} from '../assets/vendor-react-CveKqH3L.js';
 const h = React.createElement;
+import {Backpack,Invite,Profile} from './training-collection.js';
 const tabs = [['backpack','Backpack'],['invite','Invite'],['home','Home'],['leader','Leaderboard'],['earn','Earn']];
 const uz = {Backpack:'Inventar',Invite:'Taklif',Home:'Asosiy',Leaderboard:'Reyting',Earn:'Vazifalar'};
 function localLanguage(){try{return typeof LANG==='function'&&LANG()==='uz'?'uz':'en'}catch{return 'en'}}
@@ -31,21 +32,25 @@ function Settings(){
     h('div',{className:'rt-panel'},h('label',{className:'rt-row rt-toggle'},h('div',null,h('b',null,text('Reduce motion','Animatsiyani kamaytirish')),h('small',null,text('Reduce decorative transitions','Dekorativ o‘tishlarni kamaytirish'))),h('input',{type:'checkbox',checked:reduced,onChange:e=>setReduced(e.target.checked)})),h('div',{className:'rt-row'},h('div',null,h('b',null,text('Language','Til')),h('small',null,localLanguage()==='uz'?'O‘zbekcha':'English')),h('button',{type:'button',className:'rt-language',onClick:()=>window.setLang(localLanguage()==='uz'?'en':'uz')},localLanguage()==='uz'?'EN':'UZ'))),
     h('div',{className:'rt-panel rt-build'},h('b',null,text('Frontend build','Frontend versiyasi')),h('code',{'data-build':build||''},build||text('Build SHA unavailable','Build SHA mavjud emas'))));
 }
-function addSettingsLink(){
-  const profile=document.getElementById('profile');if(!profile||profile.querySelector('[data-training-settings]'))return;
-  const button=document.createElement('button');button.type='button';button.className='rt-settings-link';button.dataset.go='settings';button.dataset.trainingSettings='1';button.textContent=text('Settings','Sozlamalar')+'  ›';profile.append(button);
+function installCollectionScreens(){
+ const hosts=['backpack','invite','profile'].map(id=>document.getElementById(id));
+ if(hosts.some(el=>!el))throw Error('Training screen host missing');
+ const roots=Object.fromEntries(hosts.map(el=>{el.dataset.reactMounted='1';el.onclick=null;return [el.id,Client.createRoot(el)]}));
+ const drawBackpack=()=>roots.backpack.render(h(Backpack,{items:S.inv.map(it=>({id:String(it.id),name:GIFTS[it.g]?.n||'Virtual item',v:it.v,m:it.m,img:it.img})),onRemove:id=>{invDel([id]);drawBackpack()}}));
+ const drawProfile=()=>roots.profile.render(h(Profile,{snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},onAnonymous:value=>{S.anon=value;save();drawProfile()}}));
+ const drawInvite=()=>roots.invite.render(h(Invite));
+ bpRender=drawBackpack;ENTER.backpack=drawBackpack;ENTER.invite=drawInvite;ENTER.profile=drawProfile;
+ DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile()});
+ window.__rikiMigratedScreens=['backpack','invite','profile','settings'];
 }
 export function mountTrainingReact(){
-  if(!LOCAL_POINTS_PREVIEW)return false;
-  const nav=document.getElementById('riki-reference-nav'),app=document.querySelector('.app');
-  if(!nav||!app||nav.dataset.reactMounted==='1')return false;
-  const section=document.createElement('section');section.id='settings';section.className='screen';app.append(section);
-  const navRoot=Client.createRoot(nav),settingsRoot=Client.createRoot(section);
-  DOM.flushSync(()=>{navRoot.render(h(Navigation));settingsRoot.render(h(Settings))});
-  nav.dataset.reactMounted='1';
-  window.addEventListener('riki:routechange',e=>{if(e.detail.id==='profile')addSettingsLink()});
-  if(document.querySelector('#profile.on'))addSettingsLink();
-  if(typeof renderTasks==='function')renderTasks();
-  window.__rikiTrainingReact=true;
-  return true;
+ if(!LOCAL_POINTS_PREVIEW)return false;
+ const nav=document.getElementById('riki-reference-nav'),app=document.querySelector('.app');
+ if(!nav||!app||nav.dataset.reactMounted==='1')return false;
+ const section=document.createElement('section');section.id='settings';section.className='screen';section.dataset.reactMounted='1';app.append(section);
+ const navRoot=Client.createRoot(nav),settingsRoot=Client.createRoot(section);
+ DOM.flushSync(()=>{navRoot.render(h(Navigation));settingsRoot.render(h(Settings))});
+ nav.dataset.reactMounted='1';installCollectionScreens();
+ if(typeof renderTasks==='function')renderTasks();
+ window.__rikiTrainingReact=true;return true;
 }

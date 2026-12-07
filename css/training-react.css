@@ -17,3 +17,14 @@ html.riki-local-visual-20261206 #settings.on{background:#191919;color:#fff;box-s
 #profile .rt-settings-link{display:block;width:100%;box-sizing:border-box;text-align:left;margin:12px 0;padding:15px;border:1px solid #353535;border-radius:14px;color:#fff;background:#232323;font-size:15px;font-weight:600}
 #settings button:focus-visible,#profile .rt-settings-link:focus-visible{outline:2px solid #b9aef8;outline-offset:2px}
 html.riki-training-reduced *,html.riki-training-reduced *::before,html.riki-training-reduced *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+#backpack .rt-item-open{display:block;width:100%;min-width:0;padding:0;background:none;border:0;text-align:left;color:inherit;box-shadow:none}
+#backpack .rt-item-open .im{position:relative;display:grid;place-items:center;min-height:110px}
+#backpack .rt-item-art,#backpack .rt-item-placeholder{display:block;width:100%;max-height:140px;object-fit:contain;text-align:center}
+#backpack .rt-item-placeholder{font-size:64px;line-height:1.6}
+#invite .ivc>div{min-width:0;flex:1}
+#profile .rt-avatar{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#3a324e;color:#e0d8ff;font-size:32px;font-weight:700}
+#profile .rt-profile-stats{margin:16px 0;border-radius:14px;background:#242424;padding:0 12px}
+#profile .rt-profile-stats .rt-row{padding:12px 0}
+#profile .rt-profile-stats .rt-row+.rt-row{border-top:1px solid #3b3b3b}
+#profile .rt-profile-stats small{display:block;color:#aaa;margin-top:4px}

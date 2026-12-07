@@ -142,7 +142,7 @@
       if (card.tagName !== 'BUTTON') { card.tabIndex = 0; card.setAttribute('role','button'); }
     });
     const empty = document.querySelector('#backpack .bpe');
-    if (empty && !empty.querySelector('.riki-local-empty')) {
+    if (empty && !empty.closest('[data-react-mounted="1"]') && !empty.querySelector('.riki-local-empty')) {
       const message = document.createElement('div');
       message.className = 'riki-local-empty';
       message.textContent = 'Your local collection is empty. Virtual items have no monetary value.';
