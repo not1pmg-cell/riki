@@ -7,7 +7,7 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 |---|---|---|---|---|---|
 | 1 | `main-B0n9evPi.css` | 0 | — | Ha | index.html da faol (<link>) |
 | 2 | `production-D5sIX2pN.css` | 0 | — | Ha | index.html da faol (<link>) |
-| 3 | `LeagueRoomPills-DaSnOKdd.js` | 3 | L, t, u | Ha (qayta yozildi) | LeaguePill tayyor; hali UI da ishlatilmagan |
+| 3 | `LeagueRoomPills-DaSnOKdd.js` | 3 | L, t, u | Ha (qayta yozildi) | LeaguePill — Leaderboard ligalar qatori va profil belgisi |
 | 4 | `TonIcon-C-A2sgnX.js` | 1 | T | Ha (qayta yozildi) | GramIcon — profil balansi yonida (GRAM belgisi) |
 | 5 | `animated-gift-yIYwdcBz.js` | 3 | A | Qisman | Bundle ishga tushirilmagan — Lottie/three + cdn.changes.tg talab qiladi |
 | 6 | `arrow-right-DMaRL19g.js` | 1 | A | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
@@ -30,13 +30,13 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 | 23 | `features-CYXk0TeH.js` | 0 | D, L, M, R …(+4) | Yo'q | Integratsiya qilinmadi — Build vaqti bayroqlari |
 | 24 | `flame-BBgLkiXt.js` | 1 | F | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
 | 25 | `gift-backdrop-chip-C0QwNkSv.js` | 2 | G | Ha (qayta yozildi) | GiftChip — Backpack detal oynasidagi model chipi |
-| 26 | `gift-lottie-CWMW07M3.js` | 0 | g | Ha (qayta yozildi) | giftLottieUrl tayyor; Lottie yuklash o'chirilgan (tashqi CDN) |
+| 26 | `gift-lottie-CWMW07M3.js` | 0 | g | Ha (qayta yozildi) | giftLottieUrl — Backpack detalida data-lottie manbasi |
 | 27 | `index-Cm4ZVu8n.js` | 2 | $, A, B, C …(+111) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
 | 28 | `index-F4DsjwiX.js` | 4 | default | Yo'q | Integratsiya qilinmadi — Router; app shell siz ishlamaydi |
 | 29 | `index-pm9Wy-5z.js` | 11 | default | Yo'q | Integratsiya qilinmadi — Router; app shell siz ishlamaydi |
 | 30 | `info-0-KhYCAq.js` | 1 | I | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
 | 31 | `lock-Crn1aMTY.js` | 1 | L | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
-| 32 | `lottie-url-Iaxm-0Au.js` | 2 | L, l | Ha (qayta yozildi) | giftLottieUrl tayyor; Lottie yuklash o'chirilgan (tashqi CDN) |
+| 32 | `lottie-url-Iaxm-0Au.js` | 2 | L, l | Ha (qayta yozildi) | giftLottieUrl — Backpack detalida data-lottie manbasi |
 | 33 | `main-C7ry6fwC.js` | 5 | $, A, B, C …(+123) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
 | 34 | `player-avatar-D9ES2lxc.js` | 2 | P | Ha (qayta yozildi) | PlayerAvatar — Backpack buyum san'ati va profil avatarı (23/23 capture) |
 | 35 | `production-DhiPPGEw.js` | 15 | B, G, P, S …(+5) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
@@ -49,8 +49,8 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 | 42 | `target-CM5JQHvC.js` | 1 | S, T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
 | 43 | `timer-Bb2uLVjl.js` | 1 | T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
 | 44 | `trophy-CDFcQP0N.js` | 1 | T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
-| 45 | `use-anonymous-mode-D-WtRAVx.js` | 2 | A, a, b, u | Ha (qayta yozildi) | useAnonymousMode yozildi; profil hozir ilova holatidan foydalanadi |
-| 46 | `use-telegram-back-DcztL9Hg.js` | 2 | u | Ha (qayta yozildi) | useTelegramBack yozildi; sahifalarda hali ulanmagan |
+| 45 | `use-anonymous-mode-D-WtRAVx.js` | 2 | A, a, b, u | Ha (qayta yozildi) | useAnonymousMode — profil Anonymous tugmasi (localStorage) |
+| 46 | `use-telegram-back-DcztL9Hg.js` | 2 | u | Ha (qayta yozildi) | useTelegramBack — Settings sahifasida (Telegramda ishlaydi) |
 | 47 | `useInfiniteQuery-Bm886EoK.js` | 1 | u | Yo'q | Integratsiya qilinmadi — Faqat /api uchun React Query hooki |
 | 48 | `useMutation-BYebK0yY.js` | 2 | u | Yo'q | Integratsiya qilinmadi — Faqat /api uchun React Query hooki |
 | 49 | `users-DX-tSdRh.js` | 1 | U | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
@@ -74,6 +74,6 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 
 ## Hali ulanmagan (halol holat)
 
-- `LeaguePill`, `useAnonymousMode`, `useTelegramBack`, `giftLottieUrl`,
-  `DENOMINATION`/`units`, `BET_STEPS`/`halfStep` — modul tayyor, ekranlarga ulanishi keyingi qadam.
+- `DENOMINATION`/`units`, `BET_STEPS`/`halfStep` — matematika moduli tayyor, lekin practice rejimida
+  pul tikish oqimi yo'q, shuning uchun hali ekranga ulanmagan.
 - Ekran bundle'lari (`epic-*`, `profile`, `classic-route`, app shell): API/to'lov qatlamisiz ishlamaydi.

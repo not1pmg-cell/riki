@@ -1,7 +1,4 @@
 __pycache__/
 .venv/
-visual-audit/
-visual-results/
-visual-results2/
-visual-results3/
-visual-results4/
+visual-audit*/
+visual-results*/

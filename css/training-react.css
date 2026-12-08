@@ -63,3 +63,25 @@ html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+2){backgroun
 html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+3){background:linear-gradient(160deg,#38a4ec,#1f5fae)}
 html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+4){background:linear-gradient(160deg,#a05cf0,#5a2e9e)}
 html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+5){background:linear-gradient(160deg,#b06cf4,#6b35b8)}
+
+/* Free24 / Free: the reference art already carries the FREE label, so the
+   extra footer row is removed and the art fills the card. */
+#home #boxGrid .bx.f24,#home #boxGrid .bx.fre{aspect-ratio:.695}
+#home #boxGrid .bx.f24 .ft,#home #boxGrid .bx.fre .ft{display:none}
+#home #boxGrid .bx.f24 .art.cover,#home #boxGrid .bx.fre .art.cover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important;padding:0}
+#home #boxGrid .bx.f24 .art.cover>img,#home #boxGrid .bx.fre .art.cover>img{width:100%;height:100%;object-fit:cover}
+#home #boxGrid .bx.f24 .cdov{bottom:10px;top:auto}
+
+/* Reference bottom navigation: Home active is a dark rounded tile, not a purple pill. */
+body:has(#home.on) nav button[data-go="home"].on{background:#2a2a2a!important;border-color:#343434!important;color:#fff!important}
+body:has(#home.on) nav button[data-go="home"].on .nvi{background:#fff!important}
+
+/* Leagues strip mounted in the leaderboard (reference league rooms). */
+#leader .rt-leagues{display:flex;gap:8px;align-items:center;padding:10px 16px 2px}
+#leader .rt-leagues .rt-league-pill{cursor:default}
+
+/* The purple was an ::after overlay, not the button background. */
+body:has(#home.on) nav#riki-reference-nav button[data-go="home"].on::after{background:none!important;opacity:0!important}
+html body nav#riki-reference-nav button[data-go="home"].on::after{background:none!important;opacity:0!important}
+body:has(#home.on) nav button[data-go="home"].on{height:13.3vw!important;max-height:56px;align-self:center}
+body:has(#home.on) nav button[data-go="home"].on::before{background:none!important;opacity:0!important}

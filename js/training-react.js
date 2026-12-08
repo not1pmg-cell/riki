@@ -2,6 +2,7 @@
 import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
+import {LeaguePill,useTelegramBack} from './reference-components.js';
 const tabs = [['backpack','Backpack'],['invite','Invite'],['home','Home'],['leader','Leaderboard'],['earn','Earn']];
 const uz = {Backpack:'Inventar',Invite:'Taklif',Home:'Asosiy',Leaderboard:'Reyting',Earn:'Vazifalar'};
 function localLanguage(){try{return typeof LANG==='function'&&LANG()==='uz'?'uz':'en'}catch{return 'en'}}
@@ -22,6 +23,7 @@ function Navigation(){
   return h('div',{className:'in'},...tabs.map(([id,label])=>h('button',{key:id,type:'button','data-go':id,className:selected===id?'on':'','aria-current':selected===id?'page':undefined},h('i',{className:'nvi','aria-hidden':true}),localLanguage()==='uz'?uz[label]:label,id==='earn'?h('span',{className:'badge',id:'earnBadge',style:{display:'none'}}):null)));
 }
 function Settings(){
+  useTelegramBack(true,()=>{if(typeof window.go==='function')window.go('profile')});
   const [reduced,setReduced]=React.useState(()=>{try{return localStorage.getItem('riki_training_reduce_motion')==='1'}catch{return false}});
   const [build,setBuild]=React.useState(null);
   React.useEffect(()=>{let active=true;fetch('./build.json',{cache:'no-store',credentials:'omit'}).then(r=>r.ok?r.json():null).then(v=>{if(active&&v&&/^[a-f0-9]{40}$/.test(v.sha||''))setBuild(v.sha)}).catch(()=>{});return()=>{active=false}},[]);
@@ -39,6 +41,12 @@ function installCollectionScreens(){
  const drawBackpack=()=>roots.backpack.render(h(Backpack,{items:S.inv.map(it=>({id:String(it.id),name:GIFTS[it.g]?.n||'Virtual item',v:it.v,m:it.m,img:it.img})),onRemove:id=>{invDel([id]);drawBackpack()}}));
  const drawProfile=()=>roots.profile.render(h(Profile,{snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},onAnonymous:value=>{S.anon=value;save();drawProfile()}}));
  const drawInvite=()=>roots.invite.render(h(Invite));
+ const leader=document.getElementById('leader');
+ if(leader&&!document.getElementById('rtLeagues')){
+  const strip=document.createElement('div');strip.id='rtLeagues';strip.className='rt-leagues';
+  leader.prepend(strip);
+  Client.createRoot(strip).render(h(React.Fragment,null,...['bronze','silver','vip'].map(l=>h(LeaguePill,{key:l,league:l}))));
+ }
  bpRender=drawBackpack;ENTER.backpack=drawBackpack;ENTER.invite=drawInvite;ENTER.profile=drawProfile;
  DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile()});
  window.__rikiMigratedScreens=['backpack','invite','profile','settings'];

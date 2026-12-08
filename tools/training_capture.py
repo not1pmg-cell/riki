@@ -1,8 +1,12 @@
-"""Capture the 23 training screens at 390px for pixel comparison.
+"""Capture and smoke-test the 23 training screens (23 x 4 = 92 checks).
 
-Local mirror of the CI capture job (same screens, same fixtures, same
-isolation checks). Saves visual-audit/390-<screen>.png for
-tools/training_pixel_diff.py. Read-only: no round, balance or API is touched.
+Runs the same screens, fixtures and isolation checks as the CI job, but with a
+navigation timeout per page so a slow asset can never stall the run. The 390
+capture uses 390x766: the reference frames are 588x1280 minus Telegram's
+header, which is exactly 390x766 at the reference scale, so the pixel diff
+compares like with like.
+
+Read-only: no round, balance, wallet or API is touched.
 """
 import argparse
 import json
@@ -16,6 +20,8 @@ SCREENS = ("home", "playhub", "race", "rocket", "pvphub", "pvp", "tvt", "upgrade
            "mines", "spins", "plinko", "dice", "crafts", "backpack", "invite",
            "leader", "earn", "profile", "daily", "settings", "winner", "rewards",
            "game-details")
+
+VIEWPORTS = ((360, 800), (390, 844), (430, 932), (1280, 800))
 
 GO = """
 (id) => {
@@ -31,7 +37,52 @@ GO = """
 """
 
 
-def run(output, width, height):
+def check(page, screen, modal):
+    """Interaction checks that mirror the CI harness per screen."""
+    if screen in ("backpack", "invite", "profile"):
+        if not page.locator(f"#{screen}[data-react-mounted='1']").count():
+            raise RuntimeError("Expected React-owned route")
+    if screen == "backpack":
+        page.locator("#backpack [data-go=home]").wait_for(state="visible", timeout=5000)
+    if screen == "invite":
+        page.locator("#invite .q").click()
+        page.locator("#invite [role=dialog]").wait_for(state="visible", timeout=5000)
+        page.locator("#invite .ivok").click()
+        page.locator("#invite [role=dialog]").wait_for(state="hidden", timeout=5000)
+    if screen == "profile":
+        button = page.locator("#profile .pfc.l")
+        previous = button.get_attribute("aria-pressed")
+        button.click()
+        page.wait_for_selector(f"#profile .pfc.l[aria-pressed='{'false' if previous == 'true' else 'true'}']", timeout=5000)
+        button.click()
+        page.wait_for_selector(f"#profile .pfc.l[aria-pressed='{previous}']", timeout=5000)
+        page.locator("#profile [data-go=settings]").click()
+        page.wait_for_selector("#settings.on", state="visible", timeout=5000)
+        page.locator("#settings [data-go=profile]").click()
+        page.wait_for_selector("#profile.on", state="visible", timeout=5000)
+    if screen == "settings":
+        page.locator("#settings [data-build]").wait_for(state="visible", timeout=5000)
+        build = page.get_attribute("#settings [data-build]", "data-build") or ""
+        if len(build) != 40:
+            raise RuntimeError("Build SHA unavailable")
+        page.locator("#settings input[type=checkbox]").check()
+        if not page.evaluate("document.documentElement.classList.contains('riki-training-reduced')"):
+            raise RuntimeError("Reduced motion toggle did not apply")
+        page.locator("#settings input[type=checkbox]").uncheck()
+    if screen == "home":
+        page.locator("nav [data-go=backpack]").click()
+        page.wait_for_selector("#backpack.on", state="visible", timeout=5000)
+        page.locator("nav [data-go=home]").click()
+        page.wait_for_selector("#home.on", state="visible", timeout=5000)
+    if modal == "rwM":
+        if "GRAM" not in page.locator("#rwB").inner_text():
+            raise RuntimeError("Reward label is not GRAM")
+    if modal == "gdM":
+        if "Rewards" not in page.locator("#gdB").inner_text():
+            raise RuntimeError("Reward list not rendered")
+
+
+def run(output, viewports, shots_only):
     from playwright.sync_api import sync_playwright
 
     output.mkdir(parents=True, exist_ok=True)
@@ -43,49 +94,76 @@ def run(output, width, height):
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch()
-                context = browser.new_context(viewport={"width": width, "height": height},
-                                              is_mobile=width < 700, has_touch=width < 700,
-                                              reduced_motion="reduce")
-                context.route("**/*", lambda route: route.continue_()
-                              if route.request.url.startswith(origin + "/") else route.abort())
-                page = context.new_page()
-                errors = []
-                page.on("pageerror", lambda exc: errors.append(str(exc)))
-                page.goto(origin + "/index.html?practice=1", wait_until="domcontentloaded", timeout=30000)
-                # CSP forbids eval, so poll the flag instead of wait_for_function.\n                for _ in range(60):\n                    if page.evaluate("typeof window.go === 'function' && window.__rikiTrainingReact === true"):\n                        break\n                    page.wait_for_timeout(250)\n                else:\n                    raise RuntimeError("Training React mount timed out")
-                isolated = page.evaluate("LOCAL_POINTS_PREVIEW && document.documentElement.dataset.rikiTraining==='isolated' && tg===null && !NET.on && CFG.CUR==='GRAM'")
-                if not isolated:
-                    raise RuntimeError("Training isolation failed")
-                for screen in SCREENS:
-                    page.evaluate(GO, screen)
-                    target = "gdM" if screen in ("winner", "game-details") else "rwM" if screen == "rewards" else screen
-                    page.wait_for_selector("#" + target + ".on", state="visible", timeout=8000)
-                    page.wait_for_timeout(700)
-                    overflow = page.evaluate("Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
-                    page.screenshot(path=output / f"{width}-{screen}.png", animations="disabled", timeout=20000)
-                    results.append({"screen": screen, "captured": True, "overflow": overflow})
-                    if target != screen:
-                        page.locator("#" + target + " [data-close]").first.click()
-                        page.wait_for_selector("#" + target + ".on", state="hidden", timeout=5000)
-                results.append({"page_errors": errors})
+                for width, height in viewports:
+                    for screen in SCREENS:
+                        context = browser.new_context(viewport={"width": width, "height": height},
+                                                      is_mobile=width < 700, has_touch=width < 700,
+                                                      reduced_motion="reduce")
+                        context.route("**/*", lambda route: route.continue_()
+                                      if route.request.url.startswith(origin + "/") else route.abort())
+                        page = context.new_page()
+                        page.set_default_timeout(15000)
+                        page.set_default_navigation_timeout(20000)
+                        errors, missing = [], []
+                        page.on("pageerror", lambda exc: errors.append(str(exc)))
+                        page.on("response", lambda r: missing.append(f"{r.url} {r.status}")
+                                if r.url.startswith(origin + "/") and r.status >= 400
+                                and not r.url.endswith("/favicon.ico") else None)
+                        row = {"width": width, "height": height, "screen": screen}
+                        try:
+                            page.goto(origin + "/index.html?practice=1", wait_until="domcontentloaded")
+                            for _ in range(60):
+                                if page.evaluate("typeof window.go === 'function' && window.__rikiTrainingReact === true"):
+                                    break
+                                page.wait_for_timeout(250)
+                            else:
+                                raise RuntimeError("Training React mount timed out")
+                            if not page.evaluate("LOCAL_POINTS_PREVIEW && document.documentElement.dataset.rikiTraining==='isolated' && tg===null && !NET.on && CFG.CUR==='GRAM'"):
+                                raise RuntimeError("Training isolation failed")
+                            modal = "gdM" if screen in ("winner", "game-details") else "rwM" if screen == "rewards" else None
+                            page.evaluate(GO, screen)
+                            target = modal or screen
+                            page.wait_for_selector(f"#{target}.on", state="visible", timeout=8000)
+                            page.wait_for_timeout(450)
+                            if not shots_only:
+                                check(page, screen, modal)
+                            row["overflow"] = page.evaluate(
+                                "Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
+                            row["broken_images"] = page.evaluate(
+                                "(sel)=>[...document.querySelectorAll(sel+' img')].filter(i=>i.currentSrc&&i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0).map(i=>i.getAttribute('src'))",
+                                f"#{target}")
+                            page.screenshot(path=output / f"{width}-{screen}.png", animations="disabled")
+                            row["captured"] = True
+                        except Exception as exc:
+                            row["captured"] = False
+                            row["error"] = str(exc)
+                        finally:
+                            row["errors"] = errors
+                            row["missing"] = sorted(set(missing))
+                            results.append(row)
+                            context.close()
                 browser.close()
         finally:
             server.shutdown()
             worker.join()
-    report = {"width": width, "height": height, "screens": len(SCREENS), "results": results}
+
+    clean = [r for r in results if r.get("captured") and not r["errors"] and not r["missing"]
+             and not r.get("overflow") and not r.get("broken_images")]
+    report = {"checks": len(results), "clean": len(clean), "results": results}
     (output / "capture-results.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    captured = sum(1 for r in results if r.get("captured"))
-    print(f"captured {captured}/{len(SCREENS)}; overflow {sum(1 for r in results if r.get('overflow'))}; errors {len(results[-1]['page_errors'])}")
+    print(f"captured {sum(1 for r in results if r.get('captured'))}/{len(results)}; clean {len(clean)}/{len(results)}")
     for r in results:
-        if r.get("overflow"):
-            print("overflow:", r["screen"])
-    return 0 if captured == len(SCREENS) else 1
+        if r not in clean:
+            print(json.dumps({k: r.get(k) for k in ("width", "screen", "error", "errors", "missing", "overflow", "broken_images") if r.get(k)}))
+    return 0 if len(clean) == len(results) else 1
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("visual-audit"))
-    parser.add_argument("--width", type=int, default=390)
-    parser.add_argument("--height", type=int, default=844)
+    parser.add_argument("--viewports", default="390x766",
+                        help="e.g. 390x766 or 360x800,390x844,430x932,1280x800")
+    parser.add_argument("--shots-only", action="store_true", help="skip interaction checks")
     args = parser.parse_args()
-    raise SystemExit(run(args.out, args.width, args.height))
+    pairs = tuple(tuple(int(n) for n in part.lower().split("x")) for part in args.viewports.split(","))
+    raise SystemExit(run(args.out, pairs, args.shots_only))

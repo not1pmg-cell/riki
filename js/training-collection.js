@@ -1,6 +1,6 @@
 // Local React-owned screens. No external accounts or monetary operations.
 import {r as React} from './vendor/react-runtime.js';
-import {PlayerAvatar,GiftChip,GramIcon,Icon} from './reference-components.js';
+import {PlayerAvatar,GiftChip,GramIcon,Icon,LeaguePill,useAnonymousMode,giftLottieUrl} from './reference-components.js';
 const h=React.createElement;
 const t=(en,uz)=>typeof LANG==='function'&&LANG()==='uz'?uz:en;
 const points=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' GRAM';
@@ -37,7 +37,7 @@ export function Backpack({items,onRemove}){
  items.length?h(React.Fragment,null,h('div',{className:'sendc'},h('div',null,h('b',null,t('Virtual collection','Virtual kolleksiya')),h('small',null,t('Stored on this device only','Faqat shu qurilmada saqlanadi')))),
  h('div',{className:'bpg'},...items.map(it=>h('div',{className:'bpc',key:it.id},h('button',{className:'rt-item-open',type:'button',onClick:()=>setSelected(it.id),'aria-label':'View '+it.name},h('div',{className:'im'},h('em',null,points(it.v)),h(Art,{item:it})),h('span',{className:'bd'},it.m||'Virtual item'),h('b',null,it.name)),h('button',{className:'sl',type:'button',onClick:()=>setSelected(it.id)},t('View details','Batafsil'))))))
  :h('div',{className:'bpe'},h('div',{className:'bpe-ic'},h('img',{src:'assets/epic2/gram.png',alt:''})),h('h3',null,t('Your backpack is empty','Inventaringiz bo‘sh')),h('p',null,t('Virtual items you win in practice appear here.','Mashqda yutgan virtual buyumlaringiz shu yerda ko‘rinadi.')),h('button',{className:'btn-p',type:'button','data-go':'home'},t('Browse boxes','Qutilarni ko‘rish')),h('small',{className:'bpe-hint'},t('Stored on this device only','Faqat shu qurilmada saqlanadi')),h('div',{className:'bpe-or'},t('OR','YOKI')),h('p',null,t('Open a box and try a practice round.','Qutini ochib sinov raundini sinab ko‘ring.')),h('button',{className:'btn-d',type:'button','data-go':'settings'},t('Simulation details','Simulyatsiya ma’lumoti'))),
- item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h(Art,{item}),item.m?h(GiftChip,{name:item.m,size:'sm'}):null,h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
+ item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h('div',{className:'rt-item-anim','data-lottie':giftLottieUrl(item.name,item.m)||''},h(Art,{item})),item.m?h(GiftChip,{name:item.m,size:'sm'}):null,h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
 }
 export function Invite(){
  const [show,setShow]=React.useState(false);
@@ -48,10 +48,12 @@ export function Invite(){
 }
 export function Profile({snapshot,onAnonymous}){
  const [open,setOpen]=React.useState(false);
+ const [anon,setAnon]=useAnonymousMode(snapshot.anon);
+ const toggleAnon=()=>{const next=!anon;setAnon(next);onAnonymous(next)};
  React.useEffect(()=>{const fn=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',fn);return()=>document.removeEventListener('keydown',fn)},[]);
- return h(React.Fragment,null,h('div',{className:'pfhero'},h('button',{className:'pfc l',type:'button','aria-pressed':snapshot.anon,onClick:()=>onAnonymous(!snapshot.anon)},snapshot.anon?'ON':'OFF'),h('button',{className:'pfc r',type:'button','aria-expanded':open,onClick:()=>setOpen(v=>!v)},typeof LANG==='function'&&LANG()==='uz'?'UZ':'EN'),
+ return h(React.Fragment,null,h('div',{className:'pfhero'},h('button',{className:'pfc l',type:'button','aria-pressed':anon,onClick:toggleAnon},anon?'ON':'OFF'),h('button',{className:'pfc r',type:'button','aria-expanded':open,onClick:()=>setOpen(v=>!v)},typeof LANG==='function'&&LANG()==='uz'?'UZ':'EN'),
  open?h('div',{className:'lgdd on'},h('small',null,'Language'),...['en','uz'].map(l=>h('button',{key:l,type:'button',onClick:()=>{setOpen(false);if(LANG()!==l)window.setLang(l)}},l==='en'?'English':'O‘zbekcha'))):null,
- h('div',{className:'av-wrap'},h(PlayerAvatar,{className:'rt-avatar',name:snapshot.anon?'?':'RIKI Training',size:72})),h('b',null,snapshot.anon?t('Anonymous','Anonim'):'RIKI Training')),
+ h('div',{className:'av-wrap'},h(PlayerAvatar,{className:'rt-avatar',name:anon?'?':'RIKI Training',size:72})),h('b',null,anon?t('Anonymous','Anonim'):'RIKI Training'),h(LeaguePill,{league:'bronze',label:t('Practice league','Mashq ligasi')})),
  h('div',{className:'pbc'},h('div',{className:'hd'},h('span',null,t('Virtual balance','Virtual balans'))),h('div',{className:'v'},h(GramIcon,{size:30}),points(snapshot.balance)),h('p',null,t('GRAM is a virtual unit with no monetary value.','GRAM — pul qiymatiga ega bo‘lmagan virtual birlik.'))),
  h('div',{className:'rt-profile-stats'},h('div',{className:'rt-row'},h(Icon,{kind:'gift',size:20}),h('div',null,h('b',null,t('Collection items','Kolleksiya buyumlari')),h('small',null,String(snapshot.items)))),h('div',{className:'rt-row'},h('b',null,t('Local profile','Lokal profil')),h('small',null,t('No Telegram account connected.','Telegram hisobi ulanmagan.')))),
  h('button',{className:'rt-settings-link',type:'button','data-go':'settings'},t('Settings','Sozlamalar')+'  ›'));
