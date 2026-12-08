@@ -798,7 +798,11 @@ async function dailyOpen(outs) {
   boxPay(win, 'Daily Box', 0); DB.busy = false; dailyRender();
 }
 ENTER.daily = dailyRender;
-setInterval(() => { if (cur === 'daily') { const c = $id('dbCd'); if (c) c.innerHTML = `${IC.clock}${hms(S.daily + 864e5 - Date.now())}` } if (cur === 'boxp' && BX.cur && !BX.cur.p && !BX.busy) { const c = $('#boxp .cdpill'); if (c) c.innerHTML = `${IC.clock}${hms(S.freeBox + 864e5 - Date.now())}` } }, 1000);
+// Handles for the React Daily Box screen: the roll, the reel filler, the art
+// cards and the local reward payout all live in this closure, so the
+// component reads them through this object instead of copying the logic.
+window.RIKI_DAILY = { odds: dailyOdds, showcase: dShow, rollOut, card: ocCard, topRow, pools: bdOuts, pay: boxPay, reelTile, save, balance: () => S.daily };
+setInterval(() => { if (!window.__rikiDailyReact && cur === 'daily') { const c = $id('dbCd'); if (c) c.innerHTML = `${IC.clock}${hms(S.daily + 864e5 - Date.now())}` } if (cur === 'boxp' && BX.cur && !BX.cur.p && !BX.busy) { const c = $('#boxp .cdpill'); if (c) c.innerHTML = `${IC.clock}${hms(S.freeBox + 864e5 - Date.now())}` } }, 1000);
 
 // =====================================================================
 //  TOP UP (Deposit) — demo
@@ -879,6 +883,9 @@ function tState(t, kind) {
   return { done, prog: Math.min(prog, need), need, ready };
 }
 const E5 = { tab: 'earn', gt: 'active', gm: 'all', gs: 'end' };
+// The React Earn screen reads the local task tables through these handles.
+window.RIKI_TASKS = T5; window.RIKI_TASK_STATE = tState; window.RIKI_LIMEND = LIMEND; window.RIKI_E5 = E5;
+window.RIKI_ICONS = IC; window.RIKI_TK = tk; window.RIKI_GEM = GEM; window.RIKI_HMS = hms;
 // ---- Earn vazifalari SERVERDA (progress, claim, ticketlar) — Epic uslubidagi kartalar
 const ET = { d: null, at: 0, busy: false }; window.ET = ET; window.E5 = E5;
 const TKI = {
@@ -1393,7 +1400,7 @@ async function netInit() {
 setInterval(() => { if (!NET.on) return; pushStats(true); pullFeed(); pullRewards(); if (cur === 'earn' && E5.tab === 'ga') pullGa().then(() => earnRender()) }, 20000);
 
 ENTER.earn = () => { earnRender(); if (E5.tab === 'ga') pullGa(true).then(() => { if (cur === 'earn') earnRender() }); else if (NET.on) etPull(true).then(() => { if (cur === 'earn' && E5.tab === 'earn') earnRender() }) };
-renderTasks = function () { const n = [...T5.lim, ...T5.day].filter(t => { const s = tState(t, T5.day.includes(t) ? 'day' : 'lim'); return !s.done && s.ready && !t.go }).length; const b = $id('earnBadge'); if (b) { b.style.display = n ? '' : 'none'; b.textContent = n } if (cur === 'earn' && E5.tab === 'earn') earnRender() };
+renderTasks = function () { const n = [...T5.lim, ...T5.day].filter(t => { const s = tState(t, T5.day.includes(t) ? 'day' : 'lim'); return !s.done && s.ready && !t.go }).length; const b = $id('earnBadge'); if (b) { b.style.display = n ? '' : 'none'; b.textContent = n } if (!window.__rikiEarnReact && cur === 'earn' && E5.tab === 'earn') earnRender() };
 
 // =====================================================================
 //  PROFIL / VIP

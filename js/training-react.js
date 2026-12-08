@@ -2,6 +2,8 @@
 import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
+import {Earn} from './features/earn.js';
+import {Daily} from './features/daily.js';
 import {useTelegramBack, halfStep, normaliseBetAmount, BET_STEPS, MIN_BET, MAX_BET, DENOMINATION} from './reference-components.js';
 import {queryClient, useMutation} from './query-client.js';
 import {useInventory, invalidateInventory} from './features/inventory.js';
@@ -95,11 +97,17 @@ export function mountTrainingReact(){
  DOM.flushSync(()=>{navRoot.render(h(Navigation));settingsRoot.render(h(Settings))});
  nav.dataset.reactMounted='1';
  const shell=createAppShell({enter:ENTER,router:window.RIKI_ROUTER});
+ // Legacy timers and renderers check these flags so they never repaint a
+ // React-owned screen with innerHTML.
+ window.__rikiEarnReact=true;
+ window.__rikiDailyReact=true;
  shell.mountAll([
   {id:'backpack',Component:BackpackScreen},
   {id:'invite',Component:Invite},
   {id:'profile',Component:ProfileScreen},
-  {id:'leader',Component:Leaderboard}
+  {id:'leader',Component:Leaderboard},
+  {id:'earn',Component:Earn},
+  {id:'daily',Component:Daily}
  ]);
  // The backpack query is invalidated on every enter so external inventory
  // changes (box wins, sells) are reflected without a manual refresh.

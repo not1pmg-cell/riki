@@ -39,9 +39,18 @@ GO = """
 
 def check(page, screen, modal):
     """Interaction checks that mirror the CI harness per screen."""
-    if screen in ("backpack", "invite", "profile"):
+    if screen in ("backpack", "invite", "profile", "earn", "daily"):
         if not page.locator(f"#{screen}[data-react-mounted='1']").count():
             raise RuntimeError("Expected React-owned route")
+    if screen == "earn":
+        page.locator("#earn .etabs button[data-e=ga]").click()
+        page.locator("#earn .gtabs").wait_for(state="visible", timeout=5000)
+        page.locator("#earn .etabs button[data-e=earn]").click()
+        page.locator("#earn .tk").first.wait_for(state="visible", timeout=5000)
+    if screen == "daily":
+        if page.locator("#daily .reel2 .tl").count() < 14:
+            raise RuntimeError("Daily reel not rendered by React")
+        page.locator("#dbGo, #dbCd").first.wait_for(state="visible", timeout=5000)
     if screen == "backpack":
         page.locator("#backpack [data-go=home]").wait_for(state="visible", timeout=5000)
     if screen == "invite":
