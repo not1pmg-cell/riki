@@ -77,3 +77,12 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 - `DENOMINATION`/`units`, `BET_STEPS`/`halfStep` — matematika moduli tayyor, lekin practice rejimida
   pul tikish oqimi yo'q, shuning uchun hali ekranga ulanmagan.
 - Ekran bundle'lari (`epic-*`, `profile`, `classic-route`, app shell): API/to'lov qatlamisiz ishlamaydi.
+  Lokal ekvivalentlari mavjud: epic-backpack→Backpack, epic-invite→Invite,
+  epic-leaderboard→Leaderboard (ligalar strip'i), epic-plinko→Plinko,
+  epic-upgrade→Upgrade, profile→React Profile; barchasida `js/reference-components.js`
+  bilan ishlaydi. `animated-gift` (5) — Backpack detalida `data-lottie`
+  atributi, lekin gift model JSON'lar remote (cdn.changes.tg) va CSP orqali
+  yuklanmaydi, shuning uchun animatsiya manbasi hali remote.
+- 13 olib tashlangan (yo'q): router (`classic-route`, index-3), query
+  client (`deps`, `useMutation`, `useInfiniteQuery`), build vaqti bayroqlari
+  (`features`), vendor lib (`vendor-motion`, `vendor-react`, `vendor-three`).
