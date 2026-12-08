@@ -1,0 +1,861 @@
+[
+ {
+  "f": "animated-gift-yIYwdcBz.js",
+  "size": 2938,
+  "imports": [
+   "gift-lottie-CWMW07M3.js",
+   "vendor-react-CveKqH3L.js",
+   "vendor-three-D2Sh4oaB.js"
+  ],
+  "exports": [
+   "A"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "arrow-right-DMaRL19g.js",
+  "size": 161,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "A"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "arrow-up-BJhHvOYS.js",
+  "size": 456,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "A",
+   "a",
+   "b"
+  ],
+  "nExports": 3,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "bet-defaults-CVtDQcaU.js",
+  "size": 487,
+  "imports": [
+   "denomination-B3KUcwAM.js"
+  ],
+  "exports": [
+   "M",
+   "c",
+   "d"
+  ],
+  "nExports": 3,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "bot-DKx380Wi.js",
+  "size": 325,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "B"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "check-DKzRAZYT.js",
+  "size": 116,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "C"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "chevron-down-G1y69x3v.js",
+  "size": 124,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "C"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "chevron-right-BGoIGvRY.js",
+  "size": 126,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "C"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "chevron-up-Cmo65wuM.js",
+  "size": 124,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "C"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "classic-route-DYu8dEB1.js",
+  "size": 109759,
+  "imports": [
+   "check-DKzRAZYT.js",
+   "chevron-down-G1y69x3v.js",
+   "chevron-up-Cmo65wuM.js",
+   "deps-BMO43k9-.js",
+   "download-CJzkF-Xz.js",
+   "index-Cm4ZVu8n.js",
+   "lottie-url-Iaxm-0Au.js",
+   "main-C7ry6fwC.js",
+   "production-DhiPPGEw.js",
+   "shield-BBwUmK-w.js",
+   "shield-check-X8UPNRSx.js",
+   "trophy-CDFcQP0N.js",
+   "users-DX-tSdRh.js",
+   "vendor-motion-CBFLkJfo.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "denomination-B3KUcwAM.js",
+  "size": 154,
+  "imports": [],
+  "exports": [
+   "D",
+   "n"
+  ],
+  "nExports": 2,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "deps-BMO43k9-.js",
+  "size": 37139,
+  "imports": [
+   "check-DKzRAZYT.js",
+   "features-CYXk0TeH.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "use-anonymous-mode-D-WtRAVx.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "G",
+   "M",
+   "P",
+   "S",
+   "U",
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i"
+  ],
+  "nExports": 20,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "download-CJzkF-Xz.js",
+  "size": 259,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "D"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "epic-backpack-C9QCE_Zn.js",
+  "size": 14928,
+  "imports": [
+   "gift-backdrop-chip-C0QwNkSv.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "BackpackGrid",
+   "default"
+  ],
+  "nExports": 2,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "epic-invite-CJop0GuI.js",
+  "size": 21363,
+  "imports": [
+   "TonIcon-C-A2sgnX.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "player-avatar-D9ES2lxc.js",
+   "useInfiniteQuery-Bm886EoK.js",
+   "users-DX-tSdRh.js",
+   "vendor-react-CveKqH3L.js",
+   "vendor-three-D2Sh4oaB.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "epic-leaderboard-BZj2EGgj.js",
+  "size": 23975,
+  "imports": [
+   "LeagueRoomPills-DaSnOKdd.js",
+   "animated-gift-yIYwdcBz.js",
+   "features-CYXk0TeH.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "player-avatar-D9ES2lxc.js",
+   "use-anonymous-mode-D-WtRAVx.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "epic-plinko-B-WcxpJS.js",
+  "size": 48821,
+  "imports": [
+   "bet-defaults-CVtDQcaU.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "use-telegram-back-DcztL9Hg.js",
+   "vendor-motion-CBFLkJfo.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "epic-upgrade-CT4_XlrI.js",
+  "size": 50808,
+  "imports": [
+   "arrow-up-BJhHvOYS.js",
+   "check-DKzRAZYT.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "search-VSjV_yR7.js",
+   "use-telegram-back-DcztL9Hg.js",
+   "vendor-motion-CBFLkJfo.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "features-CYXk0TeH.js",
+  "size": 106,
+  "imports": [],
+  "exports": [
+   "D",
+   "L",
+   "M",
+   "R",
+   "S",
+   "T",
+   "a",
+   "b"
+  ],
+  "nExports": 8,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "flame-BBgLkiXt.js",
+  "size": 275,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "F"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "gift-backdrop-chip-C0QwNkSv.js",
+  "size": 714,
+  "imports": [
+   "index-Cm4ZVu8n.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "G"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "gift-lottie-CWMW07M3.js",
+  "size": 390,
+  "imports": [],
+  "exports": [
+   "g"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "index-Cm4ZVu8n.js",
+  "size": 163839,
+  "imports": [
+   "vendor-react-CveKqH3L.js",
+   "vendor-three-D2Sh4oaB.js"
+  ],
+  "exports": [
+   "$",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M"
+  ],
+  "nExports": 115,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "index-F4DsjwiX.js",
+  "size": 969,
+  "imports": [
+   "deps-BMO43k9-.js",
+   "index-Cm4ZVu8n.js",
+   "production-DhiPPGEw.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "index-pm9Wy-5z.js",
+  "size": 45389,
+  "imports": [
+   "arrow-right-DMaRL19g.js",
+   "arrow-up-BJhHvOYS.js",
+   "chevron-down-G1y69x3v.js",
+   "chevron-up-Cmo65wuM.js",
+   "flame-BBgLkiXt.js",
+   "index-Cm4ZVu8n.js",
+   "info-0-KhYCAq.js",
+   "main-C7ry6fwC.js",
+   "shield-BBwUmK-w.js",
+   "target-CM5JQHvC.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "info-0-KhYCAq.js",
+  "size": 196,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "I"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "LeagueRoomPills-DaSnOKdd.js",
+  "size": 838,
+  "imports": [
+   "features-CYXk0TeH.js",
+   "index-Cm4ZVu8n.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "L",
+   "t",
+   "u"
+  ],
+  "nExports": 3,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "lock-Crn1aMTY.js",
+  "size": 203,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "L"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "lottie-url-Iaxm-0Au.js",
+  "size": 2642,
+  "imports": [
+   "vendor-react-CveKqH3L.js",
+   "vendor-three-D2Sh4oaB.js"
+  ],
+  "exports": [
+   "L",
+   "l"
+  ],
+  "nExports": 2,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "main-B0n9evPi.css",
+  "size": 5247,
+  "imports": [],
+  "exports": [],
+  "nExports": 0,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "main-C7ry6fwC.js",
+  "size": 498621,
+  "imports": [
+   "index-Cm4ZVu8n.js",
+   "shield-BBwUmK-w.js",
+   "vendor-motion-CBFLkJfo.js",
+   "vendor-react-CveKqH3L.js",
+   "vendor-three-D2Sh4oaB.js"
+  ],
+  "exports": [
+   "$",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M"
+  ],
+  "nExports": 127,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "player-avatar-D9ES2lxc.js",
+  "size": 780,
+  "imports": [
+   "main-C7ry6fwC.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "P"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "production-D5sIX2pN.css",
+  "size": 393,
+  "imports": [],
+  "exports": [],
+  "nExports": 0,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "production-DhiPPGEw.js",
+  "size": 188513,
+  "imports": [
+   "bot-DKx380Wi.js",
+   "check-DKzRAZYT.js",
+   "chevron-down-G1y69x3v.js",
+   "chevron-right-BGoIGvRY.js",
+   "deps-BMO43k9-.js",
+   "flame-BBgLkiXt.js",
+   "index-Cm4ZVu8n.js",
+   "lock-Crn1aMTY.js",
+   "main-C7ry6fwC.js",
+   "shield-check-X8UPNRSx.js",
+   "snowflake-DlHMO2HP.js",
+   "swords-BxOEcGVf.js",
+   "timer-Bb2uLVjl.js",
+   "trophy-CDFcQP0N.js",
+   "users-DX-tSdRh.js"
+  ],
+  "exports": [
+   "B",
+   "G",
+   "P",
+   "S",
+   "T",
+   "a",
+   "b",
+   "c",
+   "u"
+  ],
+  "nExports": 9,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "profile-BWJypYu8.js",
+  "size": 36191,
+  "imports": [
+   "check-DKzRAZYT.js",
+   "index-Cm4ZVu8n.js",
+   "main-C7ry6fwC.js",
+   "use-anonymous-mode-D-WtRAVx.js",
+   "use-telegram-back-DcztL9Hg.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "default"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "search-VSjV_yR7.js",
+  "size": 164,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "S"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "shield-BBwUmK-w.js",
+  "size": 269,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "S"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "shield-check-X8UPNRSx.js",
+  "size": 316,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "S"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "snowflake-DlHMO2HP.js",
+  "size": 481,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "B",
+   "S"
+  ],
+  "nExports": 2,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "swords-BxOEcGVf.js",
+  "size": 547,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "S"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "target-CM5JQHvC.js",
+  "size": 550,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "S",
+   "T"
+  ],
+  "nExports": 2,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "timer-Bb2uLVjl.js",
+  "size": 235,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "T"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "TonIcon-C-A2sgnX.js",
+  "size": 305,
+  "imports": [
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "T"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "trophy-CDFcQP0N.js",
+  "size": 462,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "T"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "use-anonymous-mode-D-WtRAVx.js",
+  "size": 685,
+  "imports": [
+   "index-Cm4ZVu8n.js",
+   "useMutation-BYebK0yY.js"
+  ],
+  "exports": [
+   "A",
+   "a",
+   "b",
+   "u"
+  ],
+  "nExports": 4,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "use-telegram-back-DcztL9Hg.js",
+  "size": 334,
+  "imports": [
+   "index-Cm4ZVu8n.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "u"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "useInfiniteQuery-Bm886EoK.js",
+  "size": 1123,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "u"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "useMutation-BYebK0yY.js",
+  "size": 2250,
+  "imports": [
+   "index-Cm4ZVu8n.js",
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "u"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "users-DX-tSdRh.js",
+  "size": 301,
+  "imports": [
+   "index-Cm4ZVu8n.js"
+  ],
+  "exports": [
+   "U"
+  ],
+  "nExports": 1,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "vendor-motion-CBFLkJfo.js",
+  "size": 189904,
+  "imports": [
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "A",
+   "M",
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "m",
+   "u"
+  ],
+  "nExports": 11,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "vendor-react-CveKqH3L.js",
+  "size": 151020,
+  "imports": [],
+  "exports": [
+   "R",
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j",
+   "k",
+   "r",
+   "s"
+  ],
+  "nExports": 14,
+  "css_imports": [],
+  "live_copy": true
+ },
+ {
+  "f": "vendor-three-D2Sh4oaB.js",
+  "size": 995077,
+  "imports": [
+   "vendor-react-CveKqH3L.js"
+  ],
+  "exports": [
+   "$",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M"
+  ],
+  "nExports": 78,
+  "css_imports": [],
+  "live_copy": true
+ }
+]

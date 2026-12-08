@@ -25,7 +25,7 @@ const CFG = {
 
 // ---------- Telegram ----------
 if (LOCAL_POINTS_PREVIEW) {
-  Object.assign(CFG, { CUR: 'Points', START_BALANCE: 100, STORAGE_KEY: 'riki_local_points_v5', API_URL: '', ADMIN_IDS: [], BOT_USERNAME: '', GIFT_BOT: '' });
+  Object.assign(CFG, { CUR: 'GRAM', START_BALANCE: 100, STORAGE_KEY: 'riki_local_points_v5', API_URL: '', ADMIN_IDS: [], BOT_USERNAME: '', GIFT_BOT: '' });
 }
 const tg = !LOCAL_POINTS_PREVIEW && window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#2a2a2d'); tg.setBackgroundColor('#1e1e20'); tg.disableVerticalSwipes && tg.disableVerticalSwipes() } catch (e) {} }

@@ -36,7 +36,7 @@ def run(output):
                         page.on("response", lambda r: errors.append({"width": width, "status": r.status, "url": r.url}) if r.url.startswith(origin + "/") and r.status >= 400 and not r.url.endswith("/favicon.ico") else None)
                         try:
                             page.goto(origin + "/?practice=1", wait_until="domcontentloaded")
-                            page.wait_for_function("typeof window.go === 'function' && document.querySelector('#hMain .bal small')?.textContent.includes('Local Points')", timeout=10000)
+                            page.wait_for_function("typeof window.go === 'function' && CFG.CUR === 'GRAM' && document.querySelector('#hMain .bal small')?.textContent.includes('balance')", timeout=10000)
                             for screen in SCREENS:
                                 try:
                                     page.evaluate("(id) => window.go(id)", screen)

@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-CveKqH3L.js";const e="/epic/images/gram_symbol.svg";function l({size:i=20,className:t,style:n}){return o.jsx("img",{src:e,alt:"TON",className:t,style:{width:i,height:i,objectFit:"contain",flexShrink:0,display:"inline-block",verticalAlign:"middle",...n}})}export{l as T};

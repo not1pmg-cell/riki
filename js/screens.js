@@ -1090,9 +1090,26 @@ function feedDraw() {
   const f = $id('feed'); if (!f) return;
   const l = (NET.on ? NET.feed : (S.myFeed || [])).slice(0, 14);
   const loading = !!API && (!NET.pinged || (NET.on && !NET.feedLoaded));
+  const sampleArt = () => {
+    const out = [], data = (typeof BOXDATA !== 'undefined' && BOXDATA) || {};
+    for (const key in data) {
+      for (const row of data[key]) {
+        if (out.length >= 20) return out;
+        if (!Array.isArray(row) || row[0] === 'bal' || row[0] === 'none' || !row[3]) continue;
+        out.push({ h: row[3], v: row[1] });
+      }
+      if (out.length >= 20) return out;
+    }
+    return out;
+  };
   f.innerHTML = loading ? `<div class="fempty"><span class="spin" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px"></span>Loading live drops...</div>`
-    : l.length ? l.map((x, i) => feedTile(x, i, i < (NET.feedNew || 0))).join('') : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
-  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
+    : l.length ? l.map((x, i) => feedTile(x, i, i < (NET.feedNew || 0))).join('')
+      : (typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW)
+        ? `<div class="simfeed" aria-label="Sample drops, simulation only">${sampleArt().slice(0, 10).map(x => `<div class="fi sim tiers${tierOf(x.v)}"><img src="assets/box/i/${x.h}.webp" alt=""></div>`).join('')}<span class="simtag">SIM</span></div>`
+        : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
+  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; if (d.classList.contains('sim')) { toast('Sample drops — simulation only, no real wins'); return } const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
+  // A missing local art file drops its tile instead of leaving an empty box.
+  f.querySelectorAll('.simfeed img').forEach(img => { img.onerror = () => { const tile = img.closest('.fi'); if (tile) tile.remove() } });
   const f2 = $id('feed2'); if (f2) { f2.innerHTML = f.innerHTML; f2.onclick = f.onclick }
   NET.feedNew = 0;
 }

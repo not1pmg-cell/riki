@@ -57,7 +57,7 @@ jobs:
                 try{
                   await page.goto('http://127.0.0.1:8765/index.html?practice=1',{waitUntil:'domcontentloaded',timeout:20000});
                   await page.waitForFunction(()=>typeof window.go==='function'&&window.__rikiTrainingReact===true,{timeout:10000});
-                  if(!await page.evaluate(()=>LOCAL_POINTS_PREVIEW&&document.documentElement.dataset.rikiTraining==='isolated'&&tg===null&&!NET.on&&CFG.CUR==='Points'))throw Error('Training isolation failed');
+                  if(!await page.evaluate(()=>LOCAL_POINTS_PREVIEW&&document.documentElement.dataset.rikiTraining==='isolated'&&tg===null&&!NET.on&&CFG.CUR==='GRAM'))throw Error('Training isolation failed');
                   const modalId=screen==='winner'||screen==='game-details'?'gdM':screen==='rewards'?'rwM':null;
                   await page.evaluate(id=>{
                     if(id==='winner'||id==='game-details'){
@@ -103,7 +103,7 @@ jobs:
                     await page.waitForSelector('#home.on',{state:'visible'});
                   }
                   if(modalId){
-                    if(screen==='rewards'&&!await page.locator('#rwB').innerText().then(s=>s.includes('Points')))throw Error('Reward label is not Points');
+                    if(screen==='rewards'&&!await page.locator('#rwB').innerText().then(s=>s.includes('GRAM')))throw Error('Reward label is not GRAM');
                     if(screen!=='rewards'&&!await page.locator('#gdB').innerText().then(s=>s.includes('Rewards')))throw Error('Reward list not rendered');
                   }
                   const metrics=await page.evaluate(id=>{

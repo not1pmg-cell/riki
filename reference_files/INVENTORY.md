@@ -1,0 +1,79 @@
+# reference_files — 52 fayl: tekshiruv va integratsiya natijasi
+
+Manba: `RIKI_52_original_codes(2).zip` (50 JS + 2 CSS, Vite production bundle).
+Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
+
+| # | Fayl | Import | Eksport | Ruxsat | Natija |
+|---|---|---|---|---|---|
+| 1 | `main-B0n9evPi.css` | 0 | — | Ha | index.html da faol (<link>) |
+| 2 | `production-D5sIX2pN.css` | 0 | — | Ha | index.html da faol (<link>) |
+| 3 | `LeagueRoomPills-DaSnOKdd.js` | 3 | L, t, u | Ha (qayta yozildi) | LeaguePill tayyor; hali UI da ishlatilmagan |
+| 4 | `TonIcon-C-A2sgnX.js` | 1 | T | Ha (qayta yozildi) | GramIcon — profil balansi yonida (GRAM belgisi) |
+| 5 | `animated-gift-yIYwdcBz.js` | 3 | A | Qisman | Bundle ishga tushirilmagan — Lottie/three + cdn.changes.tg talab qiladi |
+| 6 | `arrow-right-DMaRL19g.js` | 1 | A | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 7 | `arrow-up-BJhHvOYS.js` | 1 | A, a, b | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 8 | `bet-defaults-CVtDQcaU.js` | 1 | M, c, d | Ha (qayta yozildi) | BET_STEPS/halfStep/normaliseBetAmount tayyor; hali UI da ishlatilmagan |
+| 9 | `bot-DKx380Wi.js` | 1 | B | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 10 | `check-DKzRAZYT.js` | 1 | C | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 11 | `chevron-down-G1y69x3v.js` | 1 | C | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 12 | `chevron-right-BGoIGvRY.js` | 1 | C | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 13 | `chevron-up-Cmo65wuM.js` | 1 | C | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 14 | `classic-route-DYu8dEB1.js` | 15 | default | Yo'q | Integratsiya qilinmadi — Router; app shell siz ishlamaydi |
+| 15 | `denomination-B3KUcwAM.js` | 0 | D, n | Ha (qayta yozildi) | DENOMINATION/units tayyor; hali UI da ishlatilmagan |
+| 16 | `deps-BMO43k9-.js` | 6 | G, M, P, S …(+16) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
+| 17 | `download-CJzkF-Xz.js` | 1 | D | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 18 | `epic-backpack-C9QCE_Zn.js` | 4 | BackpackGrid, default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 19 | `epic-invite-CJop0GuI.js` | 8 | default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 20 | `epic-leaderboard-BZj2EGgj.js` | 8 | default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 21 | `epic-plinko-B-WcxpJS.js` | 6 | default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 22 | `epic-upgrade-CT4_XlrI.js` | 8 | default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 23 | `features-CYXk0TeH.js` | 0 | D, L, M, R …(+4) | Yo'q | Integratsiya qilinmadi — Build vaqti bayroqlari |
+| 24 | `flame-BBgLkiXt.js` | 1 | F | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 25 | `gift-backdrop-chip-C0QwNkSv.js` | 2 | G | Ha (qayta yozildi) | GiftChip — Backpack detal oynasidagi model chipi |
+| 26 | `gift-lottie-CWMW07M3.js` | 0 | g | Ha (qayta yozildi) | giftLottieUrl tayyor; Lottie yuklash o'chirilgan (tashqi CDN) |
+| 27 | `index-Cm4ZVu8n.js` | 2 | $, A, B, C …(+111) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
+| 28 | `index-F4DsjwiX.js` | 4 | default | Yo'q | Integratsiya qilinmadi — Router; app shell siz ishlamaydi |
+| 29 | `index-pm9Wy-5z.js` | 11 | default | Yo'q | Integratsiya qilinmadi — Router; app shell siz ishlamaydi |
+| 30 | `info-0-KhYCAq.js` | 1 | I | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 31 | `lock-Crn1aMTY.js` | 1 | L | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 32 | `lottie-url-Iaxm-0Au.js` | 2 | L, l | Ha (qayta yozildi) | giftLottieUrl tayyor; Lottie yuklash o'chirilgan (tashqi CDN) |
+| 33 | `main-C7ry6fwC.js` | 5 | $, A, B, C …(+123) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
+| 34 | `player-avatar-D9ES2lxc.js` | 2 | P | Ha (qayta yozildi) | PlayerAvatar — Backpack buyum san'ati va profil avatarı (23/23 capture) |
+| 35 | `production-DhiPPGEw.js` | 15 | B, G, P, S …(+5) | Yo'q | Integratsiya qilinmadi — Ilova qobig'i, router, query client, /api — ruxsat etilmagan |
+| 36 | `profile-BWJypYu8.js` | 6 | default | Qisman | Bundle ishga tushirilmagan — API/app shell talab qiladi; RIKI da lokal ekran bor |
+| 37 | `search-VSjV_yR7.js` | 1 | S | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 38 | `shield-BBwUmK-w.js` | 1 | S | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 39 | `shield-check-X8UPNRSx.js` | 1 | S | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 40 | `snowflake-DlHMO2HP.js` | 1 | B, S | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 41 | `swords-BxOEcGVf.js` | 1 | S | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 42 | `target-CM5JQHvC.js` | 1 | S, T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 43 | `timer-Bb2uLVjl.js` | 1 | T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 44 | `trophy-CDFcQP0N.js` | 1 | T | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 45 | `use-anonymous-mode-D-WtRAVx.js` | 2 | A, a, b, u | Ha (qayta yozildi) | useAnonymousMode yozildi; profil hozir ilova holatidan foydalanadi |
+| 46 | `use-telegram-back-DcztL9Hg.js` | 2 | u | Ha (qayta yozildi) | useTelegramBack yozildi; sahifalarda hali ulanmagan |
+| 47 | `useInfiniteQuery-Bm886EoK.js` | 1 | u | Yo'q | Integratsiya qilinmadi — Faqat /api uchun React Query hooki |
+| 48 | `useMutation-BYebK0yY.js` | 2 | u | Yo'q | Integratsiya qilinmadi — Faqat /api uchun React Query hooki |
+| 49 | `users-DX-tSdRh.js` | 1 | U | Ha | Icon to'plamiga qo'shildi (gift Backpack/Profile da ishlaydi) |
+| 50 | `vendor-motion-CBFLkJfo.js` | 1 | A, M, a, b …(+7) | Yo'q | Integratsiya qilinmadi — React/Three/Motion siqilgan nusxalari; React 19.2.8 ochiq runtime bilan almashtirilgan |
+| 51 | `vendor-react-CveKqH3L.js` | 0 | R, a, b, c …(+10) | Yo'q | Integratsiya qilinmadi — React/Three/Motion siqilgan nusxalari; React 19.2.8 ochiq runtime bilan almashtirilgan |
+| 52 | `vendor-three-D2Sh4oaB.js` | 1 | $, A, B, C …(+74) | Yo'q | Integratsiya qilinmadi — React/Three/Motion siqilgan nusxalari; React 19.2.8 ochiq runtime bilan almashtirilgan |
+
+## Hisob
+
+- Tekshirilgan: **52/52**.
+- Ruxsat etilgan / lokal ekvivalent yozilgan: Ha: 22, Ha (qayta yozildi): 10.
+- Ruxsat etilmagan yoki ishga tushirilmagan: Qisman: 7, Yo'q: 13.
+
+## Haqiqiy UI integratsiyasi
+
+- `PlayerAvatar` — Backpack buyum rasmi (830 ta lokal `assets/box/i/*.webp` dan) va profil avatarı.
+- `GiftChip` — Backpack buyum detali oynasidagi model chipi.
+- `GramIcon` — profil balansi yonidagi GRAM belgisi.
+- `Icon` (gift) — Backpack bo'sh holati va profil statistikasi.
+- `artFor()` — sovg'a kaliti/slug/nom bo'yicha haqiqiy rasmni topadi; topilmasa ikonka.
+
+## Hali ulanmagan (halol holat)
+
+- `LeaguePill`, `useAnonymousMode`, `useTelegramBack`, `giftLottieUrl`,
+  `DENOMINATION`/`units`, `BET_STEPS`/`halfStep` — modul tayyor, ekranlarga ulanishi keyingi qadam.
+- Ekran bundle'lari (`epic-*`, `profile`, `classic-route`, app shell): API/to'lov qatlamisiz ishlamaydi.

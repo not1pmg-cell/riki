@@ -1,11 +1,30 @@
 // Local React-owned screens. No external accounts or monetary operations.
 import {r as React} from './vendor/react-runtime.js';
+import {PlayerAvatar,GiftChip,GramIcon,Icon} from './reference-components.js';
 const h=React.createElement;
 const t=(en,uz)=>typeof LANG==='function'&&LANG()==='uz'?uz:en;
-const points=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' Points';
+const points=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' GRAM';
+// Real local item art: hash from the box catalog, then gift slug, then gift name.
+let ART=null;
+function artFor(item){
+ if(!ART){
+  ART={hash:new Set(),slug:new Map(),name:new Map()};
+  Object.values((typeof window!=='undefined'&&window.BOXDATA)||{}).forEach(rows=>Array.isArray(rows)&&rows.forEach(r=>{
+   if(!Array.isArray(r)||r[0]==='bal'||r[0]==='none'||!r[3])return;
+   ART.hash.add(r[3]);
+   if(r[4])ART.slug.set(r[4],r[3]);
+   ART.name.set(r[0],r[3]);
+  }));
+ }
+ const direct=typeof item.img==='string'&&/^[\w-]+$/.test(item.img)?item.img:null;
+ if(direct&&ART.hash.has(direct))return direct;
+ return ART.slug.get(item.g)||ART.name.get(item.name)||direct;
+}
 function Art({item}){
- const [bad,setBad]=React.useState(false);
- return item.img&&!bad&&/^[\w-]+$/.test(item.img)?h('img',{className:'rt-item-art',src:'assets/box/i/'+item.img+'.webp',alt:'',onError:()=>setBad(true)}):h('span',{className:'rt-item-placeholder','aria-hidden':true},'🎁');
+ const key=artFor(item);
+ const source=key?'assets/box/i/'+key+'.webp':null;
+ return h(PlayerAvatar,{className:'rt-item-art',src:source,name:item.name,size:140,
+  fallback:h(Icon,{kind:'gift',size:56,className:'rt-item-placeholder',title:t('Virtual gift','Virtual sovg‘a')})});
 }
 function Sheet({title,children,onClose}){
  React.useEffect(()=>{const fn=e=>{if(e.key==='Escape')onClose()};document.addEventListener('keydown',fn);return()=>document.removeEventListener('keydown',fn)},[onClose]);
@@ -17,14 +36,14 @@ export function Backpack({items,onRemove}){
  return h(React.Fragment,null,h('div',{className:'bph'},t('Backpack','Inventar')),
  items.length?h(React.Fragment,null,h('div',{className:'sendc'},h('div',null,h('b',null,t('Virtual collection','Virtual kolleksiya')),h('small',null,t('Stored on this device only','Faqat shu qurilmada saqlanadi')))),
  h('div',{className:'bpg'},...items.map(it=>h('div',{className:'bpc',key:it.id},h('button',{className:'rt-item-open',type:'button',onClick:()=>setSelected(it.id),'aria-label':'View '+it.name},h('div',{className:'im'},h('em',null,points(it.v)),h(Art,{item:it})),h('span',{className:'bd'},it.m||'Virtual item'),h('b',null,it.name)),h('button',{className:'sl',type:'button',onClick:()=>setSelected(it.id)},t('View details','Batafsil'))))))
- :h('div',{className:'bpe'},h('div',{className:'gi0'},'🎁'),h('h3',null,t('Your backpack is empty','Inventaringiz bo‘sh')),h('p',null,t('Only virtual items appear here. No deposits or withdrawals.','Faqat virtual buyumlar. Depozit va yechish yo‘q.')),h('button',{className:'btn-p',type:'button','data-go':'home'},t('Go home','Asosiy menyu'))),
- item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h(Art,{item}),h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
+ :h('div',{className:'bpe'},h('div',{className:'bpe-ic'},h('img',{src:'assets/epic2/gram.png',alt:''})),h('h3',null,t('Your backpack is empty','Inventaringiz bo‘sh')),h('p',null,t('Virtual items you win in practice appear here.','Mashqda yutgan virtual buyumlaringiz shu yerda ko‘rinadi.')),h('button',{className:'btn-p',type:'button','data-go':'home'},t('Browse boxes','Qutilarni ko‘rish')),h('small',{className:'bpe-hint'},t('Stored on this device only','Faqat shu qurilmada saqlanadi')),h('div',{className:'bpe-or'},t('OR','YOKI')),h('p',null,t('Open a box and try a practice round.','Qutini ochib sinov raundini sinab ko‘ring.')),h('button',{className:'btn-d',type:'button','data-go':'settings'},t('Simulation details','Simulyatsiya ma’lumoti'))),
+ item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h(Art,{item}),item.m?h(GiftChip,{name:item.m,size:'sm'}):null,h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
 }
 export function Invite(){
  const [show,setShow]=React.useState(false);
  return h(React.Fragment,null,h('div',{className:'ivc'},h('img',{className:'ivt',src:'assets/inv/tile_users.png',alt:''}),h('div',null,h('h3',null,'RIKI Training'),h('small',null,t('Local preview · no referral payments','Lokal rejim · referal to‘lovi yo‘q'))),h('button',{className:'q',type:'button',onClick:()=>setShow(true),'aria-label':'Information'},h('img',{src:'assets/inv/btn_help.png',alt:''}))),
  h('div',{className:'ivb'},h('button',{className:'btn-p',type:'button',onClick:()=>setShow(true)},t('About training','Training haqida')),h('button',{className:'btn-d',type:'button','data-go':'settings'},t('Settings','Sozlamalar'))),
- h('div',{className:'ivs'},h('div',null,t('Referral earnings','Referal daromadi'),h('b',null,'0 Points'))),h('div',{className:'ivm'},h('b',null,t('My invites','Takliflarim')),h('div',{className:'ne'},t('External referrals are disabled.','Tashqi referallar o‘chirilgan.'))),
+ h('div',{className:'ivs'},h('div',null,t('Referral earnings','Referal daromadi'),h('b',null,'0 GRAM'))),h('div',{className:'ivm'},h('b',null,t('My invites','Takliflarim')),h('div',{className:'ne'},t('External referrals are disabled.','Tashqi referallar o‘chirilgan.'))),
  show?h(Sheet,{title:'RIKI Training',onClose:()=>setShow(false)},h('p',null,t('Private local practice. No external referral tracking or payments.','Lokal mashq. Referal kuzatuvi va to‘lov yo‘q.')),h('button',{className:'ivok',type:'button',onClick:()=>setShow(false)},t('Got it','Tushunarli'))):null);
 }
 export function Profile({snapshot,onAnonymous}){
@@ -32,8 +51,8 @@ export function Profile({snapshot,onAnonymous}){
  React.useEffect(()=>{const fn=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',fn);return()=>document.removeEventListener('keydown',fn)},[]);
  return h(React.Fragment,null,h('div',{className:'pfhero'},h('button',{className:'pfc l',type:'button','aria-pressed':snapshot.anon,onClick:()=>onAnonymous(!snapshot.anon)},snapshot.anon?'ON':'OFF'),h('button',{className:'pfc r',type:'button','aria-expanded':open,onClick:()=>setOpen(v=>!v)},typeof LANG==='function'&&LANG()==='uz'?'UZ':'EN'),
  open?h('div',{className:'lgdd on'},h('small',null,'Language'),...['en','uz'].map(l=>h('button',{key:l,type:'button',onClick:()=>{setOpen(false);if(LANG()!==l)window.setLang(l)}},l==='en'?'English':'O‘zbekcha'))):null,
- h('div',{className:'av-wrap'},h('span',{className:'rt-avatar'},snapshot.anon?'?':'R')),h('b',null,snapshot.anon?t('Anonymous','Anonim'):'RIKI Training')),
- h('div',{className:'pbc'},h('div',{className:'hd'},h('span',null,t('Virtual balance','Virtual balans'))),h('div',{className:'v'},points(snapshot.balance)),h('p',null,t('Points have no monetary value.','Points pul qiymatiga ega emas.'))),
- h('div',{className:'rt-profile-stats'},h('div',{className:'rt-row'},h('b',null,t('Collection items','Kolleksiya buyumlari')),h('small',null,String(snapshot.items))),h('div',{className:'rt-row'},h('b',null,t('Local profile','Lokal profil')),h('small',null,t('No Telegram account connected.','Telegram hisobi ulanmagan.')))),
+ h('div',{className:'av-wrap'},h(PlayerAvatar,{className:'rt-avatar',name:snapshot.anon?'?':'RIKI Training',size:72})),h('b',null,snapshot.anon?t('Anonymous','Anonim'):'RIKI Training')),
+ h('div',{className:'pbc'},h('div',{className:'hd'},h('span',null,t('Virtual balance','Virtual balans'))),h('div',{className:'v'},h(GramIcon,{size:30}),points(snapshot.balance)),h('p',null,t('GRAM is a virtual unit with no monetary value.','GRAM — pul qiymatiga ega bo‘lmagan virtual birlik.'))),
+ h('div',{className:'rt-profile-stats'},h('div',{className:'rt-row'},h(Icon,{kind:'gift',size:20}),h('div',null,h('b',null,t('Collection items','Kolleksiya buyumlari')),h('small',null,String(snapshot.items)))),h('div',{className:'rt-row'},h('b',null,t('Local profile','Lokal profil')),h('small',null,t('No Telegram account connected.','Telegram hisobi ulanmagan.')))),
  h('button',{className:'rt-settings-link',type:'button','data-go':'settings'},t('Settings','Sozlamalar')+'  ›'));
 }
