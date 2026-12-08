@@ -39,7 +39,7 @@ GO = """
 
 def check(page, screen, modal):
     """Interaction checks that mirror the CI harness per screen."""
-    if screen in ("backpack", "invite", "profile", "earn", "daily", "home", "playhub"):
+    if screen in ("backpack", "invite", "profile", "earn", "daily", "home", "playhub", "pvphub"):
         if not page.locator(f"#{screen}[data-react-mounted='1']").count():
             raise RuntimeError("Expected React-owned route")
     if screen == "home":
@@ -49,6 +49,14 @@ def check(page, screen, modal):
         page.wait_for_selector("#playhub.on", state="visible", timeout=5000)
         page.locator("nav [data-go=home]").click()
         page.wait_for_selector("#home.on", state="visible", timeout=5000)
+    if screen == "pvphub":
+        if page.locator("#pvphub .e-pv .slots .slot").count() < 6:
+            raise RuntimeError("PvP hub slots not rendered by React")
+        page.locator("#pvphub .e-pv").click()
+        page.wait_for_selector("#pvp.on", state="visible", timeout=5000)
+        page.locator("nav [data-go=home]").click()
+        page.locator("#home [data-go=pvphub]").click()
+        page.wait_for_selector("#pvphub.on", state="visible", timeout=5000)
     if screen == "playhub":
         if page.locator("#playhub .hubimg").count() != 7:
             raise RuntimeError("Play hub cards not rendered by React")
@@ -110,7 +118,8 @@ def check(page, screen, modal):
             raise RuntimeError("Reward list not rendered")
 
 
-def run(output, viewports, shots_only):
+def run(output, viewports, shots_only, screens=None):
+    selected = tuple(screens) if screens else SCREENS
     from playwright.sync_api import sync_playwright
 
     output.mkdir(parents=True, exist_ok=True)
@@ -123,7 +132,7 @@ def run(output, viewports, shots_only):
             with sync_playwright() as p:
                 browser = p.chromium.launch()
                 for width, height in viewports:
-                    for screen in SCREENS:
+                    for screen in selected:
                         context = browser.new_context(viewport={"width": width, "height": height},
                                                       is_mobile=width < 700, has_touch=width < 700,
                                                       reduced_motion="reduce")
@@ -204,6 +213,8 @@ if __name__ == "__main__":
     parser.add_argument("--viewports", default="390x766",
                         help="e.g. 390x766 or 360x800,390x844,430x932,1280x800")
     parser.add_argument("--shots-only", action="store_true", help="skip interaction checks")
+    parser.add_argument("--screens", default="", help="comma-separated subset of screens, e.g. pvphub,pvp")
     args = parser.parse_args()
     pairs = tuple(tuple(int(n) for n in part.lower().split("x")) for part in args.viewports.split(","))
-    raise SystemExit(run(args.out, pairs, args.shots_only))
+    subset = [s.strip() for s in args.screens.split(",") if s.strip()]
+    raise SystemExit(run(args.out, pairs, args.shots_only, subset))

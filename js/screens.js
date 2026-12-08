@@ -1143,6 +1143,8 @@ logGame = function (game, bet, win, note) { _logGame5(game, bet, win, note); (NE
 const LB_PRIZE = ['Plush Pepe', 'Heart Locket', 'Ghostface', "Durov's Cap", "Durov's Cap", 'Trojan Horse', 'Precious Peach', 'Astral Shard', 'Ion Gem', 'Magic Potion'];   // bot.py LB_PRIZES bilan bir xil
 // byName topilmasa eng arzon sovg'ani qaytaradi (Chill Flame) — shuning uchun avval katalogda borligini tekshiramiz
 const prizeFor = i => { const n = LB_PRIZE[Math.min(i, LB_PRIZE.length - 1)]; return GBN[n] || GBN[n.replace(/'/g, '’')] || byName('Precious Peach') };
+// The React PvP hub renders the same prize tiles for its leaderboard rows.
+window.RIKI_LB_PRIZE = LB_PRIZE;
 function lbData(kind) {
   // asosiy reyting — serverdagi HAQIQIY balans; PvP — haftalik PvP ballari
   if (kind === 'pvp') {

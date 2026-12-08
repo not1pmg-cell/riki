@@ -7,7 +7,13 @@
 // data-riki-training="isolated") always runs the virtual-GRAM simulation, even
 // when Telegram opens it without a ?practice=1 query.
 const RIKI_ISOLATED = document.documentElement.dataset.rikiTraining === 'isolated';
-const LOCAL_POINTS_PREVIEW = (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || RIKI_ISOLATED) && (RIKI_ISOLATED || new URLSearchParams(location.search).get('practice') === '1');
+// Simulation hosts: a loopback server, an artifact stamped as isolated, or the
+// static Pages origin. On Pages the simulation stays opt-in (?practice=1) so a
+// plain link keeps behaving exactly as before.
+const RIKI_LOOPBACK = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const RIKI_PAGES_SIM = /\.github\.io$/i.test(location.hostname);
+const RIKI_PRACTICE_QUERY = new URLSearchParams(location.search).get('practice') === '1';
+const LOCAL_POINTS_PREVIEW = RIKI_ISOLATED || ((RIKI_LOOPBACK || RIKI_PAGES_SIM) && RIKI_PRACTICE_QUERY);
 const CFG = {
   BOT_USERNAME: 'riki_gamebot',             // @ belgisisiz — referal havola shu bot orqali
   CHANNEL_URL: 'https://t.me/your_channel',
@@ -645,6 +651,8 @@ function pvRender(force) {
   $('#pvp').classList.toggle('pv-empty', !PV.pl.length);
 }
 function pvHub() {
+  // The React PvP hub owns this screen's nodes once mounted.
+  if (window.__rikiPvphubReact) return;
   const tot = pvTotal();
   $('#phPot').textContent = fmt(tot);
   $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : '<i class="ld"></i>Live';   // 408.mp4 6:04
