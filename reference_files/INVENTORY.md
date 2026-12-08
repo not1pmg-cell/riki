@@ -86,3 +86,40 @@ Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 - 13 olib tashlangan (yo'q): router (`classic-route`, index-3), query
   client (`deps`, `useMutation`, `useInfiniteQuery`), build vaqti bayroqlari
   (`features`), vendor lib (`vendor-motion`, `vendor-react`, `vendor-three`).
+
+## Migratsiya — 2026-12-08 (`ui-from-video`)
+
+Naviqatsiya va ma'lumot qatlami endi RIKI ichida:
+
+- `js/router.js` — 22 ta ekran uchun route reyestri, `#/route` deep-link,
+  `history.pushState`/`popstate`, Telegram BackButton va pul route'lari uchun
+  guard. `js/app.js` dagi xususiy `stack` o'rnini egalladi; `go()`/`back()` endi
+  routerni chaqiradi.
+- `js/query-client.js` — lokal `QueryClient`: kalit keshi, `staleTime`, bir xil
+  so'rovni dedupe qilish, `invalidate` (prefiks bo'yicha), `setQueryData`,
+  `subscribe`; `useQuery`, `useMutation`, `useInfiniteQuery` hooklari.
+- `js/features/inventory.js` — Backpack ma'lumoti bitta keshlangan snapshot
+  orqali; har qanday `invDel`dan keyin `invalidateInventory()`.
+- `js/features/leaderboard.js` — Leaderboard ekrani React komponenti sifatida
+  (PvP/Boylar/NFT tablari, ligalar strip'i, 60 s refetch, qo'lda refresh).
+- `js/local-gift-lottie.js` — bitta umumiy animatsiya o'rniga 5 ta lokal variant
+  (`gift`, `rocket`, `dice`, `star`, `coin`); variant buyum nomi/modeli hashidan
+  barqaror tanlanadi va Backpack detalida hamda plitka hover'ida ishlaydi.
+
+O'chirilgan eski konfliktli qismlar:
+
+- `index.html` dagi statik `#leader` markup va `#lbTabs`/`#lbList` (ularni
+  `screens.js` baribir qayta yozardi) — endi React ekrani egasi.
+- `js/app.js` dagi eski `ENTER.leader` va `#lbTabs` klik bog'lanishlari.
+- `js/app.js` dagi `!important` bilan bostirilgan nav CSS avvalgi commitda
+  manbadan tuzatilgan; bu commitda qo'shimcha override qo'shilmadi.
+
+Hali qilinmagan (halol holat):
+
+- `epic-plinko` va `epic-upgrade` o'yin oqimlari yangi bet/state qatlamiga
+  ko'chirilmagan; ular uchun faqat matematika primitivlari mavjud.
+- 23 ekranning piksel-diffi qayta yuritilmagan; bu commit faqat router,
+  leaderboard, backpack/inventory va animatsiya qatlamini qamraydi.
+- Legacy gift art hali `cdn.jsdelivr.net`/`raw.githubusercontent.com`dan
+  yuklanadi va CSP tomonidan bloklanadi (31 ta konsol xabari sahifa
+  yuklanishida, o'zgarishdan oldin ham mavjud edi).

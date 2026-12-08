@@ -760,12 +760,8 @@ html body nav#riki-reference-nav button[data-go="earn"] .nvi{mask-image:url("dat
   <div class="box"><b>Statistics</b><p>Invited: <b id="refN" style="color:#fff">0</b> · Bonus: <b id="refB" style="color:#fff">0</b> TON</p></div>
 </section>
 
-<!-- LEADERBOARD -->
-<section class="screen" id="leader">
-  <h4 style="margin-top:3px">Leaderboard</h4>
-  <div class="seg lbtabs" id="lbTabs"><button data-t="pvp" class="on">PvP</button><button data-t="rich">Boylar</button><button data-t="nft">NFT</button></div>
-  <div id="lbList"></div>
-</section>
+<!-- LEADERBOARD: rendered by js/features/leaderboard.js (React + query client). -->
+<section class="screen" id="leader"></section>
 
 <!-- EARN -->
 <section class="screen" id="earn"><h4 style="margin-top:3px">Tasks</h4><div id="taskList"></div></section>
@@ -819,9 +815,10 @@ html body nav#riki-reference-nav button[data-go="earn"] .nvi{mask-image:url("dat
 <div id="toast"></div>
 
 <script src="js/i18n.js?v=20261204x"></script>
+<script src="js/router.js?v=20261208-router1"></script>
 <script src="js/vendor/lottie.min.js"></script>
 <script src="js/avatars2.js?v=20261204x"></script>
-<script src="js/app.js?v=20261207-training-host1"></script>
+<script src="js/app.js?v=20261208-router1"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
 <script src="js/screens.js?v=20261207-training-reward2"></script>
 <script src="js/epic-rocket.js?v=20261206-trailfix"></script>
@@ -863,8 +860,8 @@ html body nav#riki-reference-nav button[data-go="earn"] .nvi{mask-image:url("dat
 <script>
 if (typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW) {
   const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet'; stylesheet.href = 'css/training-react.css?v=20261207-oss-react'; document.head.append(stylesheet);
-  import('./js/training-react.js?v=20261207-oss-react').then(m => m.mountTrainingReact()).catch(e => console.error('RIKI training React mount failed', e));
+  stylesheet.rel = 'stylesheet'; stylesheet.href = 'css/training-react.css?v=20261208-router1'; document.head.append(stylesheet);
+  import('./js/training-react.js?v=20261208-router1').then(m => m.mountTrainingReact()).catch(e => console.error('RIKI training React mount failed', e));
 }
 </script>
 </body></html>

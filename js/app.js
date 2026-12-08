@@ -211,6 +211,8 @@ function showRes(win, g, title, sub) {
   o.className = 'res-ov on' + (win ? '' : ' lose');
   o.innerHTML = `<div class="big tiers${g ? tierOf(g.p) : 3}">${g ? GI(g).replace('loading="lazy"', '') : '<span class="gfb" style="font-size:67px">💥</span>'}</div><b>${title}</b><span>${sub || ''}</span><button>OK</button>`;
   o.querySelector('button').onclick = () => o.classList.remove('on');
+  // The training host attaches the won item's own local animation.
+  if (LOCAL_POINTS_PREVIEW) window.dispatchEvent(new CustomEvent('riki:reward', { detail: { win: !!win, gift: g || null } }));
   hapN(win ? 'success' : 'error');
 }
 
@@ -257,10 +259,9 @@ const MAIN_HDR = ['home', 'playhub', 'backpack', 'invite', 'leader', 'earn'];
 const NAV_TABS = ['backpack', 'invite', 'home', 'leader', 'earn'];
 const ENTER = {};
 let cur = 'home', stack = [];
-function go(id, noPush) {
+// Renderer only: js/router.js owns the history entry, back stack and guards.
+function renderScreen(id) {
   if (!$('#' + id)) return;
-  if (!noPush && id !== cur) stack.push(cur);
-  if (NAV_TABS.includes(id)) stack = id === 'home' ? [] : ['home'];
   cur = id;
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   const NAVT = [...document.querySelectorAll('nav button')].map(b => b.dataset.go); // IMG_0290–0292: o'yin ekranlarida ham Home pill binafsha
@@ -278,7 +279,19 @@ function go(id, noPush) {
   if (LOCAL_POINTS_PREVIEW) window.dispatchEvent(new CustomEvent('riki:routechange', {detail:{id}}));
   hap();
 }
-function back() { const p = stack.pop(); go(p || 'home', true) }
+function go(id, noPush) {
+  if (window.RIKI_ROUTER) return RIKI_ROUTER.navigate(id, {replace: !!noPush});
+  return renderScreen(id);
+}
+function back() {
+  if (window.RIKI_ROUTER) return RIKI_ROUTER.back();
+  const p = stack.pop(); renderScreen(p || 'home');
+}
+if (window.RIKI_ROUTER) {
+  window.RIKI_ROUTER.setRenderer(renderScreen);
+  // Start after every classic script has registered its screen handlers.
+  window.addEventListener('load', () => { try { window.RIKI_ROUTER.start(); } catch (e) { console.warn('router start:', e); } }, { once: true });
+}
 if (tg && tg.BackButton) tg.BackButton.onClick(back);
 document.addEventListener('click', e => {
   const target = e.target instanceof Element ? e.target : e.target?.parentElement;
@@ -1100,8 +1113,8 @@ function lbRender() {
   const rows = f.map((r, i) => `<div class="lrow ${i < 3 ? 't' + (i + 1) : ''}"><span class="rk">${i + 1}</span>${avHTML(r.n)}<b>${esc(r.n)}</b><span class="gi">${GI(r.g)}</span><span class="sc">${LB.t === 'pvp' ? ICO.swords : GEM}${fmtK(r.s * mult)}</span></div>`).join('');
   return `<div class="lrow me"><span class="rk">–</span>${avHTML(ME)}<div><b>${esc(ME)}</b><span class="you">You</span><br><small style="color:#fbbf24">Unranked</small></div><span class="sc" style="margin-left:auto">${GEM}${fmtK(myS)}</span></div>` + rows;
 }
-ENTER.leader = () => { $('#lbList').innerHTML = lbRender() };
-$$('#lbTabs button').forEach(b => b.onclick = () => { LB.t = b.dataset.t; $$('#lbTabs button').forEach(x => x.classList.toggle('on', x === b)); ENTER.leader() });
+// The leaderboard screen moved to js/features/leaderboard.js (React + query
+// client); screens.js and the training host register the active renderer.
 
 const TASKS = [
   { id: 'daily', ic: '🎁', n: 'FREE24 — daily bonus', d: () => `${CFG.DAILY_BONUS} TON + random gift`, r: CFG.DAILY_BONUS, daily: true },

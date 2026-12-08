@@ -1,7 +1,7 @@
 // Local React-owned screens. No external accounts or monetary operations.
 import {r as React} from './vendor/react-runtime.js';
 import {PlayerAvatar,GiftChip,GramIcon,Icon,LeaguePill,useAnonymousMode,giftLottieUrl} from './reference-components.js';
-import {LocalGift} from './local-gift-lottie.js';
+import {LocalGift,giftVariant} from './local-gift-lottie.js';
 const h=React.createElement;
 const t=(en,uz)=>typeof LANG==='function'&&LANG()==='uz'?uz:en;
 const points=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' GRAM';
@@ -36,9 +36,9 @@ export function Backpack({items,onRemove}){
  const item=items.find(x=>x.id===selected);
  return h(React.Fragment,null,h('div',{className:'bph'},t('Backpack','Inventar')),
  items.length?h(React.Fragment,null,h('div',{className:'sendc'},h('div',null,h('b',null,t('Virtual collection','Virtual kolleksiya')),h('small',null,t('Stored on this device only','Faqat shu qurilmada saqlanadi')))),
- h('div',{className:'bpg'},...items.map(it=>h('div',{className:'bpc',key:it.id},h('button',{className:'rt-item-open',type:'button',onClick:()=>setSelected(it.id),'aria-label':'View '+it.name},h('div',{className:'im'},h('em',null,points(it.v)),h(Art,{item:it})),h('span',{className:'bd'},it.m||'Virtual item'),h('b',null,it.name)),h('button',{className:'sl',type:'button',onClick:()=>setSelected(it.id)},t('View details','Batafsil'))))))
+ h('div',{className:'bpg'},...items.map(it=>h('div',{className:'bpc',key:it.id},h('button',{className:'rt-item-open',type:'button',onClick:()=>setSelected(it.id),'aria-label':'View '+it.name},h('div',{className:'im','data-anim':giftVariant(it)},h('em',null,points(it.v)),h(Art,{item:it})),h('span',{className:'bd'},it.m||'Virtual item'),h('b',null,it.name)),h('button',{className:'sl',type:'button',onClick:()=>setSelected(it.id)},t('View details','Batafsil'))))))
  :h('div',{className:'bpe'},h('div',{className:'bpe-ic'},h('img',{src:'assets/epic2/gram.png',alt:''})),h('h3',null,t('Your backpack is empty','Inventaringiz bo‘sh')),h('p',null,t('Virtual items you win in practice appear here.','Mashqda yutgan virtual buyumlaringiz shu yerda ko‘rinadi.')),h('button',{className:'btn-p',type:'button','data-go':'home'},t('Browse boxes','Qutilarni ko‘rish')),h('small',{className:'bpe-hint'},t('Stored on this device only','Faqat shu qurilmada saqlanadi')),h('div',{className:'bpe-or'},t('OR','YOKI')),h('p',null,t('Open a box and try a practice round.','Qutini ochib sinov raundini sinab ko‘ring.')),h('button',{className:'btn-d',type:'button','data-go':'settings'},t('Simulation details','Simulyatsiya ma’lumoti'))),
- item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h('div',{className:'rt-item-anim','data-lottie':giftLottieUrl(item.name,item.m)||''},h(Art,{item}),h(LocalGift,{})),item.m?h(GiftChip,{name:item.m,size:'sm'}):null,h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
+ item?h(Sheet,{title:item.name,onClose:()=>setSelected(null)},h('div',{className:'rt-item-anim','data-lottie':giftLottieUrl(item.name,item.m)||'','data-anim':giftVariant(item)},h(Art,{item}),h(LocalGift,{variant:giftVariant(item),label:(item.name||'Virtual item')+' animation'})),item.m?h(GiftChip,{name:item.m,size:'sm'}):null,h('p',null,points(item.v),' · No cash value'),h('button',{className:'btn-d',type:'button',onClick:()=>{onRemove(item.id);setSelected(null)}},t('Remove virtual item','Virtual buyumni olib tashlash'))):null);
 }
 export function Invite(){
  const [show,setShow]=React.useState(false);

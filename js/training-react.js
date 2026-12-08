@@ -3,6 +3,10 @@ import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
 import {LeaguePill,useTelegramBack} from './reference-components.js';
+import {queryClient} from './query-client.js';
+import {useInventory,invalidateInventory} from './features/inventory.js';
+import {Leaderboard} from './features/leaderboard.js';
+import {LocalGift,giftVariant} from './local-gift-lottie.js';
 const tabs = [['backpack','Backpack'],['invite','Invite'],['home','Home'],['leader','Leaderboard'],['earn','Earn']];
 const uz = {Backpack:'Inventar',Invite:'Taklif',Home:'Asosiy',Leaderboard:'Reyting',Earn:'Vazifalar'};
 function localLanguage(){try{return typeof LANG==='function'&&LANG()==='uz'?'uz':'en'}catch{return 'en'}}
@@ -18,7 +22,12 @@ function Icon({kind}){
 }
 function Navigation(){
   const [route,setRoute]=React.useState(()=>document.querySelector('.screen.on')?.id||'home');
-  React.useEffect(()=>{const update=e=>setRoute(e.detail.id);window.addEventListener('riki:routechange',update);return()=>window.removeEventListener('riki:routechange',update)},[]);
+  React.useEffect(()=>{
+    const update=e=>setRoute(e.detail.id);
+    window.addEventListener('riki:routechange',update);
+    const off=window.RIKI_ROUTER?window.RIKI_ROUTER.subscribe(event=>setRoute(event.id)):null;
+    return()=>{window.removeEventListener('riki:routechange',update);off&&off()};
+  },[]);
   const selected=tabs.some(([id])=>id===route)?route:'home';
   return h('div',{className:'in'},...tabs.map(([id,label])=>h('button',{key:id,type:'button','data-go':id,className:selected===id?'on':'','aria-current':selected===id?'page':undefined},h('i',{className:'nvi','aria-hidden':true}),localLanguage()==='uz'?uz[label]:label,id==='earn'?h('span',{className:'badge',id:'earnBadge',style:{display:'none'}}):null)));
 }
@@ -34,28 +43,56 @@ function Settings(){
     h('div',{className:'rt-panel'},h('label',{className:'rt-row rt-toggle'},h('div',null,h('b',null,text('Reduce motion','Animatsiyani kamaytirish')),h('small',null,text('Reduce decorative transitions','Dekorativ o‘tishlarni kamaytirish'))),h('input',{type:'checkbox',checked:reduced,onChange:e=>setReduced(e.target.checked)})),h('div',{className:'rt-row'},h('div',null,h('b',null,text('Language','Til')),h('small',null,localLanguage()==='uz'?'O‘zbekcha':'English')),h('button',{type:'button',className:'rt-language',onClick:()=>window.setLang(localLanguage()==='uz'?'en':'uz')},localLanguage()==='uz'?'EN':'UZ'))),
     h('div',{className:'rt-panel rt-build'},h('b',null,text('Frontend build','Frontend versiyasi')),h('code',{'data-build':build||''},build||text('Build SHA unavailable','Build SHA mavjud emas'))));
 }
+// Backpack reads through the query cache, so any inventory mutation on any
+// screen invalidates one shared snapshot instead of re-reading the store.
+function BackpackScreen(){
+  const {data}=useInventory();
+  return h(Backpack,{items:data||[],onRemove:id=>{
+    try{if(typeof invDel==='function')invDel([id])}catch(e){}
+    invalidateInventory();
+  }});
+}
+// Box wins open the legacy reward overlay; the training host decorates it with
+// the won item's own local animation variant instead of one shared animation.
+function installRewardAnimation(){
+ const overlay=document.getElementById('resOv');
+ if(!overlay)return;
+ let root=null,node=null;
+ window.addEventListener('riki:reward',event=>{
+  const detail=event.detail||{};
+  if(!detail.win||!detail.gift)return;
+  const target=overlay.querySelector('.big');
+  if(!target)return;
+  if(root){try{root.unmount()}catch(e){}}
+  if(node&&node.parentNode)node.parentNode.removeChild(node);
+  node=document.createElement('div');node.className='rt-reward-anim';
+  target.appendChild(node);
+  root=Client.createRoot(node);
+  const variant=giftVariant({name:detail.gift.n});
+  root.render(h(LocalGift,{variant,className:'rt-reward-lottie',label:(detail.gift.n||'Virtual item')+' animation'}));
+  target.dataset.anim=variant;
+ });
+}
 function installCollectionScreens(){
  const hosts=['backpack','invite','profile'].map(id=>document.getElementById(id));
  if(hosts.some(el=>!el))throw Error('Training screen host missing');
  const roots=Object.fromEntries(hosts.map(el=>{el.dataset.reactMounted='1';el.onclick=null;return [el.id,Client.createRoot(el)]}));
- const drawBackpack=()=>roots.backpack.render(h(Backpack,{items:S.inv.map(it=>({id:String(it.id),name:GIFTS[it.g]?.n||'Virtual item',v:it.v,m:it.m,img:it.img})),onRemove:id=>{invDel([id]);drawBackpack()}}));
+ const drawBackpack=()=>{invalidateInventory();roots.backpack.render(h(BackpackScreen))};
  const drawProfile=()=>roots.profile.render(h(Profile,{snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},onAnonymous:value=>{S.anon=value;save();drawProfile()}}));
  const drawInvite=()=>roots.invite.render(h(Invite));
- // The leaderboard screen is rebuilt by js/screens.js on every visit, so the
- // React league strip is re-mounted whenever its host element disappears.
- const mountLeagues=()=>{
-  const leader=document.getElementById('leader');
-  if(!leader||leader.querySelector('#rtLeagues'))return;
-  const strip=document.createElement('div');strip.id='rtLeagues';strip.className='rt-leagues';
-  leader.prepend(strip);
-  Client.createRoot(strip).render(h(React.Fragment,null,...['bronze','silver','vip'].map(l=>h(LeaguePill,{key:l,league:l}))));
- };
- mountLeagues();
- const leaderHost=document.getElementById('leader');
- if(leaderHost)new MutationObserver(mountLeagues).observe(leaderHost,{childList:true});
+ // The leaderboard is now a React screen: it owns #leader, reads the local
+ // board through the query client and re-renders itself when the cache changes.
+ const leader=document.getElementById('leader');
+ let drawLeader=null;
+ if(leader){
+  leader.dataset.reactMounted='1';
+  const leaderRoot=Client.createRoot(leader);
+  drawLeader=()=>leaderRoot.render(h(Leaderboard));
+  ENTER.leader=drawLeader;
+ }
  bpRender=drawBackpack;ENTER.backpack=drawBackpack;ENTER.invite=drawInvite;ENTER.profile=drawProfile;
- DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile()});
- window.__rikiMigratedScreens=['backpack','invite','profile','settings'];
+ DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile();if(drawLeader)drawLeader()});
+ window.__rikiMigratedScreens=['backpack','invite','profile','settings','leader'];
 }
 export function mountTrainingReact(){
  if(!LOCAL_POINTS_PREVIEW)return false;
@@ -64,7 +101,10 @@ export function mountTrainingReact(){
  const section=document.createElement('section');section.id='settings';section.className='screen';section.dataset.reactMounted='1';app.append(section);
  const navRoot=Client.createRoot(nav),settingsRoot=Client.createRoot(section);
  DOM.flushSync(()=>{navRoot.render(h(Navigation));settingsRoot.render(h(Settings))});
- nav.dataset.reactMounted='1';installCollectionScreens();
+ nav.dataset.reactMounted='1';installCollectionScreens();installRewardAnimation();
  if(typeof renderTasks==='function')renderTasks();
+ // The router becomes authoritative once every screen has an enter handler.
+ if(window.RIKI_ROUTER)window.RIKI_ROUTER.start();
+ window.__rikiQueryCache=queryClient;
  window.__rikiTrainingReact=true;return true;
 }
