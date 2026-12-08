@@ -41,12 +41,18 @@ function installCollectionScreens(){
  const drawBackpack=()=>roots.backpack.render(h(Backpack,{items:S.inv.map(it=>({id:String(it.id),name:GIFTS[it.g]?.n||'Virtual item',v:it.v,m:it.m,img:it.img})),onRemove:id=>{invDel([id]);drawBackpack()}}));
  const drawProfile=()=>roots.profile.render(h(Profile,{snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},onAnonymous:value=>{S.anon=value;save();drawProfile()}}));
  const drawInvite=()=>roots.invite.render(h(Invite));
- const leader=document.getElementById('leader');
- if(leader&&!document.getElementById('rtLeagues')){
+ // The leaderboard screen is rebuilt by js/screens.js on every visit, so the
+ // React league strip is re-mounted whenever its host element disappears.
+ const mountLeagues=()=>{
+  const leader=document.getElementById('leader');
+  if(!leader||leader.querySelector('#rtLeagues'))return;
   const strip=document.createElement('div');strip.id='rtLeagues';strip.className='rt-leagues';
   leader.prepend(strip);
   Client.createRoot(strip).render(h(React.Fragment,null,...['bronze','silver','vip'].map(l=>h(LeaguePill,{key:l,league:l}))));
- }
+ };
+ mountLeagues();
+ const leaderHost=document.getElementById('leader');
+ if(leaderHost)new MutationObserver(mountLeagues).observe(leaderHost,{childList:true});
  bpRender=drawBackpack;ENTER.backpack=drawBackpack;ENTER.invite=drawInvite;ENTER.profile=drawProfile;
  DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile()});
  window.__rikiMigratedScreens=['backpack','invite','profile','settings'];

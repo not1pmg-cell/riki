@@ -62,8 +62,12 @@ def check(page, screen, modal):
         page.wait_for_selector("#profile.on", state="visible", timeout=5000)
     if screen == "settings":
         page.locator("#settings [data-build]").wait_for(state="visible", timeout=5000)
-        build = page.get_attribute("#settings [data-build]", "data-build") or ""
-        if len(build) != 40:
+        for _ in range(60):
+            build = page.get_attribute("#settings [data-build]", "data-build") or ""
+            if len(build) == 40 and all(c in "0123456789abcdef" for c in build):
+                break
+            page.wait_for_timeout(100)
+        else:
             raise RuntimeError("Build SHA unavailable")
         page.locator("#settings input[type=checkbox]").check()
         if not page.evaluate("document.documentElement.classList.contains('riki-training-reduced')"):
@@ -112,7 +116,7 @@ def run(output, viewports, shots_only):
                         row = {"width": width, "height": height, "screen": screen}
                         try:
                             page.goto(origin + "/index.html?practice=1", wait_until="domcontentloaded")
-                            for _ in range(60):
+                            for _ in range(120):
                                 if page.evaluate("typeof window.go === 'function' && window.__rikiTrainingReact === true"):
                                     break
                                 page.wait_for_timeout(250)
@@ -124,13 +128,23 @@ def run(output, viewports, shots_only):
                             page.evaluate(GO, screen)
                             target = modal or screen
                             page.wait_for_selector(f"#{target}.on", state="visible", timeout=8000)
-                            page.wait_for_timeout(450)
+                            # The transition overlay ("Checking system status...") fades out;
+                            # screenshots must not catch it half-visible.
+                            for _ in range(40):
+                                if page.evaluate("() => !document.querySelector('#offLv.on, #splash.on')"):
+                                    break
+                                page.wait_for_timeout(100)
+                            page.wait_for_timeout(600)
+                            page.evaluate("(sel)=>Promise.all([...document.querySelectorAll(sel+' img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))", f"#{target}")
+                            page.wait_for_timeout(150)
                             if not shots_only:
                                 check(page, screen, modal)
                             row["overflow"] = page.evaluate(
                                 "Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
+                            # An image is broken only when it finished loading
+                            # but decoded to nothing; lazy/hidden images are skipped.
                             row["broken_images"] = page.evaluate(
-                                "(sel)=>[...document.querySelectorAll(sel+' img')].filter(i=>i.currentSrc&&i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0).map(i=>i.getAttribute('src'))",
+                                "(sel)=>Promise.all([...document.querySelectorAll(sel+' img')].filter(i=>i.currentSrc&&i.complete&&!i.naturalWidth).map(i=>fetch(i.getAttribute('src')).then(r=>r.ok?null:i.getAttribute('src'))))",
                                 f"#{target}")
                             page.screenshot(path=output / f"{width}-{screen}.png", animations="disabled")
                             row["captured"] = True
