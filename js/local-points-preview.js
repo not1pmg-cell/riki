@@ -142,7 +142,7 @@
       if (card.tagName !== 'BUTTON') { card.tabIndex = 0; card.setAttribute('role','button'); }
     });
     const empty = document.querySelector('#backpack .bpe');
-    if (empty && !empty.closest('[data-react-mounted="1"]') && !empty.querySelector('.riki-local-empty')) {
+    if (empty && !empty.querySelector('.riki-local-empty')) {
       const message = document.createElement('div');
       message.className = 'riki-local-empty';
       message.textContent = 'Your local collection is empty. Virtual items have no monetary value.';
@@ -232,20 +232,17 @@
 
   document.head.appendChild(visualStyle);
 
-  const explain = () => info('RIKI Training — simulation', '<div class="helpb">Virtual GRAM and virtual items in this training copy have no real value. Deposits, withdrawals, transfers, wallets and external links are disabled.</div>');
+  const explain = () => info('Local Points preview', '<div class="helpb">Free local test Points and virtual items have no real value. Deposits, withdrawals, transfers, wallets and external links are disabled.</div>');
+  const label = document.querySelector('#hMain .bal small');
+  if (label) label.textContent = 'Local demo · no cash value';
   const pill = document.querySelector('#hPill .pill');
   if (pill) {
     const marker = document.createElement('small');
-    marker.textContent = 'GRAM';
+    marker.textContent = 'Demo';
     marker.style.fontSize = '10px';
     pill.prepend(marker);
   }
   const originalGo = go;
-  document.title = 'RIKI Training — virtual GRAM';
-  const depositButton = document.querySelector('#hMain [data-dep]');
-  if (depositButton) { depositButton.textContent = 'Simulation'; depositButton.setAttribute('aria-label','Simulation information: virtual GRAM only'); }
-  // One marker only: the header button, the settings panel and this title.
-  // A second full-width banner pushed every screen down and broke the reference geometry.
   go = window.go = function (id, noPush) {
     if (['topup','withdraw','transfer'].includes(id)) { explain(); return; }
     return originalGo(id, noPush);

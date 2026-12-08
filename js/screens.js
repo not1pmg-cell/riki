@@ -674,9 +674,6 @@ if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
   anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
 }
-// The React Home screen owns the section, so it renders the same local box
-// grid from this markup builder (prices, ribbons and art stay in one place).
-window.RIKI_HOME_BOXES = () => `${freeCards}${BOXES.map(boxCard).join('')}`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-box]');
   if (b && !e.target.closest('.modal')) openBox(b.dataset.box);
@@ -694,7 +691,6 @@ function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets
   const cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : !bp || o.v >= bp || cur === 'daily' ? 'gf' : h % 2 ? 'cb' : 'cp';
   return `<div class="tl ${cls}">${o.g.img ? bdImg(o) : o.ms ? GIM(o.g, o.ms) : GI(o.g)}</div>` }
 function boxRender() {
-  if (window.__rikiBoxReact) return;
   const bx = BX.cur; if (!bx) return; const free = !bx.p;
   const canBoost = !free && bx.p <= 0.1, bst = canBoost ? BX.boost : 1; // BOOST faqat 0.1 TON'lik kasede
   const outs = free ? freeOdds() : boxOdds(bx, bst);
@@ -737,7 +733,6 @@ async function boxOpen(outs, cost, free) {
   await new Promise(r => { const t0 = Date.now(); const ck = () => { if (Date.now() - t0 > 780 || tr.style.transition.startsWith('transform .25')) { setTimeout(r, 80) } else setTimeout(ck, 60) }; ck() });
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost);
   BX.busy = false; boxRender(); save();
-  try { window.dispatchEvent(new Event('riki:box')); } catch (e) {}
 }
 function boxPay(win, game, cost) {
   if (win.none) { logGame(game, cost, 0, ''); loseSheet(cost); S.cnt.box = (S.cnt.box || 0) + 1; return }
@@ -751,9 +746,6 @@ function boxPay(win, game, cost) {
   }
   S.cnt.box = (S.cnt.box || 0) + 1;
 }
-window.BX = BX; window.BOOSTS = BOOSTS; window.BST_F = BST_F; window.BST_TK = BST_TK;
-window.boxOdds = boxOdds; window.freeOdds = freeOdds; window.bdOuts = bdOuts; window.ocCard = ocCard; window.dShow = (outs) => (typeof dShow === 'function' ? dShow(outs) : null); window.reelTile = reelTile;
-window.boxOpenLegacy = boxOpen;
 ENTER.boxp = boxRender;
 // "Not This Time" — 408.mp4 0:44 (frames2/05)
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);
@@ -806,11 +798,7 @@ async function dailyOpen(outs) {
   boxPay(win, 'Daily Box', 0); DB.busy = false; dailyRender();
 }
 ENTER.daily = dailyRender;
-// Handles for the React Daily Box screen: the roll, the reel filler, the art
-// cards and the local reward payout all live in this closure, so the
-// component reads them through this object instead of copying the logic.
-window.RIKI_DAILY = { odds: dailyOdds, showcase: dShow, rollOut, card: ocCard, topRow, pools: bdOuts, pay: boxPay, reelTile, save, balance: () => S.daily };
-setInterval(() => { if (!window.__rikiDailyReact && cur === 'daily') { const c = $id('dbCd'); if (c) c.innerHTML = `${IC.clock}${hms(S.daily + 864e5 - Date.now())}` } if (cur === 'boxp' && BX.cur && !BX.cur.p && !BX.busy) { const c = $('#boxp .cdpill'); if (c) c.innerHTML = `${IC.clock}${hms(S.freeBox + 864e5 - Date.now())}` } }, 1000);
+setInterval(() => { if (cur === 'daily') { const c = $id('dbCd'); if (c) c.innerHTML = `${IC.clock}${hms(S.daily + 864e5 - Date.now())}` } if (cur === 'boxp' && BX.cur && !BX.cur.p && !BX.busy) { const c = $('#boxp .cdpill'); if (c) c.innerHTML = `${IC.clock}${hms(S.freeBox + 864e5 - Date.now())}` } }, 1000);
 
 // =====================================================================
 //  TOP UP (Deposit) — demo
@@ -891,9 +879,6 @@ function tState(t, kind) {
   return { done, prog: Math.min(prog, need), need, ready };
 }
 const E5 = { tab: 'earn', gt: 'active', gm: 'all', gs: 'end' };
-// The React Earn screen reads the local task tables through these handles.
-window.RIKI_TASKS = T5; window.RIKI_TASK_STATE = tState; window.RIKI_LIMEND = LIMEND; window.RIKI_E5 = E5;
-window.RIKI_ICONS = IC; window.RIKI_TK = tk; window.RIKI_GEM = GEM; window.RIKI_HMS = hms;
 // ---- Earn vazifalari SERVERDA (progress, claim, ticketlar) — Epic uslubidagi kartalar
 const ET = { d: null, at: 0, busy: false }; window.ET = ET; window.E5 = E5;
 const TKI = {
@@ -1102,31 +1087,12 @@ function feedTile(x, i, isNew) {
   return `<div class="fi tiers${tierOf(x.v)} ${isNew ? 'nw' : ''}" data-fi="${i}">${GI(g)}</div>`;
 }
 function feedDraw() {
-  // The React ticker owns #feed/#feed2; it re-reads the store on this event.
-  if (window.__rikiFeedReact) { try { window.dispatchEvent(new Event('riki:feed')); } catch (e) {} return }
   const f = $id('feed'); if (!f) return;
   const l = (NET.on ? NET.feed : (S.myFeed || [])).slice(0, 14);
   const loading = !!API && (!NET.pinged || (NET.on && !NET.feedLoaded));
-  const sampleArt = () => {
-    const out = [], data = (typeof BOXDATA !== 'undefined' && BOXDATA) || {};
-    for (const key in data) {
-      for (const row of data[key]) {
-        if (out.length >= 20) return out;
-        if (!Array.isArray(row) || row[0] === 'bal' || row[0] === 'none' || !row[3]) continue;
-        out.push({ h: row[3], v: row[1] });
-      }
-      if (out.length >= 20) return out;
-    }
-    return out;
-  };
   f.innerHTML = loading ? `<div class="fempty"><span class="spin" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px"></span>Loading live drops...</div>`
-    : l.length ? l.map((x, i) => feedTile(x, i, i < (NET.feedNew || 0))).join('')
-      : (typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW)
-        ? `<div class="simfeed" aria-label="Sample drops, simulation only">${sampleArt().slice(0, 10).map(x => `<div class="fi sim tiers${tierOf(x.v)}"><img src="assets/box/i/${x.h}.webp" alt=""></div>`).join('')}<span class="simtag">SIM</span></div>`
-        : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
-  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; if (d.classList.contains('sim')) { toast('Sample drops — simulation only, no real wins'); return } const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
-  // A missing local art file drops its tile instead of leaving an empty box.
-  f.querySelectorAll('.simfeed img').forEach(img => { img.onerror = () => { const tile = img.closest('.fi'); if (tile) tile.remove() } });
+    : l.length ? l.map((x, i) => feedTile(x, i, i < (NET.feedNew || 0))).join('') : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
+  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
   const f2 = $id('feed2'); if (f2) { f2.innerHTML = f.innerHTML; f2.onclick = f.onclick }
   NET.feedNew = 0;
 }
@@ -1148,8 +1114,6 @@ logGame = function (game, bet, win, note) { _logGame5(game, bet, win, note); (NE
 const LB_PRIZE = ['Plush Pepe', 'Heart Locket', 'Ghostface', "Durov's Cap", "Durov's Cap", 'Trojan Horse', 'Precious Peach', 'Astral Shard', 'Ion Gem', 'Magic Potion'];   // bot.py LB_PRIZES bilan bir xil
 // byName topilmasa eng arzon sovg'ani qaytaradi (Chill Flame) — shuning uchun avval katalogda borligini tekshiramiz
 const prizeFor = i => { const n = LB_PRIZE[Math.min(i, LB_PRIZE.length - 1)]; return GBN[n] || GBN[n.replace(/'/g, '’')] || byName('Precious Peach') };
-// The React PvP hub renders the same prize tiles for its leaderboard rows.
-window.RIKI_LB_PRIZE = LB_PRIZE;
 function lbData(kind) {
   // asosiy reyting — serverdagi HAQIQIY balans; PvP — haftalik PvP ballari
   if (kind === 'pvp') {
@@ -1412,7 +1376,7 @@ async function netInit() {
 setInterval(() => { if (!NET.on) return; pushStats(true); pullFeed(); pullRewards(); if (cur === 'earn' && E5.tab === 'ga') pullGa().then(() => earnRender()) }, 20000);
 
 ENTER.earn = () => { earnRender(); if (E5.tab === 'ga') pullGa(true).then(() => { if (cur === 'earn') earnRender() }); else if (NET.on) etPull(true).then(() => { if (cur === 'earn' && E5.tab === 'earn') earnRender() }) };
-renderTasks = function () { const n = [...T5.lim, ...T5.day].filter(t => { const s = tState(t, T5.day.includes(t) ? 'day' : 'lim'); return !s.done && s.ready && !t.go }).length; const b = $id('earnBadge'); if (b) { b.style.display = n ? '' : 'none'; b.textContent = n } if (!window.__rikiEarnReact && cur === 'earn' && E5.tab === 'earn') earnRender() };
+renderTasks = function () { const n = [...T5.lim, ...T5.day].filter(t => { const s = tState(t, T5.day.includes(t) ? 'day' : 'lim'); return !s.done && s.ready && !t.go }).length; const b = $id('earnBadge'); if (b) { b.style.display = n ? '' : 'none'; b.textContent = n } if (cur === 'earn' && E5.tab === 'earn') earnRender() };
 
 // =====================================================================
 //  PROFIL / VIP
@@ -1964,30 +1928,11 @@ function bbInit(key, onChange) {
     if (b.dataset.m === 'gift') pickGifts({ multi: true, title: 'Gifts to bet', sel: BB[key].items, done: ids => { BB[key].items = ids; bbDraw(key) } });
     bbDraw(key);
   });
-  // Bet steps come from the ported reference module (base units of 100 000) so
-  // ½/2× and invalid typed amounts snap to the same denominations as the source UI.
-  const betMath = () => (typeof window !== 'undefined' && window.RIKI_BET) || null;
-  const stepHalf = v => {
-    const m = betMath(); if (!m) return Math.max(.1, v / 2);
-    const d = m.DENOMINATION || 1;
-    return Math.max(m.MIN_BET || 0, m.halfStep(Math.max(.1, v) * d)) / d;
-  };
   root.querySelectorAll('.bbq button').forEach(b => b.onclick = () => {
     if (BB[key].mode !== 'ton') return; const v = parseFloat(A.value) || 0, q = b.dataset.q;
-    A.value = fmt(q === 'max' ? S.bal : q === 'half' ? stepHalf(v) : Math.min(S.bal, Math.max(.1, v * 2))); BB[key].on();
+    A.value = fmt(q === 'max' ? S.bal : q === 'half' ? Math.max(.1, v / 2) : Math.min(S.bal, Math.max(.1, v * 2))); BB[key].on();
   });
   A.oninput = () => BB[key].on();
-  A.onblur = () => {
-    const m = betMath(); if (!m || BB[key].mode !== 'ton' || !A.value) return;
-    const d = m.DENOMINATION || 1, min = (m.MIN_BET || 0) / d;
-    const typed = parseFloat(A.value);
-    if (!Number.isFinite(typed)) { A.value = ''; BB[key].on(); return }
-    // Amounts below the minimum snap to the nearest standard bet step instead
-    // of silently betting an invalid value.
-    if (typed >= min) return;
-    const snapped = Math.max(min, m.halfStep((typed || min) * d) / d);
-    A.value = fmt(Math.min(snapped, S.bal || snapped)); BB[key].on();
-  };
   $id('bbG_' + key).onclick = () => pickGifts({ multi: true, title: 'Gifts to bet', sel: BB[key].items, done: ids => { BB[key].items = ids; bbDraw(key) } });
   bbDraw(key);
 }
@@ -2024,7 +1969,7 @@ const BOMBI = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" c
 sec('mines', `<div class="mn3-hid"><b id="m2Next"></b><b id="m2Prof"></b><b id="m2Left"></b><button id="m2Rand"></button><div id="m2N"></div></div>
   <div class="mx-chips" id="m2Chips"></div>
   <div class="mx-card" id="m2Card"><img class="mx-glow r" src="assets/mines2/glow_red.png" alt=""><img class="mx-glow g" src="assets/mines2/glow_green.png" alt="">
-    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" src="assets/mines2/tile_closed.png" alt="" draggable="false"></button>`).join('')}</div>
+    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" alt="" draggable="false"></button>`).join('')}</div>
     <div class="mx-win" id="m2Win"></div></div>
   <button class="mx-go" id="m2Go">Enter a bet amount</button>
   <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/epic2/gram.svg" alt=""></button></div>
@@ -2070,7 +2015,7 @@ function m2Flip(i, kind, dim) {
   } else t.querySelector('.o').src = 'assets/mines2/tile_mine.png';
   t.classList.add('rv', kind); if (dim) t.classList.add('dim');
 }
-function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').src = 'assets/mines2/tile_closed.png'; const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
+function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').removeAttribute('src'); const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
 function m2End(pay, mult) {
   M2.on = false; M2.done = true; M2.endAt = Date.now();
   if (pay > 0) { for (const j of M2.mines) m2Flip(j, 'bomb'); M2.boom = true; setTimeout(() => { M2.boom = false; m2Render() }, 920) }   // frames/55: faqat minalar ochiladi, tugma bo'sh (UNCLEAR: davomiyligi — mina holatidagi 0.92 s olindi)
@@ -2552,8 +2497,6 @@ function hqGfx() { hqTick() }
 window.RIKI_HQS = HQ; window.RIKI_GFX = g => { S.gfx = g; hqTick() };
 setInterval(hqTick, 1000); document.addEventListener('visibilitychange', hqTick);
 async function tgsData(path) {
-  // Training mode uses the local Lottie library; remote .tgs is never fetched.
-  if (LOCAL_POINTS_PREVIEW) throw new Error('local mode: remote .tgs disabled');
   if (HQ.cache[path]) return HQ.cache[path];
   HQ.cache[path] = (async () => {
     if (!window.DecompressionStream || !window.lottie) throw new Error('no-hq');
@@ -3109,7 +3052,7 @@ function rwSheet(kind, it, ton) {
     const pv = isG ? sell : v;
     head = isG ? `<h3>Congratulations!</h3><p>You've received a special gift</p>` : `<h3>Balance Increased!</h3><p>Your balance has been updated</p>`;
     body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b>${/^(Black|Onyx Black)$/.test(it.m || '') ? `<span class="rwmd bk"><i></i>${esc(it.m)}</span>` : `<span class="rwmd">${it.m ? esc(it.m) : 'Random'}</span>`}<div class="rwv">${GEM}${fmt(pv)}</div>`
-      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} ${CUR} Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
+      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} GRAM Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
     btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/ui/rw_playhub.png" alt="">Play Hub</button></div>
       <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
       : `<button class="rwb green" data-a="keep">Continue</button>`;
