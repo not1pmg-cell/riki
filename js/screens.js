@@ -1165,7 +1165,7 @@ function lbData(kind) {
   return { l, rank: NET.lbMe && NET.lbMe.rank ? NET.lbMe.rank : mi >= 0 ? mi + 1 : 0, mine: S.bal };
 }
 // yashirin nom bo'lsa — rasm berilgan bo'lsa ham anonim avatar (Telegram rasmi ko'rinmaydi)
-const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ? `<span class="av" style="background:#393939 url('${esc(photo)}') center/cover"></span>` : avHTML(name);
+const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ? `<span class="av" style="background:#393939 url('${esc(photo)}') center/cover"></span>` : (typeof refPlayerAvatar === 'function' ? refPlayerAvatar(null, name, 32) : avHTML(name));
 // boshqa o'yinchilarning ismi yashiriladi (Epic'dagidek: nn***z4); o'zingizniki to'liq
 const lbMask = (n, me) => { n = String(n || ''); if (me || n.length <= 5) return n; return n.slice(0, 2) + '***' + n.slice(-2) };
 function lbRows(d, max) {
