@@ -674,6 +674,9 @@ if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
   anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
 }
+// The React Home screen owns the section, so it renders the same local box
+// grid from this markup builder (prices, ribbons and art stay in one place).
+window.RIKI_HOME_BOXES = () => `${freeCards}${BOXES.map(boxCard).join('')}`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-box]');
   if (b && !e.target.closest('.modal')) openBox(b.dataset.box);
@@ -1094,6 +1097,8 @@ function feedTile(x, i, isNew) {
   return `<div class="fi tiers${tierOf(x.v)} ${isNew ? 'nw' : ''}" data-fi="${i}">${GI(g)}</div>`;
 }
 function feedDraw() {
+  // The React ticker owns #feed/#feed2; it re-reads the store on this event.
+  if (window.__rikiFeedReact) { try { window.dispatchEvent(new Event('riki:feed')); } catch (e) {} return }
   const f = $id('feed'); if (!f) return;
   const l = (NET.on ? NET.feed : (S.myFeed || [])).slice(0, 14);
   const loading = !!API && (!NET.pinged || (NET.on && !NET.feedLoaded));

@@ -39,9 +39,24 @@ GO = """
 
 def check(page, screen, modal):
     """Interaction checks that mirror the CI harness per screen."""
-    if screen in ("backpack", "invite", "profile", "earn", "daily"):
+    if screen in ("backpack", "invite", "profile", "earn", "daily", "home", "playhub"):
         if not page.locator(f"#{screen}[data-react-mounted='1']").count():
             raise RuntimeError("Expected React-owned route")
+    if screen == "home":
+        if page.locator("#home .epic-ban video.bv").count() != 3:
+            raise RuntimeError("Home banners not rendered by React")
+        page.locator("#home .epic-ban[data-go=playhub]").click()
+        page.wait_for_selector("#playhub.on", state="visible", timeout=5000)
+        page.locator("nav [data-go=home]").click()
+        page.wait_for_selector("#home.on", state="visible", timeout=5000)
+    if screen == "playhub":
+        if page.locator("#playhub .hubimg").count() != 7:
+            raise RuntimeError("Play hub cards not rendered by React")
+        page.locator("#playhub [data-go=dice]").click()
+        page.wait_for_selector("#dice.on", state="visible", timeout=5000)
+        page.locator("nav [data-go=home]").click()
+        page.locator("#home [data-go=playhub]").click()
+        page.wait_for_selector("#playhub.on", state="visible", timeout=5000)
     if screen == "earn":
         page.locator("#earn .etabs button[data-e=ga]").click()
         page.locator("#earn .gtabs").wait_for(state="visible", timeout=5000)
