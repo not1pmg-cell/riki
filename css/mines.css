@@ -1,5 +1,5 @@
 /* MINES — 409.mp4 kadrlaridan (588 px → 390 css, K = 0.6633; sahifa yuqorisi = kadr y 122). Har qiymat yonida manba kadr. */
-#mines.on{display:block!important;padding:0 15.9px!important;min-height:calc(100vh - 65.7px - 90.1px);background:linear-gradient(#181818 0,#181818 260px,#131313 560px)!important}
+#mines.on{display:block!important;padding:0 15.9px!important;min-height:calc(100vh - 65.7px - 90.1px);background:linear-gradient(#0f0d19 0,#0f0d19 260px,#0a0812 560px)!important}
 #mines .mn3-hid{display:none!important}
 /* chiplar — y 273–316 (62.5), x 26 + 88.4·n, kenglik 76; oltin x 464–563 */
 #mines .mx-chips{position:relative;margin-top:33.8px;height:28.5px;display:flex;align-items:center}
