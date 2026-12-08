@@ -1093,7 +1093,7 @@ img.gsvg{width:1.2em;height:1.2em}
 .etabs button.on{background:#8b6cf6;color:#fff}
 .etabs .bd{background:#ef4444;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;display:grid;place-items:center}
 .tix{display:flex;align-items:center;gap:11px;background:#1b1830;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px;margin-bottom:12px}
-.tix i{width:34px;height:34px;border-radius:9px;background:#3b2f63;display:grid;place-items:center;font-style:normal}
+.tix i{width:34px;height:34px;border-radius:10px;background:#3b2f63;display:grid;place-items:center;font-style:normal;box-shadow:0 2px 8px rgba(59,47,99,.3)}
 .tix small{display:block;color:#8b8b94;font-size:11px}
 .tix b{font-size:19px}.tix b em{font-style:normal;color:#8b8b94;font-size:11px;font-weight:600;margin-left:5px}
 .tix button{margin-left:auto;color:#8b8b94}
@@ -1102,7 +1102,7 @@ img.gsvg{width:1.2em;height:1.2em}
 .tk{background:#202020;border:1px solid rgba(255,255,255,.04);border-radius:14px;padding:12px;margin-bottom:9px;position:relative}
 .tk .tm{position:absolute;right:12px;top:9px;color:#fbbf24;font-size:11px;font-weight:700}
 .tk .hd{display:flex;align-items:center;gap:11px;margin:5px 0 11px}
-.tk .hd i{width:34px;height:34px;border-radius:9px;background:#3b3b3b;display:grid;place-items:center;font-style:normal}
+.tk .hd i{width:34px;height:34px;border-radius:10px;background:#3b3b3b;display:grid;place-items:center;font-style:normal}
 .tk .hd b{font-size:15px}
 .tk .rw{display:flex;align-items:center;justify-content:space-between}
 .tk .rw span{display:flex;align-items:center;gap:5px;background:#3b3b3b;border-radius:9px;padding:8px 11px;font-weight:800}
