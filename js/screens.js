@@ -1945,11 +1945,30 @@ function bbInit(key, onChange) {
     if (b.dataset.m === 'gift') pickGifts({ multi: true, title: 'Gifts to bet', sel: BB[key].items, done: ids => { BB[key].items = ids; bbDraw(key) } });
     bbDraw(key);
   });
+  // Bet steps come from the ported reference module (base units of 100 000) so
+  // ½/2× and invalid typed amounts snap to the same denominations as the source UI.
+  const betMath = () => (typeof window !== 'undefined' && window.RIKI_BET) || null;
+  const stepHalf = v => {
+    const m = betMath(); if (!m) return Math.max(.1, v / 2);
+    const d = m.DENOMINATION || 1;
+    return Math.max(m.MIN_BET || 0, m.halfStep(Math.max(.1, v) * d)) / d;
+  };
   root.querySelectorAll('.bbq button').forEach(b => b.onclick = () => {
     if (BB[key].mode !== 'ton') return; const v = parseFloat(A.value) || 0, q = b.dataset.q;
-    A.value = fmt(q === 'max' ? S.bal : q === 'half' ? Math.max(.1, v / 2) : Math.min(S.bal, Math.max(.1, v * 2))); BB[key].on();
+    A.value = fmt(q === 'max' ? S.bal : q === 'half' ? stepHalf(v) : Math.min(S.bal, Math.max(.1, v * 2))); BB[key].on();
   });
   A.oninput = () => BB[key].on();
+  A.onblur = () => {
+    const m = betMath(); if (!m || BB[key].mode !== 'ton' || !A.value) return;
+    const d = m.DENOMINATION || 1, min = (m.MIN_BET || 0) / d;
+    const typed = parseFloat(A.value);
+    if (!Number.isFinite(typed)) { A.value = ''; BB[key].on(); return }
+    // Amounts below the minimum snap to the nearest standard bet step instead
+    // of silently betting an invalid value.
+    if (typed >= min) return;
+    const snapped = Math.max(min, m.halfStep((typed || min) * d) / d);
+    A.value = fmt(Math.min(snapped, S.bal || snapped)); BB[key].on();
+  };
   $id('bbG_' + key).onclick = () => pickGifts({ multi: true, title: 'Gifts to bet', sel: BB[key].items, done: ids => { BB[key].items = ids; bbDraw(key) } });
   bbDraw(key);
 }

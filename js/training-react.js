@@ -2,9 +2,9 @@
 import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
-import {useTelegramBack} from './reference-components.js';
-import {queryClient} from './query-client.js';
-import {useInventory,invalidateInventory} from './features/inventory.js';
+import {useTelegramBack, halfStep, normaliseBetAmount, BET_STEPS, MIN_BET, MAX_BET, DENOMINATION} from './reference-components.js';
+import {queryClient, useMutation} from './query-client.js';
+import {useInventory, invalidateInventory} from './features/inventory.js';
 import {Leaderboard} from './features/leaderboard.js';
 import {LocalGift,giftVariant} from './local-gift-lottie.js';
 import {createAppShell} from './app-shell.js';
@@ -48,10 +48,11 @@ function Settings(){
 // owns their roots and registers them as the route enter handlers.
 function BackpackScreen(){
   const {data}=useInventory();
-  return h(Backpack,{items:data||[],onRemove:id=>{
-    try{if(typeof invDel==='function')invDel([id])}catch(e){}
-    invalidateInventory();
-  }});
+  const remove=useMutation({
+    mutationFn:async id=>{if(typeof invDel==='function')invDel([id]);return id},
+    onSuccess:()=>invalidateInventory()
+  });
+  return h(Backpack,{items:data||[],onRemove:id=>{remove.mutate(id).catch(()=>{})}});
 }
 function ProfileScreen(){
   const [,force]=React.useState(0);
@@ -84,6 +85,9 @@ function installRewardAnimation(){
 }
 export function mountTrainingReact(){
  if(!LOCAL_POINTS_PREVIEW)return false;
+ // The legacy bet panels are classic scripts; expose the ported denomination
+ // math so ½/2×/blur snapping uses the same steps as the reference bundle.
+ window.RIKI_BET={halfStep,normaliseBetAmount,BET_STEPS,MIN_BET,MAX_BET,DENOMINATION};
  const nav=document.getElementById('riki-reference-nav'),app=document.querySelector('.app');
  if(!nav||!app||nav.dataset.reactMounted==='1')return false;
  const section=document.createElement('section');section.id='settings';section.className='screen';section.dataset.reactMounted='1';app.append(section);

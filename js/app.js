@@ -3,7 +3,11 @@
 //  RIKI — Telegram Mini App (demo). Barcha o'yinlar shu faylda.
 // =====================================================================
 // Isolated training host marks the HTML; a query parameter alone cannot enable training on production.
-const LOCAL_POINTS_PREVIEW = (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || document.documentElement.dataset.rikiTraining === 'isolated') && new URLSearchParams(location.search).get('practice') === '1';
+// An isolated build (the Pages artifact and the local server both stamp
+// data-riki-training="isolated") always runs the virtual-GRAM simulation, even
+// when Telegram opens it without a ?practice=1 query.
+const RIKI_ISOLATED = document.documentElement.dataset.rikiTraining === 'isolated';
+const LOCAL_POINTS_PREVIEW = (['localhost','127.0.0.1','[::1]'].includes(location.hostname) || RIKI_ISOLATED) && (RIKI_ISOLATED || new URLSearchParams(location.search).get('practice') === '1');
 const CFG = {
   BOT_USERNAME: 'riki_gamebot',             // @ belgisisiz — referal havola shu bot orqali
   CHANNEL_URL: 'https://t.me/your_channel',

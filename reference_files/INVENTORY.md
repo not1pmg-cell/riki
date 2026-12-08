@@ -153,3 +153,25 @@ Tekshiruv (2026-12-08): `training_capture.py` 390x766 + 1280x800 =
 yuqori ko'rsatadi (home 95.9%, backpack 62.1%) — sabab reference Telegram
 chrome'i, boshqa ekran holati va boshqa header; bu vizual moslik sertifikati
 emas.
+
+## Migratsiya 3 — 2026-12-08 (modul integratsiyasi + Telegram deploy)
+
+- `bet-defaults` + `denomination` endi UI da ishlaydi: `reference-components.js`
+  dagi `halfStep`/`normaliseBetAmount`/`BET_STEPS`/`MIN_BET`/`DENOMINATION`
+  `window.RIKI_BET` orqali tikish panellariga ulandi. Minimaldan kichik summa
+  (masalan `0.03`) blur'da standart qadamga (`0.10`) yaxlitlanadi; ½/2× tugmalari
+  ham shu qadamlar bilan ishlaydi. Tekshiruv: mines/dice `0.03 → 0.10`.
+- `useMutation` (`query-client.js`) endi Backpack'da ishlaydi: buyumni olib
+  tashlash mutation + `invalidateInventory()` orqali; tekshiruv 2 → 1 element,
+  kesh 1, xato 0.
+- Telegram nosozligining sababi aniqlandi: `.env.example` va README
+  `WEBAPP_URL=https://not1pmg-cell.github.io/riki/` ga ishora qiladi, GitHub
+  Pages esa **main** branchdan deploy qilinadi, barcha ish esa `ui-from-video`
+  da. Shuning uchun Telegram eski `main` interfeysini ochadi.
+- `.github/workflows/deploy-pages.yml` (yangi, faqat qo'lda ishga tushadi):
+  `ui-from-video` dan izolyatsiyalangan build yig'adi — `index.html` ga
+  `data-riki-training="isolated"` va CSP meta qo'shadi, `build.json` (commit SHA)
+  yozadi, `assets/css/js` bilan Pages'ga yuklaydi. Rollback: oldingi commitdan
+  qayta run yoki Pages sozlamasini avvalgi branchga qaytarish.
+- `js/app.js` — izolyatsiyalangan build `?practice=1` bo'lmasa ham virtual GRAM
+  simulyatsiyasida ishlaydi (Telegram menyu URL'ida query qolib ketmasligi uchun).

@@ -1,0 +1,61 @@
+name: Deploy isolated RIKI simulation to Pages
+
+# Manual only: this publishes the virtual-GRAM build to the repository's Pages
+# site, which is the URL the Telegram bot opens. Run it from Actions → this
+# workflow → Run workflow. Rollback: re-run an older tag/commit, or set
+# Settings → Pages back to the previous branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the static simulation build
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -a assets css js _site/
+          cp icon.png catalog.json tonconnect-manifest.json _site/ 2>/dev/null || true
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          html = Path("index.html").read_text(encoding="utf-8")
+          # Mark the artifact as the isolated simulation: app.js then ignores a
+          # missing ?practice=1 and never talks to the production API.
+          html = html.replace('<html lang="en">', '<html lang="en" data-riki-training="isolated">', 1)
+          csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; "
+                 "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                 "font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; "
+                 "connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'")
+          html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">', 1)
+          assert 'data-riki-training="isolated"' in html
+          Path("_site/index.html").write_text(html, encoding="utf-8")
+          Path("_site/build.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"]}), encoding="utf-8")
+          PY
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
