@@ -694,6 +694,7 @@ function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets
   const cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : !bp || o.v >= bp || cur === 'daily' ? 'gf' : h % 2 ? 'cb' : 'cp';
   return `<div class="tl ${cls}">${o.g.img ? bdImg(o) : o.ms ? GIM(o.g, o.ms) : GI(o.g)}</div>` }
 function boxRender() {
+  if (window.__rikiBoxReact) return;
   const bx = BX.cur; if (!bx) return; const free = !bx.p;
   const canBoost = !free && bx.p <= 0.1, bst = canBoost ? BX.boost : 1; // BOOST faqat 0.1 TON'lik kasede
   const outs = free ? freeOdds() : boxOdds(bx, bst);
@@ -736,6 +737,7 @@ async function boxOpen(outs, cost, free) {
   await new Promise(r => { const t0 = Date.now(); const ck = () => { if (Date.now() - t0 > 780 || tr.style.transition.startsWith('transform .25')) { setTimeout(r, 80) } else setTimeout(ck, 60) }; ck() });
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost);
   BX.busy = false; boxRender(); save();
+  try { window.dispatchEvent(new Event('riki:box')); } catch (e) {}
 }
 function boxPay(win, game, cost) {
   if (win.none) { logGame(game, cost, 0, ''); loseSheet(cost); S.cnt.box = (S.cnt.box || 0) + 1; return }
@@ -749,6 +751,9 @@ function boxPay(win, game, cost) {
   }
   S.cnt.box = (S.cnt.box || 0) + 1;
 }
+window.BX = BX; window.BOOSTS = BOOSTS; window.BST_F = BST_F; window.BST_TK = BST_TK;
+window.boxOdds = boxOdds; window.freeOdds = freeOdds; window.bdOuts = bdOuts; window.ocCard = ocCard; window.dShow = (outs) => (typeof dShow === 'function' ? dShow(outs) : null); window.reelTile = reelTile;
+window.boxOpenLegacy = boxOpen;
 ENTER.boxp = boxRender;
 // "Not This Time" — 408.mp4 0:44 (frames2/05)
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);

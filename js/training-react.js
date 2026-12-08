@@ -7,6 +7,7 @@ import {Daily} from './features/daily.js';
 import {Home} from './features/home.js';
 import {Playhub} from './features/playhub.js';
 import {Pvphub} from './features/pvphub.js';
+import {Boxp} from './features/boxp.js';
 import {useTelegramBack, halfStep, normaliseBetAmount, BET_STEPS, MIN_BET, MAX_BET, DENOMINATION} from './reference-components.js';
 import {queryClient, useMutation} from './query-client.js';
 import {useInventory, invalidateInventory} from './features/inventory.js';
@@ -106,10 +107,12 @@ export function mountTrainingReact(){
  window.__rikiDailyReact=true;
  window.__rikiFeedReact=true;
  window.__rikiPvphubReact=true;
+ window.__rikiBoxReact=true;
  shell.mountAll([
   {id:'home',Component:Home},
   {id:'playhub',Component:Playhub},
   {id:'pvphub',Component:Pvphub},
+  {id:'boxp',Component:Boxp},
   {id:'backpack',Component:BackpackScreen},
   {id:'invite',Component:Invite},
   {id:'profile',Component:ProfileScreen},
