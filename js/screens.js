@@ -116,7 +116,22 @@ function howModal(title, steps, extra) {
   openM('howM');
 }
 function balModal(v, g, title) {
-  $id('balB').innerHTML = `<button class="mx" data-close style="position:absolute;right:11px;top:11px">✕</button><h3>${title || 'Balance Increased!'}</h3><p>${g ? 'Gift added to your Backpack' : 'Your balance has been updated'}</p><div class="gc">${g ? (g.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${g.img}.webp" alt=""></span>` : GIM(g.g || g, g.ms).replace(/loading="lazy"/g, '')) : GEM}</div><b>${g ? esc((g.g || g).n) : fmt(v) + ' ' + CUR + ' Balance'}</b><span class="bp">${g ? 'Gift' : 'Balance'}</span><div class="bv">${gem(v)}</div><button class="btn-g" data-close>Continue</button>`;
+  $id('balB').innerHTML = `<button class="mx" data-close style="position:absolute;right:11px;top:11px">✕</button><h3>${title || 'Balance Increased!'}</h3><p>${g ? 'Gift added to your Backpack' : 'Your balance has been updated'}</p><div class="gc">${g ? (g.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${g.img}.webp" alt=""></span>` : GIM(g.g || g, g.ms).replace(/loading="lazy"/g, '')) : GEM}</div><div class="rt-lottie-host" id="balLottie" style="width:80px;height:80px;margin:0 auto 8px"></div><b>${g ? esc((g.g || g).n) : fmt(v) + ' ' + CUR + ' Balance'}</b><span class="bp">${g ? 'Gift' : 'Balance'}</span><div class="bv">${gem(v)}</div><button class="btn-g" data-close>Continue</button>`;
+  // Play local lottie animation in the modal if available
+  try {
+    const host = $id('balLottie');
+    const ANIM = window.RIKI_ANIMATIONS;
+    const pick = window.RIKI_PICK_VARIANT;
+    if (host && ANIM && window.lottie) {
+      const item = g ? (g.g || g) : null;
+      const variant = (item && pick) ? pick(item) : 'gift';
+      const data = ANIM[variant] || ANIM.gift;
+      if (data) {
+        host.innerHTML = '';
+        window.lottie.loadAnimation({ container: host, renderer: 'svg', loop: true, autoplay: true, animationData: JSON.parse(JSON.stringify(data)) });
+      }
+    }
+  } catch (e) { /* lottie optional */ }
   openM('balM'); hapN('success');
 }
 const HOWS = {
