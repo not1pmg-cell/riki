@@ -694,8 +694,8 @@ html.riki-pvt-active :is(#pvWM,#tvRM).on .pwr { animation: pvt-reveal .24s ease-
 html.riki-pvt-active nav { min-height: var(--pvt-footer); box-sizing: border-box; background: #1f1f1f !important; }
 html.riki-pvt-active nav .in { max-width: var(--pvt-column) !important; margin-inline: auto; }
 html.riki-pvt-active nav button[data-go="home"] {
-  background: linear-gradient(180deg,#8a70df,#7358c9) !important; color: #fff !important;
-  border: 0 !important; border-radius: 12px !important; box-shadow: 0 0 20px #8062d64d !important;
+  background: #252525 !important; color: #fff !important;
+  border: 1px solid #2e2e2e !important; border-radius: 12px !important; box-shadow: none !important;
 }
 html.riki-pvt-active nav button[data-go="home"] :is(svg,.nvi) { color: #fff !important; }
 @media (min-width:700px) {

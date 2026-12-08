@@ -37,7 +37,7 @@ html.riki-training-reduced *,html.riki-training-reduced *::before,html.riki-trai
 
 /* Simulated live ribbon: decorative sample art only, never a claimed win. */
 html.riki-local-visual-20261206 .feed .simfeed{position:relative;display:flex;align-items:center;gap:6px;height:100%;overflow:hidden}
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim{opacity:.72;filter:saturate(.85)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim{opacity:1;filter:saturate(1.14) brightness(1.08)}
 html.riki-local-visual-20261206 .feed .simtag{position:absolute;right:2px;bottom:2px;padding:1px 4px;border-radius:5px;background:rgba(0,0,0,.55);color:#d5cafa;font:700 8px/1.4 system-ui;letter-spacing:.06em}
 
 /* Backpack empty state, reference structure with training-safe copy. */
@@ -58,11 +58,17 @@ html.riki-local-visual-20261206 .feed .simfeed .fi.sim img{width:86%;height:86%;
 #profile .pbc .v img{flex:none}
 
 /* Reference live-tile palette (spec: --live #c058f0 #30dce8 #38a4ec #a05cf0 #b06cf4). */
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+1){background:linear-gradient(160deg,#c058f0,#6f2aa6)}
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+2){background:linear-gradient(160deg,#30dce8,#1b7f9e)}
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+3){background:linear-gradient(160deg,#38a4ec,#1f5fae)}
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+4){background:linear-gradient(160deg,#a05cf0,#5a2e9e)}
-html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+5){background:linear-gradient(160deg,#b06cf4,#6b35b8)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+1){background:linear-gradient(160deg,#d26bff,#7a2fbd)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+2){background:linear-gradient(160deg,#3fe9f6,#1f8fb0)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+3){background:linear-gradient(160deg,#4db6ff,#2168c4)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+4){background:linear-gradient(160deg,#b46bff,#6333ae)}
+html.riki-local-visual-20261206 .feed .simfeed .fi.sim:nth-child(5n+5){background:linear-gradient(160deg,#c47bff,#7439c9)}
+
+/* Backpack detail: local Lottie gift animation over the item art. */
+#backpack .rt-item-anim{position:relative;display:grid;place-items:center;width:100%;height:170px;margin:2px 0 10px;border-radius:18px;background:radial-gradient(circle at 50% 42%,#302a4d,#1e1e1e 70%);overflow:hidden}
+#backpack .rt-item-anim .rt-item-art{opacity:.35;filter:blur(.3px)}
+#backpack .rt-item-anim .rt-gift-lottie{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;display:block}
+#backpack .rt-item-anim .rt-gift-lottie svg{display:block;width:150px!important;height:150px!important}
 
 /* Free24 / Free: the reference art already carries the FREE label, so the
    extra footer row is removed and the art fills the card. */

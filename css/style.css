@@ -2188,7 +2188,7 @@ nav button{color:#9a9a9a;border-radius:14px;font-weight:600}
 nav button.on{background:#8774e124;color:#a99bff;box-shadow:none}
 nav button.on svg{stroke:#a99bff}
 nav button[data-go="home"]{border:1px solid #3a3a3a;background:#262626;margin:0 4px;flex:0 0 auto;padding:7px 14px}
-nav button[data-go="home"].on{background:#8774e124;border-color:#8774e166}
+nav button[data-go="home"].on{background:#2a2a2a;border-color:#343434}
 /* kartalar — tekis #262626, ingichka chegara */
 .tkc,.gd-card,.gd-stats,.gd-pool,.pbc,.vipl,.dc3-c{background:#262626!important;border:1px solid #303030!important;box-shadow:none}
 .tk{background:#2c2c2c!important;box-shadow:none}
@@ -2209,7 +2209,7 @@ input[type=number],input[type=text],input:not([type]),.inp,.dc3-in,.bbi,.gd-step
 nav button{font-size:13px;gap:4px}
 nav svg{width:25px;height:25px}
 nav button.on{background:transparent;color:#a99bff}
-nav button[data-go="home"].on{background:#8774e1;border-color:#8774e1;color:#fff;box-shadow:0 6px 16px -6px #8774e1aa}
+nav button[data-go="home"].on{background:#2a2a2a;border-color:#343434;color:#fff;box-shadow:none}
 nav button[data-go="home"].on svg{stroke:#fff}
 nav button:not([data-go="home"]).on{background:#8774e124}
 .bal .bv .balv small.dec{display:inline;color:inherit;font-size:.74em;font-weight:800}
@@ -2474,11 +2474,11 @@ nav {
   border-top: 1px solid #2c2c30 !important;
 }
 nav button[data-go="home"].on {
-  background: #8774e1 !important;
-  border: 2px solid #ffffff !important;
+  background: #242424 !important;
+  border: 1px solid #2e2e2e !important;
   border-radius: 16px !important;
   color: #fff !important;
-  box-shadow: 0 4px 18px rgba(135, 116, 225, 0.55) !important;
+  box-shadow: none !important;
 }
 
 /* Play Hub — Epic kabi rasmli kartalar */
