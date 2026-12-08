@@ -145,7 +145,7 @@ h4{margin:13px 0 7px;font-size:13px;font-weight:800}
 /* modal */
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
 .modal.on{display:flex}
-.mbox{width:100%;max-width:420px;max-height:86vh;overflow:auto;background:#303030;border:1px solid var(--line);border-radius:16px;animation:mz .2s}
+.mbox{width:100%;max-width:420px;max-height:86vh;overflow:auto;background:#1b1830;border:1px solid rgba(255,255,255,.08);border-radius:16px;animation:mz .2s;box-shadow:0 8px 32px rgba(0,0,0,.4)}
 @keyframes mz{from{transform:scale(.92);opacity:0}}
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:13px 13px 10px;border-bottom:1px solid var(--line);font-size:16px;font-weight:800}
 .mx{width:30px;height:30px;border-radius:50%;background:#3c3c3c;font-size:12px}
