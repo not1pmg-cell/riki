@@ -123,3 +123,33 @@ Hali qilinmagan (halol holat):
 - Legacy gift art hali `cdn.jsdelivr.net`/`raw.githubusercontent.com`dan
   yuklanadi va CSP tomonidan bloklanadi (31 ta konsol xabari sahifa
   yuklanishida, o'zgarishdan oldin ham mavjud edi).
+
+## Migratsiya 2 — 2026-12-08 (app shell, lokal assetlar, 11 animatsiya)
+
+- `js/app-shell.js` — route→React komponent reyestri: har bir ekran uchun bitta
+  root, `ENTER[id]` avtomatik bog'lanadi, `refresh/update/mountAll` API.
+  `js/training-react.js` endi backpack/invite/profile/leaderboard'ni shu shell
+  orqali mount qiladi (ad-hoc `createRoot` chaqiriqlari olib tashlandi).
+- `js/app.js` — training rejimida barcha sovg'a rasmlari `assets/box/i/*.webp`
+  dan olinadi (830 lokal fayl). `thumbURL/thumbRAW/modelURL/nftURL` endi CDN,
+  GitHub raw yoki fragment.com manzillarini qaytarmaydi; topilmasa chizilgan
+  sovg'a belgisi ishlatiladi. Natijada CSP siyosatini o'zgartirmasdan remote
+  so'rovlar va 31 ta CSP ogohlantirishi yo'q qilindi.
+- `js/screens.js` — training rejimida `.tgs` remote fetch butunlay o'chirildi
+  (lokal `lottie` + `LocalGift` ishlatiladi).
+- `js/local-gift-lottie.js` — hash bilan tasodifiy tanlash olib tashlandi.
+  11 semantik variant: gift, rocket, dice, star, coin, plush, flame, hat, food,
+  flower, vehicle. Har bir buyum nomi/materiali bo'yicha aniq qoidaga yoki
+  `VARIANT_OVERRIDES` jadvaliga bog'lanadi (126 katalog buyumi, 0 noma'lum).
+- `tools/training_capture.py` — offscreen `loading="lazy"` rasmlar uchun kutish
+  2.5 s bilan cheklandi (capture osilib qolmaydi).
+- `tools/training_visual_compare.py` — 20 reference kadr va 390px capture'ni
+  yonma-yon `visual-audit/compare/*.png` ga yig'adi.
+
+Tekshiruv (2026-12-08): `training_capture.py` 390x766 + 1280x800 =
+**46/46 clean**; konsol xatolari **0**, tashqi so'rovlar **0**, sahifada
+`pageerror` **0**; 11 animatsiya SVG shakllari bilan render bo'ldi; 126 sovg'a
+0 noma'lum variant. `training_pixel_diff.py` reference bilan farqni baribir
+yuqori ko'rsatadi (home 95.9%, backpack 62.1%) — sabab reference Telegram
+chrome'i, boshqa ekran holati va boshqa header; bu vizual moslik sertifikati
+emas.

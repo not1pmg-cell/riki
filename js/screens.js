@@ -2514,6 +2514,8 @@ function hqGfx() { hqTick() }
 window.RIKI_HQS = HQ; window.RIKI_GFX = g => { S.gfx = g; hqTick() };
 setInterval(hqTick, 1000); document.addEventListener('visibilitychange', hqTick);
 async function tgsData(path) {
+  // Training mode uses the local Lottie library; remote .tgs is never fetched.
+  if (LOCAL_POINTS_PREVIEW) throw new Error('local mode: remote .tgs disabled');
   if (HQ.cache[path]) return HQ.cache[path];
   HQ.cache[path] = (async () => {
     if (!window.DecompressionStream || !window.lottie) throw new Error('no-hq');

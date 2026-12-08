@@ -2,11 +2,12 @@
 import {r as React, c as Client, d as DOM} from './vendor/react-runtime.js';
 const h = React.createElement;
 import {Backpack,Invite,Profile} from './training-collection.js';
-import {LeaguePill,useTelegramBack} from './reference-components.js';
+import {useTelegramBack} from './reference-components.js';
 import {queryClient} from './query-client.js';
 import {useInventory,invalidateInventory} from './features/inventory.js';
 import {Leaderboard} from './features/leaderboard.js';
 import {LocalGift,giftVariant} from './local-gift-lottie.js';
+import {createAppShell} from './app-shell.js';
 const tabs = [['backpack','Backpack'],['invite','Invite'],['home','Home'],['leader','Leaderboard'],['earn','Earn']];
 const uz = {Backpack:'Inventar',Invite:'Taklif',Home:'Asosiy',Leaderboard:'Reyting',Earn:'Vazifalar'};
 function localLanguage(){try{return typeof LANG==='function'&&LANG()==='uz'?'uz':'en'}catch{return 'en'}}
@@ -43,14 +44,22 @@ function Settings(){
     h('div',{className:'rt-panel'},h('label',{className:'rt-row rt-toggle'},h('div',null,h('b',null,text('Reduce motion','Animatsiyani kamaytirish')),h('small',null,text('Reduce decorative transitions','Dekorativ o‘tishlarni kamaytirish'))),h('input',{type:'checkbox',checked:reduced,onChange:e=>setReduced(e.target.checked)})),h('div',{className:'rt-row'},h('div',null,h('b',null,text('Language','Til')),h('small',null,localLanguage()==='uz'?'O‘zbekcha':'English')),h('button',{type:'button',className:'rt-language',onClick:()=>window.setLang(localLanguage()==='uz'?'en':'uz')},localLanguage()==='uz'?'EN':'UZ'))),
     h('div',{className:'rt-panel rt-build'},h('b',null,text('Frontend build','Frontend versiyasi')),h('code',{'data-build':build||''},build||text('Build SHA unavailable','Build SHA mavjud emas'))));
 }
-// Backpack reads through the query cache, so any inventory mutation on any
-// screen invalidates one shared snapshot instead of re-reading the store.
+// Migrated screens read the shared local stores through hooks/props; the shell
+// owns their roots and registers them as the route enter handlers.
 function BackpackScreen(){
   const {data}=useInventory();
   return h(Backpack,{items:data||[],onRemove:id=>{
     try{if(typeof invDel==='function')invDel([id])}catch(e){}
     invalidateInventory();
   }});
+}
+function ProfileScreen(){
+  const [,force]=React.useState(0);
+  return h(Profile,{
+    key:S.anon?'anon':'named',
+    snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},
+    onAnonymous:value=>{S.anon=value;try{save()}catch(e){}force(n=>n+1)}
+  });
 }
 // Box wins open the legacy reward overlay; the training host decorates it with
 // the won item's own local animation variant instead of one shared animation.
@@ -73,27 +82,6 @@ function installRewardAnimation(){
   target.dataset.anim=variant;
  });
 }
-function installCollectionScreens(){
- const hosts=['backpack','invite','profile'].map(id=>document.getElementById(id));
- if(hosts.some(el=>!el))throw Error('Training screen host missing');
- const roots=Object.fromEntries(hosts.map(el=>{el.dataset.reactMounted='1';el.onclick=null;return [el.id,Client.createRoot(el)]}));
- const drawBackpack=()=>{invalidateInventory();roots.backpack.render(h(BackpackScreen))};
- const drawProfile=()=>roots.profile.render(h(Profile,{snapshot:{balance:S.bal,items:S.inv.length,anon:!!S.anon},onAnonymous:value=>{S.anon=value;save();drawProfile()}}));
- const drawInvite=()=>roots.invite.render(h(Invite));
- // The leaderboard is now a React screen: it owns #leader, reads the local
- // board through the query client and re-renders itself when the cache changes.
- const leader=document.getElementById('leader');
- let drawLeader=null;
- if(leader){
-  leader.dataset.reactMounted='1';
-  const leaderRoot=Client.createRoot(leader);
-  drawLeader=()=>leaderRoot.render(h(Leaderboard));
-  ENTER.leader=drawLeader;
- }
- bpRender=drawBackpack;ENTER.backpack=drawBackpack;ENTER.invite=drawInvite;ENTER.profile=drawProfile;
- DOM.flushSync(()=>{drawBackpack();drawInvite();drawProfile();if(drawLeader)drawLeader()});
- window.__rikiMigratedScreens=['backpack','invite','profile','settings','leader'];
-}
 export function mountTrainingReact(){
  if(!LOCAL_POINTS_PREVIEW)return false;
  const nav=document.getElementById('riki-reference-nav'),app=document.querySelector('.app');
@@ -101,10 +89,26 @@ export function mountTrainingReact(){
  const section=document.createElement('section');section.id='settings';section.className='screen';section.dataset.reactMounted='1';app.append(section);
  const navRoot=Client.createRoot(nav),settingsRoot=Client.createRoot(section);
  DOM.flushSync(()=>{navRoot.render(h(Navigation));settingsRoot.render(h(Settings))});
- nav.dataset.reactMounted='1';installCollectionScreens();installRewardAnimation();
+ nav.dataset.reactMounted='1';
+ const shell=createAppShell({enter:ENTER,router:window.RIKI_ROUTER});
+ shell.mountAll([
+  {id:'backpack',Component:BackpackScreen},
+  {id:'invite',Component:Invite},
+  {id:'profile',Component:ProfileScreen},
+  {id:'leader',Component:Leaderboard}
+ ]);
+ // The backpack query is invalidated on every enter so external inventory
+ // changes (box wins, sells) are reflected without a manual refresh.
+ const enterBackpack=ENTER.backpack, enterProfile=ENTER.profile;
+ ENTER.backpack=()=>{invalidateInventory();enterBackpack&&enterBackpack()};
+ ENTER.profile=()=>{enterProfile&&enterProfile()};
+ bpRender=()=>{invalidateInventory();shell.refresh('backpack')};
+ installRewardAnimation();
  if(typeof renderTasks==='function')renderTasks();
  // The router becomes authoritative once every screen has an enter handler.
  if(window.RIKI_ROUTER)window.RIKI_ROUTER.start();
+ window.__rikiShell=shell;
  window.__rikiQueryCache=queryClient;
+ window.__rikiMigratedScreens=shell.ids().concat(['settings']);
  window.__rikiTrainingReact=true;return true;
 }

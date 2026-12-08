@@ -115,13 +115,39 @@ let BYPRICE = [...GIFTS].sort((a, b) => a.p - b.p);
 let NFTS = [];
 function buildNFTS() { NFTS = []; GIFTS.forEach(g => { NFTS.push({ g, m: null, ms: null, p: g.p }); g.mods.forEach(([m, ms, mp]) => { if (mp >= g.p * .6) NFTS.push({ g, m, ms, p: mp }) }) }); NFTS.sort((a, b) => a.p - b.p) }
 buildNFTS();
-// rasm: jsDelivr -> GitHub raw -> fragment -> chizilgan sovg'a belgisi (emoji emas)
-const thumbURL = g => g.img || `${ASSET}webp/by_name/${g.sh}.webp`;   // g.img — kadrdan kesilgan rasm (katalogda yo'q yangi sovg'alar)
-const thumbRAW = g => g.img || `${RAWB}webp/by_name/${g.sh}.webp`;
-const fragURL = g => `https://fragment.com/file/gifts/${g.slug}/thumb.webp`;
-const modelURL = (g, ms) => `${ASSET}models/${g.sh}/${ms}.webp`;
-const modelRAW = (g, ms) => `${RAWB}models/${g.sh}/${ms}.webp`;
-const nftURL = (g, n) => `https://nft.fragment.com/gift/${g.slug}-${n}.webp`;
+// Training mode resolves every gift image from the local box art that ships in
+// the repo (assets/box/i/*.webp). It never contacts a CDN, so the page's
+// img-src/connect-src policy stays unchanged and no remote request is refused.
+const LOCAL_ART = { ready: false, bySlug: Object.create(null), byName: Object.create(null), byModel: Object.create(null) };
+function localArtInit() {
+  if (LOCAL_ART.ready) return;
+  if (!window.BOXDATA) return; // boxdata.js loads right after app.js
+  LOCAL_ART.ready = true;
+  Object.values(window.BOXDATA || {}).forEach(list => (Array.isArray(list) ? list : []).forEach(row => {
+    if (!Array.isArray(row) || !row[3] || row[0] === 'bal' || row[0] === 'none') return;
+    const key = row[3];
+    if (row[4]) LOCAL_ART.bySlug[String(row[4]).toLowerCase()] = key;
+    if (row[0]) LOCAL_ART.byName[String(row[0]).toLowerCase()] = key;
+    if (row[5]) LOCAL_ART.byModel[String(row[5]).toLowerCase()] = key;
+  }));
+}
+function localArtKey(g, ms) {
+  localArtInit();
+  if (ms) { const k = LOCAL_ART.byModel[String(ms).toLowerCase()]; if (k) return k; }
+  if (!g) return '';
+  return LOCAL_ART.bySlug[String(g.sh || '').toLowerCase()] || LOCAL_ART.byName[String(g.n || '').toLowerCase()] || '';
+}
+function localArtSrc(g, ms) {
+  const key = localArtKey(g, ms);
+  return key ? 'assets/box/i/' + key + '.webp' : '';
+}
+// rasm: training rejimida faqat lokal fayl → jsDelivr → GitHub raw → fragment → chizilgan belgi
+const thumbURL = g => LOCAL_POINTS_PREVIEW ? localArtSrc(g) : (g.img || `${ASSET}webp/by_name/${g.sh}.webp`);
+const thumbRAW = g => LOCAL_POINTS_PREVIEW ? '' : (g.img || `${RAWB}webp/by_name/${g.sh}.webp`);
+const fragURL = g => LOCAL_POINTS_PREVIEW ? '' : `https://fragment.com/file/gifts/${g.slug}/thumb.webp`;
+const modelURL = (g, ms) => LOCAL_POINTS_PREVIEW ? localArtSrc(g, ms) : `${ASSET}models/${g.sh}/${ms}.webp`;
+const modelRAW = (g, ms) => LOCAL_POINTS_PREVIEW ? '' : `${RAWB}models/${g.sh}/${ms}.webp`;
+const nftURL = (g, n) => LOCAL_POINTS_PREVIEW ? '' : `https://nft.fragment.com/gift/${g.slug}-${n}.webp`;
 const GBOXSVG = '<svg viewBox="0 0 48 48" class="gfbs"><rect x="7" y="19" width="34" height="23" rx="4" fill="currentColor" opacity=".28"/><rect x="5" y="13" width="38" height="9" rx="3" fill="currentColor" opacity=".55"/><rect x="21" y="13" width="6" height="29" fill="currentColor"/><path d="M24 13c-3-7-11-8-11-3s8 3 11 3zm0 0c3-7 11-8 11-3s-8 3-11 3z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function gfb(img) { // keyingi manbaga o'tadi; hammasi tugasa — sovg'a qutisi belgisi
   const urls = (img.dataset.u || '').split('|').filter(Boolean), step = +(img.dataset.s || 0);
@@ -133,11 +159,12 @@ function gfb(img) { // keyingi manbaga o'tadi; hammasi tugasa — sovg'a qutisi 
 const IMGOK = new Set();
 function gld(img) { IMGOK.add(img.getAttribute('src')); const w = img.parentElement; if (w) w.classList.remove('ld') }
 window.gfb = gfb; window.gld = gld;
-const GI = (g, cls = '') => { if (g && typeof g.g === 'number' && !g.sh) return GII(g, cls); const u = thumbURL(g), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${thumbRAW(g)}|${fragURL(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };   // element (it) berilsa — haqiqiy NFT (model) rasmi
-const GIM = (g, ms, cls = '') => { if (!ms) return GI(g, cls); const u = modelURL(g, ms), ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${modelRAW(g, ms)}|${thumbURL(g)}|${thumbRAW(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };
+const GIPH = g => `<span class="gfb" title="${esc((g && g.n) || '')}">${GBOXSVG}</span>`;
+const GI = (g, cls = '') => { if (g && typeof g.g === 'number' && !g.sh) return GII(g, cls); const u = thumbURL(g); if (!u) return `<span class="gi-wrap ${cls}">${GIPH(g)}</span>`; const ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${thumbRAW(g)}|${fragURL(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };   // element (it) berilsa — haqiqiy NFT (model) rasmi
+const GIM = (g, ms, cls = '') => { if (!ms) return GI(g, cls); const u = modelURL(g, ms); if (!u) return GI(g, cls); const ok = IMGOK.has(u); return `<span class="gi-wrap ${ok ? '' : 'ld'} ${cls}"><img class="gim" src="${u}" data-u="${modelRAW(g, ms)}|${thumbURL(g)}|${thumbRAW(g)}" ${ok ? '' : 'loading="lazy"'} alt="${esc(g.n)}" onload="gld(this)" onerror="gfb(this)"></span>` };
 const GII = (it, cls = '') => { const im = it.img || (window.BDIMG && it.sh && GBS[it.sh] && GBS[it.sh].img && (window.BDIMG[`${it.sh}|${it.m || ''}|${it.v}`] || GBS[it.sh].img.replace(/^assets\/box\/i\/|\.webp$/g, ''))); return im ? `<span class="gi-wrap ${cls}"><img class="gim" src="assets/box/i/${im}.webp" alt="" draggable="false"></span>` : GIM(GIFTS[it.g], it.ms, cls) };
 const itName = it => GIFTS[it.g].n + (it.m ? ' · ' + it.m : '');
-const GIN = (g, n, cls = 'nftimg') => `<img class="${cls}" src="${nftURL(g, n)}" data-u="${thumbURL(g)}|${thumbRAW(g)}" loading="lazy" alt="${esc(g.n)}" onerror="gfb(this)">`;
+const GIN = (g, n, cls = 'nftimg') => { const u = nftURL(g, n); return u ? `<img class="${cls}" src="${u}" data-u="${thumbURL(g)}|${thumbRAW(g)}" loading="lazy" alt="${esc(g.n)}" onerror="gfb(this)">` : GI(g, cls); };
 
 async function loadLivePrices() {
   const urls = [RAWB + 'Gifts_Details.json?t=' + Math.floor(Date.now() / 6e5), ASSET + 'Gifts_Details.json'];

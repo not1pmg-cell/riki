@@ -135,7 +135,9 @@ def run(output, viewports, shots_only):
                                     break
                                 page.wait_for_timeout(100)
                             page.wait_for_timeout(600)
-                            page.evaluate("(sel)=>Promise.all([...document.querySelectorAll(sel+' img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))", f"#{target}")
+                            # Offscreen lazy images may never start loading, so the wait is
+                            # capped: the screenshot must not depend on unrelated lazy art.
+                            page.evaluate("(sel)=>Promise.race([Promise.all([...document.querySelectorAll(sel+' img')].filter(i=>!i.complete && i.loading!=='lazy').map(i=>new Promise(r=>{i.onload=i.onerror=r}))), new Promise(r=>setTimeout(r,2500))])", f"#{target}")
                             page.wait_for_timeout(150)
                             if not shots_only:
                                 check(page, screen, modal)

@@ -201,23 +201,187 @@ const coin = doc('RIKI practice coin', [
   })
 ]);
 
-export const ANIMATIONS = { gift, rocket, dice, star, coin };
+const plush = doc('RIKI practice plush', [
+  layer({
+    ind: 1, name: 'shadow', position: [100, 156, 0], groups: [ellipse(92, 18, [0.15, 0.1, 0.25, 1], [0, 0])],
+    scale: keyframes([[0, [100, 100, 100]], [30, [86, 100, 100]], [60, [100, 100, 100]]]),
+    opacity: { a: 0, k: 55 }
+  }),
+  layer({
+    ind: 2, name: 'body', position: [100, 112, 0],
+    groups: [
+      ellipse(96, 92, PURPLE, [0, 0]),
+      ellipse(28, 28, LIGHT, [-46, -34]),
+      ellipse(28, 28, LIGHT, [46, -34]),
+      ellipse(10, 10, SILVER, [-18, -6]),
+      ellipse(10, 10, SILVER, [18, -6])
+    ],
+    scale: keyframes([[0, [100, 100, 100]], [15, [114, 88, 100]], [30, [94, 106, 100]], [45, [104, 96, 100]], [60, [100, 100, 100]]])
+  }),
+  layer({
+    ind: 3, name: 'sparkle', position: [152, 58, 0], groups: [ellipse(12, 12, GOLD, [0, 0])],
+    scale: keyframes([[0, [30, 30, 100]], [22, [110, 110, 100]], [44, [30, 30, 100]], [60, [30, 30, 100]]])
+  })
+]);
+
+const flame = doc('RIKI practice flame', [
+  layer({
+    ind: 1, name: 'halo', position: [100, 108, 0], groups: [ringShape()],
+    opacity: keyframes([[0, [20]], [30, [55]], [60, [20]]]),
+    scale: keyframes([[0, [80, 80, 100]], [30, [104, 104, 100]], [60, [80, 80, 100]]])
+  }),
+  layer({
+    ind: 2, name: 'flame', position: [100, 120, 0],
+    groups: [
+      ellipse(74, 108, ORANGE, [0, 0]),
+      ellipse(44, 70, GOLD, [0, 12]),
+      ellipse(18, 30, LIGHT, [0, 24])
+    ],
+    rotation: keyframes([[0, [-3]], [20, [2]], [40, [-1]], [60, [-3]]]),
+    scale: keyframes([[0, [96, 104, 100]], [18, [104, 94, 100]], [36, [98, 108, 100]], [60, [96, 104, 100]]])
+  }),
+  layer({
+    ind: 3, name: 'ember', position: [140, 62, 0], groups: [ellipse(12, 12, GOLD, [0, 0])],
+    scale: keyframes([[0, [40, 40, 100]], [26, [120, 120, 100]], [52, [40, 40, 100]], [60, [40, 40, 100]]]),
+    opacity: keyframes([[0, [30]], [26, [100]], [52, [30]], [60, [30]]])
+  })
+]);
+
+const hat = doc('RIKI practice hat', [
+  layer({
+    ind: 1, name: 'brim', position: [100, 142, 0], groups: [ellipse(104, 24, PURPLE, [0, 0]), ellipse(104, 10, LIGHT, [0, -6])],
+    scale: keyframes([[0, [100, 100, 100]], [30, [106, 100, 100]], [60, [100, 100, 100]]])
+  }),
+  layer({
+    ind: 2, name: 'dome', position: [100, 108, 0],
+    groups: [
+      ellipse(84, 78, PURPLE, [0, 0]),
+      rect(88, 16, 8, GOLD, [0, 26]),
+      ellipse(84, 30, LIGHT, [0, -18])
+    ],
+    rotation: keyframes([[0, [-6]], [30, [6]], [60, [-6]]])
+  }),
+  layer({
+    ind: 3, name: 'sparkle', position: [148, 58, 0], groups: [ellipse(12, 12, GOLD, [0, 0])],
+    scale: keyframes([[0, [30, 30, 100]], [24, [110, 110, 100]], [48, [30, 30, 100]], [60, [30, 30, 100]]])
+  })
+]);
+
+const food = doc('RIKI practice treat', [
+  layer({
+    ind: 1, name: 'plate', position: [100, 150, 0], groups: [ellipse(116, 22, [0.25, 0.22, 0.35, 1], [0, 0])]
+  }),
+  layer({
+    ind: 2, name: 'stack', position: [100, 118, 0],
+    groups: [
+      ellipse(96, 54, GOLD, [0, 12]),
+      ellipse(90, 46, ORANGE, [0, -8]),
+      rect(74, 14, 7, LIGHT, [0, 4]),
+      ellipse(16, 16, PURPLE, [0, -34])
+    ],
+    rotation: keyframes([[0, [-3]], [24, [3]], [48, [-2]], [60, [-3]]]),
+    scale: keyframes([[0, [100, 100, 100]], [30, [104, 98, 100]], [60, [100, 100, 100]]])
+  })
+]);
+
+const flower = doc('RIKI practice bloom', [
+  layer({
+    ind: 1, name: 'stem', position: [100, 142, 0], groups: [rect(10, 66, 5, [0.4, 0.7, 0.42, 1], [0, 0])]
+  }),
+  layer({
+    ind: 2, name: 'petals', position: [100, 88, 0],
+    groups: [
+      ellipse(44, 44, LIGHT, [0, -30]),
+      ellipse(44, 44, LIGHT, [28, 14]),
+      ellipse(44, 44, LIGHT, [18, 34]),
+      ellipse(44, 44, LIGHT, [-18, 34]),
+      ellipse(44, 44, LIGHT, [-28, 14]),
+      ellipse(28, 28, GOLD, [0, 4])
+    ],
+    rotation: keyframes([[0, [0]], [30, [14]], [60, [0]]]),
+    scale: keyframes([[0, [94, 94, 100]], [30, [104, 104, 100]], [60, [94, 94, 100]]])
+  }),
+  layer({
+    ind: 3, name: 'pollen', position: [150, 66, 0], groups: [ellipse(10, 10, GOLD, [0, 0])],
+    scale: keyframes([[0, [30, 30, 100]], [22, [110, 110, 100]], [44, [30, 30, 100]], [60, [30, 30, 100]]])
+  })
+]);
+
+const vehicle = doc('RIKI practice ride', [
+  layer({
+    ind: 1, name: 'wheels', position: [100, 146, 0],
+    groups: [ellipse(26, 26, [0.18, 0.18, 0.22, 1], [-32, 0]), ellipse(26, 26, [0.18, 0.18, 0.22, 1], [32, 0])],
+    rotation: keyframes([[0, [0]], [60, [360]]])
+  }),
+  layer({
+    ind: 2, name: 'body', position: [100, 118, 0],
+    groups: [
+      rect(104, 36, 14, PURPLE, [0, 0]),
+      rect(52, 26, 10, LIGHT, [8, -28]),
+      ellipse(12, 12, GOLD, [-26, -6]),
+      rect(18, 12, 4, GOLD, [36, 2])
+    ],
+    rotation: keyframes([[0, [-2]], [30, [2]], [60, [-2]]]),
+    scale: keyframes([[0, [100, 100, 100]], [30, [104, 100, 100]], [60, [100, 100, 100]]])
+  })
+]);
+
+export const ANIMATIONS = { gift, rocket, dice, star, coin, plush, flame, hat, food, flower, vehicle };
 export const VARIANTS = Object.keys(ANIMATIONS);
 
-function hashText(text) {
-  let hash = 0;
-  for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
-  return hash;
-}
+// Every item is bound to an animation by what the item is, not by a hash.
+// Explicit entries cover the catalog's headline gifts; the ordered rules cover
+// the rest of the 830 local items by name/material.
+const VARIANT_OVERRIDES = {
+  'durovs cap': 'hat',
+  'heroic helmet': 'hat',
+  'neko helmet': 'hat',
+  'khabibs papakha': 'hat',
+  'top hat': 'hat',
+  'witch hat': 'hat',
+  'santa hat': 'hat',
+  'jester hat': 'hat',
+  'stellar rocket': 'rocket',
+  'astral shard': 'star',
+  'ion gem': 'star',
+  'heart locket': 'coin',
+  'magic potion': 'coin',
+  'nail bracelet': 'coin',
+  'bonded ring': 'coin',
+  'diamond ring': 'coin',
+  'signet ring': 'coin',
+  'cupid charm': 'coin',
+  'plush pepe': 'plush',
+  'scared cat': 'plush',
+  'precious peach': 'plush',
+  'chill flame': 'flame',
+  'trojan horse': 'gift',
+  'ghostface': 'gift'
+};
 
-/** Stable per-item variant: the same gift always animates the same way. */
+const VARIANT_RULES = [
+  [/rocket|raketa|ship|falcon|kosmos/, 'rocket'],
+  [/dice|kubik|cube|zar/, 'dice'],
+  [/flame|fire|burn|inferno|ember|blaze|candle|sparkler|cigar/, 'flame'],
+  [/rose|flower|bouquet|posy|wreath|sakura|blossom|petal/, 'flower'],
+  [/cake|cookie|brownie|ice cream|ramen|wine|drink|egg|candy|lollipop|lol pop|biscuit|mousse|chocolate|waffle/, 'food'],
+  [/hat|cap\b|helmet|papakha|beanie|crown/, 'hat'],
+  [/plush|pepe|cat\b|dog\b|bear|bunny|peach|pet\b|panda|toy|hamster|fox|owl|frog|chimp|snake|bird|horse/, 'plush'],
+  [/low rider|surfboard|board\b|broom|sleigh|float|stiletto|heels|car\b/, 'vehicle'],
+  [/ring|locket|coin|bracelet|charm|cup\b|watch|pendant|amulet|medal|bell|key|bottle|lamp/, 'coin'],
+  [/star|yulduz|snow|pearl|diamond|gem|shard|crystal|astral|ion|eye\b/, 'star'],
+  [/box|bag|bundle|pack|stocking|basket|brick|pot\b|jar\b/, 'gift']
+];
+
+const normaliseName = text => String(text || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** The animation this item is bound to; deterministic and semantic. */
 export function giftVariant(item = {}) {
-  const text = [item.name, item.m, item.g, item.id].filter(Boolean).join(' ').toLowerCase();
-  if (/rocket|raketa|ship|falcon|kosmos/.test(text)) return 'rocket';
-  if (/dice|kubik|cube|zar/.test(text)) return 'dice';
-  if (/star|yulduz|snow|pearl|diamond|gem|shard|crystal|astral|ion/.test(text)) return 'star';
-  if (/coin|tang|gold|gram|ring|locket|ton/.test(text)) return 'coin';
-  return VARIANTS[hashText(text || 'riki-gift') % VARIANTS.length];
+  const name = normaliseName(item.name);
+  if (VARIANT_OVERRIDES[name]) return VARIANT_OVERRIDES[name];
+  const text = [item.name, item.m, item.g, item.slug].filter(Boolean).join(' ').toLowerCase();
+  for (const [pattern, variant] of VARIANT_RULES) if (pattern.test(text)) return variant;
+  return 'gift';
 }
 
 const reducedMotion = () =>
