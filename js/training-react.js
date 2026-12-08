@@ -8,6 +8,7 @@ import {Home} from './features/home.js';
 import {Playhub} from './features/playhub.js';
 import {Pvphub} from './features/pvphub.js';
 import {Boxp} from './features/boxp.js';
+import {LegacyScreen} from './features/legacy-screen.js';
 import {useTelegramBack, halfStep, normaliseBetAmount, BET_STEPS, MIN_BET, MAX_BET, DENOMINATION} from './reference-components.js';
 import {queryClient, useMutation} from './query-client.js';
 import {useInventory, invalidateInventory} from './features/inventory.js';
@@ -108,6 +109,12 @@ export function mountTrainingReact(){
  window.__rikiFeedReact=true;
  window.__rikiPvphubReact=true;
  window.__rikiBoxReact=true;
+ const LEGACY_SCREEN_IDS=['spins','dice','plinko','mines','upgrade','crafts','race','rocket','pvp','tvt'];
+ LEGACY_SCREEN_IDS.forEach(id=>{ window['__riki'+id.charAt(0).toUpperCase()+id.slice(1)+'React']=true; });
+ // Capture the legacy screen markup and init handlers before React owns the hosts.
+ window.RIKI_SHELLS=window.RIKI_SHELLS||{};
+ window.RIKI_LEGACY_ENTER=window.RIKI_LEGACY_ENTER||{};
+ LEGACY_SCREEN_IDS.forEach(id=>{const el=document.getElementById(id);if(el)window.RIKI_SHELLS[id]=el.innerHTML; if(typeof ENTER!=='undefined' && typeof ENTER[id]==='function') window.RIKI_LEGACY_ENTER[id]=ENTER[id]});
  shell.mountAll([
   {id:'home',Component:Home},
   {id:'playhub',Component:Playhub},
@@ -118,7 +125,8 @@ export function mountTrainingReact(){
   {id:'profile',Component:ProfileScreen},
   {id:'leader',Component:Leaderboard},
   {id:'earn',Component:Earn},
-  {id:'daily',Component:Daily}
+  {id:'daily',Component:Daily},
+  ...LEGACY_SCREEN_IDS.map(id=>({id,Component:LegacyScreen,props:{id}}))
  ]);
  // The backpack query is invalidated on every enter so external inventory
  // changes (box wins, sells) are reflected without a manual refresh.
