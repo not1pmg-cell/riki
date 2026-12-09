@@ -1133,16 +1133,6 @@ html.riki-pvt-active :is(#gdM,#rdM,#tvRM,#pfM) .mbox {
   background-color:#1f1e24!important; border:1px solid #ffffff12!important;
   max-width:min(440px,100vw)!important;
 }
-.pvt-amount-tools[hidden] { display:none!important; }
-html.riki-pvt-active .pvt-amount-tools:not([hidden]) {
-  display:grid; grid-template-columns:30px minmax(0,1fr) 30px; gap:8px; align-items:center;
-}
-html.riki-pvt-active .pvt-amount-tools button {
-  height:30px; width:30px; border:1px solid #ffffff12; border-radius:9px;
-  background:#292929; color:#fff; font-size:18px;
-}
-html.riki-pvt-active .pvt-amount-tools input[type=range] { width:100%; min-width:0; accent-color:#f5b819; }
-html.riki-pvt-active.pvt-practice-controls { --pvt-dock-h:181px; }
 @media(min-width:700px) {
   html.riki-pvt-active nav { height:var(--pvt-footer)!important; }
   html.riki-pvt-active nav .in { max-width:var(--pvt-column)!important; }

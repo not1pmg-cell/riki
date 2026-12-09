@@ -1,5 +1,7 @@
 # reference_files — 52 fayl: tekshiruv va integratsiya natijasi
 
+> **Holat eslatmasi (2026-12-10):** Quyidagi jadval tarixiy port/adaptatsiya qaydidir, 52 ta original bundle faol ishlayotganini anglatmaydi. Hozirgi `index.html` vanilla RIKI ilovasini yuklaydi; original Epic React entry bundle'lari ulanmagan. Joriy holat va runtime/API talablari `INTEGRATION_STATUS.md` da; 52 faylning alohida import/load natijalari `MODULE_AUDIT.md` da.
+
 Manba: `RIKI_52_original_codes(2).zip` (50 JS + 2 CSS, Vite production bundle).
 Papka faqat mos yozuvlar uchun ochilgan; mavjud fayllar ustidan yozilmagan.
 

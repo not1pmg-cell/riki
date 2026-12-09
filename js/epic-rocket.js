@@ -248,21 +248,6 @@ function ui(now){
   }
 }
 (function loop(now) { if (cur === 'rocket' && !document.hidden) { draw(now); ui(now); } else { lastFrame=0; } requestAnimationFrame(loop); })(performance.now());
-// Local non-monetary practice only: reflect the existing click handler
-// immediately and suppress accidental duplicate clicks.
-const rkButton=document.getElementById('rkBtn');
-const isPointsPractice=()=>typeof CFG!=='undefined' && /^(points?|practice points)$/i.test(String(CFG.CUR||'').trim()) && (LOCAL_POINTS_PREVIEW || (!CFG.API_URL && !new URLSearchParams(location.search).has('api'))) && (typeof NET==='undefined'||!NET.on);
-let practiceClickUntil=0;
-rkButton.addEventListener('click',event=>{
-  if(!isPointsPractice())return;
-  const now=performance.now();
-  if(now<practiceClickUntil){event.preventDefault();event.stopImmediatePropagation();return;}
-  if(RK.phase==='fly'&&RK.my&&!RK.my.out){
-    practiceClickUntil=now+600;
-    const round=RK.round,player=RK.my;
-    queueMicrotask(()=>{if(isPointsPractice()&&RK.round===round&&player.out){listAt=-Infinity;ui(performance.now());}});
-  }
-},true);
 // sarlavha: Rocket ekranida body.e-rk
 const _go = window.go;
 window.go = go = function (id, np) { _go(id, np); if (id !== 'rocket') rkHide(); document.body.classList.toggle('e-rk', id === 'rocket'); document.body.dataset.cur = id };

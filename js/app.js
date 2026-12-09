@@ -2,18 +2,6 @@
 // =====================================================================
 //  RIKI — Telegram Mini App (demo). Barcha o'yinlar shu faylda.
 // =====================================================================
-// Isolated training host marks the HTML; a query parameter alone cannot enable training on production.
-// An isolated build (the Pages artifact and the local server both stamp
-// data-riki-training="isolated") always runs the virtual-GRAM simulation, even
-// when Telegram opens it without a ?practice=1 query.
-const RIKI_ISOLATED = document.documentElement.dataset.rikiTraining === 'isolated';
-// Simulation hosts: a loopback server, an artifact stamped as isolated, or the
-// static Pages origin. On Pages the simulation stays opt-in (?practice=1) so a
-// plain link keeps behaving exactly as before.
-const RIKI_LOOPBACK = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const RIKI_PAGES_SIM = /\.github\.io$/i.test(location.hostname);
-const RIKI_PRACTICE_QUERY = new URLSearchParams(location.search).get('practice') === '1';
-const LOCAL_POINTS_PREVIEW = RIKI_ISOLATED || ((RIKI_LOOPBACK || RIKI_PAGES_SIM) && RIKI_PRACTICE_QUERY);
 // Ported reference bet math (base unit = 100 000). Used by screens.js bet panels.
 (function () {
   const DENOMINATION = 1e5;
@@ -112,10 +100,7 @@ const CFG = {
   if (gb) CFG.GIFT_BOT = gb } catch (e) {} })();
 
 // ---------- Telegram ----------
-if (LOCAL_POINTS_PREVIEW) {
-  Object.assign(CFG, { CUR: 'GRAM', START_BALANCE: 100, STORAGE_KEY: 'riki_local_points_v5', API_URL: '', ADMIN_IDS: [], BOT_USERNAME: '', GIFT_BOT: '' });
-}
-const tg = !LOCAL_POINTS_PREVIEW && window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#2a2a2d'); tg.setBackgroundColor('#1e1e20'); tg.disableVerticalSwipes && tg.disableVerticalSwipes() } catch (e) {} }
 const TGU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: 'Guest' };
 const ME = TGU.username || TGU.first_name || 'Siz';
@@ -203,39 +188,12 @@ let BYPRICE = [...GIFTS].sort((a, b) => a.p - b.p);
 let NFTS = [];
 function buildNFTS() { NFTS = []; GIFTS.forEach(g => { NFTS.push({ g, m: null, ms: null, p: g.p }); g.mods.forEach(([m, ms, mp]) => { if (mp >= g.p * .6) NFTS.push({ g, m, ms, p: mp }) }) }); NFTS.sort((a, b) => a.p - b.p) }
 buildNFTS();
-// Training mode resolves every gift image from the local box art that ships in
-// the repo (assets/box/i/*.webp). It never contacts a CDN, so the page's
-// img-src/connect-src policy stays unchanged and no remote request is refused.
-const LOCAL_ART = { ready: false, bySlug: Object.create(null), byName: Object.create(null), byModel: Object.create(null) };
-function localArtInit() {
-  if (LOCAL_ART.ready) return;
-  if (!window.BOXDATA) return; // boxdata.js loads right after app.js
-  LOCAL_ART.ready = true;
-  Object.values(window.BOXDATA || {}).forEach(list => (Array.isArray(list) ? list : []).forEach(row => {
-    if (!Array.isArray(row) || !row[3] || row[0] === 'bal' || row[0] === 'none') return;
-    const key = row[3];
-    if (row[4]) LOCAL_ART.bySlug[String(row[4]).toLowerCase()] = key;
-    if (row[0]) LOCAL_ART.byName[String(row[0]).toLowerCase()] = key;
-    if (row[5]) LOCAL_ART.byModel[String(row[5]).toLowerCase()] = key;
-  }));
-}
-function localArtKey(g, ms) {
-  localArtInit();
-  if (ms) { const k = LOCAL_ART.byModel[String(ms).toLowerCase()]; if (k) return k; }
-  if (!g) return '';
-  return LOCAL_ART.bySlug[String(g.sh || '').toLowerCase()] || LOCAL_ART.byName[String(g.n || '').toLowerCase()] || '';
-}
-function localArtSrc(g, ms) {
-  const key = localArtKey(g, ms);
-  return key ? 'assets/box/i/' + key + '.webp' : '';
-}
-// rasm: training rejimida faqat lokal fayl → jsDelivr → GitHub raw → fragment → chizilgan belgi
-const thumbURL = g => LOCAL_POINTS_PREVIEW ? localArtSrc(g) : (g.img || `${ASSET}webp/by_name/${g.sh}.webp`);
-const thumbRAW = g => LOCAL_POINTS_PREVIEW ? '' : (g.img || `${RAWB}webp/by_name/${g.sh}.webp`);
-const fragURL = g => LOCAL_POINTS_PREVIEW ? '' : `https://fragment.com/file/gifts/${g.slug}/thumb.webp`;
-const modelURL = (g, ms) => LOCAL_POINTS_PREVIEW ? localArtSrc(g, ms) : `${ASSET}models/${g.sh}/${ms}.webp`;
-const modelRAW = (g, ms) => LOCAL_POINTS_PREVIEW ? '' : `${RAWB}models/${g.sh}/${ms}.webp`;
-const nftURL = (g, n) => LOCAL_POINTS_PREVIEW ? '' : `https://nft.fragment.com/gift/${g.slug}-${n}.webp`;
+const thumbURL = g => g.img || `${ASSET}webp/by_name/${g.sh}.webp`;
+const thumbRAW = g => g.img || `${RAWB}webp/by_name/${g.sh}.webp`;
+const fragURL = g => `https://fragment.com/file/gifts/${g.slug}/thumb.webp`;
+const modelURL = (g, ms) => `${ASSET}models/${g.sh}/${ms}.webp`;
+const modelRAW = (g, ms) => `${RAWB}models/${g.sh}/${ms}.webp`;
+const nftURL = (g, n) => `https://nft.fragment.com/gift/${g.slug}-${n}.webp`;
 const GBOXSVG = '<svg viewBox="0 0 48 48" class="gfbs"><rect x="7" y="19" width="34" height="23" rx="4" fill="currentColor" opacity=".28"/><rect x="5" y="13" width="38" height="9" rx="3" fill="currentColor" opacity=".55"/><rect x="21" y="13" width="6" height="29" fill="currentColor"/><path d="M24 13c-3-7-11-8-11-3s8 3 11 3zm0 0c3-7 11-8 11-3s-8 3-11 3z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function gfb(img) { // keyingi manbaga o'tadi; hammasi tugasa — sovg'a qutisi belgisi
   const urls = (img.dataset.u || '').split('|').filter(Boolean), step = +(img.dataset.s || 0);
@@ -274,7 +232,7 @@ async function loadLivePrices() {
   return false;
 }
 // model narxini jonli tekshirish (yutilgan NFT uchun)
-async function liveModelPrice(g, m) { if (LOCAL_POINTS_PREVIEW) return null; try { const r = await fetch(RAWB + `models/${g.sh}/prices.json?t=` + Math.floor(Date.now() / 6e5)); const d = await r.json(); const v = d.models && (d.models[m] ?? d.models[m.replace(/'/g, '’')]); return v > 0 ? +v : null } catch (e) { return null } }
+async function liveModelPrice(g, m) { try { const r = await fetch(RAWB + `models/${g.sh}/prices.json?t=` + Math.floor(Date.now() / 6e5)); const d = await r.json(); const v = d.models && (d.models[m] ?? d.models[m.replace(/'/g, '’')]); return v > 0 ? +v : null } catch (e) { return null } }
 const priceDate = () => new Date(PRICE_TS).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 // =====================================================================
@@ -326,8 +284,6 @@ function showRes(win, g, title, sub) {
   o.className = 'res-ov on' + (win ? '' : ' lose');
   o.innerHTML = `<div class="big tiers${g ? tierOf(g.p) : 3}">${g ? GI(g).replace('loading="lazy"', '') : '<span class="gfb" style="font-size:67px">💥</span>'}</div><b>${title}</b><span>${sub || ''}</span><button>OK</button>`;
   o.querySelector('button').onclick = () => o.classList.remove('on');
-  // The training host attaches the won item's own local animation.
-  if (LOCAL_POINTS_PREVIEW) window.dispatchEvent(new CustomEvent('riki:reward', { detail: { win: !!win, gift: g || null } }));
   hapN(win ? 'success' : 'error');
 }
 
@@ -391,7 +347,6 @@ function renderScreen(id) {
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) { try { id === 'home' ? tg.BackButton.hide() : tg.BackButton.show() } catch (e) {} }
   ENTER[id] && ENTER[id]();
-  if (LOCAL_POINTS_PREVIEW) window.dispatchEvent(new CustomEvent('riki:routechange', {detail:{id}}));
   hap();
 }
 function go(id, noPush) {
@@ -508,7 +463,7 @@ function feedTick() {
 // =====================================================================
 //  1) ROCKET (Crash)
 // =====================================================================
-const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: (() => { try { return JSON.parse(localStorage.getItem(LOCAL_POINTS_PREVIEW ? 'riki_local_points_rk_hist' : 'rk_hist') || '[]') } catch (e) { return [] } })(), round: 10231 };
+const RK = { phase: 'wait', t0: 0, waitEnd: 0, crash: 1, m: 1, bets: [], my: null, next: null, hist: (() => { try { return JSON.parse(localStorage.getItem('rk_hist') || '[]') } catch (e) { return [] } })(), round: 10231 };
 function rkCrashPoint() { const r = Math.random(); if (r < 0.03) return 1; return Math.min(1000, Math.max(1, Math.floor(0.97 / (1 - r) * 100) / 100)) }
 const RK_CURVE = [[0, 1.00], [0.55, 1.00], [1.07, 1.01], [1.54, 1.04], [2.54, 1.20], [3.06, 1.33], [3.56, 1.44], [4.04, 1.57], [4.56, 1.74], [5.05, 1.91], [5.54, 2.06], [6.07, 2.27], [6.57, 2.50], [7.07, 2.71], [7.57, 2.97], [8.04, 3.23], [8.57, 3.49], [9.05, 3.75]];   // 408.mp4 5:37–5:46 (bot.py bilan bir xil)
 function rkMult(t) { t = Math.min(Math.max(0, t), 400); let m; const L = RK_CURVE[RK_CURVE.length - 1];
@@ -1332,4 +1287,4 @@ window.addEventListener('resize', () => { if (cur === 'plinko') { plSize(); plDr
 
 if (START_PARAM.startsWith('ref_') && !S.refUsed && !CFG.API_URL && !/[?&]api=/.test(location.search)) { S.refUsed = START_PARAM; setBal(5); toast('Referral bonus: +5 TON') }
 renderTasks(); save();
-if (!LOCAL_POINTS_PREVIEW && !CFG.API_URL && !/[?&]api=/.test(location.search)) loadLivePrices();   // server bilan ishlaganda narxlar serverdan (/api/catalog)
+if (!CFG.API_URL && !/[?&]api=/.test(location.search)) loadLivePrices();   // server bilan ishlaganda narxlar serverdan (/api/catalog)

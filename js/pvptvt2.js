@@ -545,48 +545,6 @@
     new MutationObserver(scan).observe(container,{childList:true,characterData:true,subtree:true});
     scan();
   }
-  const practiceOnly = typeof CFG !== 'undefined' &&
-    /^(points?|practice points)$/i.test(String(CFG.CUR || '').trim()) &&
-    (LOCAL_POINTS_PREVIEW || (!CFG.API_URL && !new URLSearchParams(location.search).has('api'))) &&
-    (typeof NET === 'undefined' || !NET.on);
-  const controls = Array.from(document.querySelectorAll('.pvt-amount-tools'));
-  function refresh() {
-    const allowed = practiceOnly && (typeof NET === 'undefined' || !NET.on);
-    let any = false;
-    controls.forEach(box=>{
-      const key = box.dataset.pvtAmount;
-      const input = document.getElementById(key+'Amt');
-      const active = allowed && input && !input.readOnly && !input.disabled && Boolean(input.closest('.screen.on'));
-      box.hidden = !active;
-      if (active) {
-        const slider = box.querySelector('input[type=range]');
-        slider.value = String(Math.max(0,Math.min(100,Number(input.value)||0)));
-        any = true;
-      }
-    });
-    root.classList.toggle('pvt-practice-controls',any);
-  }
-  for (const box of controls) {
-    const input = document.getElementById(box.dataset.pvtAmount+'Amt');
-    const slider = box.querySelector('input[type=range]');
-    if (!input || !slider) continue;
-    function setPoints(value) {
-      if (box.hidden || !practiceOnly || input.readOnly || input.disabled || (typeof NET !== 'undefined' && NET.on)) return;
-      const amount = Math.max(0,Math.min(100,Math.round(value*100)/100));
-      input.value = amount.toFixed(2);
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      refresh();
-    }
-    box.addEventListener('click',event=>{
-      const btn=event.target.closest('[data-pvt-step]');
-      if (btn) setPoints((Number(input.value)||0)+Number(btn.dataset.pvtStep));
-    });
-    slider.addEventListener('input',()=>setPoints(Number(slider.value)));
-    input.addEventListener('input',refresh);
-    new MutationObserver(refresh).observe(input,{attributes:true,attributeFilter:['readonly','disabled']});
-  }
-  ['pvp','tvt'].forEach(id=>{const screen=document.getElementById(id);if(screen)new MutationObserver(refresh).observe(screen,{attributes:true,attributeFilter:['class']});});
-  refresh();
 })();
 
 /* Fit the authoritative team amounts to the actual header width, including

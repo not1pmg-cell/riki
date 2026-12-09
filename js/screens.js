@@ -53,7 +53,7 @@ const sec = (id, html) => { let s = $id(id); if (!s) { s = document.createElemen
 window.copyTxt = (...a) => copyTxt(...a); window.openLink = (...a) => openLink(...a);
 function copyTxt(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied ✓')).catch(() => prompt('Nusxa oling:', t)) }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://t.me/"]'); if (a) { e.preventDefault(); openLink(a.href) } });
-function openLink(u) { if (LOCAL_POINTS_PREVIEW) { toast('External services disabled in local preview'); return } if (tg && u.startsWith('https://t.me/') && tg.openTelegramLink) tg.openTelegramLink(u); else if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank') }
+function openLink(u) { if (tg && u.startsWith('https://t.me/') && tg.openTelegramLink) tg.openTelegramLink(u); else if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank') }
 
 // ---------- holat qo'shimchalari ----------
 const D5 = { tix: 4, cnt: {}, daily: 0, freeBox: 0, mh: [], tvh: [], ga: {}, dep: 0, invEarn: 0, clientSeed: '', nonce: 0, tasks5: {}, gfx: 'med', limDone: 0, dayDone: 0 };
@@ -1025,7 +1025,6 @@ function bindEarn() {
 // =====================================================================
 // Server manzili: bot havolasidagi ?api= (avto) → CFG.API_URL → oxirgi saqlangan. Faqat ruxsat etilgan domenlar.
 const API = (() => {
-  if (LOCAL_POINTS_PREVIEW) return '';
   const ok = u => { try { const x = new URL(u); if (x.protocol !== 'https:' && x.hostname !== 'localhost' && x.hostname !== '127.0.0.1') return false; const cfg = CFG.API_URL ? new URL(CFG.API_URL).host : ''; return x.host === cfg || /\.trycloudflare\.com$/i.test(x.hostname) || (CFG.API_HOSTS || []).includes(x.hostname) || x.hostname === 'localhost' || x.hostname === '127.0.0.1' } catch (e) { return false } };
   let q = ''; try { q = new URLSearchParams(location.search).get('api') || '' } catch (e) {}
   let saved = ''; try { saved = localStorage.getItem('riki_api' + (CFG.API_KEY_SFX || '')) || '' } catch (e) {}
@@ -1036,7 +1035,7 @@ const API = (() => {
 const NET = { on: false, admin: false, lb: [], lbTs: 0, feed: [], ga: [], gaTs: 0 }; window.NET = NET;
 async function api(path, opt) {
   opt = opt || {};
-  if (LOCAL_POINTS_PREVIEW || !API) throw new Error('offline');
+  if (!API) throw new Error('offline');
   const r = await fetch(API + path, { method: opt.method || 'GET', headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '', 'X-Dev-User': tg && tg.initData ? '' : String(TGU.id || 0) + ':' + ME }, body: opt.body ? JSON.stringify(opt.body) : undefined });
   if (!r.ok) { let m = 'HTTP ' + r.status; try { m = (await r.json()).error || m } catch (e) {} if (m === 'subscribe') setTimeout(() => subCheck(true), 0); throw new Error(m === 'subscribe' ? 'Subscribe to our channel first' : m) }
   return r.json();
@@ -1122,26 +1121,10 @@ function feedDraw() {
   const f = $id('feed'); if (!f) return;
   const l = (NET.on ? NET.feed : (S.myFeed || [])).slice(0, 14);
   const loading = !!API && (!NET.pinged || (NET.on && !NET.feedLoaded));
-  const sampleArt = () => {
-    const out = [], data = (typeof BOXDATA !== 'undefined' && BOXDATA) || {};
-    for (const key in data) {
-      for (const row of data[key]) {
-        if (out.length >= 20) return out;
-        if (!Array.isArray(row) || row[0] === 'bal' || row[0] === 'none' || !row[3]) continue;
-        out.push({ h: row[3], v: row[1] });
-      }
-      if (out.length >= 20) return out;
-    }
-    return out;
-  };
   f.innerHTML = loading ? `<div class="fempty"><span class="spin" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px"></span>Loading live drops...</div>`
     : l.length ? l.map((x, i) => feedTile(x, i, i < (NET.feedNew || 0))).join('')
-      : (typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW)
-        ? `<div class="simfeed" aria-label="Sample drops, simulation only">${sampleArt().slice(0, 10).map(x => `<div class="fi sim tiers${tierOf(x.v)}"><img src="assets/box/i/${x.h}.webp" alt=""></div>`).join('')}<span class="simtag">SIM</span></div>`
-        : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
-  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; if (d.classList.contains('sim')) { toast('Sample drops — simulation only, no real wins'); return } const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
-  // A missing local art file drops its tile instead of leaving an empty box.
-  f.querySelectorAll('.simfeed img').forEach(img => { img.onerror = () => { const tile = img.closest('.fi'); if (tile) tile.remove() } });
+      : `<div class="fempty">${NET.feedErr ? 'Live feed is unavailable right now' : 'No drops yet — be the first!'}</div>`;
+  f.onclick = e => { const d = e.target.closest('[data-fi]'); if (!d) return; const x = l[+d.dataset.fi]; const what = x.kind === 'ton' || !x.sh ? `${g$(x.v)}` : `${esc(x.n)} (${g$(x.v)})`; toast(`<b>${esc(x.name)}</b> won ${what}${x.game ? ' in ' + esc(x.game) : ''}`) };
   const f2 = $id('feed2'); if (f2) { f2.innerHTML = f.innerHTML; f2.onclick = f.onclick }
   NET.feedNew = 0;
 }
@@ -1411,7 +1394,7 @@ $id('trGo').onclick = async () => {
 const LIVE_G = ['pvp', 'tvt', 'rocket'];
 document.body.insertAdjacentHTML('beforeend', `<div class="offlv" id="offLv"><span class="csp"></span><small>Checking system status...</small></div>`);   // video: B 25.0 / 58.5 / 104.5 s
 function offSync() {
-  const show = !LOCAL_POINTS_PREVIEW && LIVE_G.includes(cur) && !NET.on;
+  const show = LIVE_G.includes(cur) && !NET.on;
   $id('offLv').classList.toggle('on', show);
   if (!show) return;
 
@@ -1509,7 +1492,7 @@ function settingsPrefs() { try { return JSON.parse(localStorage.getItem(SETTINGS
 function saveSettingsPrefs(p) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(p)) } catch (e) {} }
 ENTER.settings = () => {
   const p = settingsPrefs();
-  const reduced = document.documentElement.classList.contains('riki-training-reduced');
+  const reduced = document.documentElement.classList.contains('riki-reduced-motion');
   const sw = (id, label, on, note) => `<label class="mrow" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${label}${note ? `<small style="display:block;color:#8b8b95;font-size:11px;font-weight:400">${note}</small>` : ''}</span><span class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><i></i></span></label>`;
   sec('settings', `<h4 style="margin-top:3px">Settings</h4>
     <div class="box"><b>Preferences</b>
@@ -1518,13 +1501,13 @@ ENTER.settings = () => {
       ${sw('stReduced', 'Reduced motion', reduced, 'Turn off most animations')}
     </div>
     <div class="box"><b>Language</b><div class="seg" id="stLang"><button data-l="en" class="${LANG() === 'en' ? 'on' : ''}">English</button><button data-l="uz" class="${LANG() === 'uz' ? 'on' : ''}">O‘zbekcha</button></div></div>
-    <div class="box"><b>About</b><p>RIKI Training simulation. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#8b8b95">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
+    <div class="box"><b>About</b><p>RIKI. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#8b8b95">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
   const setPref = (k, v) => { const q = settingsPrefs(); q[k] = v; saveSettingsPrefs(q) };
   $id('stHap').onchange = e => { setPref('haptics', e.target.checked); toast(e.target.checked ? 'Haptics on' : 'Haptics off') };
   $id('stSound').onchange = e => { setPref('sound', e.target.checked); toast(e.target.checked ? 'Sound on' : 'Sound off') };
-  $id('stReduced').onchange = e => { setPref('reduced', e.target.checked); document.documentElement.classList.toggle('riki-training-reduced', e.target.checked); toast(e.target.checked ? 'Reduced motion on' : 'Reduced motion off') };
+  $id('stReduced').onchange = e => { setPref('reduced', e.target.checked); document.documentElement.classList.toggle('riki-reduced-motion', e.target.checked); toast(e.target.checked ? 'Reduced motion on' : 'Reduced motion off') };
   $id('stLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; setLang(b.dataset.l); ENTER.settings() };
-  $id('stRules').onclick = () => howModal('Rules & help', [['Virtual points', 'GRAM is a virtual unit with no monetary value.'], ['Practice only', 'All games are simulations. No real money is wagered or paid.'], ['Data', 'Your collection is stored on this device only.']]);
+  $id('stRules').onclick = () => howModal('Rules & help', [['Server features', 'Online games, live feeds and shared progress require the configured RIKI server.'], ['Payments', 'Payments are available only when the server and payment provider are configured.'], ['Data', 'Some preferences and local progress are stored on this device.']]);
   fetch('/build.json').then(r => r.ok ? r.json() : null).then(d => { const el = $id('stBuild'); if (el && d && d.sha) el.textContent = d.sha.slice(0, 12) }).catch(() => {});
 };
 
@@ -1675,7 +1658,7 @@ function loadTC() {
   return DEP.loading;
 }
 async function tcInit() {
-  if (LOCAL_POINTS_PREVIEW) throw new Error('Wallets disabled in local preview');
+  if (!API) throw new Error('Payments require the configured server');
   if (DEP.tc) return DEP.tc;
   await loadTC();
   const manifest = CFG.TC_MANIFEST || new URL('tonconnect-manifest.json', location.href).href;
@@ -1694,7 +1677,6 @@ async function tcSync(w) {
   if (cur === 'topup' && TU.t === 'ton') tuRender();
 }
 async function tonPay(amount) {
-  if (LOCAL_POINTS_PREVIEW) { toast('Payments disabled in local preview'); return }
   const info = await depInfo();
   if (!info || !info.ton) { toast('TON deposits are not configured'); return }
   const tc = await tcInit();
@@ -1706,7 +1688,6 @@ async function tonPay(amount) {
   } catch (e) { toast('Cancelled') }
 }
 async function starsPay(stars) {
-  if (LOCAL_POINTS_PREVIEW) { toast('Payments disabled in local preview'); return }
   const info = await depInfo();
   if (!info || !info.stars) { toast('Stars payments need the server'); return }
   try {
@@ -2597,8 +2578,6 @@ function hqGfx() { hqTick() }
 window.RIKI_HQS = HQ; window.RIKI_GFX = g => { S.gfx = g; hqTick() };
 setInterval(hqTick, 1000); document.addEventListener('visibilitychange', hqTick);
 async function tgsData(path) {
-  // Training mode uses the local Lottie library; remote .tgs is never fetched.
-  if (LOCAL_POINTS_PREVIEW) throw new Error('local mode: remote .tgs disabled');
   if (HQ.cache[path]) return HQ.cache[path];
   HQ.cache[path] = (async () => {
     if (!window.DecompressionStream || !window.lottie) throw new Error('no-hq');

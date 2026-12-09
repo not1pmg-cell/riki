@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Shot and box sizes for screens that need the non-practice entry (deposit).
+"""Capture a screen and report its box sizes.
 
 usage: capture_screen.py topup [outdir]
-Serves the working tree on 127.0.0.1 and opens index.html without ?practice=1,
-so go('topup') is not intercepted by the training preview.
+Serves the working tree on 127.0.0.1 and opens the app without a preview mode.
 Read-only: the deposit screen is rendered, no network call is made.
 """
 import sys
