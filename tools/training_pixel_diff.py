@@ -49,7 +49,7 @@ def compare():
     out.mkdir(parents=True,exist_ok=True)
     report=[]
     for screen,ref in REFS.items():
-        capture=OUT/f'390-{screen}.png'
+        capture=OUT/'reference-captures'/f'390-{screen}.png'
         source=ROOT/ref
         if not source.is_file() or not capture.is_file():
             report.append({'screen':screen,'status':'missing','reference':ref,'capture_exists':capture.is_file()})
@@ -75,6 +75,7 @@ def compare():
     payload={'method':'Exact RGB difference after existing repository reference crop conventions; shared top-left crop, no masked pixels.','warning':'Training branding, data, modal state, timestamps and reference viewport can differ. No pixel-perfect claim.','compared':sum(x['status']=='compared' for x in report),'results':report}
     (out/'report.json').write_text(json.dumps(payload,indent=2),encoding='utf-8')
     print('Pixel comparisons:',payload['compared'],'/',len(REFS))
+    return int(payload['compared'] != len(REFS))
 
 if __name__=='__main__':
-    compare()
+    raise SystemExit(compare())

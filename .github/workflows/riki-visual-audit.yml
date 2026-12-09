@@ -42,7 +42,7 @@ jobs:
       # Reference frames are 588x1280 minus Telegram's header: 390x766.
       - name: Reference-viewport capture for pixel diff
         if: always()
-        run: python tools/training_capture.py --out visual-audit --viewports 390x766 --shots-only
+        run: python tools/training_capture.py --out visual-audit/reference-captures --viewports 390x766 --shots-only --reference-states
       - name: Compute reference pixel differences
         if: always()
         run: python tools/training_pixel_diff.py

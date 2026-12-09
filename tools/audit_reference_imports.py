@@ -44,8 +44,27 @@ def main():
     print(f"Direct dependencies present: {len(dependencies)-len(unresolved)}/{len(dependencies)}")
     for name in mismatches:
         print(f"MISSING OR DIFFERENT REFERENCE COPY: {name}")
-    print("Static check only: not proof of runtime integration or transitive dependency closure.")
-    return int(bool(mismatches or unresolved))
+    # Recursively inspect literal relative JS references without loading any bundle.
+    pending = sorted(p.name for p in files if p.suffix == '.js')
+    visited = set()
+    transitive_missing = set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        p = ASSETS / name
+        if not p.is_file() or p.stat().st_size == 0:
+            transitive_missing.add(name)
+            continue
+        for child in RELATIVE_JS.findall(p.read_text(encoding='utf-8-sig')):
+            if child not in visited:
+                pending.append(child)
+    print(f'Transitive literal JS references present: {len(visited)-len(transitive_missing)}/{len(visited)}')
+    for name in sorted(transitive_missing):
+        print(f'MISSING TRANSITIVE REFERENCE: {name}')
+    print('Static check only: not proof of runtime integration or dynamically computed import closure.')
+    return int(bool(mismatches or unresolved or transitive_missing))
 
 
 if __name__ == "__main__":

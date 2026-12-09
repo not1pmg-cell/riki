@@ -137,7 +137,7 @@ def check(page, screen, modal):
             raise RuntimeError("Reward list not rendered")
 
 
-def run(output, viewports, shots_only, screens=None):
+def run(output, viewports, shots_only, screens=None, reference_states=False):
     selected = tuple(screens) if screens else SCREENS
     from playwright.sync_api import sync_playwright
 
@@ -179,9 +179,13 @@ def run(output, viewports, shots_only, screens=None):
                             modal = "gdM" if screen in ("winner", "game-details") else "rwM" if screen == "rewards" else None
                             # Populated virtual inventory fixture: backpack, upgrade and
                             # game screens need items so animation layers can be checked.
-                            if screen not in ("home", "settings", "daily", "earn", "invite", "leader"):
+                            if screen not in ("home", "settings", "daily", "earn", "invite", "leader") and not (reference_states and screen == "backpack"):
                                 page.evaluate(SEED)
                             page.evaluate(GO, screen)
+                            if reference_states and screen == 'backpack':
+                                if not page.evaluate('S.inv.length === 0'):
+                                    raise RuntimeError('Reference Backpack fixture must be empty')
+                                row['fixture'] = 'empty-backpack'
                             target = modal or screen
                             page.wait_for_selector(f"#{target}.on", state="visible", timeout=8000)
                             # The transition overlay ("Checking system status...") fades out;
@@ -253,7 +257,10 @@ if __name__ == "__main__":
                         help="e.g. 390x766 or 360x800,390x844,430x932,1280x800")
     parser.add_argument("--shots-only", action="store_true", help="skip interaction checks")
     parser.add_argument("--screens", default="", help="comma-separated subset of screens, e.g. pvphub,pvp")
+    parser.add_argument("--reference-states", action="store_true", help="use known reference-compatible states for image capture")
     args = parser.parse_args()
+    if args.reference_states and not args.shots_only:
+        parser.error("--reference-states requires --shots-only")
     pairs = tuple(tuple(int(n) for n in part.lower().split("x")) for part in args.viewports.split(","))
     subset = [s.strip() for s in args.screens.split(",") if s.strip()]
-    raise SystemExit(run(args.out, pairs, args.shots_only, subset))
+    raise SystemExit(run(args.out, pairs, args.shots_only, subset, args.reference_states))
