@@ -111,6 +111,10 @@ def check(page, screen, modal):
     if screen == "leader":
         if "Server rankings are not connected" not in page.locator("#leader .lbc p").inner_text():
             raise RuntimeError("Virtual leaderboard must disclose its local data source")
+        if page.locator("#leader #lbRows .lr").count() or page.locator("#leader .lbme").is_visible():
+            raise RuntimeError("Virtual Guest must not appear as a public ranking")
+        if not page.locator("#leader .riki-ranking-unavailable").is_visible():
+            raise RuntimeError("Unavailable server ranking notice missing")
         page.locator("#lbQ").click()
         page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
         if "server leaderboard" not in page.locator("#infoB").inner_text():

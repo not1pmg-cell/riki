@@ -148,6 +148,9 @@
     html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go].on {color:#d0c6ff!important;background:#30284b!important;border-radius:12px!important;}
     html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] .nvi {background:currentColor!important;}
     html.riki-local-visual-20261206 #leader #lbRows {min-width:0;}
+    html.riki-local-visual-20261206 #leader :is(.lbme,.lbc .r,.tph > span)[hidden] {display:none!important;}
+    html.riki-local-visual-20261206 #leader .lbc:has(.r[hidden]) {height:auto!important;min-height:0!important;}
+    html.riki-local-visual-20261206 #leader .riki-ranking-unavailable {padding:24px 12px;text-align:center;overflow-wrap:anywhere;}
     html.riki-local-visual-20261206 #leader .lbc p {overflow-wrap:anywhere;}
     @media(max-width:699px){
       html.riki-local-visual-20261206 body.e-rk #hPill {box-sizing:border-box!important;min-width:0!important;max-width:100%!important;}
@@ -322,7 +325,18 @@
     const leader = document.getElementById('leader');
     if (!leader) return;
     setLocalText(leader.querySelector('.lbc p'), 'Local virtual scores only. Server rankings are not connected.');
-    setLocalText(leader.querySelector('#lbRows .empty'), 'No local scores. Server rankings are unavailable in this virtual mode.');
+    const rows = leader.querySelector('#lbRows');
+    if (rows && !rows.querySelector('.riki-ranking-unavailable')) {
+      const notice = document.createElement('div');
+      notice.className = 'empty riki-ranking-unavailable';
+      notice.textContent = 'Server rankings are unavailable in virtual mode.';
+      rows.replaceChildren(notice);
+    }
+    // Do not present a device-only Guest score as a public rank or prize.
+    // Preserve all underlying balances and stored records.
+    leader.querySelector('.lbme')?.setAttribute('hidden','');
+    leader.querySelector('.lbc .r')?.setAttribute('hidden','');
+    leader.querySelector('.tph > span')?.setAttribute('hidden','');
     const heading = leader.querySelector('.tph');
     if (heading) heading.setAttribute('aria-label', 'Local virtual rankings, not server rankings');
   }
