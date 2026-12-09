@@ -4,32 +4,10 @@
 set -euo pipefail
 APP=/opt/riki
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
-# Stage the static training preview independently from the bot and its data.
-# This does not replace the production web host or restart the bot.
+# The separately deployed preview service has been retired.
 if [[ "${1:-}" == "--preview" ]]; then
-  PREVIEW=/opt/riki-preview
-  STAGE="$(mktemp -d /opt/.riki-preview.XXXXXX)"
-  trap 'rm -rf -- "$STAGE"' EXIT
-  chmod 755 "$STAGE"
-  install -d -m 755 "$STAGE/tools"
-  for f in index.html catalog.json icon.png; do
-    install -m 644 "$SRC/$f" "$STAGE/$f"
-  done
-  for d in assets css js; do
-    cp -a "$SRC/$d" "$STAGE/"
-  done
-  install -m 644 "$SRC/tools/local_points_preview.py" "$STAGE/tools/local_points_preview.py"
-  git -C "$SRC" rev-parse --verify HEAD > "$STAGE/.riki-build" 2>/dev/null || rm -f "$STAGE/.riki-build"
-  # No .env, bot token, user database or wallet backend is copied.
-  if [[ -e "$PREVIEW" ]]; then
-    mv "$PREVIEW" "$PREVIEW.backup.$(date +%Y%m%d-%H%M%S)-$$"
-  fi
-  mv "$STAGE" "$PREVIEW"
-  trap - EXIT
-  echo "Training preview staged: $PREVIEW"
-  echo "Run as a non-root user: python3 $PREVIEW/tools/local_points_preview.py --port 8765"
-  echo "Optional dedicated service: install -m 644 $SRC/deploy/riki-training.service /etc/systemd/system/riki-training.service"
-  exit 0
+  echo "The standalone preview deployment has been retired." >&2
+  exit 2
 fi
 [ -d "$APP" ] || { echo "❌ $APP topilmadi. Avval: sudo bash deploy/install.sh"; exit 1; }
 STAMP=$(date +%Y%m%d-%H%M%S)

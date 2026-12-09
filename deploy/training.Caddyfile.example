@@ -1,5 +1,0 @@
-# Use a dedicated domain you own; never reuse a real-money bot's frontend origin.
-# Merge into your existing Caddy config only after the isolated browser tests pass.
-training.example.invalid {
-    reverse_proxy 127.0.0.1:8765
-}
