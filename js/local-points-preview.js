@@ -2,6 +2,16 @@
 (function () {
   'use strict';
   if (!LOCAL_POINTS_PREVIEW) return;
+  // Restore only the local accessibility preference, never account/game state.
+  function restoreMotionPreference() {
+    try {
+      const prefs = JSON.parse(localStorage.getItem('riki_training_prefs') || '{}');
+      document.documentElement.classList.toggle('riki-training-reduced', prefs?.reduced === true);
+    } catch (_) {
+      // Invalid/unavailable storage must not prevent the virtual UI from opening.
+    }
+  }
+  restoreMotionPreference();
   // Visual refinements are limited to the existing non-monetary practice mode.
   document.documentElement.classList.add('riki-local-visual-20261206');
   const visualStyle = document.createElement('style');
@@ -176,10 +186,6 @@
   if (localInventory) localObserver.observe(localInventory,{childList:true,subtree:true});
   syncLocalNavigation();
   document.addEventListener('keydown',event => {
-    if (event.key === 'Escape') {
-      const modal = document.querySelector('#anM.on,#infoM.on');
-      if (modal) { event.preventDefault(); closeM(modal.id); }
-    }
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const card = event.target.closest && event.target.closest('#bpGrid .gift[role="button"]');
     if (card && event.target === card) { event.preventDefault(); card.click(); }
@@ -241,14 +247,62 @@
     profileObserver.observe(profileRoot,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
     syncProfileMenu();
   }
-  document.addEventListener('keydown',event => {
-    if(event.key !== 'Escape') return;
-    const menu = document.querySelector('#profile #lgDd.on');
-    if (!menu) return;
-    menu.classList.remove('on');
-    document.getElementById('pfLang')?.focus();
-    event.preventDefault();
-  });
+  // Manage keyboard access for non-financial information/profile dialogs.
+  const accessibleDialogs = ['infoM','anM'].map(id => document.getElementById(id)).filter(Boolean);
+  const dialogOpeners = new WeakMap();
+  let activeDialog = null;
+  const visibleFocusable = dialog => Array.from(dialog.querySelectorAll(
+    'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]'
+  )).filter(el => el.tabIndex >= 0 && el.getClientRects().length && !el.closest('[hidden],[inert]'));
+  function syncAccessibleDialogs() {
+    const open = accessibleDialogs.filter(dialog => dialog.classList.contains('on'));
+    const previous = activeDialog;
+    const newlyOpened = open.filter(dialog => dialog.getAttribute('aria-hidden') !== 'false');
+    activeDialog = newlyOpened.at(-1) || (open.includes(previous) ? previous : open.at(-1)) || null;
+    for (const dialog of accessibleDialogs) {
+      const isOpen = open.includes(dialog);
+      dialog.setAttribute('role','dialog');
+      dialog.setAttribute('aria-hidden',String(!isOpen));
+      if (dialog === activeDialog) dialog.setAttribute('aria-modal','true');
+      else dialog.removeAttribute('aria-modal');
+      if (dialog.id === 'infoM') dialog.setAttribute('aria-labelledby','infoT');
+      else dialog.setAttribute('aria-label','Anonymous mode');
+      const closer = dialog.querySelector('[data-close]');
+      if (closer) closer.setAttribute('aria-label','Close dialog');
+    }
+    if (previous === activeDialog) return;
+    if (activeDialog) {
+      const opener = document.activeElement;
+      if (opener && !activeDialog.contains(opener)) dialogOpeners.set(activeDialog, opener);
+      const target = activeDialog.querySelector('[data-close]') || visibleFocusable(activeDialog)[0];
+      if (target) target.focus({preventScroll:true});
+      else { activeDialog.tabIndex = -1; activeDialog.focus({preventScroll:true}); }
+    } else if (previous) {
+      const opener = dialogOpeners.get(previous);
+      if (opener?.isConnected && opener.getClientRects().length) opener.focus({preventScroll:true});
+    }
+  }
+  const dialogObserver = new MutationObserver(syncAccessibleDialogs);
+  accessibleDialogs.forEach(dialog => dialogObserver.observe(dialog,{attributes:true,attributeFilter:['class']}));
+  syncAccessibleDialogs();
+  document.addEventListener('keydown', event => {
+    if (!activeDialog || !activeDialog.classList.contains('on')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeM(activeDialog.id);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = visibleFocusable(activeDialog);
+    const first = items[0], last = items.at(-1);
+    if (!first) { event.preventDefault(); activeDialog.focus({preventScroll:true}); return; }
+    const outside = !activeDialog.contains(document.activeElement);
+    if (outside || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus({preventScroll:true});
+    }
+  }, true);
 
   document.head.appendChild(visualStyle);
 
