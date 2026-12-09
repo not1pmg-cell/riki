@@ -34,7 +34,21 @@
     '<span class="ch-badge">'+badgeIcon+'NEW</span><span class="ch-title">'+gameIcon+'PLAY HUB</span>';
   button.appendChild(wrapper);
   let visible=true, failed=false;
-  const update=()=>wrapper.classList.toggle('capture-running',visible&&!document.hidden&&button.classList.contains('capture-ready'));
+  const isolated = typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW;
+  const motion = isolated && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const update=()=> {
+    const ready=button.classList.contains('capture-ready');
+    const allowed=!isolated || (!motion?.matches && !document.documentElement.classList.contains('riki-training-reduced') && !!button.closest('.screen.on'));
+    wrapper.classList.toggle('capture-running',visible&&!document.hidden&&ready&&allowed);
+  };
+  if (isolated) {
+    const observer=new MutationObserver(update);
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    const home=button.closest('.screen');
+    if(home) observer.observe(home,{attributes:true,attributeFilter:['class']});
+    if(motion?.addEventListener) motion.addEventListener('change',update);
+    else if(motion?.addListener) motion.addListener(update);
+  }
   const size=()=>{
     const w=button.clientWidth,h=button.clientHeight;
     if(!w||!h)return;
@@ -42,7 +56,7 @@
     stage.style.width=w/scale+'px';
     stage.style.transform='scale('+scale+')';
   };
-  const fallback=()=>{failed=true;button.classList.remove('capture-ready');update();const p=video.play();if(p&&p.catch)p.catch(()=>{});};
+  const fallback=()=>{failed=true;button.classList.remove('capture-ready');update();if(isolated && window.RIKI_VIRTUAL_VIDEO_REFRESH) window.RIKI_VIRTUAL_VIDEO_REFRESH(); else {const p=video.play();if(p&&p.catch)p.catch(()=>{});}};
   const imgs=Array.from(stage.querySelectorAll('img'));
   for(const img of imgs)img.addEventListener('error',fallback);
   Promise.all(imgs.map(img=>img.decode?img.decode():new Promise((resolve,reject)=>{if(img.complete){img.naturalWidth?resolve():reject(new Error('image unavailable'));}else{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',reject,{once:true});}}))).then(()=>{
