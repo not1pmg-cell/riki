@@ -138,15 +138,10 @@
     html.riki-local-visual-20261206 #profile #lgDd button {min-height:40px;transition:background-color 200ms ease;}
     html.riki-local-visual-20261206 #anM .mbox,html.riki-local-visual-20261206 #infoM .mbox {max-width:448px;border-radius:20px 20px 0 0;background:#1a1a20;}
     html.riki-local-visual-20261206 #anM .mbody,html.riki-local-visual-20261206 #infoM .mbody {overscroll-behavior:contain;overflow-wrap:anywhere;}
-    /* A single navigation surface, scoped to the explicitly virtual interface. */
-    html.riki-local-visual-20261206 {--riki-ref-nav:var(--navh)!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav {height:var(--navh)!important;min-height:var(--navh)!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav .in {min-width:0;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] {min-width:0;touch-action:manipulation;background:transparent!important;box-shadow:none!important;border:0!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go]::before {content:none!important;display:none!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go]::after {content:none!important;display:none!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go].on {color:#d0c6ff!important;background:#30284b!important;border-radius:12px!important;}
-    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] .nvi {background:currentColor!important;}
+    /* Original RIKI navigation geometry comes from the restored stylesheet. */
+    html.riki-local-visual-20261206 nav .in {min-width:0;}
+    html.riki-local-visual-20261206 nav button[data-go] {min-width:0;touch-action:manipulation;}
+    html.riki-local-visual-20261206 nav button[data-go]:focus-visible {outline:2px solid #b9aef8;outline-offset:-2px;}
     html.riki-local-visual-20261206 #leader #lbRows {min-width:0;}
     html.riki-local-visual-20261206 #leader :is(.lbme,.lbc .r,.tph > span)[hidden] {display:none!important;}
     html.riki-local-visual-20261206 #leader .lbc:has(.r[hidden]) {height:auto!important;min-height:0!important;}
