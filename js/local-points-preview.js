@@ -1,4 +1,4 @@
-/* The real Mini App is unchanged unless explicitly opened in loopback practice mode. */
+/* RIKI virtual interface only. The existing isolation and financial guards must remain active. */
 (function () {
   'use strict';
   if (!LOCAL_POINTS_PREVIEW) return;
@@ -116,17 +116,33 @@
   // Shared presentation patterns from the supplied profile, inventory and icon modules.
   // Deliberately independent of external APIs, React runtime and payment integrations.
   visualStyle.textContent += `
-    html.riki-local-visual-20261206 #backpack.on {background:linear-gradient(180deg,#1a1a1a,#121212);box-sizing:border-box;}
+    html.riki-local-visual-20261206:has(#backpack.on),html.riki-local-visual-20261206:has(#backpack.on) body {background:#191919!important;}
+    html.riki-local-visual-20261206 #backpack.on {background:#191919!important;box-sizing:border-box;}
     html.riki-local-visual-20261206 #backpack #bpGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
     html.riki-local-visual-20261206 #backpack #bpGrid .gift {min-width:0;overflow:hidden;border-radius:24px;box-sizing:border-box;}
     html.riki-local-visual-20261206 #backpack .bpe {background:#2c2c2c;border-radius:16px;}
-    html.riki-local-visual-20261206 #backpack .riki-local-empty {padding:24px 16px;text-align:center;line-height:1.5;color:#c5c5c5;}
+    html.riki-local-visual-20261206 #backpack .riki-local-empty {padding:16px 8px;text-align:center;line-height:1.5;color:#c5c5c5;overflow-wrap:anywhere;}
+    html.riki-local-visual-20261206 #backpack .riki-local-empty h3 {color:#f4f4f5;font-size:18px;margin:0 0 8px;}
+    html.riki-local-visual-20261206 #backpack .riki-local-empty p {margin:0;font-size:14px;}
     html.riki-local-visual-20261206 #profile #lgDd {max-width:calc(100vw - 32px);border:1px solid rgba(255,255,255,.1);border-radius:12px;backdrop-filter:blur(24px);}
     html.riki-local-visual-20261206 #profile #lgDd button {min-height:40px;transition:background-color 200ms ease;}
     html.riki-local-visual-20261206 #anM .mbox,html.riki-local-visual-20261206 #infoM .mbox {max-width:448px;border-radius:20px 20px 0 0;background:#1a1a20;}
     html.riki-local-visual-20261206 #anM .mbody,html.riki-local-visual-20261206 #infoM .mbody {overscroll-behavior:contain;overflow-wrap:anywhere;}
-    html.riki-local-visual-20261206 nav .in {min-width:0;}
-    html.riki-local-visual-20261206 nav button {min-width:0;touch-action:manipulation;}
+    /* A single navigation surface, scoped to the explicitly virtual interface. */
+    html.riki-local-visual-20261206 {--riki-ref-nav:var(--navh)!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav {height:var(--navh)!important;min-height:var(--navh)!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav .in {min-width:0;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] {min-width:0;touch-action:manipulation;background:transparent!important;box-shadow:none!important;border:0!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go]::before {content:none!important;display:none!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go]::after {content:none!important;display:none!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go].on {color:#d0c6ff!important;background:#30284b!important;border-radius:12px!important;}
+    html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] .nvi {background:currentColor!important;}
+    html.riki-local-visual-20261206 #leader #lbRows {min-width:0;}
+    html.riki-local-visual-20261206 #leader .lbme {min-width:0;}
+    html.riki-local-visual-20261206 #leader .lbme .lpt {min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    html.riki-local-visual-20261206 :is(#anM,#infoM) .mbox {max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;}
+    html.riki-local-visual-20261206 :is(#anM,#infoM) .mbody {min-height:0;overflow-y:auto;}
+    html.riki-local-visual-20261206.riki-training-reduced :is(nav,#settings,#profile,#backpack,#anM,#infoM) *,html.riki-local-visual-20261206.riki-training-reduced :is(#anM,#infoM).on {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
     html.riki-local-visual-20261206 :is(nav button,#profile button,#backpack button,#anM button,#infoM button):focus-visible {outline:2px solid #b9aef8;outline-offset:2px;}
     html.riki-local-visual-20261206 .riki-local-avatar-fallback {display:grid;place-items:center;background:#363636;color:#ddd;border-radius:50%;font-weight:600;}
     @media(max-width:359px){html.riki-local-visual-20261206 nav button {font-size:10px;}html.riki-local-visual-20261206 #backpack #bpGrid {gap:8px;}}
@@ -145,7 +161,11 @@
     if (empty && !empty.closest('[data-react-mounted="1"]') && !empty.querySelector('.riki-local-empty')) {
       const message = document.createElement('div');
       message.className = 'riki-local-empty';
-      message.textContent = 'Your local collection is empty. Virtual items have no monetary value.';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Your virtual collection is empty';
+      const description = document.createElement('p');
+      description.textContent = 'This collection is local to this device. Virtual items have no monetary value.';
+      message.append(heading, description);
       empty.replaceChildren(message);
     }
   }
