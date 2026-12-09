@@ -38,8 +38,11 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-
 .live{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
 .live .lbl{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:11px;position:relative}
 .live .lbl:after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-3px;width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 6px #22c55e}
-.feed{display:flex;gap:4px;overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.feed{display:flex;gap:4px;overflow:hidden;flex:1;height:43px;align-items:center;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.live{overflow:hidden}
+.feed .simfeed{display:flex;flex-direction:row;align-items:center;gap:4px;flex:none}
 .fi{flex:none;width:43px;height:43px;border-radius:7px;display:grid;place-items:center;font-size:24px;animation:riki-legacy-pop .35s;position:relative;overflow:hidden}
+.fi img{width:100%;height:100%;object-fit:contain;display:block}
 @keyframes riki-legacy-pop{from{transform:scale(.4);opacity:0}}
 .r0{background:linear-gradient(160deg,#22d3ee,#0e7490)}.r1{background:linear-gradient(160deg,#4ade80,#15803d)}.r2{background:linear-gradient(160deg,#a78bfa,#6d28d9)}.r3{background:linear-gradient(160deg,#fbbf24,#d97706)}.r4{background:linear-gradient(160deg,#fde68a,#b45309)}
 /* home banners */
@@ -2416,12 +2419,7 @@ nav button:not([data-go="home"]).on{background:#8774e124}
 .epic-ban-badge{position:absolute;top:10px;left:10px;z-index:5;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 .epic-ban-badge--hot{background:linear-gradient(135deg,#ff6b35,#ff3d00)}
 .epic-ban-badge--new{background:linear-gradient(135deg,#7c6cf6,#5b4cd6)}
-.home-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0}
-.home-bottom-card{border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px}
-.home-bottom-card--timer{background:#1b1830;border:1px solid rgba(234,179,8,.3);box-shadow:0 4px 24px rgba(0,0,0,.3)}
-.home-bottom-card--free{background:#1b1830;border:1px solid rgba(124,108,246,.3);box-shadow:0 4px 24px rgba(0,0,0,.3)}
-.home-bottom-icon{font-size:24px}
-.home-bottom-btn{background:#333;border-radius:999;padding:6px 16px;color:#fff;font-size:13px;font-weight:600}
+
 .home-bottom-free{font-size:20px;font-weight:900;color:#34d399}
 .home-bottom-free-items{display:flex;gap:8px;font-size:20px}
   aspect-ratio:543/130;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .14s ease;-webkit-tap-highlight-color:transparent}
