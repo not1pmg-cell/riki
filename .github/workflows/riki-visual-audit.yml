@@ -32,12 +32,14 @@ jobs:
       - name: Verify reference files and direct dependencies
         run: python tools/audit_reference_imports.py
       - name: Install Playwright and Pillow
+        if: ${{ !cancelled() }}
         run: |
           python -m pip install --quiet playwright pillow
           python -m playwright install --with-deps chromium
       # 23 screens x 4 viewports = the 92 smoke checks. A per-page timeout keeps
       # one slow asset from stalling the whole run.
       - name: Capture and smoke-test 92 checks
+        if: ${{ !cancelled() }}
         run: python tools/training_capture.py --out visual-audit --viewports 360x800,390x844,430x932,1280x800
       # Reference frames are 588x1280 minus Telegram's header: 390x766.
       - name: Reference-viewport capture for pixel diff
