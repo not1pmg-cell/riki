@@ -1,0 +1,17 @@
+name: Free account service tests
+on:
+  push:
+    branches: ['review/**', ui-from-video]
+    paths: ['tools/free_account_server.py', 'tools/test_free_account_server.py', 'tools/free_account_ui/**', '.github/workflows/free-account-tests.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools -p test_free_account_server.py
+      - run: node --check tools/free_account_ui/app.js
