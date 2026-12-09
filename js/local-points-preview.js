@@ -148,6 +148,15 @@
     html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go].on {color:#d0c6ff!important;background:#30284b!important;border-radius:12px!important;}
     html.riki-local-visual-20261206 body nav#riki-reference-nav button[data-go] .nvi {background:currentColor!important;}
     html.riki-local-visual-20261206 #leader #lbRows {min-width:0;}
+    html.riki-local-visual-20261206 #leader .lbc p {overflow-wrap:anywhere;}
+    @media(max-width:699px){
+      html.riki-local-visual-20261206 body.e-rk #hPill {box-sizing:border-box!important;min-width:0!important;max-width:100%!important;}
+      html.riki-local-visual-20261206 body.e-rk #hPill .pill {box-sizing:border-box!important;min-width:0!important;max-width:100%!important;}
+      html.riki-local-visual-20261206 body.e-rk #hPill .pill .balv {min-width:0;overflow-wrap:anywhere;}
+      html.riki-local-visual-20261206 #rocket.on {box-sizing:border-box;min-width:0;max-width:100%;}
+      html.riki-local-visual-20261206 #rocket.on #rkBtn {box-sizing:border-box!important;}
+      html.riki-local-visual-20261206 #rocket.on #rkPl {min-width:0;width:auto;box-sizing:border-box!important;}
+    }
     html.riki-local-visual-20261206 #leader .lbme {min-width:0;}
     html.riki-local-visual-20261206 #leader .lbme .lpt {min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     html.riki-local-visual-20261206 :is(#anM,#infoM) .mbox {max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;}
@@ -302,6 +311,32 @@
       event.preventDefault();
       (event.shiftKey ? last : first).focus({preventScroll:true});
     }
+  }, true);
+
+  // Explicit data provenance: a virtual-only screen is not an empty server account.
+  const setLocalText = (element, value) => {
+    if (element && element.textContent !== value) element.textContent = value;
+  };
+  function syncVirtualDataLabels() {
+    setLocalText(document.querySelector('#hMain .bal small'), 'Virtual balance');
+    const leader = document.getElementById('leader');
+    if (!leader) return;
+    setLocalText(leader.querySelector('.lbc p'), 'Local virtual scores only. Server rankings are not connected.');
+    setLocalText(leader.querySelector('#lbRows .empty'), 'No local scores. Server rankings are unavailable in this virtual mode.');
+    const heading = leader.querySelector('.tph');
+    if (heading) heading.setAttribute('aria-label', 'Local virtual rankings, not server rankings');
+  }
+  const virtualLeader = document.getElementById('leader');
+  if (virtualLeader) {
+    const labelObserver = new MutationObserver(syncVirtualDataLabels);
+    labelObserver.observe(virtualLeader, {childList:true,subtree:true});
+  }
+  syncVirtualDataLabels();
+  document.addEventListener('click', event => {
+    if (!event.target.closest?.('#leader #lbQ')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    info('Virtual rankings', '<div class="helpb">Only this device’s virtual scores are available. The server leaderboard, account balances and real rewards are not connected in this mode.</div>');
   }, true);
 
   document.head.appendChild(visualStyle);

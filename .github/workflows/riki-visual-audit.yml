@@ -1,7 +1,7 @@
 name: RIKI visual audit
 on:
   push:
-    branches: [ui-from-video]
+    branches: [ui-from-video, 'review/**']
     paths:
       - '.github/workflows/riki-visual-audit.yml'
       - 'index.html'

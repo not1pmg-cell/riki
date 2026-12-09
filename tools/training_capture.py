@@ -108,6 +108,15 @@ def check(page, screen, modal):
                 raise RuntimeError(f"Profile block missing: {sel}")
         if page.locator("#profile .ref-stats").count():
             raise RuntimeError("Custom profile stat cards are present again")
+    if screen == "leader":
+        if "Server rankings are not connected" not in page.locator("#leader .lbc p").inner_text():
+            raise RuntimeError("Virtual leaderboard must disclose its local data source")
+        page.locator("#lbQ").click()
+        page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
+        if "server leaderboard" not in page.locator("#infoB").inner_text():
+            raise RuntimeError("Virtual leaderboard help is misleading")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#infoM.on", state="hidden", timeout=5000)
     if screen == "settings":
         if not page.locator("#settings").inner_text().strip():
             raise RuntimeError("Settings content missing")
@@ -192,6 +201,16 @@ def run(output, viewports, shots_only, screens=None):
                                     page.wait_for_timeout(450)
                             row["overflow"] = page.evaluate(
                                 "Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
+                            # Diagnose the actual overflow elements, rather than only reporting a boolean.
+                            if row["overflow"]:
+                                row["overflow_elements"] = page.evaluate("""() => {
+                                  const limit = document.documentElement.clientWidth;
+                                  return Array.from(document.querySelectorAll('body *')).map(el => {
+                                    const r = el.getBoundingClientRect();
+                                    return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),position:getComputedStyle(el).position};
+                                  }).filter(r => r.width > 0 && (r.right > limit + 1 || r.left < -1))
+                                  .sort((a,b) => Math.max(b.right-limit,-b.left)-Math.max(a.right-limit,-a.left)).slice(0,20);
+                                }""")
                             # An image is broken only when it finished loading
                             # but decoded to nothing; lazy/hidden images are skipped.
                             row["broken_images"] = page.evaluate(
@@ -219,7 +238,7 @@ def run(output, viewports, shots_only, screens=None):
     print(f"captured {sum(1 for r in results if r.get('captured'))}/{len(results)}; clean {len(clean)}/{len(results)}")
     for r in results:
         if r not in clean:
-            print(json.dumps({k: r.get(k) for k in ("width", "screen", "error", "errors", "missing", "overflow", "broken_images") if r.get(k)}))
+            print(json.dumps({k: r.get(k) for k in ("width", "screen", "error", "errors", "missing", "overflow", "overflow_elements", "broken_images") if r.get(k)}))
     return 0 if len(clean) == len(results) else 1
 
 
