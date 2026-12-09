@@ -35,6 +35,7 @@ def main():
             page.goto(origin + "/index.html", wait_until="domcontentloaded")
             page.wait_for_function("() => typeof window.go === 'function' && document.querySelectorAll('.screen').length > 0")
             page.evaluate("() => { const s = document.getElementById('splash'); if (s) s.remove(); go('%s') }" % screen)
+            page.evaluate("() => { const o = document.getElementById('offLv'); if (o) o.remove(); }")
             page.wait_for_selector("#%s.on" % screen, state="visible", timeout=8000)
             page.wait_for_timeout(900)
             boxes = page.evaluate(

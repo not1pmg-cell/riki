@@ -579,8 +579,10 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 #rwM.cfw .rwt.craft-result-tile{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
 #rwM.cfw .mbox{height:auto!important;max-height:94vh!important}
 #rwM.cfw .rwbody,#rwM.cfw .rwh{position:relative!important;display:flex;flex-direction:column;align-items:center}
-/* 210132.mp4 120 s: Plinko maydoni yuqoridan 148 css (header ostidan ~73 css bo'sh joy) */
-#plinko .plboard{margin-top:73px!important}
+/* compare/plinko.png: the reference board starts 125 CSS px from the top
+   (purple card edge at panel y117, panel scale 0.936). The app board sat at
+   148 CSS px, 23 px too low, so the gap above it drops from 73 to 50 px. */
+#plinko .plboard{margin-top:50px!important}
 /* ===== DICE — 210132.mp4 127–131 s ===== */
 #dice .dc3-sl{margin-top:70px!important;padding-top:14px!important}
 #dice .dc3-hist{margin:0 0 14px!important;gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
@@ -1150,3 +1152,14 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
 :is(nav button,#home button.epic-ban,#playhub button.hubimg,#pvphub [data-go]):focus-visible {
   outline:2px solid #b9aef8;outline-offset:2px;
 }
+
+/* compare/dice.png and compare/plinko.png: the reference cards and the plinko
+   dock are inset 16 CSS px (measured left edge 16 in both reference panels).
+   The shared .screen rule uses 12 px, which made both screens 366 px wide
+   instead of the reference 358 px. */
+html body #dice.on,html body #plinko.on{padding-left:16px!important;padding-right:16px!important}
+
+/* compare/tvt.png: the arena card is near full-bleed in the reference
+   (left edge 8-9 CSS px at y150/y220); the app sat at 17 px. The screen keeps
+   its 12 px padding, so the arena is pulled out 9 px on each side. */
+html body #tvt #tvArena{margin-left:-9px!important;margin-right:-9px!important}

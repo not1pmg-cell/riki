@@ -18,7 +18,9 @@ def main():
         page.wait_for_function("() => typeof window.go === 'function' && LOCAL_POINTS_PREVIEW")
         print("training flag", page.evaluate("document.documentElement.dataset.rikiTraining"))
         css = page.evaluate("() => [...document.styleSheets].map(s => { try { return [...s.cssRules].map(r => r.cssText).join('') } catch (e) { return '' } }).join('')")
-        for probe in (".t2c{", "height:53px", "#dice .dc3-chc"):
+        for probe in (".t2c{", "height:53px", "#dice .dc3-chc",
+                      "padding-left:16px!important", "margin-top:50px!important",
+                      "#tvt #tvArena", "margin-left:-9px!important"):
             print(note := ("css has " + probe), probe in css)
         page.evaluate("() => { const s = document.getElementById('splash'); if (s) s.remove(); go('dice') }")
         page.wait_for_selector("#dice.on", state="visible")
@@ -26,6 +28,14 @@ def main():
         box = page.evaluate("() => { const r = document.querySelector('#dice .dc3-chc').getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)] }")
         print("chance card", box)
         print("profile stats", page.evaluate("document.querySelectorAll('#profile .ref-stats').length"))
+        page.evaluate("() => go('plinko')")
+        page.wait_for_selector("#plinko.on", state="visible")
+        page.wait_for_timeout(500)
+        print("plinko board", page.evaluate("() => { const r = document.querySelector('#plinko .plboard').getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)] }"))
+        page.evaluate("() => go('tvt')")
+        page.wait_for_selector("#tvt.on", state="visible")
+        page.wait_for_timeout(500)
+        print("tvt arena", page.evaluate("() => { const r = document.querySelector('#tvt #tvArena').getBoundingClientRect(); return [Math.round(r.x), Math.round(r.width)] }"))
         page.evaluate("() => go('home')")
         page.wait_for_selector("#home.on", state="visible")
         page.wait_for_timeout(600)
