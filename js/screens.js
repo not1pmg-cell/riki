@@ -2184,6 +2184,8 @@ sec('dice', `<div class="dc3-c dc3-sl"><div class="dc3-rg">0 – 100</div>
   </div>
   <div class="dc3-c dc3-f">
     <div class="dc3-row"><label><small>Multiplier</small><div class="dc3-in"><input id="d2M" type="number" step="0.01" inputmode="decimal"><em>✕</em></div></label><label><small id="d2HL">Higher</small><div class="dc3-in"><input id="d2T" type="number" step="0.01" inputmode="decimal"><button id="d2Sw">${SWAP}</button></div></label></div>
+  </div>
+  <div class="dc3-c dc3-chc">
     <label class="dc3-ch"><small>Chance Of Winning</small><div class="dc3-in"><input id="d2C" type="number" step="0.01" inputmode="decimal"><em>%</em></div></label>
   </div>
   <div class="dc3-c dc3-b">${betBar3('dc', '', CUR + ' amount')}<button class="go3" id="d2Go">Place Bet</button></div>
