@@ -18,10 +18,13 @@ def main():
         page.wait_for_function("() => typeof window.go === 'function' && LOCAL_POINTS_PREVIEW")
         print("training flag", page.evaluate("document.documentElement.dataset.rikiTraining"))
         css = page.evaluate("() => [...document.styleSheets].map(s => { try { return [...s.cssRules].map(r => r.cssText).join('') } catch (e) { return '' } }).join('')")
-        for probe in (".t2c{", "height:53px", "#dice .dc3-chc",
-                      "padding-left:16px!important", "margin-top:50px!important",
-                      "#tvt #tvArena", "margin-left:-9px!important"):
-            print(note := ("css has " + probe), probe in css)
+        flat = css.replace(" ", "").replace("\n", "")
+        for probe in (".t2c{", "height:53px", "#dice.dc3-chc",
+                      "#dice.on", "margin-top:50px", "#tvt#tvArena",
+                      "margin-left:-9px"):
+            print(note := ("css has " + probe), probe in flat)
+        build = page.evaluate("() => fetch('build.json').then(r => r.ok ? r.json() : null).catch(() => null)")
+        print("build.json", build)
         page.evaluate("() => { const s = document.getElementById('splash'); if (s) s.remove(); go('dice') }")
         page.wait_for_selector("#dice.on", state="visible")
         page.wait_for_timeout(800)
