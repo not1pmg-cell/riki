@@ -175,8 +175,8 @@ nav .in{margin-top:-1.3px}
 .av.bot{background:none!important;overflow:visible}.av.bot img{width:100%;height:100%;object-fit:contain}
 #tvt .jb button.off{background:#2f2b36!important;border-color:#3b3742!important;color:#7a7680!important}#tvt .jb button.off img{opacity:.55}
 /* o'yin ekranlari foni: #181818 → #121212 (frames2/31, 37, 18: y 150 → 620) */
-html,body{background:#0f0d19!important}
-#mines.on,#plinko.on,#dice.on,#spins.on,#crafts.on,#pvp.on,#tvt.on{background:linear-gradient(#0f0d19 0,#0f0d19 85px,#0a0812 555px)!important;min-height:calc(100vh - 65.7px - 90.1px)}
+html,body{background:#181818!important}
+#mines.on,#plinko.on,#dice.on,#spins.on,#crafts.on,#pvp.on,#tvt.on{background:linear-gradient(#181818 0,#181818 85px,#121212 555px)!important;min-height:calc(100vh - 65.7px - 90.1px)}
 /* --- PLAY HUB (frames2/30_playhub): kartalar kadrdan (soya bilan) --- */
 #playhub.on{padding:0 15.9px 110px!important}
 #playhub .live{margin:20.2px 0 0!important;height:47.8px;gap:0!important;align-items:center}
@@ -252,23 +252,23 @@ nav button[data-go="earn"] .nvi{-webkit-mask-image:url(../assets/nav/earn.png);m
 nav button.on[data-go="home"] .nvi{background:#fff}
 /* --- INVITE (frames2/60 geometriya; frames/12 ranglar, ×1.176) --- */
 #invite.on{padding:0 15.9px 120px!important}
-#invite .ivc{margin-top:16.6px;height:129.3px;box-sizing:border-box;padding:0 16.6px!important;display:flex;align-items:center;gap:15.7px;background:linear-gradient(160deg,#1b1830,#141126)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.3);animation:fadeInUp .3s ease both}
+#invite .ivc{margin-top:16.6px;height:129.3px;box-sizing:border-box;padding:0 16.6px!important;display:flex;align-items:center;gap:15.7px;background:#2b2b2e!important;border:0!important;border-radius:16px!important;position:relative}
 #invite .ivt{width:49.4px;height:49.4px;flex:none}
 #invite .ivc h3{font-size:20px!important;font-weight:700!important;line-height:1.35;margin:0}
 #invite .ivc h3 em{font-style:normal;color:#8774e1!important}
 #invite .ivc small{font-size:13.5px!important;color:#9a9a9a!important;margin-top:6px;display:block}
 #invite .ivc .q{position:absolute;right:11px;top:11px;width:32.1px;height:32.1px;padding:0;background:none!important;border:0!important}
 #invite .ivc .q img{width:100%;height:100%}
-#invite .ivb{margin-top:25.2px;height:137.3px;box-sizing:border-box;padding:16px 16.6px!important;background:linear-gradient(160deg,#1b1830,#141126)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;display:flex;flex-direction:column;gap:8.6px;box-shadow:0 4px 24px rgba(0,0,0,.3);animation:fadeInUp .3s ease .1s both}
+#invite .ivb{margin-top:25.2px;height:137.3px;box-sizing:border-box;padding:16px 16.6px!important;background:#2b2b2e!important;border:0!important;border-radius:16px!important;display:flex;flex-direction:column;gap:8.6px}
 #invite .ivb button{height:49px!important;border-radius:11px!important;font-size:16.5px!important;font-weight:500!important;display:flex;align-items:center;justify-content:center;gap:9px;margin:0!important;box-shadow:none!important;border:0!important}
 #invite .ivb .btn-p{background:linear-gradient(90deg,#8a73e0,#7c62d6)!important;color:#fff!important}
 #invite .ivb .btn-d{background:#353538!important;color:#fff!important;height:48.4px!important}
 #invite .ivb img{width:19.6px;height:19.6px}
-#invite .ivs{margin-top:25.2px!important;background:#1b1830!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:16px!important;padding:0!important}
+#invite .ivs{margin-top:25.2px!important;background:#2b2b2e!important;border:0!important;border-radius:16px!important;padding:0!important}
 #invite .ivs>div{height:57.7px;padding:0 16.6px;display:flex;align-items:center;justify-content:space-between;font-size:16px;color:#9a9a9a}
 #invite .ivs b{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:700;color:#7d6ad3}
 #invite .ivs b .tgs{width:19px}
-#invite .ivm{margin-top:25.2px!important;background:#1b1830!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:16px!important;padding:16.6px!important}
+#invite .ivm{margin-top:25.2px!important;background:#2b2b2e!important;border:0!important;border-radius:16px!important;padding:16.6px!important}
 #invite .ivm>b{display:flex;align-items:center;gap:9px;font-size:17.5px;font-weight:700}
 #invite .ivm>b em{font-style:normal;min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:7px;background:#3b3557;color:#fff;font-size:14px;display:grid;place-items:center}
 #ivHow .mbox{padding:20px 16.6px 24px!important;background:#2b2b2e!important}
@@ -302,7 +302,8 @@ nav button.on[data-go="home"] .nvi{background:#fff}
 /* V5 epic-backpack: grid-cols-2 gap-3. Flexible tracks prevent overflow. */
 #backpack .bpg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13.2px!important}
 /* V5 epic-backpack: rounded-[24px], p-[1px], #1E1E1E. Keep original buttons/handlers. */
-#backpack .bpc{height:auto;min-width:0;box-sizing:border-box;padding:0 0 12px!important;border-radius:24px!important;background:linear-gradient(#1e1e1e,#1e1e1e) padding-box,linear-gradient(135deg,#8774e1,#7b68d4) border-box!important;border:1px solid transparent!important;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:none!important;animation:fade-in-mobile .3s ease-out forwards}
+#backpack .bpc{height:auto;min-width:0;box-sizing:border-box;padding:0 0 12px!important;border-radius:24px!important;background:linear-gradient(#1e1e1e,#1e1e1e) padding-box,linear-gradient(135deg,#8774e1,#7b68d4) border-box!important;border:1px solid transparent!important;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:none!important;animation:riki-v5-card-in .3s ease-out forwards}
+@keyframes riki-v5-card-in{0%{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#backpack .bpc{animation:none}}
 #backpack .bpc .im{position:relative;width:100%;height:auto;aspect-ratio:1/1;flex:none;background:linear-gradient(#2c2c2c,#262626)!important;display:grid;place-items:center;border-radius:23px 23px 0 0!important;margin:0!important}
 #backpack .bpc .im .gi-wrap{width:min(118px,calc(100% - 32px));height:auto;aspect-ratio:1}
@@ -579,14 +580,12 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 #rwM.cfw .rwt.craft-result-tile{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
 #rwM.cfw .mbox{height:auto!important;max-height:94vh!important}
 #rwM.cfw .rwbody,#rwM.cfw .rwh{position:relative!important;display:flex;flex-direction:column;align-items:center}
-/* compare/plinko.png: the reference board starts 125 CSS px from the top
-   (purple card edge at panel y117, panel scale 0.936). The app board sat at
-   148 CSS px, 23 px too low, so the gap above it drops from 73 to 50 px. */
-#plinko .plboard{margin-top:50px!important}
+/* 210132.mp4 120 s: Plinko maydoni yuqoridan 148 css (header ostidan ~73 css bo'sh joy) */
+#plinko .plboard{margin-top:73px!important}
 /* ===== DICE — 210132.mp4 127–131 s ===== */
 #dice .dc3-sl{margin-top:70px!important;padding-top:14px!important}
 #dice .dc3-hist{margin:0 0 14px!important;gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
-#dice .dc3-hist:empty{height:0;margin:0}
+#dice .dc3-hist:empty{height:24px}
 #dice .dc3-hist span{height:24px;line-height:24px;padding:0 8px!important;border-radius:7px!important;font-size:11.5px!important;font-weight:700!important}
 #dice .dc3-hist span.w{background:#1c3324!important;color:#41d77a!important}
 #dice .dc3-hist span.l{background:#2c2c2e!important;color:#8e8e93!important}
@@ -602,13 +601,10 @@ nav button.on[data-go="home"]:before{display:block!important;content:""!importan
 #dice .dc3-c{background:#1d1b23!important;border:1px solid #2a2831!important;border-radius:18px!important}
 #dice .dc3-b{background:#1e1e1e!important;border-color:#262626!important}
 #dice .dc3-in{background:#24222a!important;border:1px solid #2e2c35!important;border-radius:12px!important;height:48px}
-/* reference dice.png: Chance Of Winning sits in its own card below Multiplier/Higher */
-#dice .dc3-chc{padding:18px 20px;margin-top:15px}
-#dice .dc3-chc .dc3-ch{margin-top:0}
 #dice .dc3-in input{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:17px!important;font-weight:800!important}
 #dice .dc3-tk span{font-size:10px!important;color:#8a8a90!important}
 #dice .dc3-f small,#dice .dc3-f label>small{font-size:12px!important;color:#a5a4ab!important}
-#dice .dc3-sl{margin-top:67px!important}
+#dice .dc3-sl{margin-top:96px!important}
 #dice.on .dc3-b{margin-bottom:-2px!important}
 #dice .dc3-b input,#plinko .dock input{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
 #dice .dc3-bar{box-shadow:0 0 18px 0 var(--gl,#22c55e)!important}
@@ -956,210 +952,3 @@ body[data-cur="spins"] #hTop,body[data-cur="dice"] #hTop,body[data-cur="upgrade"
   #spins .tok.pop,#spins .spinbtn.busy svg,
   .cf-orb .rg,.cf-orb span {animation:none!important;}
 }
-
-
-/* Imported reference modules: backpack card fade/stagger and profile progress.
-   The original modules remain unchanged. Scope to the existing RIKI DOM. */
-#backpack .bpg .bpc {
-  animation-name:fade-in-mobile;
-  animation-duration:.3s;
-  animation-timing-function:ease-out;
-  animation-fill-mode:both;
-  animation-delay:.3s;
-}
-#backpack .bpg .bpc:nth-child(1){animation-delay:0s}
-#backpack .bpg .bpc:nth-child(2){animation-delay:.05s}
-#backpack .bpg .bpc:nth-child(3){animation-delay:.1s}
-#backpack .bpg .bpc:nth-child(4){animation-delay:.15s}
-#backpack .bpg .bpc:nth-child(5){animation-delay:.2s}
-#backpack .bpg .bpc:nth-child(6){animation-delay:.25s}
-#profile .vipc .bar b{border-radius:999px;transition:width 1s ease}
-#profile .pfhero>b,#backpack .bpc>b{min-width:0;max-width:100%}
-#invite .ivc>div{min-width:0;overflow-wrap:anywhere}
-#leader .lr>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){
-  #backpack .bpg .bpc{animation:none!important;opacity:1!important}
-  #profile .vipc .bar b{transition:none!important}
-}
-
-
-/* Shared frontend layout: move presentation-only rules out of localhost demo scope.
-   No payment, balance, reward or server logic is changed. */
-
-    html:not(.riki-local-visual-20261206) :is(#home,#pvphub,#pvp,#tvt,#rocket,#leader,#earn,#mines) {
-      font-family:Roboto,Arial,sans-serif;
-    }
-    html:not(.riki-local-visual-20261206) #home .epic-ban > video.bv {
-      position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-      object-fit:fill!important;transform:none!important;
-    }
-    html:not(.riki-local-visual-20261206) #home #boxGrid {
-      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    }
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx {min-width:0;overflow:hidden;}
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .art.cover {
-      width:100%;aspect-ratio:1;overflow:hidden;
-    }
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .art.cover > img {
-      display:block;width:100%;height:100%;object-fit:contain!important;image-rendering:auto;
-    }
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft {min-width:0;}
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft b {min-width:0;overflow:hidden;text-overflow:ellipsis;}
-    html:not(.riki-local-visual-20261206) #mines .mx-t {
-      transition:transform 220ms cubic-bezier(.2,.7,.25,1),filter 220ms ease!important;
-      transform-origin:center;touch-action:manipulation;
-    }
-    html:not(.riki-local-visual-20261206) #mines .mx-t:not(.rv):active {
-      transform:scale(.96)!important;filter:brightness(.94);
-    }
-    html:not(.riki-local-visual-20261206) #mines .mx-t > img.c {
-      transition:opacity 180ms ease,filter 220ms ease!important;
-    }
-    html:not(.riki-local-visual-20261206) #mines .mx-t > img.o {
-      transition:opacity 180ms ease!important;
-    }
-    html:not(.riki-local-visual-20261206) #mines .mx-t:focus-visible {
-      outline:2px solid #9180d7;outline-offset:1px;
-    }
-    html:not(.riki-local-visual-20261206) #leader #lbRows {
-      overscroll-behavior-y:contain;
-    }
-    html:not(.riki-local-visual-20261206) #earn :is(.tk,.et,.tkc,.tix) {min-width:0;box-sizing:border-box;}
-    html:not(.riki-local-visual-20261206) #earn :is(.tk .hd,.et-h) {min-width:0;}
-    html:not(.riki-local-visual-20261206) #earn :is(.tk .hd b,.et-h b) {overflow-wrap:anywhere;}
-    @media(max-width:699px){
-      html:not(.riki-local-visual-20261206) #home #boxGrid {gap:3.2vw!important;}
-      html:not(.riki-local-visual-20261206) #earn.on {padding-inline:4.23vw!important;}
-    }
-    /* profile-reference-660: geometry of the reference, using real local state. */
-    html:not(.riki-local-visual-20261206) #profile.on {
-      background:#0f0d19!important;font-family:Roboto,Arial,sans-serif!important;
-      box-sizing:border-box;
-    }
-    html:not(.riki-local-visual-20261206) #profile .pbc,
-    html:not(.riki-local-visual-20261206) #profile .vl {
-      box-sizing:border-box;background:#202020!important;box-shadow:none!important;border:0!important;
-    }
-    html:not(.riki-local-visual-20261206) #profile .pbc .hd {color:#fff!important;}
-    html:not(.riki-local-visual-20261206) #profile .pbc .hd span {display:flex;align-items:center;}
-    html:not(.riki-local-visual-20261206) #profile .pbc .hd svg {color:#929292!important;flex:none;}
-    html:not(.riki-local-visual-20261206) #profile .pbc .v {color:white;letter-spacing:-.025em;font-variant-numeric:tabular-nums;}
-    html:not(.riki-local-visual-20261206) #profile #pbC {width:100%!important;max-width:none!important;box-sizing:border-box;}
-    html:not(.riki-local-visual-20261206) #profile #pbC.btn-d {
-      background:#353535!important;color:#777!important;box-shadow:none!important;border:0!important;
-    }
-    html:not(.riki-local-visual-20261206) #profile .vl .dm {flex:none;object-fit:contain;}
-    html:not(.riki-local-visual-20261206) #profile .vl:not(.got) .dm {filter:brightness(.43) saturate(.55)!important;}
-    html:not(.riki-local-visual-20261206) #profile .vl:not(.got) b,
-    html:not(.riki-local-visual-20261206) #profile .vl:not(.got) small {color:#737373!important;}
-    html:not(.riki-local-visual-20261206) #profile .vl .ch {transition:transform 180ms ease;}
-    html:not(.riki-local-visual-20261206) #profile .vl.open .bd2 {min-width:0;}
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .art.cover {padding:0!important;}
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft {position:relative!important;flex:none;box-sizing:border-box;}
-    html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft em {flex:none;}
-    @media(max-width:699px){
-      html:not(.riki-local-visual-20261206) #profile.on {padding-inline:4.23vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .pbc {
-        min-height:58vw!important;margin:3.1vw 0 0!important;padding:4.1vw!important;border-radius:3.3vw!important;
-        display:flex;flex-direction:column;justify-content:space-between;
-      }
-      html:not(.riki-local-visual-20261206) #profile .pbc .hd {font-size:4.2vw!important;line-height:5.3vw;}
-      html:not(.riki-local-visual-20261206) #profile .pbc .hd svg {width:4.8vw!important;height:4.8vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .pbc .hd span {gap:1.5vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .pbc .v {font-size:10.2vw!important;line-height:1.1!important;gap:2vw!important;margin:4vw 0!important;}
-      html:not(.riki-local-visual-20261206) #profile .pbc .v .gem {width:8vw!important;height:7.3vw!important;object-fit:contain;}
-      html:not(.riki-local-visual-20261206) #profile #pbC {height:14.9vw!important;border-radius:4vw!important;font-size:4.2vw!important;line-height:1.15!important;}
-      html:not(.riki-local-visual-20261206) #profile #pbC svg {width:4vw!important;height:4vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .pbc p {font-size:3.12vw!important;color:#929292!important;line-height:1.28!important;margin:3vw 0 0!important;font-weight:600!important;}
-      html:not(.riki-local-visual-20261206) #profile .vipl {margin:5.1vw 0 0!important;padding:0!important;}
-      html:not(.riki-local-visual-20261206) #profile .vipl .hd {font-size:4.2vw!important;line-height:5vw!important;margin:0 1vw 4vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vipl .hd small {font-size:3vw!important;color:#8b8b8b!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl {min-height:21.4vw!important;margin-bottom:3.1vw!important;border-radius:3.2vw!important;padding:3.1vw 5.4vw 3.1vw 4.2vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl .dm {width:13vw!important;height:13vw!important;margin-right:3.1vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl b {font-size:4.5vw!important;line-height:1.15!important;gap:1.1vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl b svg {width:3.3vw!important;height:3.3vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl small {font-size:3.5vw!important;margin-top:1.7vw!important;gap:1.2vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl small img {width:4vw!important;height:3.6vw!important;}
-      html:not(.riki-local-visual-20261206) #profile .vl .ch svg {width:3.7vw!important;height:3.7vw!important;}
-      html:not(.riki-local-visual-20261206) #home #boxGrid .bx {border-radius:5.5vw!important;}
-      html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft {height:auto!important;min-height:12vw;padding:2vw 1.7vw!important;gap:1vw;}
-      html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft b {font-size:3.7vw!important;}
-      html:not(.riki-local-visual-20261206) #home #boxGrid .bx .ft em {font-size:3.1vw!important;padding-inline:1.7vw!important;}
-    }
-    @media(prefers-reduced-motion:reduce){
-      html:not(.riki-local-visual-20261206) #mines .mx-t,
-      html:not(.riki-local-visual-20261206) #mines .mx-t > img {transition:none!important;}
-    }
-  
-
-    html:not(.riki-local-visual-20261206) #backpack.on {background:linear-gradient(180deg,#1a1a1a,#121212);box-sizing:border-box;}
-    html:not(.riki-local-visual-20261206) #backpack #bpGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-    html:not(.riki-local-visual-20261206) #backpack #bpGrid .gift {min-width:0;overflow:hidden;border-radius:24px;box-sizing:border-box;}
-    html:not(.riki-local-visual-20261206) #backpack .bpe {background:#2c2c2c;border-radius:16px;}
-    html:not(.riki-local-visual-20261206) #backpack .riki-local-empty {padding:24px 16px;text-align:center;line-height:1.5;color:#c5c5c5;}
-    html:not(.riki-local-visual-20261206) #profile #lgDd {max-width:calc(100vw - 32px);border:1px solid rgba(255,255,255,.1);border-radius:12px;backdrop-filter:blur(24px);}
-    html:not(.riki-local-visual-20261206) #profile #lgDd button {min-height:40px;transition:background-color 200ms ease;}
-    html:not(.riki-local-visual-20261206) #anM .mbox,html:not(.riki-local-visual-20261206) #infoM .mbox {max-width:448px;border-radius:20px 20px 0 0;background:#1a1a20;}
-    html:not(.riki-local-visual-20261206) #anM .mbody,html:not(.riki-local-visual-20261206) #infoM .mbody {overscroll-behavior:contain;overflow-wrap:anywhere;}
-    html:not(.riki-local-visual-20261206) nav .in {min-width:0;}
-    html:not(.riki-local-visual-20261206) nav button {min-width:0;touch-action:manipulation;}
-    html:not(.riki-local-visual-20261206) :is(nav button,#profile button,#backpack button,#anM button,#infoM button):focus-visible {outline:2px solid #b9aef8;outline-offset:2px;}
-    html:not(.riki-local-visual-20261206) .riki-local-avatar-fallback {display:grid;place-items:center;background:#363636;color:#ddd;border-radius:50%;font-weight:600;}
-    @media(max-width:359px){html:not(.riki-local-visual-20261206) nav button {font-size:10px;}html:not(.riki-local-visual-20261206) #backpack #bpGrid {gap:8px;}}
-    @media(prefers-reduced-motion:reduce){html:not(.riki-local-visual-20261206) :is(nav,#profile,#backpack,#anM,#infoM) * {animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
-  
-
-    @keyframes riki-ref-fade-up {0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes riki-ref-fade-in {0%{opacity:0}to{opacity:1}}
-    @keyframes riki-ref-slide-up {0%{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
-    @keyframes riki-ref-pop {0%{transform:scale(.8);opacity:0}50%{transform:scale(1.1)}to{transform:scale(1);opacity:1}}
-    @keyframes riki-ref-dots {0%{content:"."}33%{content:".."}66%{content:"..."}to{content:"."}}
-    html:not(.riki-local-visual-20261206) #profile .pfhero {min-width:0;}
-    html:not(.riki-local-visual-20261206) #profile .pfhero > b {max-width:100%;overflow-wrap:anywhere;}
-    html:not(.riki-local-visual-20261206) #profile #lgDd.on {animation:riki-ref-fade-in 180ms ease both;}
-    html:not(.riki-local-visual-20261206) #profile #lgDd button {display:flex;align-items:center;justify-content:space-between;gap:8px;}
-    html:not(.riki-local-visual-20261206) #profile .pfhero .pfc {touch-action:manipulation;max-width:35%;}
-    html:not(.riki-local-visual-20261206) #backpack.on .bph {animation:riki-ref-fade-up 220ms ease both;}
-    html:not(.riki-local-visual-20261206) :is(#anM,#infoM).on {animation:riki-ref-fade-in 160ms ease both;}
-    html:not(.riki-local-visual-20261206) :is(#anM,#infoM).on .mbox {animation:riki-ref-slide-up 240ms cubic-bezier(.2,.7,.25,1) both;}
-    html:not(.riki-local-visual-20261206) #anM .an-id {min-width:0;overflow-wrap:anywhere;}
-    html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) .dots:after {content:".";animation:riki-ref-dots 1.35s infinite steps(1,end);}
-    @media(min-width:425px){
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:size-4"]{width:1rem;height:1rem;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:size-[18px]"]{width:18px;height:18px;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:w-auto"]{width:auto;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:flex-row"]{flex-direction:row;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:gap-1"]{gap:.25rem;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:px-2.5"]{padding-inline:.625rem;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:text-[13px]"]{font-size:13px;}
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) [class~="xsm:text-xs"]{font-size:.75rem;line-height:1rem;}
-      html:not(.riki-local-visual-20261206) #profile #lgDd button {padding-inline:10px;font-size:13px;}
-    }
-    @media(prefers-reduced-motion:reduce){
-      html:not(.riki-local-visual-20261206) :is(#anM,#infoM).on,
-      html:not(.riki-local-visual-20261206) :is(#anM,#infoM).on .mbox,
-      html:not(.riki-local-visual-20261206) #profile #lgDd.on,
-      html:not(.riki-local-visual-20261206) #backpack.on .bph,
-      html:not(.riki-local-visual-20261206) :is(#profile,#backpack,#anM,#infoM) .dots:after {animation:none!important;}
-    }
-  
-/* Keep decorative media from consuming clicks in every banner/menu. */
-#home button.epic-ban > :is(video,img),
-#playhub button.hubimg > :is(video,img) {pointer-events:none;}
-#home button.epic-ban,#playhub button.hubimg,nav button,
-#pvphub [data-go] {touch-action:manipulation;}
-#pvphub [data-go] {cursor:pointer;}
-:is(nav button,#home button.epic-ban,#playhub button.hubimg,#pvphub [data-go]):focus-visible {
-  outline:2px solid #b9aef8;outline-offset:2px;
-}
-
-/* compare/dice.png and compare/plinko.png: the reference cards and the plinko
-   dock are inset 16 CSS px (measured left edge 16 in both reference panels).
-   The shared .screen rule uses 12 px, which made both screens 366 px wide
-   instead of the reference 358 px. */
-html body #dice.on,html body #plinko.on{padding-left:16px!important;padding-right:16px!important}
-
-/* compare/tvt.png: the arena card is near full-bleed in the reference
-   (left edge 8-9 CSS px at y150/y220); the app sat at 17 px. The screen keeps
-   its 12 px padding, so the arena is pulled out 9 px on each side. */
-html body #tvt #tvArena{margin-left:-9px!important;margin-right:-9px!important}
