@@ -1479,6 +1479,7 @@ ENTER.profile = () => {
   <div class="ref-stats">${typeof refInviteStat === 'function' ? refInviteStat('Collection items', S.inv.length, refIcon('gift', 16)) : ''}${typeof refInviteStat === 'function' ? refInviteStat('Turnover', fmt(t) + ' ' + CUR, refIcon('coins', 16)) : ''}${typeof refInviteStat === 'function' ? refInviteStat('Next VIP', nx[0], refIcon('trophy', 16)) : ''}</div>
   <div class="vipl"><div class="hd">VIP Levels<small>${CUR} Turnover</small></div>${VIPS.map(v => `<div class="vl ${t >= v[1] ? 'got' : ''}">${dmd(v[2])}<div><b>${v[0]} ${t >= v[1] ? '✓' : IC.lock}</b><small>${GEM}${v[1].toLocaleString('ru-RU')} ${CUR}</small></div><span class="ch">${IC.down}</span><div class="bd2">${(VIP_PERKS[v[0]] || []).map(x => `<div class="pk">${CHK}${x}</div>`).join('')}</div></div>`).join('')}</div>`);
   $$('#profile .vl').forEach(e => e.onclick = () => e.classList.toggle('open'));
+  $('#profile').insertAdjacentHTML('beforeend', '<button class="btn-d" data-go="settings" style="width:100%;margin-top:12px">Settings &amp; help ›</button>');
   
   $id('pfAnon').onclick = anonOpen;
   const langButton = $id('pfLang'), langMenu = $id('lgDd');
@@ -1501,6 +1502,31 @@ ENTER.profile = () => {
   };
   $id('vipQ').onclick = () => openM('vipHM');
   $id('pbC').onclick = () => { if (!silver) return; const c = pb; if (c <= 0) { toast('No bonus yet'); return } S.pbClaimed = pbTot; wWith({ game: 'pb', why: 'pb' }, () => setBal(c)); if (NET.wallet) NET.wallet.pb = r2((NET.wallet.pb || 0) + c); balModal(c); ENTER.profile && ENTER.profile() };
+};
+
+// ---------------------------------------------------------------- SETTINGS
+const SETTINGS_KEY = 'riki_training_prefs';
+function settingsPrefs() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') } catch (e) { return {} } }
+function saveSettingsPrefs(p) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(p)) } catch (e) {} }
+ENTER.settings = () => {
+  const p = settingsPrefs();
+  const reduced = document.documentElement.classList.contains('riki-training-reduced');
+  const sw = (id, label, on, note) => `<label class="mrow" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${label}${note ? `<small style="display:block;color:#8b8b95;font-size:11px;font-weight:400">${note}</small>` : ''}</span><span class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><i></i></span></label>`;
+  sec('settings', `<h4 style="margin-top:3px">Settings</h4>
+    <div class="box"><b>Preferences</b>
+      ${sw('stHap', 'Haptics', p.haptics !== false, 'Vibration feedback on actions')}
+      ${sw('stSound', 'Sound', p.sound !== false, 'Sound effects on wins and losses')}
+      ${sw('stReduced', 'Reduced motion', reduced, 'Turn off most animations')}
+    </div>
+    <div class="box"><b>Language</b><div class="seg" id="stLang"><button data-l="en" class="${LANG() === 'en' ? 'on' : ''}">English</button><button data-l="uz" class="${LANG() === 'uz' ? 'on' : ''}">O‘zbekcha</button></div></div>
+    <div class="box"><b>About</b><p>RIKI Training simulation. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#8b8b95">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
+  const setPref = (k, v) => { const q = settingsPrefs(); q[k] = v; saveSettingsPrefs(q) };
+  $id('stHap').onchange = e => { setPref('haptics', e.target.checked); toast(e.target.checked ? 'Haptics on' : 'Haptics off') };
+  $id('stSound').onchange = e => { setPref('sound', e.target.checked); toast(e.target.checked ? 'Sound on' : 'Sound off') };
+  $id('stReduced').onchange = e => { setPref('reduced', e.target.checked); document.documentElement.classList.toggle('riki-training-reduced', e.target.checked); toast(e.target.checked ? 'Reduced motion on' : 'Reduced motion off') };
+  $id('stLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; setLang(b.dataset.l); ENTER.settings() };
+  $id('stRules').onclick = () => howModal('Rules & help', [['Virtual points', 'GRAM is a virtual unit with no monetary value.'], ['Practice only', 'All games are simulations. No real money is wagered or paid.'], ['Data', 'Your collection is stored on this device only.']]);
+  fetch('/build.json').then(r => r.ok ? r.json() : null).then(d => { const el = $id('stBuild'); if (el && d && d.sha) el.textContent = d.sha.slice(0, 12) }).catch(() => {});
 };
 
 // A single delegated listener, rather than one on every Profile render.
