@@ -1,19 +1,9 @@
 name: Deploy isolated RIKI simulation to Pages
 
-# Publishes the virtual-GRAM build to the repository's Pages site, which is the
-# URL the Telegram bot opens. It runs on every push to ui-from-video (or from
-# Actions → Run workflow). Rollback: re-run an older tag/commit, or set
-# Settings → Pages back to the previous branch.
+# Optional isolated preview deployment. Manual dispatch only; code pushes
+# must not automatically publish or replace the existing mini-app.
 on:
   workflow_dispatch:
-  push:
-    branches: [ui-from-video]
-    paths:
-      - 'index.html'
-      - 'js/**'
-      - 'css/**'
-      - 'assets/**'
-      - '.github/workflows/deploy-pages.yml'
 
 permissions:
   contents: read
