@@ -1,9 +1,0 @@
-{
-  "entrypoint": "sim-worker.js",
-  "compatibilityDate": "2026-12-01",
-  "modules": [
-    { "name": "sim-worker.js", "type": "esm", "path": "./sim-worker.js" }
-  ],
-  "assetsDirectory": "../dist-sim",
-  "spa": true
-}

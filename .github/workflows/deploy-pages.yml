@@ -13,7 +13,6 @@ on:
       - 'js/**'
       - 'css/**'
       - 'assets/**'
-      - 'tools/build_simulation.py'
       - '.github/workflows/deploy-pages.yml'
 
 permissions:
