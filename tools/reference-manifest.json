@@ -617,9 +617,9 @@
         "default"
       ],
       "candidate_screen": "Backpack",
-      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "runtime": "Historical React adaptation removed; current active integration not verified",
       "adaptation": "Backpack uses local-only state and omits external account and money features",
-      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
+      "test": "Current per-module browser test not completed"
     },
     {
       "path": "assets/epic-invite-CJop0GuI.js",
@@ -645,9 +645,9 @@
         "default"
       ],
       "candidate_screen": "Invite",
-      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "runtime": "Historical React adaptation removed; current active integration not verified",
       "adaptation": "Invite uses local-only state and omits external account and money features",
-      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
+      "test": "Current per-module browser test not completed"
     },
     {
       "path": "assets/epic-leaderboard-BZj2EGgj.js",
@@ -1019,9 +1019,9 @@
         "L"
       ],
       "candidate_screen": "Shared component / utility (not assigned)",
-      "runtime": "SVG geometry adapted in training-react.js; original JS not executed",
+      "runtime": "Historical React adaptation removed; current active integration not verified",
       "adaptation": "Local presentational SVG; bypass API-linked factory",
-      "test": "Per-module browser test not completed"
+      "test": "Current per-module browser test not completed"
     },
     {
       "path": "assets/lottie-url-Iaxm-0Au.js",
@@ -1329,9 +1329,9 @@
         "default"
       ],
       "candidate_screen": "Profile",
-      "runtime": "Local React replacement in js/training-collection.js; original bundle is not executed",
+      "runtime": "Historical React adaptation removed; current active integration not verified",
       "adaptation": "Profile uses local-only state and omits external account and money features",
-      "test": "React-owned screen smoke check passed in run 47830978563; not original-module runtime or pixel equality certification"
+      "test": "Current per-module browser test not completed"
     },
     {
       "path": "assets/search-VSjV_yR7.js",
@@ -1377,9 +1377,9 @@
         "S"
       ],
       "candidate_screen": "Shared component / utility (not assigned)",
-      "runtime": "SVG geometry adapted in training-react.js; original JS not executed",
+      "runtime": "Historical React adaptation removed; current active integration not verified",
       "adaptation": "Local presentational SVG; bypass API-linked factory",
-      "test": "Per-module browser test not completed"
+      "test": "Current per-module browser test not completed"
     },
     {
       "path": "assets/snowflake-DlHMO2HP.js",
@@ -1723,14 +1723,11 @@
   "runtime_checkpoint": {
     "verified_commit": "f00a9edff2f6ed15552a3763a563876e45710d09",
     "workflow_run": 47830978563,
-    "react_owned_screens": [
-      "backpack",
-      "invite",
-      "profile",
-      "settings"
-    ],
-    "react_owned_navigation": true,
+    "react_owned_screens": [],
+    "react_owned_navigation": false,
     "original_application_bundle_executed": false,
-    "all_modules_integrated": false
+    "all_modules_integrated": false,
+    "historical_checkpoint": true,
+    "current_note": "Historical React migration removed on review branch. Current browser verification pending."
   }
 }

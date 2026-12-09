@@ -3,10 +3,6 @@
 // and the animations keep working under the page's script/style restrictions.
 // Each item is bound to one variant by a stable hash of its name/model, so two
 // different gifts do not share the same animation.
-import { r as React } from './vendor/react-runtime.js';
-
-const h = React.createElement;
-
 const PURPLE = [0.53, 0.45, 0.88, 1];
 const LIGHT = [0.65, 0.55, 1, 1];
 const GOLD = [1, 0.82, 0.4, 1];
@@ -384,53 +380,3 @@ export function giftVariant(item = {}) {
   return 'gift';
 }
 
-const reducedMotion = () =>
-  typeof document !== 'undefined' && document.documentElement.classList.contains('riki-training-reduced');
-
-/** Renders a local item animation with the bundled lottie runtime. */
-export function LocalGift({ variant = 'gift', className = 'rt-gift-lottie', label = 'Virtual item animation' }) {
-  const host = React.useRef(null);
-  const data = ANIMATIONS[variant] || ANIMATIONS.gift;
-
-  React.useEffect(() => {
-    const el = host.current;
-    if (!el) return undefined;
-    let animation = null;
-    let timer = 0;
-    let stopped = false;
-
-    const start = () => {
-      if (stopped || !el.isConnected || !window.lottie) return;
-      animation = window.lottie.loadAnimation({
-        container: el,
-        renderer: 'svg',
-        loop: true,
-        autoplay: !reducedMotion(),
-        animationData: JSON.parse(JSON.stringify(data))
-      });
-      if (reducedMotion()) animation.goToAndStop(24, true);
-    };
-
-    if (window.lottie) start();
-    else {
-      // lottie.min.js is a classic script; it can still be evaluating on slow devices.
-      timer = window.setInterval(() => {
-        if (window.lottie) {
-          window.clearInterval(timer);
-          timer = 0;
-          start();
-        }
-      }, 120);
-    }
-
-    return () => {
-      stopped = true;
-      if (timer) window.clearInterval(timer);
-      if (animation) animation.destroy();
-    };
-  }, [data]);
-
-  return h('div', { ref: host, className, role: 'img', 'aria-label': label, 'data-variant': variant });
-}
-
-export default LocalGift;
