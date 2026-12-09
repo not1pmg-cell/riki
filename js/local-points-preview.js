@@ -126,6 +126,32 @@
   // Shared presentation patterns from the supplied profile, inventory and icon modules.
   // Deliberately independent of external APIs, React runtime and payment integrations.
   visualStyle.textContent += `
+    /* RIKI's own virtual Home header and activity section. */
+    html.riki-local-visual-20261206 body:has(#home.on) .app,
+    html.riki-local-visual-20261206 body:has(#home.on) #home.on {background:#17171c!important;}
+    html.riki-local-visual-20261206 body:has(#home.on) #hMain {
+      background:#17171c!important;box-shadow:none!important;border-bottom:1px solid #ffffff12!important;
+    }
+    html.riki-local-visual-20261206 #home .riki-home-intro {
+      display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
+      padding:18px 0 14px;border-bottom:1px solid #ffffff12;margin:0 0 14px;box-sizing:border-box;
+    }
+    html.riki-local-visual-20261206 #home .riki-home-title {margin:0;font:800 25px/1.15 Roboto,Arial,sans-serif;color:#fff;letter-spacing:-.02em;}
+    html.riki-local-visual-20261206 #home .riki-home-note {margin:6px 0 0;color:#b8b7c4;font:400 12px/1.5 Roboto,Arial,sans-serif;overflow-wrap:anywhere;}
+    html.riki-local-visual-20261206 #home .riki-home-help {min-width:44px;min-height:44px;padding:8px 11px;border:1px solid #ffffff24;background:#262631;color:#e3ddff;border-radius:12px;font-size:12px;font-weight:600;}
+    html.riki-local-visual-20261206 #home .riki-home-activity {padding:12px;border:1px solid #ffffff12;border-radius:16px;background:#202028;box-sizing:border-box;min-width:0;}
+    html.riki-local-visual-20261206 #home .riki-home-activity-title {font:600 14px/1.3 Roboto,Arial,sans-serif;color:#ecebf3;margin:0;}
+    html.riki-local-visual-20261206 #home .riki-home-activity-note {font:400 11px/1.45 Roboto,Arial,sans-serif;color:#b4b2c2;margin:4px 0 0;}
+    html.riki-local-visual-20261206 #home .riki-home-activity .live {margin:10px 0 0!important;height:auto!important;min-height:44px;overflow:hidden;}
+    html.riki-local-visual-20261206 #home .riki-home-activity .live .lbl {display:none!important;}
+    html.riki-local-visual-20261206 #home .riki-home-activity #feed {margin-left:0!important;max-width:100%;min-width:0;}
+    html.riki-local-visual-20261206 #home .riki-home-activity #feed .simfeed {max-width:none;}
+    html.riki-local-visual-20261206 #home .riki-home-activity #feed .simtag {display:none!important;}
+    html.riki-local-visual-20261206 #home .riki-home-help:focus-visible {outline:2px solid #b9aef8;outline-offset:2px;}
+    @media(min-width:700px){
+      html.riki-local-visual-20261206 body:has(#home.on) #hMain {max-width:468px;margin-inline:auto;}
+      html.riki-local-visual-20261206 body:has(#home.on) #hMain .depbtn {margin-right:0!important;}
+    }
     html.riki-local-visual-20261206:has(#backpack.on),html.riki-local-visual-20261206:has(#backpack.on) body {background:#191919!important;}
     html.riki-local-visual-20261206 #backpack.on {background:#191919!important;box-sizing:border-box;}
     html.riki-local-visual-20261206 #backpack #bpGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
@@ -338,6 +364,37 @@
     event.stopImmediatePropagation();
     info('Virtual rankings', '<div class="helpb">Only this device’s virtual scores are available. The server leaderboard, account balances and real rewards are not connected in this mode.</div>');
   }, true);
+
+  // Preserve the existing Home renderer, feed and routes. Make local provenance
+  // visible instead of presenting example artwork as live server activity.
+  function mountRikiVirtualHome() {
+    const home = document.getElementById('home');
+    const feed = document.getElementById('feed');
+    const live = feed?.closest('.live');
+    if (!home || !live || home.querySelector('.riki-home-intro')) return;
+    const intro = document.createElement('div');
+    intro.className = 'riki-home-intro';
+    intro.innerHTML = '<div><h1 class="riki-home-title">RIKI</h1><p class="riki-home-note">Virtual practice · No real money or items at risk.</p></div><button type="button" class="riki-home-help" data-go="settings">Settings</button>';
+    home.prepend(intro);
+    const panel = document.createElement('section');
+    panel.className = 'riki-home-activity';
+    panel.setAttribute('aria-labelledby','rikiHomeActivityTitle');
+    panel.innerHTML = '<h2 id="rikiHomeActivityTitle" class="riki-home-activity-title">Virtual activity</h2><p class="riki-home-activity-note"></p>';
+    live.before(panel);
+    panel.appendChild(live);
+    const note = panel.querySelector('.riki-home-activity-note');
+    const syncActivity = () => {
+      const sample = !!feed.querySelector('.simfeed, .fi.sim');
+      const records = !!feed.querySelector('[data-fi]');
+      const label = sample ? 'Example gift artwork — not live wins.' : records ? 'Virtual history on this device only.' : 'No virtual activity to display. Server activity is not connected.';
+      if (note.textContent !== label) note.textContent = label;
+      feed.setAttribute('aria-label',label);
+    };
+    const observer = new MutationObserver(syncActivity);
+    observer.observe(feed,{childList:true,subtree:true});
+    syncActivity();
+  }
+  mountRikiVirtualHome();
 
   document.head.appendChild(visualStyle);
 

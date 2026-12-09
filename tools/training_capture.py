@@ -54,6 +54,16 @@ def check(page, screen, modal):
     if not page.locator(f"#{container}").count():
         raise RuntimeError("Screen container missing")
     if screen == "home":
+        if page.locator("#home .riki-home-title").inner_text() != "RIKI":
+            raise RuntimeError("Independent RIKI Home heading missing")
+        if "not live wins" not in page.locator("#home .riki-home-activity-note").inner_text():
+            raise RuntimeError("Example artwork must not be presented as live wins")
+        if page.locator("#home .riki-home-intro").count() != 1:
+            raise RuntimeError("Duplicate Home header")
+        page.locator("#home .riki-home-help").click()
+        page.wait_for_selector("#settings.on", state="visible", timeout=5000)
+        page.locator("nav [data-go=home]").click()
+        page.wait_for_selector("#home.on", state="visible", timeout=5000)
         if page.locator("#home .epic-ban").count() < 2:
             raise RuntimeError("Home banners missing")
         page.locator("#home .epic-ban").first.click()
