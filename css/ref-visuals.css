@@ -1,0 +1,25 @@
+/* Reference-derived presentation components (see js/ref-visuals.js). */
+.bpc .im.rr { position: relative; border-radius: 12px; }
+.bpc .im.rr::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; border: 2px solid transparent; }
+.bpc .im.rr-emerald::after { border-color: rgba(16, 185, 129, .55); box-shadow: inset 0 0 12px rgba(16, 185, 129, .25); }
+.bpc .im.rr-blue::after { border-color: rgba(96, 165, 250, .6); box-shadow: inset 0 0 12px rgba(96, 165, 250, .28); }
+.bpc .im.rr-violet::after { border-color: rgba(167, 139, 250, .65); box-shadow: inset 0 0 12px rgba(167, 139, 250, .3); }
+.bpc .im.rr-gold::after { border-color: rgba(251, 191, 36, .7); box-shadow: inset 0 0 14px rgba(251, 191, 36, .32); }
+
+.rp-anim { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.rp-anim.rl-on { opacity: .55; }
+.rp-anim svg { width: 100% !important; height: 100% !important; }
+
+.up2-c.rr-emerald { border-color: rgba(16, 185, 129, .6); box-shadow: 0 0 0 2px rgba(16, 185, 129, .28), 0 10px 24px rgba(0, 0, 0, .4); }
+.up2-c.rr-blue { border-color: rgba(96, 165, 250, .65); box-shadow: 0 0 0 2px rgba(96, 165, 250, .3), 0 10px 24px rgba(0, 0, 0, .4); }
+.up2-c.rr-violet { border-color: rgba(167, 139, 250, .7); box-shadow: 0 0 0 2px rgba(167, 139, 250, .32), 0 10px 24px rgba(0, 0, 0, .4); }
+.up2-c.rr-gold { border-color: rgba(251, 191, 36, .75); box-shadow: 0 0 0 2px rgba(251, 191, 36, .34), 0 10px 24px rgba(0, 0, 0, .4); }
+
+.rkm { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 800; color: #1b1830; }
+.rkm-n { background: #2a2740; color: #fff; }
+
+.ref-stats, .ivs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.ref-stat { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(160deg, #1b1830, #141126); border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+.ref-stat-ic { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(124, 92, 255, .16); color: #b6a6ff; flex: none; }
+.ref-stat small { display: block; font-size: 11px; color: rgba(255, 255, 255, .55); }
+.ref-stat b { display: block; font-size: 15px; color: #fff; }

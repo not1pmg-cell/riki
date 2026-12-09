@@ -455,7 +455,7 @@ pegXY = function (r, c) { const g = plGeo(); const n = r + 3; return [g.W / 2 + 
 plDraw = function () {
   const c = $id('plCv'); if (!c.width) return; const x = c.getContext('2d'); const g = plGeo(), R = g.R;
   x.setTransform(PLS.dpr, 0, 0, PLS.dpr, 0, 0); x.clearRect(0, 0, g.W, g.H);
-  for (let r = 0; r < R; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#c4b5fd'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(2.5, g.gap * .14), 0, 7); x.fill() }
+  for (let r = 0; r < R; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#c4b5fd'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(2.5, g.gap * .185), 0, 7); x.fill() }
   const M = PL_M[PLS.d], mid = R / 2, sy = g.top + (R - 1) * g.rowH + g.gap * .55, sw = g.gap * .92;
   M.forEach((m, i) => {
     const sx = g.W / 2 + (i - mid) * g.gap - sw / 2, t = Math.abs(i - mid) / mid;
@@ -466,7 +466,7 @@ plDraw = function () {
     x.fillStyle = '#fff'; x.font = `800 ${Math.max(7, g.gap * (String(m).length > 3 ? .26 : .34))}px Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(m >= 1000 ? '1k' : m, sx + sw / 2, y + g.gap * .43);
   });
-  PLS.balls.forEach(b => { x.fillStyle = '#fbbf24'; x.shadowColor = '#fbbf24'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .2), 0, 7); x.fill(); x.shadowBlur = 0 });
+  PLS.balls.forEach(b => { x.fillStyle = '#fbbf24'; x.shadowColor = '#fbbf24'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .26), 0, 7); x.fill(); x.shadowBlur = 0 });
 };
 $id('plBtn').onclick = () => {
   const a = takeBet('pl', 0.05); if (!a) return;
@@ -873,7 +873,7 @@ ENTER.invite = () => {
   const pct = (NET.ref ? NET.ref.pct : 10).toString().replace(/\.0+$/, '');
   $id('invite').innerHTML = `<div class="ivc"><img class="ivt" src="assets/inv/tile_users.png" alt=""><div><h3>${T('Earn up to')} <em>${pct}%</em><br>${T('by inviting friends')}</h3><small>${T('from their deposits')}</small></div><button class="q" id="ivQ"><img src="assets/inv/btn_help.png" alt=""></button></div>
   <div class="ivb"><button class="btn-p" id="ivInv"><img src="assets/inv/ic_share.png" alt="">Invite Friends</button><button class="btn-d" id="ivCp"><img src="assets/inv/ic_copy.png" alt="">Copy Link</button></div>
-  <div class="ivs"><div>Total earned<b>${fmt(S.invEarn).replace(/(\.\d\d)$/, '$10')}<img class="tgs" src="assets/epic2/gram.svg" alt=""></b></div></div>
+  <div class="ivs">${typeof refInviteStat === 'function' ? refInviteStat('Total earned', fmt(S.invEarn).replace(/(\.\d\d)$/, '$10') + ' GRAM', refIcon('coins', 16)) : `<div>Total earned<b>${fmt(S.invEarn)}</b></div>`}${typeof refInviteStat === 'function' ? refInviteStat('My invites', S.ref, refIcon('users', 16)) : ''}</div>
   <div class="ivm"><b>My Invites <em>${S.ref}</em></b><div class="ne">No invites yet</div></div>`;
   $id('ivInv').onclick = () => openLink(`https://t.me/share/url?url=${encodeURIComponent(refLink())}&text=${encodeURIComponent(BRAND + ' — NFT gifts! Join:')}`);
   // frames2/60: "How referral works" oynasi
@@ -1184,7 +1184,7 @@ const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ?
 // boshqa o'yinchilarning ismi yashiriladi (Epic'dagidek: nn***z4); o'zingizniki to'liq
 const lbMask = (n, me) => { n = String(n || ''); if (me || n.length <= 5) return n; return n.slice(0, 2) + '***' + n.slice(-2) };
 function lbRows(d, max) {
-  return d.l.slice(0, max).map((r, i) => { const me = String(r.id) === String(TGU.id || 0); return `<div class="lr ${i < 3 ? 't' + (i + 1) : ''}${me ? ' me' : ''}"><span class="n">${i + 1}</span>${avP(r.name, r.photo)}<b>${esc(lbMask(r.name, me))}${me ? ' <span class="you">YOU</span>' : ''}</b><span class="pz">${i < LB_PRIZE.length ? GI(prizeFor(i)) : '<img class="px" src="assets/hub2/ic_x.png" alt="">'}</span><span class="lpt">${fmtK(r.s)}</span></div>` }).join('') || `<div class="empty">No players yet — play and be the first!</div>`;
+  return d.l.slice(0, max).map((r, i) => { const me = String(r.id) === String(TGU.id || 0); return `<div class="lr ${i < 3 ? 't' + (i + 1) : ''}${me ? ' me' : ''}"><span class="n">${typeof refRankMedal === 'function' ? refRankMedal(i + 1) : i + 1}</span>${avP(r.name, r.photo)}<b>${esc(lbMask(r.name, me))}${me ? ' <span class="you">YOU</span>' : ''}</b><span class="pz">${i < LB_PRIZE.length ? GI(prizeFor(i)) : '<img class="px" src="assets/hub2/ic_x.png" alt="">'}</span><span class="lpt">${fmtK(r.s)}</span></div>` }).join('') || `<div class="empty">No players yet — play and be the first!</div>`;
 }
 const LBEND = (() => { const W0 = (4 * 86400 + 14 * 3600) * 1000, W = 604800000; return W0 + (Math.floor((Date.now() - W0) / W) + 1) * W })(); // server bilan bir xil: dushanba 14:00 UTC
 ENTER.leader = async () => {
@@ -1476,6 +1476,7 @@ ENTER.profile = () => {
   <div class="vipc"><div class="hd">${lvl ? dmd(lvl[2]) : dmd('').replace('class="dm"', 'class="dm lock"')}<div><small>VIP-STATUS</small><b>${lvl ? lvl[0] : 'No status'}</b></div><button id="vipQ">${typeof refIcon === 'function' ? refIcon('info', 14) : IC.info}</button></div>
   <div class="pr"><b>${fmt(t)} / ${nx[1].toLocaleString('ru-RU')} ${CUR}</b><span>To ${dmd(nx[2]).replace('class="dm"', 'class="dm" style="width:16px;height:16px;vertical-align:-3px"')} ${nx[0]} Level</span></div><div class="bar"><b style="width:${Math.min(100, t / nx[1] * 100)}%"></b></div><div class="ft"><span>Turnover</span><span>${fmt(Math.max(0, nx[1] - t))} ${CUR} left</span></div></div>
   <div class="pbc"><div class="hd"><span>${typeof refIcon === 'function' ? refIcon('gift', 14) : IC.gift}PLAYBONUS</span>${typeof refIcon === 'function' ? refIcon('info', 14) : IC.info}</div><div class="v">${fmt(pb)}${GEM}</div><button class="${silver ? 'btn-p' : 'btn-d'}" id="pbC">${silver ? 'Claim' : (typeof refIcon === 'function' ? refIcon('lock', 14) : IC.lock) + 'Reach Silver to claim'}</button><p>PLAYBONUS accumulates automatically and can be claimed after reaching Silver level.</p></div>
+  <div class="ref-stats">${typeof refInviteStat === 'function' ? refInviteStat('Collection items', S.inv.length, refIcon('gift', 16)) : ''}${typeof refInviteStat === 'function' ? refInviteStat('Turnover', fmt(t) + ' ' + CUR, refIcon('coins', 16)) : ''}${typeof refInviteStat === 'function' ? refInviteStat('Next VIP', nx[0], refIcon('trophy', 16)) : ''}</div>
   <div class="vipl"><div class="hd">VIP Levels<small>${CUR} Turnover</small></div>${VIPS.map(v => `<div class="vl ${t >= v[1] ? 'got' : ''}">${dmd(v[2])}<div><b>${v[0]} ${t >= v[1] ? '✓' : IC.lock}</b><small>${GEM}${v[1].toLocaleString('ru-RU')} ${CUR}</small></div><span class="ch">${IC.down}</span><div class="bd2">${(VIP_PERKS[v[0]] || []).map(x => `<div class="pk">${CHK}${x}</div>`).join('')}</div></div>`).join('')}</div>`);
   $$('#profile .vl').forEach(e => e.onclick = () => e.classList.toggle('open'));
   
@@ -1618,7 +1619,8 @@ bpRender = function () {
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid') && $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) } }
   else {
     const tot = sumV(S.inv.map(x => x.v));
-    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}</div><span class="bd ${it.m ? 'm' : ''}">${it.m ? (typeof refGiftChip === 'function' ? refGiftChip(it.m, 'sm') : `<i></i>${esc(it.m)}`) : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
+    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im ${typeof refRarityRing === 'function' ? refRarityRing(it.v) : ''}"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}<span class="rp-anim" data-rlottie="${(window.RIKI_PICK_VARIANT && window.RIKI_PICK_VARIANT(it)) || 'gift'}" aria-hidden="true"></span></div><span class="bd ${it.m ? 'm' : ''}">${it.m ? (typeof refGiftChip === 'function' ? refGiftChip(it.m, 'sm') : `<i></i>${esc(it.m)}`) : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
+    window.refMountLottie && window.refMountLottie($id('backpack'));
     const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v))); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
   }
   const sb = $id('bpSendB'); if (sb) sb.onclick = () => openLink(`https://t.me/${GBOT}`);
@@ -2230,6 +2232,7 @@ function u2Render() {
   $id('u2To').innerHTML = tg_ ? `<span class="rb" style="--rc:${rarC(T_.v)}"></span>${T_.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${T_.img}.webp" alt=""></span>` : GI(tg_)}<b>${esc(tg_.n)}</b><em>${GEM}${fmt(T_.v)}</em>` : `<img class="eu-pl" src="assets/up/plus_${fv ? 'green' : 'grey'}.png" alt=""><b>Choose Target</b><small>Or use a preset below</small>`;
   const ch = UP.spinning && U2.lock ? U2.lock : u2Chance(), shown = ch || 100;
   euArc(ch ? shown : 50, !!ch); $id('upgrade').classList.toggle('has-from', !!fv); $id('u2To').classList.toggle('on', !!fv);
+  const toEl = $id('u2To'); if (toEl) { if (typeof refRarityRing === 'function') { toEl.classList.remove('rr-emerald', 'rr-blue', 'rr-violet', 'rr-gold'); if (tg_) toEl.classList.add(...refRarityRing(T_ ? T_.v : 0).split(' ')); } }
   $id('u2Ch').innerHTML = ch ? `${shown.toFixed(1).replace(/\.(\d)$/, '.<small>$1%</small>')}` : `<img src="assets/up/gift_green.png" alt="">`;   // frames/45,47,49
   $id('u2Lv').textContent = ch ? upLvl(shown) : fv ? 'SELECT TARGET TO UPGRADE' : 'SELECT GIFTS TO UPGRADE';
   $id('u2Wheel').classList.toggle('e-idle', !ch);
