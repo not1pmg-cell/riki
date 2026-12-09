@@ -22,10 +22,3 @@
 .ref-stat-ic { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(124, 92, 255, .16); color: #b6a6ff; flex: none; }
 .ref-stat small { display: block; font-size: 11px; color: rgba(255, 255, 255, .55); }
 .ref-stat b { display: block; font-size: 15px; color: #fff; }
-
-/* Canvas renderer in the isolated collection: keep artwork inside the tile. */
-html[data-riki-training="isolated"] #backpack .rp-anim canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}

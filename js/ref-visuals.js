@@ -51,10 +51,8 @@
   function destroyVirtual(el, record) {
     if (virtualObserver) virtualObserver.unobserve(el);
     if (record.anim) {
-      try { record.anim.stop(); } catch (_) {}
       try { record.anim.destroy(); } catch (_) {}
     }
-    record.anim = null;
     virtualRecords.delete(el);
     delete el.dataset.rlottiePlayed;
     el.classList.remove('rl-on');
@@ -66,11 +64,9 @@
       if (data) {
         try {
           record.anim = window.lottie.loadAnimation({
-            container: el, renderer: 'canvas', loop: true, autoplay: false,
-            rendererSettings: {preserveAspectRatio: 'xMidYMid meet', clearCanvas: true},
+            container: el, renderer: 'svg', loop: true, autoplay: false,
             animationData: JSON.parse(JSON.stringify(data))
           });
-          try { if (record.anim.setSubframe) record.anim.setSubframe(false); } catch (_) {}
           el.dataset.rlottiePlayed = '1';
           el.classList.add('rl-on');
           // Some renderers emit DOMLoaded after the initial visibility check.
@@ -79,14 +75,7 @@
             record.mode = null;
             synchronizeAnimation(record);
           });
-        } catch (_) {
-          try { if (record.anim) record.anim.destroy(); } catch (_) {}
-          record.anim = null;
-          el.replaceChildren();
-          delete el.dataset.rlottiePlayed;
-          el.classList.remove('rl-on');
-          return;
-        }
+        } catch (_) { return; }
       }
     }
     synchronizeAnimation(record);
