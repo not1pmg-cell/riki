@@ -1,6 +1,6 @@
 # RIKI reference module audit
 
-Generated: 2026-12-09 20:19 UTC
+Generated: 2026-12-09 20:35 UTC
 
 ## Summary
 
@@ -9,9 +9,80 @@ Generated: 2026-12-09 20:19 UTC
 - Unique direct relative JavaScript references present in `assets/`: **108/108** (58 are outside the supplied bundle).
 - Recursive literal JavaScript references present: **169/170**; missing: `engine-BbJ1_0HW.js`.
 - Supplied JavaScript modules whose dependency closure reaches a missing chunk: **13/50** (`classic-route-DYu8dEB1.js`, `deps-BMO43k9-.js`, `epic-backpack-C9QCE_Zn.js`, `epic-invite-CJop0GuI.js`, `epic-leaderboard-BZj2EGgj.js`, `epic-plinko-B-WcxpJS.js`, `epic-upgrade-CT4_XlrI.js`, `index-F4DsjwiX.js`, `index-pm9Wy-5z.js`, `main-C7ry6fwC.js`, `player-avatar-D9ES2lxc.js`, `production-DhiPPGEw.js`, `profile-BWJypYu8.js`).
+- Vite runtime manifest references: JavaScript **165/208 present**; CSS **3/20 present**.
 - All non-local HTTP requests and browser WebSockets were blocked. HTTP hosts observed: `cdn.jsdelivr.net`, `fonts.googleapis.com`, `fragment.com`, `raw.githubusercontent.com`, `telegram.org`.
 
 Browser status means isolated module import or CSS load/parse only; it is **not** proof that a screen's interactions, backend, wallet, or payment flow works.
+
+## Missing runtime chunks referenced by Vite manifests
+
+These references are separate from the 52-file archive and from the static relative-import graph above.
+
+### JavaScript
+
+- `assets/anim_ok-j6NFP66Z.js` (referenced by `app-CDANR2L2.js`, `profile-switch-BHbesXK1.js`).
+- `assets/arena-gift-COM6Xf24.js` (referenced by `app-CDANR2L2.js`).
+- `assets/bunny-anim-d6GrZl2p.js` (referenced by `app-CDANR2L2.js`, `virus-giftcrash-CXaMVRZy.js`).
+- `assets/crash-anim-DFL-t0bQ.js` (referenced by `app-CDANR2L2.js`, `virus-giftcrash-CXaMVRZy.js`).
+- `assets/emoji-1f339-B1Kh_Qol.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f352-CHV6OLp3.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f36a-DXYN3WWk.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f381-BnN1z0En.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f3c6-hmwOegaQ.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f438-BsPS6VhL.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f441-B4r4aR-6.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f48d-CeoKjemh.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f49a-CMJaSDRu.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f49d-nHnPNHPr.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f525-BzxmEINa.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f648-BAYwjtr0.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-1f9a0-RivL1Hp6.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-2708-ClsSGxLU.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-2764-AVIdAZHb.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/emoji-2b50-DviotCpq.js` (referenced by `profile-switch-BHbesXK1.js`).
+- `assets/engine-BbJ1_0HW.js` (referenced by `main-C7ry6fwC.js`, `rooms-BlIj3PSW.js`).
+- `assets/gift-C7af8YDB.js` (referenced by `app-CDANR2L2.js`).
+- `assets/icecream-gift-ChgyIvHw.js` (referenced by `app-CDANR2L2.js`).
+- `assets/minecraft-block-CiRkSOs6.js` (referenced by `app-CDANR2L2.js`).
+- `assets/pepe-gift-BWF9pZUK.js` (referenced by `app-CDANR2L2.js`).
+- `assets/pepe-karate-CBS7k17P.js` (referenced by `app-CDANR2L2.js`).
+- `assets/slot-machine-sticker-h-Hzp_eD.js` (referenced by `app-CDANR2L2.js`).
+- `assets/star-CoPB0XrJ.js` (referenced by `app-CDANR2L2.js`, `layout-DypGtB03.js`, `virus-roulette-pjx_tK57.js`).
+- `assets/star-CxlQINpp.js` (referenced by `app-CDANR2L2.js`).
+- `assets/telegram-gift-sticker-1-B0bPyv5m.js` (referenced by `app-CDANR2L2.js`).
+- `assets/telegram-gift-sticker-14-DkPuZ38B.js` (referenced by `app-CDANR2L2.js`).
+- `assets/telegram-gift-sticker-5-BAGAiB2D.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-angry-Bmq2Rn65.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-bad-BSw6d-F8.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-box-DcR_E7bm.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-box.js` (referenced by `virus-roulette-pjx_tK57.js`).
+- `assets/virus-good-K0khb3sp.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-good-shield-DcFZGdRG.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-mask-B16S4DN4.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-spin-DX6nhKtj.js` (referenced by `app-CDANR2L2.js`).
+- `assets/virus-spin.js` (referenced by `lazy-lottie-vV0ZYZ3E.js`, `main-C7ry6fwC.js`).
+- `assets/virus-sword-BnvTmX20.js` (referenced by `app-CDANR2L2.js`).
+- `assets/worker-DNfBWwTH.js` (referenced by `rlottie-Uc8M_rRP.js`).
+
+### CSS
+
+- `assets/app-DlVoF_s6.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/index-BzaqhpDL.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/index-c4UZXtHf.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/layout-CsQDGhD4.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/profile-switch-9e3M7oIU.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/shell-CJKXFR7w.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-arena-4fZjHXCx.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-black-roulette-CW8HSSIA.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-cases-BLR1b1qS.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-giftcrash-09gsE8Tp.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-giveaways-B6wuyK9J.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-inventory-LdKXQMLQ.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-minecraft-YqwiV-hA.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-mines-tn0RQdqM.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-port-B1-q5jFL.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-roulette-yEBmyHPN.css` (referenced by `main-C7ry6fwC.js`).
+- `assets/virus-upgrades-B1m2b2C5.css` (referenced by `main-C7ry6fwC.js`).
 
 ## Per-module results
 
@@ -75,16 +146,26 @@ Browser status means isolated module import or CSS load/parse only; it is **not*
 - **390x844:** 18/18 active screen routes mounted; horizontal overflow: no; preview/simulation labels removed: yes; navigation checks: backpack=True, invite=True, home=True, leader=True, earn=True, headerLeaderboard=True; menu/animation checks: hHelp=True, hHist=True, minesDifficulty=True, craftsHowTo=True, giftAnimation=True; uncaught page errors: 0.
 - **1280x800:** 18/18 active screen routes mounted; horizontal overflow: no; preview/simulation labels removed: yes; navigation checks: backpack=True, invite=True, home=True, leader=True, earn=True, headerLeaderboard=True; menu/animation checks: hHelp=True, hHist=True, minesDifficulty=True, craftsHowTo=True, giftAnimation=True; uncaught page errors: 0.
 
+## Supplied React shell: isolated navigation checks
+
+- **390x844:** root rendered: yes; safe navigation routes: 5/5; horizontal overflow: no; blocked API requests: 13; uncaught page errors: 0.
+  - Race module import: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:63290/assets/index-AobHeWUN.js; missing engine requested: yes.
+- **1280x800:** root rendered: yes; safe navigation routes: 5/5; horizontal overflow: no; blocked API requests: 13; uncaught page errors: 0.
+  - Race module import: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:63290/assets/index-AobHeWUN.js; missing engine requested: yes.
+- Missing local assets requested across both viewports: `/assets/engine-BbJ1_0HW.js`, `/epic/images/gram_symbol.svg`, `/epic/play-hub/card-craft.webp`, `/epic/play-hub/card-plinko.webp`, `/epic/play-hub/card-upgrade.webp`, `/epic/play-hub/swirl.webp`, `/epic/pvp/home-pvp-ava-f0.webp`, `/epic/pvp/home-pvp-ava-f1.webp`, `/epic/pvp/home-pvp-ava-f2.webp`, `/epic/pvp/home-pvp-ava-f3.webp`, `/epic/pvp/home-pvp-ava-i0.webp`, `/epic/pvp/home-pvp-ava-i1.webp`, `/epic/pvp/home-pvp-ava-i2.webp`, `/epic/pvp/home-pvp-ava-i3.webp`, `/epic/pvp/home-pvp-ava-l.webp`, `/epic/pvp/home-pvp-ava-r.webp`, `/epic/pvp/home-pvp-bg.webp`, `/epic/pvp/home-pvp-bokeh.webp`, `/epic/pvp/home-pvp-bolt.webp`, `/epic/pvp/home-pvp-burst.webp`, `/epic/pvp/home-pvp-champion.webp`, `/epic/pvp/home-pvp-chip-big.webp`, `/epic/pvp/home-pvp-chip-l.webp`, `/epic/pvp/home-pvp-chip-r.webp`, `/epic/pvp/home-pvp-halo.webp`, `/epic/pvp/home-pvp-solo.webp`, `/epic/pvp/home-pvp-team.webp`, `/epic/pvp/home-pvp-vs.webp`, `/epic/rocket-banner/rocket.png`
+
 ## App-shell and runtime findings
 
 - `index.html` boots the existing vanilla RIKI app; it does not load the supplied React/Vite entry.
 - `main-C7ry6fwC.js` is the supplied React app entry and calls `createRoot(document.getElementById("root")).render(...)`; the source bundle is present but is not wired to the active page.
-- The entry's lazy chunk manifest references missing `engine-BbJ1_0HW.js`. The supplied archive, local refs/reflog/unreachable commits, all GitHub branches, and GitHub path history did not contain that file.
-- React screen modules can be import-tested, but their UI behavior is not verified without the matching full runtime, provider/API setup, and missing chunk. Backend, wallet, and payment actions were deliberately not exercised.
+- The React entry's Vite manifest references 43 missing JavaScript chunks and 17 missing CSS chunks, including `engine-BbJ1_0HW.js`. The supplied archive, local refs/reflog/unreachable commits, all GitHub branches, and GitHub path history did not contain the engine.
+- The missing engine is used by the race/rooms flow: `rooms-BlIj3PSW.js` lazy-loads its `e` and `PRELOAD_STEPS` exports and calls `preloadRace`; `index-AobHeWUN.js` imports engine exports `p`, `s`, and `G`, calls `p()`, and initializes `s()` with a canvas and race/network state.
+- Safe React bottom-navigation routes were smoke-tested at two viewports. Full screen/game behavior and data correctness remain unverified without the matching runtime, provider/API setup, and missing chunks. Backend, wallet, and payment actions were deliberately not exercised.
 - Any module with an import pass is only marked as importable; do not infer product functionality from it.
 
 ## Test limitations
 
 - Non-local requests and local `/api/`, `/wallet/`, and `/payments/` requests were blocked; no credentials or user account data were used.
+- The supplied React shell's safe bottom navigation was exercised in an isolated `#root`; its data-backed screens showed fetch errors because the real backend was intentionally blocked. No mock API responses were supplied.
 - The checks do not claim correctness of remote services, authenticated flows, real-money actions, or every control within the React screens.
 - The active RIKI app's offline/demo gameplay remains separate from the supplied production bundles.
