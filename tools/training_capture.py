@@ -101,6 +101,11 @@ def check(page, screen, modal):
         page.locator("#backpack .bpc").first.wait_for(state="visible", timeout=5000)
         if page.locator("#backpack .bpc .rp-anim").count() < 1:
             raise RuntimeError("Backpack gift animation layer missing")
+        cards = page.locator("#backpack .bpc[data-id]")
+        if page.locator("#backpack .riki-collection-detail").count() != cards.count():
+            raise RuntimeError("Collection item details controls missing or duplicated")
+        if "Items on this device only" not in page.locator("#backpack .sendc").inner_text():
+            raise RuntimeError("Virtual collection data source missing")
     if screen == "invite":
         page.locator("#ivQ, #invite .q").first.click()
         page.wait_for_selector("#ivHow.on, #invite [role=dialog]", state="visible", timeout=5000)

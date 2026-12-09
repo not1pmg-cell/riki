@@ -160,6 +160,8 @@
     html.riki-local-visual-20261206 #backpack .riki-local-empty {padding:16px 8px;text-align:center;line-height:1.5;color:#c5c5c5;overflow-wrap:anywhere;}
     html.riki-local-visual-20261206 #backpack .riki-local-empty h3 {color:#f4f4f5;font-size:18px;margin:0 0 8px;}
     html.riki-local-visual-20261206 #backpack .riki-local-empty p {margin:0;font-size:14px;}
+    html.riki-local-visual-20261206 #backpack .riki-collection-detail {margin:10px 8px 0;padding:7px 10px;min-height:36px;max-width:calc(100% - 16px);border:1px solid #ffffff20;border-radius:9px;background:#34303f;color:#e6e0fa;font-size:12px;line-height:1.3;}
+    html.riki-local-visual-20261206 #backpack .riki-collection-detail:focus-visible {outline:2px solid #b9aef8;outline-offset:2px;}
     html.riki-local-visual-20261206 #profile #lgDd {max-width:calc(100vw - 32px);border:1px solid rgba(255,255,255,.1);border-radius:12px;backdrop-filter:blur(24px);}
     html.riki-local-visual-20261206 #profile #lgDd button {min-height:40px;transition:background-color 200ms ease;}
     html.riki-local-visual-20261206 #anM .mbox,html.riki-local-visual-20261206 #infoM .mbox {max-width:448px;border-radius:20px 20px 0 0;background:#1a1a20;}
@@ -193,7 +195,36 @@
     @media(max-width:359px){html.riki-local-visual-20261206 nav button {font-size:10px;}html.riki-local-visual-20261206 #backpack #bpGrid {gap:8px;}}
     @media(prefers-reduced-motion:reduce){html.riki-local-visual-20261206 :is(nav,#profile,#backpack,#anM,#infoM) * {animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
   `;
+  function syncVirtualCollection() {
+    const root = document.getElementById('backpack');
+    if (!root) return;
+    const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
+    const header = root.querySelector('.sendc');
+    if (header) {
+      setText(header.querySelector('b'), 'Virtual collection');
+      setText(header.querySelector('small'), 'Items on this device only');
+      const infoButton = header.querySelector('#bpSendB');
+      setText(infoButton, 'Info');
+      if (infoButton) infoButton.setAttribute('aria-label','Information about the virtual collection');
+    }
+    root.querySelectorAll('.bpc[data-id]').forEach(card => {
+      if (card.querySelector('.riki-collection-detail')) return;
+      const title = card.querySelector(':scope > b');
+      if (!title) return;
+      const detail = document.createElement('button');
+      detail.type = 'button';
+      detail.className = 'riki-collection-detail';
+      detail.textContent = 'Item details';
+      detail.setAttribute('aria-label', 'Item details: ' + title.textContent);
+      detail.addEventListener('click', event => {
+        event.stopPropagation();
+        card.click();
+      });
+      title.after(detail);
+    });
+  }
   function syncLocalNavigation() {
+    syncVirtualCollection();
     document.querySelectorAll('nav button[data-go]').forEach(button => {
       if (button.classList.contains('on')) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
