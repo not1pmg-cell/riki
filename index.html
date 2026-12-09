@@ -1,864 +1,880 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NFT Gifts</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<!-- Reference ZIP keyframes loaded before existing RIKI styles to preserve legacy names. -->
-<link rel="stylesheet" href="assets/main-B0n9evPi.css?v=0f8a0972">
-<link rel="stylesheet" href="assets/production-D5sIX2pN.css?v=2d21b358">
-<link rel="stylesheet" href="css/style.css?v=20261207-animation-namespace">
-<link rel="stylesheet" href="assets/reference-ui/settings.css?v=1">
-<link rel="stylesheet" href="css/epic-rocket.css?v=20261205-rk-motion2">
-<link rel="stylesheet" href="css/epic-pvp.css?v=20261204x">
-<link rel="stylesheet" href="css/epic-upgrade.css?v=20261204x">
-<link rel="stylesheet" href="css/epic-transfer.css?v=20261204x">
-<link rel="stylesheet" href="css/epic-topup.css?v=20261204x">
-<link rel="stylesheet" href="css/epic-hub.css?v=20261204x">
-<link rel="stylesheet" href="css/epic-1to1.css?v=20261207-reference-nav">
-<link rel="stylesheet" href="css/race.css?v=20261204x">
-<link rel="stylesheet" href="css/mines.css?v=20261207-original-keyframes">
-<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
-
-<!-- Desktop reference: full-width chrome, centered portrait content. -->
-<style id="riki-desktop-layout">
-@media (min-width: 700px) {
-  :root {
-    --desktop-content: 468px;
-    --navh: calc(72px + env(safe-area-inset-bottom));
-  }
-
-  /* Keep the existing portrait UI and assets, without stretching them. */
-  .app {
-    width: 100%;
-    max-width: none !important;
-    margin: 0 auto;
-    min-height: 100vh !important;
-    box-sizing: border-box;
-  }
-  .app > .screen {
-    width: 100%;
-    max-width: var(--desktop-content);
-    margin-inline: auto;
-    box-sizing: border-box;
-  }
-  .app > #home .epic-home-banners {
-    display: flex !important;
-    flex-direction: column;
-    gap: 12px !important;
-  }
-  .app > #home .boxes,
-  .app > #playhub .hubg,
-  .app > #backpack .bpg {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .app > #home .epic-ban {
-    width: 100%;
-    min-width: 0;
-  }
-
-  /* Header spans the window; preserve JS-controlled visibility. */
-  #hMain, #hPill {
-    width: 100%;
-    height: 74px !important;
-    box-sizing: border-box;
-    border-radius: 0 !important;
-    padding: 12px 16px !important;
-    align-items: center !important;
-  }
-  #hMain .depbtn {
-    margin-top: 0 !important;
-  }
-  /* Leave room for Telegram Desktop's native top-right controls. */
-  #hMain .depbtn, #hPill .pill {
-    margin-right: 64px !important;
-  }
-
-  /* Full-width footer, with the original five buttons centered. */
-  nav {
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100%;
-    min-height: var(--navh);
-    transform: none !important;
-    border-radius: 0 !important;
-    box-sizing: border-box;
-  }
-  nav .in {
-    width: 100%;
-    max-width: var(--desktop-content) !important;
-    margin: 0 auto !important;
-  }
-
-  /* Anchor fixed panels to the portrait column rather than the window edges. */
-  #pvp .dock, #tvt .dock {
-    left: 50% !important;
-    right: auto !important;
-    width: calc(var(--desktop-content) - 34px) !important;
-    max-width: calc(100% - 34px) !important;
-    transform: translateX(-50%) !important;
-    margin-inline: 0 !important;
-  }
-  #leader .lbme {
-    left: 0 !important;
-    right: 0 !important;
-    max-width: calc(var(--desktop-content) - 32px) !important;
-    margin-inline: auto !important;
-    box-sizing: border-box;
-  }
-  #upgrade .eu-dial {
-    align-self: center !important;
-    margin-inline: 0 !important;
-  }
-  #mines .mx-card {
-    align-self: center;
-    margin-left: 0 !important;
-  }
-  #mines .mx-chips {
-    width: min(100%, 357px);
-    align-self: center;
-  }
-  .modal .mbox {
-    overscroll-behavior: contain;
-  }
-}
-</style>
-
-<style id="riki-desktop-rocket">
-/* Reference geometry: Rocket is a fullscreen stage + independently scrolling list. */
-@media (min-width: 700px) {
-  html.riki-desktop-client:has(#rocket.on) {
-    --rk-desktop-footer: clamp(60px, 7.5vh, 86px);
-    --rk-desktop-edge: 16px;
-    --rk-desktop-button: clamp(48px, 6.5vh, 70px);
-  }
-  html.riki-desktop-client:has(#rocket.on) .app {
-    width: 100%; max-width: none !important; height: 100vh !important;
-    min-height: 0 !important; padding: 0 !important; overflow: hidden !important;
-  }
-  html.riki-desktop-client:has(#rocket.on) body {
-    overflow: hidden !important; background: #191919 !important;
-  }
-  html.riki-desktop-client:has(#rocket.on) #hPill {
-    position: fixed !important; top: 0; left: 50%; right: auto;
-    transform: translateX(-50%); width: min(468px, calc(100% - 160px)) !important;
-    height: 70px !important; min-height: 0 !important; padding: 12px 0 !important;
-    background: transparent !important; border: 0 !important; box-shadow: none !important;
-    align-items: flex-start !important; justify-content: space-between !important;
-    z-index: 44; pointer-events: none;
-  }
-  html.riki-desktop-client:has(#rocket.on) #hPill > * { pointer-events: auto; }
-  html.riki-desktop-client:has(#rocket.on) #hPill .pill { margin: 0 !important; }
-  html.riki-desktop-client .app > #rocket.on {
-    display: flex !important; flex-direction: column; width: 100%; max-width: none !important;
-    height: calc(100vh - var(--rk-desktop-footer)); min-height: 0 !important;
-    margin: 0 !important; padding: 0 var(--rk-desktop-edge) !important;
-    box-sizing: border-box; overflow: hidden; background: #191919 !important;
-  }
-  html.riki-desktop-client #rocket.on #rkStage {
-    flex: 0 0 33.4vh; height: 33.4vh !important; width: calc(100% + 32px);
-    max-width: none !important; margin: 0 -16px !important; background: #191919 !important;
-    border-radius: 0 !important; overflow: hidden;
-  }
-  html.riki-desktop-client #rocket.on #rkStage:has(#erk) {
-    flex-basis: 37.0vh; height: 37.0vh !important;
-  }
-  html.riki-desktop-client #rocket.on #erkC { left: 50% !important; top: 50% !important; }
-  html.riki-desktop-client #rocket.on #erkT { top: 45% !important; }
-  html.riki-desktop-client #rocket.on #erkH {
-    top: auto !important; bottom: 0; left: 16px; right: 16px;
-    height: 3.5vh !important; align-items: center; gap: 7px !important;
-  }
-  html.riki-desktop-client #rocket.on #rkHist {
-    flex: 0 0 3.5vh; min-height: 0; align-items: center;
-    max-width: none; margin: 0 !important; gap: 7px;
-  }
-  html.riki-desktop-client #rocket.on #rkHist span,
-  html.riki-desktop-client #rocket.on #erkH span {
-    height: 3.5vh !important; min-width: 56px !important;
-    box-sizing: border-box; display: flex; align-items: center; justify-content: center;
-    padding: 0 8px !important; font-size: 13px !important; border-radius: 11px !important;
-  }
-  html.riki-desktop-client #rocket.on #rkBtn {
-    flex: 0 0 var(--rk-desktop-button); display: block; width: 100% !important;
-    height: var(--rk-desktop-button) !important; min-height: 0;
-    margin: .8vh 0 0 !important; border-radius: 16px !important; box-sizing: border-box;
-  }
-  html.riki-desktop-client #rocket.on #rkPl {
-    flex: 1 1 0; min-height: 0 !important; width: 100%; max-width: none !important;
-    margin: .8vh 0 0 !important; padding: 12px !important; border-radius: 22px 22px 0 0 !important;
-    box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
-    background: #282828 !important; gap: 8px !important;
-  }
-  html.riki-desktop-client #rocket.on #rkPl .prow,
-  html.riki-desktop-client #rocket.on #rkPl .er {
-    flex: 0 0 auto; height: 8vh !important; min-height: 58px !important;
-    box-sizing: border-box; border-radius: 17px !important; padding: 0 12px !important;
-  }
-  html.riki-desktop-client #rocket.on #rkPl .av { width: 40px !important; height: 40px !important; }
-  html.riki-desktop-client #rocket.on #rkPl .prow:not(.win):not(.lose) { background: #233134 !important; border-color: #314c51 !important; }
-  html.riki-desktop-client #rocket.on #rkPl .prow.win { background: #2d493b !important; border-color: #46986a !important; }
-  html.riki-desktop-client:has(#rocket.on) nav {
-    height: var(--rk-desktop-footer) !important; min-height: 0 !important;
-    padding: 5px 6px !important; background: #1e1e1e !important;
-  }
-  html.riki-desktop-client:has(#rocket.on) nav .in { max-width: 468px !important; }
-}
-</style>
-<link rel="stylesheet" href="css/capture-playhub.css?v=1">
-<link rel="stylesheet" href="css/capture-loader.css?v=1">
-<style id="riki-reference-20261206">
-/* Dec 6 portrait reference geometry; reuse existing artwork and state. */
-@media (max-width:699px) {
-#home.on{padding-inline:4.23vw!important}
-#home .live{height:13vw!important;margin:4.8vw 0 0!important}
-#home .epic-home-banners{gap:3.1vw!important;margin-top:4.1vw!important}
-#home .epic-home-banners .epic-ban{aspect-ratio:650/186!important;border-radius:5.1% / 18%!important;overflow:hidden}
-#home .epic-ban video.bv{display:block;width:100%;height:100%;object-fit:fill!important;object-position:center!important}
-#home .boxes{gap:3.25vw!important;margin-top:4.7vw!important}
-#home .bx{border-radius:6vw!important}
-#hMain{height:17.4vw!important;padding:1.8vw 4.23vw 0!important}
-#hMain .av.big{width:11.6vw!important;height:11.6vw!important}
-#hMain .bal{margin-left:4vw!important}
-#hMain .depbtn{width:27vw!important;height:9.45vw!important;border-radius:2.4vw!important;background:#8372d8!important}
-#profile.on{padding-inline:4.23vw!important}
-#profile .vipl{margin:4.7vw 0 0!important;padding:0!important}
-#profile .vipl .hd{margin:0 1vw 3.8vw!important;font-size:4.2vw!important}
-#profile .vipl .hd small{font-size:3vw!important}
-#profile .vl{background:#202020!important;min-height:21.5vw!important;margin-bottom:3.1vw!important;border-radius:3.3vw!important;padding:0 5.5vw 0 4.2vw!important}
-#profile .vl.open{padding-block:3.8vw 2.5vw!important}
-#profile .vl .dm{width:13vw!important;height:13vw!important;margin-right:3vw!important}
-#profile .vl b{font-size:4.5vw!important;line-height:1.2!important}
-#profile .vl small{font-size:3.55vw!important;margin-top:1.5vw!important}
-#profile .vl:not(.got) b,#profile .vl:not(.got) small,#profile .vl .ch{color:#777!important}
-#profile .vl:not(.got) img.dm{filter:brightness(.48) saturate(.65)!important}
-#profile .pbc{background:#202020!important;border:0!important;border-radius:3.6vw!important;padding:4.2vw!important;margin-top:3.1vw!important}
-#profile .pbc .hd{font-size:4.2vw!important;color:#fff!important}
-#profile .pbc .v{font-size:10vw!important;line-height:1.2!important;margin:3.8vw 0!important}
-#profile .pbc .v .gem{width:8vw!important;height:8vw!important}
-#profile .pbc p{font-size:3.1vw!important;font-weight:600;line-height:1.3!important;color:#929292!important}
-body:has(#home.on,#profile.on,#rocket.on) nav{background:#1e1e1e!important;border-top:1px solid #303030!important;padding:2vw 2vw calc(5vw + env(safe-area-inset-bottom))!important}
-body:has(#home.on,#profile.on,#rocket.on) nav button{height:14.4vw!important;font-size:2.95vw!important;gap:1.4vw!important}
-body:has(#home.on,#profile.on,#rocket.on) nav .nvi{width:5.5vw!important;height:5.5vw!important}
-body:has(#home.on) nav button[data-go="home"].on{flex:0 0 16vw!important;border-radius:3vw!important;background:linear-gradient(180deg,#8b77e2,#795fd4)!important}
-body:has(#profile.on,#rocket.on) nav button[data-go="home"]{background:#242424!important;border:1px solid #303030!important;box-shadow:none!important;color:#929292!important;flex:0 0 16vw!important;border-radius:3vw!important}
-body:has(#profile.on,#rocket.on) nav button[data-go="home"]:before{display:none!important}
-body:has(#profile.on,#rocket.on) nav button[data-go="home"] .nvi{background:#929292!important}
-body.e-rk #rocket.on #rkStage{height:77vw!important;max-height:none!important;background:#191919!important}
-body.e-rk #hPill{top:0!important;padding:2.4vw 4.23vw 0!important}
-body.e-rk #hRk .wf,body.e-rk #hRk .gr,body.e-rk #hPill .pill{height:10.3vw!important;background:#272727!important;border:1px solid #414141!important;border-radius:3vw!important}
-body.e-rk #hRk .wf{width:16vw!important}
-body.e-rk #hRk .gr{width:10.5vw!important}
-body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
-#rocket.on #erkC{width:36.4vw!important;height:36.4vw!important;margin:-18.2vw 0 0 -18.2vw!important;top:50%!important}
-#rocket.on #erkC b{font-size:16.2vw!important}
-#rocket.on #erkT{font-size:16.2vw!important;letter-spacing:-.25vw!important;top:50%!important}
-#rocket.on #erkG{width:35vw!important;height:35vw!important}
-#rocket.on #erkH{left:4.23vw!important;right:4.23vw!important;bottom:1.8vw!important;height:8.6vw!important;gap:1.65vw!important}
-#rocket.on #erkH span{min-width:14.6vw!important;height:8.3vw!important;border-radius:3vw!important;font-size:3.1vw!important;border-width:1.6px!important}
-#rocket.on #rkBtn{width:91.54%!important;margin-inline:4.23vw!important;height:15.5vw!important;border-radius:4.1vw!important;font-size:4.5vw!important}
-#rocket.on #rkPl{margin:2.1vw 4.23vw 0!important;padding:3.1vw!important;gap:2vw!important;border-radius:6vw 6vw 0 0!important;background:#262626!important}
-#rocket.on #rkPl .er{height:18.6vw!important;min-height:18.6vw!important;border-radius:4.1vw!important;padding-inline:3.2vw!important;gap:2.5vw!important}
-#rocket.on #rkPl .er .av{width:10.4vw!important;height:10.4vw!important;border-radius:2.9vw!important}
-#rocket.on #rkPl .er .nm b{font-size:3.65vw!important}
-#rocket.on #rkPl .er .nm small{height:5.3vw!important;font-size:3.2vw!important;border-radius:2vw!important}
-#rocket.on #rkPl .er .v{height:8.3vw!important;font-size:3.6vw!important;border-radius:3vw!important;padding-inline:2.3vw!important}
-#rocket.on #rkPl .er .gt:not(:empty){width:12.5vw!important;height:12.5vw!important;border-radius:3vw!important}
-}
-</style>
-<style id="riki-banner-leader-20261206">
-/* Keep the full source banner visible; do not crop with object-fit:cover. */
-#home .epic-home-banners .epic-ban[data-go="rocket"],
-#home .epic-home-banners .epic-ban[data-go="pvphub"] {
-  display:block!important;position:relative!important;box-sizing:border-box!important;
-  width:100%!important;min-width:0!important;min-height:0!important;
-  padding:0!important;aspect-ratio:650/186!important;overflow:hidden!important;
-}
-#home .epic-home-banners .epic-ban[data-go="rocket"] > video.bv,
-#home .epic-home-banners .epic-ban[data-go="pvphub"] > video.bv {
-  position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-  max-width:100%!important;max-height:100%!important;margin:0!important;padding:0!important;
-  object-fit:fill!important;object-position:50% 50%!important;transform:none!important;
-  border-radius:inherit;pointer-events:none;
-}
-@media(max-width:699px){
-  #leader.on{padding-inline:4.23vw!important;padding-bottom:calc(43vw + env(safe-area-inset-bottom))!important}
-  #leader .lbc{margin-top:4.2vw!important;padding:4.2vw!important;border-radius:4.5vw!important}
-  #leader .lbc .t{font-size:5.3vw!important;gap:3.1vw!important}
-  #leader .lbc .t .lbti{width:11vw!important;height:11vw!important;flex:none}
-  #leader .lbc .t button{width:11vw!important;height:11vw!important;flex:none}
-  #leader .lbc .r{margin-top:3.7vw!important;gap:2vw!important}
-  #leader .lbc .r small{font-size:3.4vw!important}
-  #leader .lbc .ends{height:12.4vw!important;font-size:4.2vw!important;padding-inline:2.4vw!important}
-  #leader .lbc .pw b{font-size:4.7vw!important}
-  #leader .lbc p{font-size:3.65vw!important;line-height:1.35!important}
-  #leader .tph{font-size:4.6vw!important;margin:6vw 0 3vw!important;gap:2.4vw!important}
-  #leader .tph span,#leader .tph span em{font-size:3.3vw!important;gap:3vw!important}
-  #leader .lr{height:18.6vw!important;min-height:18.6vw!important;padding:0 3.2vw!important;gap:2.3vw!important;margin-bottom:2.8vw!important;border-radius:4.1vw!important;display:flex!important;align-items:center!important}
-  #leader .lr .n{width:7vw!important;height:7vw!important;font-size:3.55vw!important}
-  #leader .lr .av{width:11vw!important;height:11vw!important;margin-left:0!important}
-  #leader .lr b{min-width:0;flex:1 1 0;margin-left:0!important;font-size:4vw!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #leader .lr .pz{width:11vw!important;height:11vw!important;border-radius:2vw!important}
-  #leader .lr .lpt{width:17vw!important;min-width:0!important;height:11vw!important;margin-left:0!important;font-size:3.8vw!important;padding:0 1vw!important;border-radius:2.4vw!important}
-  body:has(#leader.on) nav{padding:2vw 2vw calc(5vw + env(safe-area-inset-bottom))!important}
-  body:has(#leader.on) nav button{height:14.4vw!important;font-size:2.95vw!important;gap:1.4vw!important}
-  body:has(#leader.on) nav .nvi{width:5.5vw!important;height:5.5vw!important}
-  #leader .lbme{left:4.23vw!important;right:4.23vw!important;max-width:none!important;bottom:calc(23vw + env(safe-area-inset-bottom))!important;height:17vw!important;box-sizing:border-box;padding:2vw 3vw!important;gap:2vw!important;border-radius:4vw!important}
-  #leader .lbme .r9{min-width:10vw!important;height:8vw!important;font-size:3.2vw!important}
-  #leader .lbme .av{width:10vw!important;height:10vw!important;flex:none}
-  #leader .lbme .you{font-size:3.1vw!important;padding:1vw 2vw!important}
-  #leader .lbme .x{width:10vw!important;height:10vw!important;flex:none}
-  #leader .lbme .lpt{min-width:15vw!important;height:10vw!important;font-size:3.7vw!important}
-}
-</style>
-<style id="riki-home-leader-reference-682">
-/* Reference 682/680: existing artwork, exact proportional portrait layout.
-   Presentation only; no balance, payment, rank or game state changes. */
-@media(max-width:699px){
-  #hMain:not([style*="display: none"]){display:grid!important;grid-template-columns:11.6vw minmax(0,1fr) 27vw;align-items:center!important;gap:3.05vw!important;height:17vw!important;padding:0 4.23vw 2.7vw!important;background:#232323!important;border-bottom:1px solid #424242!important;box-shadow:none!important}
-  #hMain .avw{width:11.6vw!important;height:11.6vw!important}
-  #hMain .av.big{width:100%!important;height:100%!important;border-radius:50%!important}
-  #hMain .bal{min-width:0!important;margin:0!important;align-self:center!important}
-  #hMain .bal small{display:block;font-family:Roboto,Arial,sans-serif!important;font-size:3.25vw!important;line-height:1.1!important;font-weight:400!important;color:#969696!important;letter-spacing:0!important}
-  #hMain .bal .bv{display:flex!important;align-items:center!important;gap:1.5vw!important;margin:1.9vw 0 0!important;font-family:Roboto,Arial,sans-serif!important;font-size:5.25vw!important;font-weight:800!important;line-height:1!important;letter-spacing:-.025em!important;color:#fff!important;min-width:0!important}
-  #hMain .bal .bv .gm{display:grid!important;place-items:center;flex:none!important;width:6vw!important;height:6vw!important}
-  #hMain .bal .bv .gem{display:block;width:6vw!important;height:6vw!important;object-fit:contain!important;filter:none!important;opacity:1!important}
-  #hMain .bal .balv{min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-  #hMain .bal .balv small.dec{display:inline!important;color:#fff!important;font-size:.8em!important;font-weight:800!important}
-  #hMain .depbtn{width:100%!important;height:9.5vw!important;margin:0!important;padding:0!important;gap:2.1vw!important;border:0!important;border-radius:2.55vw!important;box-shadow:none!important;background:linear-gradient(115deg,#8977df,#7d69d4)!important;color:#fff!important;font-family:Roboto,Arial,sans-serif!important;font-size:3.65vw!important;font-weight:700!important;white-space:nowrap}
-  #hMain .depbtn .dpi{width:4.25vw!important;height:4.1vw!important;object-fit:contain;opacity:1!important;filter:brightness(0) invert(1)}
-  #home.on{padding-inline:4.23vw!important;background:#191919!important}
-  #home .live{height:12.6vw!important;margin:5.15vw 0 0!important}
-  #home .live .lbl{width:6vw!important;font-size:4vw!important;font-weight:700!important}
-  #home .feed{gap:1.05vw!important;margin-left:2.35vw!important;mask-image:none!important;-webkit-mask-image:none!important}
-  #home .epic-home-banners{margin-top:4.25vw!important;gap:3.1vw!important}
-  #home .epic-home-banners .epic-ban{aspect-ratio:650/186!important;border-radius:4.8% / 17%!important;box-shadow:none!important}
-  #home .boxes{margin-top:4.7vw!important;gap:3.1vw!important}
-  #home .bx{border-radius:5.5vw!important}
-  /* Leaderboard card and columns use the screenshot's 709px proportions. */
-  #leader.on{padding-inline:4.23vw!important;background:#191919!important}
-  #leader .lbc{height:49.65vw!important;min-height:49.65vw!important;box-sizing:border-box!important;margin-top:4.23vw!important;padding:4.2vw!important;border-radius:4.2vw!important;border:1px solid #ffffff16!important;background:linear-gradient(135deg,#151625,#1a1e30 65%,#141522)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
-  #leader .lbc .t{font-family:Roboto,Arial,sans-serif!important;font-size:5.2vw!important;font-weight:700!important;gap:3vw!important;color:white!important}
-  #leader .lbc .t .lbti{width:10.6vw!important;height:10.6vw!important;object-fit:contain}
-  #leader .lbc .t button{width:11.5vw!important;height:11.5vw!important}
-  #leader .lbc .r{margin-top:3.3vw!important;align-items:center!important;gap:1.5vw!important}
-  #leader .lbc .r>div:first-child{flex:0 0 60%!important;max-width:60%!important}
-  #leader .lbc .r small{font-size:3.15vw!important;font-weight:500!important;margin-bottom:1.6vw!important}
-  #leader .lbc .ends{height:11.9vw!important;border-radius:3.2vw!important;font-size:4.2vw!important;gap:2vw!important;padding:0 3vw!important;color:#ffc33e!important;background:linear-gradient(100deg,#45351f,#49302c)!important;border-color:#79592e!important}
-  #leader .lbc .ends img{width:4vw!important;height:4vw!important}
-  #leader .lbc .pw small{font-size:3.1vw!important;white-space:nowrap}
-  #leader .lbc .pw b{font-size:4.7vw!important;gap:1.5vw!important;color:#fff}
-  #leader .lbc p{font-size:3.55vw!important;line-height:1.3!important;font-weight:600!important;margin:3vw 0 0!important;color:#bcbcc6!important;text-align:center!important}
-  #leader .tph{height:12vw!important;box-sizing:border-box!important;align-items:center!important;margin:10vw 0 2vw!important;padding:0 4.2vw 2vw!important;gap:3.2vw!important;font-size:4.65vw!important;border-bottom:1px solid #303030!important}
-  #leader .tph .tpi{width:5vw!important;height:5vw!important;flex:none}
-  #leader .tph .rf img{width:4vw!important;height:4vw!important}
-  #leader .tph span{gap:5vw!important;padding:0!important;font-size:3.45vw!important}
-  #leader .tph span em{font-size:3.45vw!important}
-  #leader .lr{height:18vw!important;min-height:18vw!important;gap:2.8vw!important;padding:0 3.1vw!important;border-radius:3vw!important;margin-bottom:2.5vw!important}
-  #leader .lr .n{width:9vw!important;height:9vw!important;font-size:3.75vw!important;box-sizing:border-box!important}
-  #leader .lr.t1{background:linear-gradient(105deg,#54491b,#46331d)!important;border:2px solid #756128!important}
-  #leader .lr.t2{background:linear-gradient(105deg,#515255,#393b3e)!important;border:2px solid #68696d!important}
-  #leader .lr.t3{background:linear-gradient(105deg,#58391c,#463123)!important;border:2px solid #79502d!important}
-  #leader .lr.t1 .n{background:linear-gradient(135deg,#ffd04e,#ff9216)!important}
-  #leader .lr.t2 .n{background:linear-gradient(135deg,#d6dce5,#8a9db0)!important}
-  #leader .lr.t3 .n{background:linear-gradient(135deg,#ffc472,#ff7721)!important}
-  #leader .lr .av{width:10.3vw!important;height:10.3vw!important;margin:0!important;border-radius:50%!important;flex:none!important}
-  #leader .lr b{font-size:4vw!important;font-weight:600!important}
-  #leader .lr .pz{width:10.5vw!important;height:10.5vw!important;border-radius:2.2vw!important;background:#343434!important;border:1px solid #ffffff16!important}
-  #leader .lr .lpt{width:16.7vw!important;height:10.7vw!important;border-radius:2.2vw!important;font-size:3.7vw!important;color:#9987df!important;background:#8872d52b!important;border:1px solid #8e7bd53c!important}
-  body:has(#leader.on) nav button[data-go="home"]{background:#242424!important;border:1px solid #303030!important;flex:0 0 16vw!important;border-radius:3vw!important}
-  body:has(#leader.on) nav button[data-go="leader"].on{flex:0 0 16vw!important;background:#322d43!important;color:#927ce1!important;border-radius:3vw!important}
-  #leader .lbme{height:17.6vw!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;border-radius:3vw!important;background:#292929!important;gap:3vw!important;padding-inline:3.1vw!important;box-shadow:0 8px 0 #1b1b1b!important}
-  #leader .lbme .r9{min-width:8.3vw!important;width:8.3vw!important;height:8.3vw!important;border-radius:50%!important;font-size:3.6vw!important}
-  #leader .lbme .av{width:10.3vw!important;height:10.3vw!important}
-  #leader .lbme .x{width:10.5vw!important;height:10.5vw!important;border-radius:2vw!important}
-  #leader .lbme .lpt{width:16.7vw!important;min-width:16.7vw!important;height:10.7vw!important;border-radius:2vw!important;color:#9987df!important;background:#3e3853!important}
-}
-</style>
-<style id="riki-reference-artwork-682">
-/* Exact reference artwork, with no crop or additional labels. */
-#home .epic-home-banners .epic-ban > .ref-banner-art{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;object-fit:fill!important;
- object-position:center!important;transform:none!important;margin:0!important;padding:0!important;
- border-radius:inherit!important;filter:none!important;opacity:1!important;
- pointer-events:none;user-select:none;
-}
-@media(max-width:699px){
- #hMain .bal .bv .gm,#hMain .bal .bv .gem{width:6vw!important;height:5.3vw!important;flex:none!important;filter:none!important}
- #hMain .depbtn{background:#8372d8!important;color:#fff!important;opacity:1!important}
- #hMain .depbtn .dpi{width:4.1vw!important;height:4.1vw!important;filter:brightness(0) invert(1)!important;opacity:1!important}
- #hMain .bal .bv{font-size:5.15vw!important;letter-spacing:-.035em!important;gap:1.6vw!important}
- #hMain .bal .balv{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
- #home .live .lbl:after{width:2.1vw!important;height:2.1vw!important;margin-left:-1.05vw!important;background:#35c375!important;box-shadow:none!important}
- #leader .lbc .ends{width:100%!important}
- #leader .lbc .pw{align-self:flex-end!important;margin-bottom:3.4vw!important}
- #leader .lbc .pw b img{width:4.4vw!important;height:4.4vw!important}
- #leader .lr.t1 .n{box-shadow:0 0 0 2px #b99a39!important}
- #leader .lr.t2 .n{box-shadow:0 0 0 2px #a4a6ad!important}
- #leader .lr.t3 .n{box-shadow:0 0 0 2px #b58149!important}
- #leader .lr .pz .gi-wrap{width:7.8vw!important;height:7.8vw!important}
- #leader .lbme{bottom:calc(25vw + env(safe-area-inset-bottom))!important}
-}
-</style>
-<style id="riki-motion-layout-686">
-/* Restore the original moving banner assets; keep all video pixels in frame. */
-#home .epic-home-banners .epic-ban > video.bv{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- min-width:0!important;min-height:0!important;object-fit:fill!important;
- object-position:center!important;transform:none!important;border-radius:inherit;
-}
-@media(max-width:699px){
- body:has(#home.on,#leader.on) nav{height:calc(22vw + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;padding:2vw 0 calc(5vw + env(safe-area-inset-bottom))!important}
- body:has(#home.on,#leader.on) nav .in{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center!important;gap:0!important}
- body:has(#home.on,#leader.on) nav button{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;font-size:2.95vw!important;height:14.4vw!important;font-weight:500!important;color:#999!important}
- body:has(#home.on,#leader.on) nav button .nvi{width:6.5vw!important;height:6.5vw!important;background:currentColor!important;opacity:1!important}
- body:has(#home.on,#leader.on) nav button[data-go="home"]{width:16vw!important}
- body:has(#home.on) nav button[data-go="home"].on{color:#fff!important}
- body:has(#leader.on) nav button[data-go="leader"].on{width:16vw!important;color:#9480e6!important}
- #leader .lbme{min-width:0!important;max-width:none!important;margin:0!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;height:17.6vw!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw;gap:3vw!important;align-items:center!important;padding:0 3.1vw!important}
- #leader .lbme .r9,#leader .lbme .av,#leader .lbme .x,#leader .lbme .lpt{margin:0!important;box-sizing:border-box!important}
- #leader .lbme .you{justify-self:start!important;white-space:nowrap}
- #leader .lbme .x img{width:4vw!important;height:4vw!important;object-fit:contain}
- #leader .lr b{font-family:Roboto,Arial,sans-serif!important;font-size:4vw!important;font-weight:500!important}
- #leader .lr .pz,#leader .lr .lpt{flex:none!important}
- #leader.on{padding-bottom:calc(46vw + env(safe-area-inset-bottom))!important}
- /* Adapt to phones where Telegram/system chrome reduces the usable height. */
- @media(max-aspect-ratio: 5/9){
-  #leader .lbc{min-height:0!important;height:46vw!important}
-  #leader .tph{margin-top:6.5vw!important;height:10vw!important}
- }
-}
-</style>
-<style id="riki-leader-flow-686">
-/* Keep leaderboard rankings in their own scroll area; personal row never overlaps a rank. */
-@media(max-width:699px){
- :root{--riki-ref-nav:calc(22vw + env(safe-area-inset-bottom,0px))}
- body:has(#home.on,#leader.on) nav button .nvi{width:7.5vw!important;height:7.5vw!important}
- body:has(#leader.on) .app{min-height:100dvh!important;padding-bottom:0!important;box-sizing:border-box}
- #leader.on{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;animation:none!important;transform:none!important;overflow:hidden!important;height:calc(100dvh - 17vw - var(--riki-ref-nav))!important;min-height:0!important;padding:0 4.23vw 2.8vw!important}
- #leader .lbc{flex:0 0 auto!important;height:clamp(35vw,calc(100dvh - 135vw - env(safe-area-inset-bottom,0px)),49.65vw)!important;min-height:0!important;margin:4.23vw 0 0!important;padding:3.8vw 4.2vw!important}
- #leader .lbc .t{flex:none}
- #leader .lbc .r{margin-top:1.8vw!important;align-items:center!important}
- #leader .lbc .pw{margin-bottom:0!important;align-self:center!important}
- #leader .lbc .ends{height:11.7vw!important}
- #leader .lbc p{margin:1.5vw 0 0!important;line-height:1.2!important}
- #leader .tph{flex:0 0 11vw!important;height:11vw!important;margin:clamp(2.5vw,calc(100dvh - 178vw),10vw) 0 2vw!important;padding:0 4.2vw 1vw!important}
- #leader #lbRows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scrollbar-width:none}
- #leader #lbRows::-webkit-scrollbar{display:none}
- #leader .lr{flex:none!important;height:18vw!important;min-height:18vw!important;margin-bottom:2.5vw!important;gap:2.65vw!important;box-sizing:border-box!important}
- #leader .lr b{font-size:4.15vw!important;font-family:Roboto,Arial,sans-serif!important;font-weight:600!important}
- #leader.on > .lbme{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw!important;align-self:stretch!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 17.6vw!important;height:17.6vw!important;min-height:17.6vw!important;margin:0!important;padding:0 3.1vw!important;box-sizing:border-box!important;z-index:auto!important;box-shadow:0 2px 0 #191919!important}
- #leader .lbme .lpt{flex:none!important}
-}
-</style>
-<style id="riki-header-visibility-690">
-/* Honor the active screen controller, including mobile layouts. */
-#hMain[style*="display: none"],#hPill[style*="display: none"]{display:none!important}
-</style>
-<style id="riki-crash-reference-576">
-/* 576.mp4 — visual proportions measured from the 720px recording. */
-body.e-rk #rocket.on,body.e-rk #rocket.on #rkStage{background:#191919!important;background-image:none!important}
-#rocket.on #erkT,#rocket.on #erkC b{font-family:Roboto,Arial,sans-serif!important;font-weight:800!important;line-height:1!important;font-variant-numeric:tabular-nums}
-#rocket.on #erkT{text-shadow:0 7px 18px #0007!important;letter-spacing:-.025em!important}
-#rocket.on #erkT.on{animation:none!important}
-#rocket.on #erkC{background:radial-gradient(circle,color-mix(in srgb,var(--cc) 17%,#191919) 0%,#191919 72%)!important}
-#rocket.on #rkBtn,#rocket.on #erkH span,#rocket.on #rkPl .er{font-family:Roboto,Arial,sans-serif!important}
-@media(max-width:699px){
- body.e-rk #rocket.on #rkStage{height:79.3vw!important;max-height:none!important}
- #rocket.on #erkT{font-size:16.15vw!important;top:50%!important;transform:translateY(-50%)!important}
- #rocket.on #erkC{width:36vw!important;height:36vw!important;margin:-18vw 0 0 -18vw!important;top:50%!important}
- #rocket.on #erkC b{font-size:15.5vw!important}
- #rocket.on #erkG{width:35vw!important;height:35vw!important}
- #rocket.on #erkH{left:4.17vw!important;right:4.17vw!important;bottom:2.2vw!important;height:8.35vw!important;gap:1.65vw!important}
- #rocket.on #erkH span{min-width:14.6vw!important;height:8.35vw!important;border-radius:3vw!important;font-size:3.15vw!important;font-weight:700!important;justify-content:center}
- #rocket.on #rkBtn{height:15.55vw!important;width:91.66%!important;margin-inline:4.17vw!important;border-radius:4.3vw!important;font-size:4.5vw!important;font-weight:700!important}
- #rocket.on #rkPl{margin:2.2vw 4.17vw 0!important;padding:3.2vw!important;gap:2.1vw!important;background:#262626!important;border-radius:6.2vw 6.2vw 0 0!important;box-sizing:border-box!important}
- #rocket.on #rkPl .er{height:18.7vw!important;min-height:18.7vw!important;padding-inline:3.2vw!important;border-radius:4.1vw!important;gap:2.65vw!important}
- #rocket.on #rkPl .er .av{width:10.4vw!important;height:10.4vw!important}
- #rocket.on #rkPl .er .nm b{font-size:3.65vw!important;font-weight:600!important}
- #rocket.on #rkPl .er .nm small{font-size:3.2vw!important;height:5.25vw!important}
- #rocket.on #rkPl .er .v{font-size:3.6vw!important;height:8.3vw!important}
- #rocket.on #rkPl .er .gt:not(:empty){width:12.5vw!important;height:12.5vw!important}
- body.e-rk #hPill .pill{font-family:Roboto,Arial,sans-serif!important}
- body.e-rk #hPill .pill .balv{font-size:4.15vw!important;font-weight:700!important}
- body:has(#rocket.on) nav .nvi{width:7.5vw!important;height:7.5vw!important}
-}
-</style>
-<style id="riki-original-bottom-navigation">
-/* Port the navigation geometry, SVG shapes and states from index-Cm4ZVu8n.js (Xu). */
-html:root{--navh:calc(73px + env(safe-area-inset-bottom,0px))!important}
-html body nav#riki-reference-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;display:flex!important;justify-content:center!important;box-sizing:border-box!important;background:#1e1e1e!important;border:0!important;border-top:1px solid #363636!important;padding:0 0 env(safe-area-inset-bottom,0px)!important;min-height:var(--navh)!important;box-shadow:none!important;backdrop-filter:none!important;}
-html body nav#riki-reference-nav .in{width:100%!important;max-width:448px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;align-items:stretch!important;justify-items:stretch!important;}
-html body nav#riki-reference-nav button[data-go]{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:72px!important;height:72px!important;box-sizing:border-box!important;margin:0!important;padding:12px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#999!important;font-size:12px!important;line-height:15px!important;font-weight:500!important;box-shadow:none!important;transition:color .2s ease,transform .2s ease!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-html body nav#riki-reference-nav button[data-go]::before{content:none!important;display:none!important;}
-html body nav#riki-reference-nav button[data-go]::after{content:none;position:absolute;inset:8px;border-radius:12px;z-index:-1;pointer-events:none;transition:background .2s ease,opacity .2s ease;}
-html body nav#riki-reference-nav button[data-go].on{color:#8774e1!important;}
-html body nav#riki-reference-nav button[data-go].on::before{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:0!important;margin:0!important;transform:translateX(-50%)!important;width:32px!important;height:4px!important;border-radius:0 0 999px 999px!important;background:linear-gradient(90deg,#8774e1,#7b68d4)!important;pointer-events:none;}
-html body nav#riki-reference-nav button[data-go].on::after{content:"";background:rgba(135,116,225,.2);}
-html body nav#riki-reference-nav button[data-go="home"]{font-weight:700!important;}
-html body nav#riki-reference-nav button[data-go="home"]::after{content:"";background:rgba(54,54,54,.3);border:1px solid rgba(68,68,68,.3);}
-html body nav#riki-reference-nav button[data-go="home"].on{color:white!important;}
-html body nav#riki-reference-nav button[data-go="home"].on::after{background:linear-gradient(135deg,#8774e1,#7b68d4);border:1px solid rgba(135,116,225,.3);box-shadow:0 5px 12px rgba(0,0,0,.25);}
-html body nav#riki-reference-nav button[data-go] .nvi{display:block!important;width:22px!important;height:22px!important;flex:none!important;background:currentColor!important;mask-size:contain!important;-webkit-mask-size:contain!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important;mask-position:center!important;-webkit-mask-position:center!important;opacity:1!important;pointer-events:none;transition:transform .2s ease!important;}
-html body nav#riki-reference-nav button[data-go="home"] .nvi{width:28px!important;height:28px!important;}
-html body nav#riki-reference-nav button[data-go="home"].on .nvi{transform:scale(1.1);}
-html body nav#riki-reference-nav button[data-go]:active{transform:scale(.96)!important;}
-html body nav#riki-reference-nav button[data-go]:focus-visible{outline:2px solid #b9aef8!important;outline-offset:-3px!important;}
-html body nav#riki-reference-nav #earnBadge{top:6px!important;left:calc(50% + 7px)!important;pointer-events:none;}
-html body nav#riki-reference-nav button[data-go="backpack"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2021.73a2%202%200%200%200%202%200l7-4A2%202%200%200%200%2021%2016V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.73z%22%2F%3E%3Cpath%20d%3D%22M12%2022V12%22%2F%3E%3Cpolyline%20points%3D%223.29%207%2012%2012%2020.71%207%22%2F%3E%3Cpath%20d%3D%22m7.5%204.27%209%205.15%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2021.73a2%202%200%200%200%202%200l7-4A2%202%200%200%200%2021%2016V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.73z%22%2F%3E%3Cpath%20d%3D%22M12%2022V12%22%2F%3E%3Cpolyline%20points%3D%223.29%207%2012%2012%2020.71%207%22%2F%3E%3Cpath%20d%3D%22m7.5%204.27%209%205.15%22%2F%3E%3C%2Fsvg%3E")!important;}
-html body nav#riki-reference-nav button[data-go="invite"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")!important;}
-html body nav#riki-reference-nav button[data-go="home"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8M3%2010a2%202%200%200%201%20.709-1.528l7-5.999a2%202%200%200%201%202.582%200l7%205.999A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8M3%2010a2%202%200%200%201%20.709-1.528l7-5.999a2%202%200%200%201%202.582%200l7%205.999A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3C%2Fsvg%3E")!important;}
-html body nav#riki-reference-nav button[data-go="leader"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209H4.5a2.5%202.5%200%200%201%200-5H6%22%2F%3E%3Cpath%20d%3D%22M18%209h1.5a2.5%202.5%200%200%200%200-5H18%22%2F%3E%3Cpath%20d%3D%22M4%2022h16%22%2F%3E%3Cpath%20d%3D%22M10%2014.66V17c0%20.55-.47.98-.97%201.21C7.85%2018.75%207%2020.24%207%2022%22%2F%3E%3Cpath%20d%3D%22M14%2014.66V17c0%20.55.47.98.97%201.21C16.15%2018.75%2017%2020.24%2017%2022%22%2F%3E%3Cpath%20d%3D%22M18%202H6v7a6%206%200%200%200%2012%200V2Z%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209H4.5a2.5%202.5%200%200%201%200-5H6%22%2F%3E%3Cpath%20d%3D%22M18%209h1.5a2.5%202.5%200%200%200%200-5H18%22%2F%3E%3Cpath%20d%3D%22M4%2022h16%22%2F%3E%3Cpath%20d%3D%22M10%2014.66V17c0%20.55-.47.98-.97%201.21C7.85%2018.75%207%2020.24%207%2022%22%2F%3E%3Cpath%20d%3D%22M14%2014.66V17c0%20.55.47.98.97%201.21C16.15%2018.75%2017%2020.24%2017%2022%22%2F%3E%3Cpath%20d%3D%22M18%202H6v7a6%206%200%200%200%2012%200V2Z%22%2F%3E%3C%2Fsvg%3E")!important;}
-html body nav#riki-reference-nav button[data-go="earn"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M18.09%2010.37A6%206%200%201%201%2010.34%2018%22%2F%3E%3Cpath%20d%3D%22M7%206h1v4%22%2F%3E%3Cpath%20d%3D%22m16.71%2013.88.7.71-2.82%202.82%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M18.09%2010.37A6%206%200%201%201%2010.34%2018%22%2F%3E%3Cpath%20d%3D%22M7%206h1v4%22%2F%3E%3Cpath%20d%3D%22m16.71%2013.88.7.71-2.82%202.82%22%2F%3E%3C%2Fsvg%3E")!important;}
-
-@media(max-width:350px){html body nav#riki-reference-nav button[data-go]{font-size:10px!important;padding-inline:2px!important;}}
-@media(prefers-reduced-motion:reduce){html body nav#riki-reference-nav button[data-go],html body nav#riki-reference-nav button[data-go] .nvi,html body nav#riki-reference-nav button[data-go]::after{transition:none!important;}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="g3d" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
- <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="b"/>
- <feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".85" specularExponent="18" lighting-color="#ffffff" result="sp"><fePointLight x="-30" y="-50" z="80"/></feSpecularLighting>
- <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
- <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
-</filter>
-</defs></svg>
-<div class="app">
-
-<header id="hMain">
-  <div class="avw"><span class="av big me-av myav"></span><img class="avb2" src="assets/ui/av_badge.png" alt=""></div>
-  <div class="bal"><small>Your balance</small><div class="bv"><span class="gm"></span><span class="balv">0</span></div></div>
-  <button class="depbtn" data-dep><img class="dpi" src="assets/ui/ic_wallet_dep.png" alt="">Deposit</button>
-</header>
-<header id="hPill">
-  <div class="hic" id="hIcons">
-    <span class="avw2"><span class="av me-av myav" id="hAv"></span><img class="avb2" src="assets/ui/av_badge.png" alt=""></span>
-    <button class="ib" id="hHist"><img src="assets/hub2/ic_history.png" alt=""></button>
-    <button class="ib" id="hHelp"><img src="assets/hub2/ic_help.png" alt=""></button>
-    <button class="ib" id="hTop"><img src="assets/hub2/ic_trophy.png" alt=""><b id="hRank">-</b></button>
-  </div>
-  <div class="pill"><span class="gw"><span class="gm"></span></span><span class="balv">0</span><button class="plus" data-dep>+</button></div>
-</header>
-
-<!-- HOME (1:1 Epic Gift) -->
-<section class="screen on" id="home">
-  <div class="live"><div class="lbl">Live</div><div class="feed" id="feed"><div class="fempty">Loading live drops...</div></div></div>
-
-  <div class="epic-home-banners">
-    <button class="epic-ban" data-go="rocket">
-      <video class="bv" src="assets/home/v/ban_rocket.mp4?v=20261206-motion3" poster="assets/home/ban_rocket.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Rocket"></video>
-    </button>
-
-    <button class="epic-ban" data-go="pvphub">
-      <video class="bv" src="assets/home/v/ban_pvp.mp4?v=20261206-motion3" poster="assets/home/ban_pvp.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="PvP Hub"></video>
-    </button>
-
-    <button class="epic-ban" data-go="playhub">
-      <video class="bv" src="assets/home/v/ban_playhub.mp4" poster="assets/home/v/ban_playhub.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-    </button>
-  </div>
-</section>
-
-<!-- PLAY HUB -->
-<section class="screen" id="playhub">
-  <div class="live"><div class="lbl">Live</div><div class="feed" id="feed2"></div></div>
-  <!-- 11:14 yozuvi 4:52–5:37: har kartada harakat (videodan uzluksiz sikl); Crafts Dice yonida yarim karta -->
-  <button class="hubimg hv wide" data-go="upgrade"><video src="assets/playhub/v/upgrade.mp4?v=20261204x" poster="assets/playhub/v/upgrade.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-  <div class="hubg">
-    <button class="hubimg hv" data-go="race"><video src="assets/playhub/v/race.mp4?v=20261204x" poster="assets/playhub/v/race.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-    <button class="hubimg hv" data-go="mines"><video src="assets/playhub/v/mines.mp4?v=20261204x" poster="assets/playhub/v/mines.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-    <button class="hubimg hv" data-go="spins"><video src="assets/playhub/v/spins.mp4?v=20261204x" poster="assets/playhub/v/spins.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-    <button class="hubimg hv" data-go="plinko"><video src="assets/playhub/v/plinko.mp4?v=20261204x" poster="assets/playhub/v/plinko.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-    <button class="hubimg hv" data-go="dice"><video src="assets/playhub/v/dice.mp4?v=20261204x" poster="assets/playhub/v/dice.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-    <button class="hubimg hv" data-go="crafts"><video src="assets/playhub/v/crafts.mp4?v=20261204x" poster="assets/playhub/v/crafts.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
-  </div>
-</section>
-
-<!-- RACE (Screen_Recording_2026-11-27_145037.mp4) -->
-<section class="screen dockpad" id="race"></section>
-
-<!-- ROCKET -->
-<section class="screen" id="rocket">
-  <div class="rkstage" id="rkStage"><div id="stars"></div><div class="rkmodel" id="rkModel"></div>
-    <div class="rkship" id="rkShip"></div><div class="boomfx"></div>
-    <div class="rkc"><div class="rkmul" id="rkMul">1.00x</div><div class="rksub" id="rkSub"></div></div>
-    <div class="rkprog"><i id="rkBar"></i></div>
-  </div>
-  <div class="hchips" id="rkHist"></div>
-  <button class="bigbtn ok" id="rkBtn" style="margin-top:0">Place bet</button>
-  <div class="plist" id="rkPl"></div>
-</section>
-
-<!-- PVP HUB -->
-<section class="screen" id="pvphub">
-  <div class="e-pv" data-go="pvp">
-    <div class="h"><img src="assets/hub2/ic_pvp_swords.png" alt=""><b>PvP</b><span class="st" id="phStarts"></span></div>
-    <small>Winner takes all</small>
-    <div class="slots" id="phSlots"></div>
-    <div class="f"><span>Total pot</span><span class="gm"></span><b id="phPot"></b><span class="phavs" id="phAvs"></span><button class="joinb">Join <i>›</i></button></div>
-  </div>
-  <div class="e-tv dyn" data-go="tvt">
-    <div class="tvbg"><i class="bi"></i><i class="bf"></i><svg class="bz" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,12 14,24 5,37 15,50 6,63 14,76 4,88 11,100" fill="none"/></svg></div>
-    <div class="h"><img src="assets/hub2/ic_tvt_shield.png" alt=""><b>TvT</b><span class="livep st"></span></div>
-    <small>Winning team splits the pot</small>
-    <div class="r"><div class="l"><img src="assets/hub2/ic_snow.png" alt="">Ice <i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thIn"></span></i><i class="c" id="thIx"></i></div>
-      <div class="rr"><i class="c" id="thFx"></i><i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thFn"></span></i>Fire <img src="assets/hub2/ic_flame.png" alt=""></div></div>
-    <div class="v"><b><span class="gm"></span><span id="thI"></span></b><b><span id="thF"></span><span class="gm"></span></b></div>
-    <button class="joinw">Join <i>›</i></button>
-  </div>
-  <div class="e-lb">
-    <div class="h"><img class="ti" src="assets/hub2/ic_lb.png" alt=""><b>PvP leaderboard</b><img class="q" src="assets/hub2/ic_q_badge.png" alt=""><span class="ends" id="lbEnds"></span></div>
-    <div class="pz"><div class="p p2"><em>2nd</em><i data-pz="1"></i></div><div class="p p1"><em>1st</em><i data-pz="0"></i></div><div class="p p3"><em>3rd</em><i data-pz="2"></i></div></div>
-    <div id="phLb"></div>
-  </div>
-</section>
-
-<!-- PVP BATTLE -->
-<section class="screen dockpad" id="pvp">
-  <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
-    <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
-  <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
-  <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
-  <div id="pvPl"></div>
-  <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="pvt-gem-suffix" src="assets/epic2/gram.png" alt="" aria-hidden="true"></div></div>
-    <div class="pvt-amount-tools" data-pvt-amount="pv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
-    <button class="bigbtn" id="pvJoin">Join the Battle</button>
-  </div>
-</section>
-
-<!-- TVT -->
-<section class="screen dockpad" id="tvt">
-  <div class="tvcard" id="tvArena">
-    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div>
-    <div class="tv-winner-surface" id="tvWinnerSurface" aria-hidden="true"></div><svg id="tvWinnerEdge" aria-hidden="true" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,14 14,28 5,45 11,61 15,79 4,91 10,100" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="tv-finish-pcts" aria-hidden="true"><span id="tvFinishIcePct"></span><span id="tvFinishFirePct"></span></div>
-    <div class="tvice" id="tvIce"><span class="ip" id="tvIp">50%</span></div>
-    <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
-    <div class="tvh">
-      <div class="side sice"><small><img src="assets/hub2/ic_snow.png" alt="">Ice</small><b><img class="tgs" src="assets/epic2/gram.png" alt=""><span id="tvIt">0.00</span></b><i id="tvIx">x0</i></div>
-      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer">VS</b></div>
-      <div class="side sfire"><small>Fire<img src="assets/hub2/ic_flame.png" alt=""></small><b><span id="tvFt">0.00</span><img class="tgs" src="assets/epic2/gram.png" alt=""></b><i id="tvFx">x0</i></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NFT Gifts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- Reference ZIP keyframes loaded before existing RIKI styles to preserve legacy names. -->
+<link rel="stylesheet" href="assets/main-B0n9evPi.css?v=0f8a0972">
+<link rel="stylesheet" href="assets/production-D5sIX2pN.css?v=2d21b358">
+<link rel="stylesheet" href="css/style.css?v=20261207-animation-namespace">
+<link rel="stylesheet" href="assets/reference-ui/settings.css?v=1">
+<link rel="stylesheet" href="css/epic-rocket.css?v=20261205-rk-motion2">
+<link rel="stylesheet" href="css/epic-pvp.css?v=20261204x">
+<link rel="stylesheet" href="css/epic-upgrade.css?v=20261204x">
+<link rel="stylesheet" href="css/epic-transfer.css?v=20261204x">
+<link rel="stylesheet" href="css/epic-topup.css?v=20261204x">
+<link rel="stylesheet" href="css/epic-hub.css?v=20261204x">
+<link rel="stylesheet" href="css/epic-1to1.css?v=20261207-reference-nav">
+<link rel="stylesheet" href="css/race.css?v=20261204x">
+<link rel="stylesheet" href="css/mines.css?v=20261207-original-keyframes">
+<link rel="stylesheet" href="css/pvptvt2.css?v=20261205-history-reference">
+
+<!-- Desktop reference: full-width chrome, centered portrait content. -->
+<style id="riki-desktop-layout">
+@media (min-width: 700px) {
+  :root {
+    --desktop-content: 468px;
+    --navh: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  /* Keep the existing portrait UI and assets, without stretching them. */
+  .app {
+    width: 100%;
+    max-width: none !important;
+    margin: 0 auto;
+    min-height: 100vh !important;
+    box-sizing: border-box;
+  }
+  .app > .screen {
+    width: 100%;
+    max-width: var(--desktop-content);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+  .app > #home .epic-home-banners {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px !important;
+  }
+  .app > #home .boxes,
+  .app > #playhub .hubg,
+  .app > #backpack .bpg {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .app > #home .epic-ban {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Header spans the window; preserve JS-controlled visibility. */
+  #hMain, #hPill {
+    width: 100%;
+    height: 74px !important;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+    padding: 12px 16px !important;
+    align-items: center !important;
+  }
+  #hMain .depbtn {
+    margin-top: 0 !important;
+  }
+  /* Leave room for Telegram Desktop's native top-right controls. */
+  #hMain .depbtn, #hPill .pill {
+    margin-right: 64px !important;
+  }
+
+  /* Full-width footer, with the original five buttons centered. */
+  nav {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100%;
+    min-height: var(--navh);
+    transform: none !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+  nav .in {
+    width: 100%;
+    max-width: var(--desktop-content) !important;
+    margin: 0 auto !important;
+  }
+
+  /* Anchor fixed panels to the portrait column rather than the window edges. */
+  #pvp .dock, #tvt .dock {
+    left: 50% !important;
+    right: auto !important;
+    width: calc(var(--desktop-content) - 34px) !important;
+    max-width: calc(100% - 34px) !important;
+    transform: translateX(-50%) !important;
+    margin-inline: 0 !important;
+  }
+  #leader .lbme {
+    left: 0 !important;
+    right: 0 !important;
+    max-width: calc(var(--desktop-content) - 32px) !important;
+    margin-inline: auto !important;
+    box-sizing: border-box;
+  }
+  #upgrade .eu-dial {
+    align-self: center !important;
+    margin-inline: 0 !important;
+  }
+  #mines .mx-card {
+    align-self: center;
+    margin-left: 0 !important;
+  }
+  #mines .mx-chips {
+    width: min(100%, 357px);
+    align-self: center;
+  }
+  .modal .mbox {
+    overscroll-behavior: contain;
+  }
+}
+</style>
+
+<style id="riki-desktop-rocket">
+/* Reference geometry: Rocket is a fullscreen stage + independently scrolling list. */
+@media (min-width: 700px) {
+  html.riki-desktop-client:has(#rocket.on) {
+    --rk-desktop-footer: clamp(60px, 7.5vh, 86px);
+    --rk-desktop-edge: 16px;
+    --rk-desktop-button: clamp(48px, 6.5vh, 70px);
+  }
+  html.riki-desktop-client:has(#rocket.on) .app {
+    width: 100%; max-width: none !important; height: 100vh !important;
+    min-height: 0 !important; padding: 0 !important; overflow: hidden !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) body {
+    overflow: hidden !important; background: #191919 !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) #hPill {
+    position: fixed !important; top: 0; left: 50%; right: auto;
+    transform: translateX(-50%); width: min(468px, calc(100% - 160px)) !important;
+    height: 70px !important; min-height: 0 !important; padding: 12px 0 !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    align-items: flex-start !important; justify-content: space-between !important;
+    z-index: 44; pointer-events: none;
+  }
+  html.riki-desktop-client:has(#rocket.on) #hPill > * { pointer-events: auto; }
+  html.riki-desktop-client:has(#rocket.on) #hPill .pill { margin: 0 !important; }
+  html.riki-desktop-client .app > #rocket.on {
+    display: flex !important; flex-direction: column; width: 100%; max-width: none !important;
+    height: calc(100vh - var(--rk-desktop-footer)); min-height: 0 !important;
+    margin: 0 !important; padding: 0 var(--rk-desktop-edge) !important;
+    box-sizing: border-box; overflow: hidden; background: #191919 !important;
+  }
+  html.riki-desktop-client #rocket.on #rkStage {
+    flex: 0 0 33.4vh; height: 33.4vh !important; width: calc(100% + 32px);
+    max-width: none !important; margin: 0 -16px !important; background: #191919 !important;
+    border-radius: 0 !important; overflow: hidden;
+  }
+  html.riki-desktop-client #rocket.on #rkStage:has(#erk) {
+    flex-basis: 37.0vh; height: 37.0vh !important;
+  }
+  html.riki-desktop-client #rocket.on #erkC { left: 50% !important; top: 50% !important; }
+  html.riki-desktop-client #rocket.on #erkT { top: 45% !important; }
+  html.riki-desktop-client #rocket.on #erkH {
+    top: auto !important; bottom: 0; left: 16px; right: 16px;
+    height: 3.5vh !important; align-items: center; gap: 7px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkHist {
+    flex: 0 0 3.5vh; min-height: 0; align-items: center;
+    max-width: none; margin: 0 !important; gap: 7px;
+  }
+  html.riki-desktop-client #rocket.on #rkHist span,
+  html.riki-desktop-client #rocket.on #erkH span {
+    height: 3.5vh !important; min-width: 56px !important;
+    box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+    padding: 0 8px !important; font-size: 13px !important; border-radius: 11px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkBtn {
+    flex: 0 0 var(--rk-desktop-button); display: block; width: 100% !important;
+    height: var(--rk-desktop-button) !important; min-height: 0;
+    margin: .8vh 0 0 !important; border-radius: 16px !important; box-sizing: border-box;
+  }
+  html.riki-desktop-client #rocket.on #rkPl {
+    flex: 1 1 0; min-height: 0 !important; width: 100%; max-width: none !important;
+    margin: .8vh 0 0 !important; padding: 12px !important; border-radius: 22px 22px 0 0 !important;
+    box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
+    background: #282828 !important; gap: 8px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkPl .prow,
+  html.riki-desktop-client #rocket.on #rkPl .er {
+    flex: 0 0 auto; height: 8vh !important; min-height: 58px !important;
+    box-sizing: border-box; border-radius: 17px !important; padding: 0 12px !important;
+  }
+  html.riki-desktop-client #rocket.on #rkPl .av { width: 40px !important; height: 40px !important; }
+  html.riki-desktop-client #rocket.on #rkPl .prow:not(.win):not(.lose) { background: #233134 !important; border-color: #314c51 !important; }
+  html.riki-desktop-client #rocket.on #rkPl .prow.win { background: #2d493b !important; border-color: #46986a !important; }
+  html.riki-desktop-client:has(#rocket.on) nav {
+    height: var(--rk-desktop-footer) !important; min-height: 0 !important;
+    padding: 5px 6px !important; background: #1e1e1e !important;
+  }
+  html.riki-desktop-client:has(#rocket.on) nav .in { max-width: 468px !important; }
+}
+</style>
+<link rel="stylesheet" href="css/capture-playhub.css?v=1">
+<link rel="stylesheet" href="css/capture-loader.css?v=1">
+<style id="riki-reference-20261206">
+/* Dec 6 portrait reference geometry; reuse existing artwork and state. */
+@media (max-width:699px) {
+#home.on{padding-inline:4.23vw!important}
+#home .live{height:13vw!important;margin:4.8vw 0 0!important}
+#home .epic-home-banners{gap:3.1vw!important;margin-top:4.1vw!important}
+#home .epic-home-banners .epic-ban{aspect-ratio:650/186!important;border-radius:5.1% / 18%!important;overflow:hidden}
+#home .epic-ban video.bv{display:block;width:100%;height:100%;object-fit:fill!important;object-position:center!important}
+#home .boxes{gap:3.25vw!important;margin-top:4.7vw!important}
+#home .bx{border-radius:6vw!important}
+#hMain{height:17.4vw!important;padding:1.8vw 4.23vw 0!important}
+#hMain .av.big{width:11.6vw!important;height:11.6vw!important}
+#hMain .bal{margin-left:4vw!important}
+#hMain .depbtn{width:27vw!important;height:9.45vw!important;border-radius:2.4vw!important;background:#8372d8!important}
+#profile.on{padding-inline:4.23vw!important}
+#profile .vipl{margin:4.7vw 0 0!important;padding:0!important}
+#profile .vipl .hd{margin:0 1vw 3.8vw!important;font-size:4.2vw!important}
+#profile .vipl .hd small{font-size:3vw!important}
+#profile .vl{background:#202020!important;min-height:21.5vw!important;margin-bottom:3.1vw!important;border-radius:3.3vw!important;padding:0 5.5vw 0 4.2vw!important}
+#profile .vl.open{padding-block:3.8vw 2.5vw!important}
+#profile .vl .dm{width:13vw!important;height:13vw!important;margin-right:3vw!important}
+#profile .vl b{font-size:4.5vw!important;line-height:1.2!important}
+#profile .vl small{font-size:3.55vw!important;margin-top:1.5vw!important}
+#profile .vl:not(.got) b,#profile .vl:not(.got) small,#profile .vl .ch{color:#777!important}
+#profile .vl:not(.got) img.dm{filter:brightness(.48) saturate(.65)!important}
+#profile .pbc{background:#202020!important;border:0!important;border-radius:3.6vw!important;padding:4.2vw!important;margin-top:3.1vw!important}
+#profile .pbc .hd{font-size:4.2vw!important;color:#fff!important}
+#profile .pbc .v{font-size:10vw!important;line-height:1.2!important;margin:3.8vw 0!important}
+#profile .pbc .v .gem{width:8vw!important;height:8vw!important}
+#profile .pbc p{font-size:3.1vw!important;font-weight:600;line-height:1.3!important;color:#929292!important}
+body:has(#home.on,#profile.on,#rocket.on) nav{background:#1e1e1e!important;border-top:1px solid #303030!important;padding:2vw 2vw calc(5vw + env(safe-area-inset-bottom))!important}
+body:has(#home.on,#profile.on,#rocket.on) nav button{height:14.4vw!important;font-size:2.95vw!important;gap:1.4vw!important}
+body:has(#home.on,#profile.on,#rocket.on) nav .nvi{width:5.5vw!important;height:5.5vw!important}
+body:has(#home.on) nav button[data-go="home"].on{flex:0 0 16vw!important;border-radius:3vw!important;background:linear-gradient(180deg,#8b77e2,#795fd4)!important}
+body:has(#profile.on,#rocket.on) nav button[data-go="home"]{background:#242424!important;border:1px solid #303030!important;box-shadow:none!important;color:#929292!important;flex:0 0 16vw!important;border-radius:3vw!important}
+body:has(#profile.on,#rocket.on) nav button[data-go="home"]:before{display:none!important}
+body:has(#profile.on,#rocket.on) nav button[data-go="home"] .nvi{background:#929292!important}
+body.e-rk #rocket.on #rkStage{height:77vw!important;max-height:none!important;background:#191919!important}
+body.e-rk #hPill{top:0!important;padding:2.4vw 4.23vw 0!important}
+body.e-rk #hRk .wf,body.e-rk #hRk .gr,body.e-rk #hPill .pill{height:10.3vw!important;background:#272727!important;border:1px solid #414141!important;border-radius:3vw!important}
+body.e-rk #hRk .wf{width:16vw!important}
+body.e-rk #hRk .gr{width:10.5vw!important}
+body.e-rk #hPill .pill{width:31.5vw!important;min-width:0!important}
+#rocket.on #erkC{width:36.4vw!important;height:36.4vw!important;margin:-18.2vw 0 0 -18.2vw!important;top:50%!important}
+#rocket.on #erkC b{font-size:16.2vw!important}
+#rocket.on #erkT{font-size:16.2vw!important;letter-spacing:-.25vw!important;top:50%!important}
+#rocket.on #erkG{width:35vw!important;height:35vw!important}
+#rocket.on #erkH{left:4.23vw!important;right:4.23vw!important;bottom:1.8vw!important;height:8.6vw!important;gap:1.65vw!important}
+#rocket.on #erkH span{min-width:14.6vw!important;height:8.3vw!important;border-radius:3vw!important;font-size:3.1vw!important;border-width:1.6px!important}
+#rocket.on #rkBtn{width:91.54%!important;margin-inline:4.23vw!important;height:15.5vw!important;border-radius:4.1vw!important;font-size:4.5vw!important}
+#rocket.on #rkPl{margin:2.1vw 4.23vw 0!important;padding:3.1vw!important;gap:2vw!important;border-radius:6vw 6vw 0 0!important;background:#262626!important}
+#rocket.on #rkPl .er{height:18.6vw!important;min-height:18.6vw!important;border-radius:4.1vw!important;padding-inline:3.2vw!important;gap:2.5vw!important}
+#rocket.on #rkPl .er .av{width:10.4vw!important;height:10.4vw!important;border-radius:2.9vw!important}
+#rocket.on #rkPl .er .nm b{font-size:3.65vw!important}
+#rocket.on #rkPl .er .nm small{height:5.3vw!important;font-size:3.2vw!important;border-radius:2vw!important}
+#rocket.on #rkPl .er .v{height:8.3vw!important;font-size:3.6vw!important;border-radius:3vw!important;padding-inline:2.3vw!important}
+#rocket.on #rkPl .er .gt:not(:empty){width:12.5vw!important;height:12.5vw!important;border-radius:3vw!important}
+}
+</style>
+<style id="riki-banner-leader-20261206">
+/* Keep the full source banner visible; do not crop with object-fit:cover. */
+#home .epic-home-banners .epic-ban[data-go="rocket"],
+#home .epic-home-banners .epic-ban[data-go="pvphub"] {
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;min-height:0!important;
+  padding:0!important;aspect-ratio:650/186!important;overflow:hidden!important;
+}
+#home .epic-home-banners .epic-ban[data-go="rocket"] > video.bv,
+#home .epic-home-banners .epic-ban[data-go="pvphub"] > video.bv {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:100%!important;margin:0!important;padding:0!important;
+  object-fit:fill!important;object-position:50% 50%!important;transform:none!important;
+  border-radius:inherit;pointer-events:none;
+}
+@media(max-width:699px){
+  #leader.on{padding-inline:4.23vw!important;padding-bottom:calc(43vw + env(safe-area-inset-bottom))!important}
+  #leader .lbc{margin-top:4.2vw!important;padding:4.2vw!important;border-radius:4.5vw!important}
+  #leader .lbc .t{font-size:5.3vw!important;gap:3.1vw!important}
+  #leader .lbc .t .lbti{width:11vw!important;height:11vw!important;flex:none}
+  #leader .lbc .t button{width:11vw!important;height:11vw!important;flex:none}
+  #leader .lbc .r{margin-top:3.7vw!important;gap:2vw!important}
+  #leader .lbc .r small{font-size:3.4vw!important}
+  #leader .lbc .ends{height:12.4vw!important;font-size:4.2vw!important;padding-inline:2.4vw!important}
+  #leader .lbc .pw b{font-size:4.7vw!important}
+  #leader .lbc p{font-size:3.65vw!important;line-height:1.35!important}
+  #leader .tph{font-size:4.6vw!important;margin:6vw 0 3vw!important;gap:2.4vw!important}
+  #leader .tph span,#leader .tph span em{font-size:3.3vw!important;gap:3vw!important}
+  #leader .lr{height:18.6vw!important;min-height:18.6vw!important;padding:0 3.2vw!important;gap:2.3vw!important;margin-bottom:2.8vw!important;border-radius:4.1vw!important;display:flex!important;align-items:center!important}
+  #leader .lr .n{width:7vw!important;height:7vw!important;font-size:3.55vw!important}
+  #leader .lr .av{width:11vw!important;height:11vw!important;margin-left:0!important}
+  #leader .lr b{min-width:0;flex:1 1 0;margin-left:0!important;font-size:4vw!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #leader .lr .pz{width:11vw!important;height:11vw!important;border-radius:2vw!important}
+  #leader .lr .lpt{width:17vw!important;min-width:0!important;height:11vw!important;margin-left:0!important;font-size:3.8vw!important;padding:0 1vw!important;border-radius:2.4vw!important}
+  body:has(#leader.on) nav{padding:2vw 2vw calc(5vw + env(safe-area-inset-bottom))!important}
+  body:has(#leader.on) nav button{height:14.4vw!important;font-size:2.95vw!important;gap:1.4vw!important}
+  body:has(#leader.on) nav .nvi{width:5.5vw!important;height:5.5vw!important}
+  #leader .lbme{left:4.23vw!important;right:4.23vw!important;max-width:none!important;bottom:calc(23vw + env(safe-area-inset-bottom))!important;height:17vw!important;box-sizing:border-box;padding:2vw 3vw!important;gap:2vw!important;border-radius:4vw!important}
+  #leader .lbme .r9{min-width:10vw!important;height:8vw!important;font-size:3.2vw!important}
+  #leader .lbme .av{width:10vw!important;height:10vw!important;flex:none}
+  #leader .lbme .you{font-size:3.1vw!important;padding:1vw 2vw!important}
+  #leader .lbme .x{width:10vw!important;height:10vw!important;flex:none}
+  #leader .lbme .lpt{min-width:15vw!important;height:10vw!important;font-size:3.7vw!important}
+}
+</style>
+<style id="riki-home-leader-reference-682">
+/* Reference 682/680: existing artwork, exact proportional portrait layout.
+   Presentation only; no balance, payment, rank or game state changes. */
+@media(max-width:699px){
+  #hMain:not([style*="display: none"]){display:grid!important;grid-template-columns:11.6vw minmax(0,1fr) 27vw;align-items:center!important;gap:3.05vw!important;height:17vw!important;padding:0 4.23vw 2.7vw!important;background:#232323!important;border-bottom:1px solid #424242!important;box-shadow:none!important}
+  #hMain .avw{width:11.6vw!important;height:11.6vw!important}
+  #hMain .av.big{width:100%!important;height:100%!important;border-radius:50%!important}
+  #hMain .bal{min-width:0!important;margin:0!important;align-self:center!important}
+  #hMain .bal small{display:block;font-family:Roboto,Arial,sans-serif!important;font-size:3.25vw!important;line-height:1.1!important;font-weight:400!important;color:#969696!important;letter-spacing:0!important}
+  #hMain .bal .bv{display:flex!important;align-items:center!important;gap:1.5vw!important;margin:1.9vw 0 0!important;font-family:Roboto,Arial,sans-serif!important;font-size:5.25vw!important;font-weight:800!important;line-height:1!important;letter-spacing:-.025em!important;color:#fff!important;min-width:0!important}
+  #hMain .bal .bv .gm{display:grid!important;place-items:center;flex:none!important;width:6vw!important;height:6vw!important}
+  #hMain .bal .bv .gem{display:block;width:6vw!important;height:6vw!important;object-fit:contain!important;filter:none!important;opacity:1!important}
+  #hMain .bal .balv{min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #hMain .bal .balv small.dec{display:inline!important;color:#fff!important;font-size:.8em!important;font-weight:800!important}
+  #hMain .depbtn{width:100%!important;height:9.5vw!important;margin:0!important;padding:0!important;gap:2.1vw!important;border:0!important;border-radius:2.55vw!important;box-shadow:none!important;background:linear-gradient(115deg,#8977df,#7d69d4)!important;color:#fff!important;font-family:Roboto,Arial,sans-serif!important;font-size:3.65vw!important;font-weight:700!important;white-space:nowrap}
+  #hMain .depbtn .dpi{width:4.25vw!important;height:4.1vw!important;object-fit:contain;opacity:1!important;filter:brightness(0) invert(1)}
+  #home.on{padding-inline:4.23vw!important;background:#191919!important}
+  #home .live{height:12.6vw!important;margin:5.15vw 0 0!important}
+  #home .live .lbl{width:6vw!important;font-size:4vw!important;font-weight:700!important}
+  #home .feed{gap:1.05vw!important;margin-left:2.35vw!important;mask-image:none!important;-webkit-mask-image:none!important}
+  #home .epic-home-banners{margin-top:4.25vw!important;gap:3.1vw!important}
+  #home .epic-home-banners .epic-ban{aspect-ratio:650/186!important;border-radius:4.8% / 17%!important;box-shadow:none!important}
+  #home .boxes{margin-top:4.7vw!important;gap:3.1vw!important}
+  #home .bx{border-radius:5.5vw!important}
+  /* Leaderboard card and columns use the screenshot's 709px proportions. */
+  #leader.on{padding-inline:4.23vw!important;background:#191919!important}
+  #leader .lbc{height:49.65vw!important;min-height:49.65vw!important;box-sizing:border-box!important;margin-top:4.23vw!important;padding:4.2vw!important;border-radius:4.2vw!important;border:1px solid #ffffff16!important;background:linear-gradient(135deg,#151625,#1a1e30 65%,#141522)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+  #leader .lbc .t{font-family:Roboto,Arial,sans-serif!important;font-size:5.2vw!important;font-weight:700!important;gap:3vw!important;color:white!important}
+  #leader .lbc .t .lbti{width:10.6vw!important;height:10.6vw!important;object-fit:contain}
+  #leader .lbc .t button{width:11.5vw!important;height:11.5vw!important}
+  #leader .lbc .r{margin-top:3.3vw!important;align-items:center!important;gap:1.5vw!important}
+  #leader .lbc .r>div:first-child{flex:0 0 60%!important;max-width:60%!important}
+  #leader .lbc .r small{font-size:3.15vw!important;font-weight:500!important;margin-bottom:1.6vw!important}
+  #leader .lbc .ends{height:11.9vw!important;border-radius:3.2vw!important;font-size:4.2vw!important;gap:2vw!important;padding:0 3vw!important;color:#ffc33e!important;background:linear-gradient(100deg,#45351f,#49302c)!important;border-color:#79592e!important}
+  #leader .lbc .ends img{width:4vw!important;height:4vw!important}
+  #leader .lbc .pw small{font-size:3.1vw!important;white-space:nowrap}
+  #leader .lbc .pw b{font-size:4.7vw!important;gap:1.5vw!important;color:#fff}
+  #leader .lbc p{font-size:3.55vw!important;line-height:1.3!important;font-weight:600!important;margin:3vw 0 0!important;color:#bcbcc6!important;text-align:center!important}
+  #leader .tph{height:12vw!important;box-sizing:border-box!important;align-items:center!important;margin:10vw 0 2vw!important;padding:0 4.2vw 2vw!important;gap:3.2vw!important;font-size:4.65vw!important;border-bottom:1px solid #303030!important}
+  #leader .tph .tpi{width:5vw!important;height:5vw!important;flex:none}
+  #leader .tph .rf img{width:4vw!important;height:4vw!important}
+  #leader .tph span{gap:5vw!important;padding:0!important;font-size:3.45vw!important}
+  #leader .tph span em{font-size:3.45vw!important}
+  #leader .lr{height:18vw!important;min-height:18vw!important;gap:2.8vw!important;padding:0 3.1vw!important;border-radius:3vw!important;margin-bottom:2.5vw!important}
+  #leader .lr .n{width:9vw!important;height:9vw!important;font-size:3.75vw!important;box-sizing:border-box!important}
+  #leader .lr.t1{background:linear-gradient(105deg,#54491b,#46331d)!important;border:2px solid #756128!important}
+  #leader .lr.t2{background:linear-gradient(105deg,#515255,#393b3e)!important;border:2px solid #68696d!important}
+  #leader .lr.t3{background:linear-gradient(105deg,#58391c,#463123)!important;border:2px solid #79502d!important}
+  #leader .lr.t1 .n{background:linear-gradient(135deg,#ffd04e,#ff9216)!important}
+  #leader .lr.t2 .n{background:linear-gradient(135deg,#d6dce5,#8a9db0)!important}
+  #leader .lr.t3 .n{background:linear-gradient(135deg,#ffc472,#ff7721)!important}
+  #leader .lr .av{width:10.3vw!important;height:10.3vw!important;margin:0!important;border-radius:50%!important;flex:none!important}
+  #leader .lr b{font-size:4vw!important;font-weight:600!important}
+  #leader .lr .pz{width:10.5vw!important;height:10.5vw!important;border-radius:2.2vw!important;background:#343434!important;border:1px solid #ffffff16!important}
+  #leader .lr .lpt{width:16.7vw!important;height:10.7vw!important;border-radius:2.2vw!important;font-size:3.7vw!important;color:#9987df!important;background:#8872d52b!important;border:1px solid #8e7bd53c!important}
+  body:has(#leader.on) nav button[data-go="home"]{background:#242424!important;border:1px solid #303030!important;flex:0 0 16vw!important;border-radius:3vw!important}
+  body:has(#leader.on) nav button[data-go="leader"].on{flex:0 0 16vw!important;background:#322d43!important;color:#927ce1!important;border-radius:3vw!important}
+  #leader .lbme{height:17.6vw!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;border-radius:3vw!important;background:#292929!important;gap:3vw!important;padding-inline:3.1vw!important;box-shadow:0 8px 0 #1b1b1b!important}
+  #leader .lbme .r9{min-width:8.3vw!important;width:8.3vw!important;height:8.3vw!important;border-radius:50%!important;font-size:3.6vw!important}
+  #leader .lbme .av{width:10.3vw!important;height:10.3vw!important}
+  #leader .lbme .x{width:10.5vw!important;height:10.5vw!important;border-radius:2vw!important}
+  #leader .lbme .lpt{width:16.7vw!important;min-width:16.7vw!important;height:10.7vw!important;border-radius:2vw!important;color:#9987df!important;background:#3e3853!important}
+}
+</style>
+<style id="riki-reference-artwork-682">
+/* Exact reference artwork, with no crop or additional labels. */
+#home .epic-home-banners .epic-ban > .ref-banner-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:fill!important;
+ object-position:center!important;transform:none!important;margin:0!important;padding:0!important;
+ border-radius:inherit!important;filter:none!important;opacity:1!important;
+ pointer-events:none;user-select:none;
+}
+@media(max-width:699px){
+ #hMain .bal .bv .gm,#hMain .bal .bv .gem{width:6vw!important;height:5.3vw!important;flex:none!important;filter:none!important}
+ #hMain .depbtn{background:#8372d8!important;color:#fff!important;opacity:1!important}
+ #hMain .depbtn .dpi{width:4.1vw!important;height:4.1vw!important;filter:brightness(0) invert(1)!important;opacity:1!important}
+ #hMain .bal .bv{font-size:5.15vw!important;letter-spacing:-.035em!important;gap:1.6vw!important}
+ #hMain .bal .balv{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #home .live .lbl:after{width:2.1vw!important;height:2.1vw!important;margin-left:-1.05vw!important;background:#35c375!important;box-shadow:none!important}
+ #leader .lbc .ends{width:100%!important}
+ #leader .lbc .pw{align-self:flex-end!important;margin-bottom:3.4vw!important}
+ #leader .lbc .pw b img{width:4.4vw!important;height:4.4vw!important}
+ #leader .lr.t1 .n{box-shadow:0 0 0 2px #b99a39!important}
+ #leader .lr.t2 .n{box-shadow:0 0 0 2px #a4a6ad!important}
+ #leader .lr.t3 .n{box-shadow:0 0 0 2px #b58149!important}
+ #leader .lr .pz .gi-wrap{width:7.8vw!important;height:7.8vw!important}
+ #leader .lbme{bottom:calc(25vw + env(safe-area-inset-bottom))!important}
+}
+</style>
+<style id="riki-motion-layout-686">
+/* Restore the original moving banner assets; keep all video pixels in frame. */
+#home .epic-home-banners .epic-ban > video.bv{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;object-fit:fill!important;
+ object-position:center!important;transform:none!important;border-radius:inherit;
+}
+@media(max-width:699px){
+ body:has(#home.on,#leader.on) nav{height:calc(22vw + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;padding:2vw 0 calc(5vw + env(safe-area-inset-bottom))!important}
+ body:has(#home.on,#leader.on) nav .in{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center!important;gap:0!important}
+ body:has(#home.on,#leader.on) nav button{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;font-size:2.95vw!important;height:14.4vw!important;font-weight:500!important;color:#999!important}
+ body:has(#home.on,#leader.on) nav button .nvi{width:6.5vw!important;height:6.5vw!important;background:currentColor!important;opacity:1!important}
+ body:has(#home.on,#leader.on) nav button[data-go="home"]{width:16vw!important}
+ body:has(#home.on) nav button[data-go="home"].on{color:#fff!important}
+ body:has(#leader.on) nav button[data-go="leader"].on{width:16vw!important;color:#9480e6!important}
+ #leader .lbme{min-width:0!important;max-width:none!important;margin:0!important;bottom:calc(25vw + env(safe-area-inset-bottom))!important;height:17.6vw!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw;gap:3vw!important;align-items:center!important;padding:0 3.1vw!important}
+ #leader .lbme .r9,#leader .lbme .av,#leader .lbme .x,#leader .lbme .lpt{margin:0!important;box-sizing:border-box!important}
+ #leader .lbme .you{justify-self:start!important;white-space:nowrap}
+ #leader .lbme .x img{width:4vw!important;height:4vw!important;object-fit:contain}
+ #leader .lr b{font-family:Roboto,Arial,sans-serif!important;font-size:4vw!important;font-weight:500!important}
+ #leader .lr .pz,#leader .lr .lpt{flex:none!important}
+ #leader.on{padding-bottom:calc(46vw + env(safe-area-inset-bottom))!important}
+ /* Adapt to phones where Telegram/system chrome reduces the usable height. */
+ @media(max-aspect-ratio: 5/9){
+  #leader .lbc{min-height:0!important;height:46vw!important}
+  #leader .tph{margin-top:6.5vw!important;height:10vw!important}
+ }
+}
+</style>
+<style id="riki-leader-flow-686">
+/* Keep leaderboard rankings in their own scroll area; personal row never overlaps a rank. */
+@media(max-width:699px){
+ :root{--riki-ref-nav:calc(22vw + env(safe-area-inset-bottom,0px))}
+ body:has(#home.on,#leader.on) nav button .nvi{width:7.5vw!important;height:7.5vw!important}
+ body:has(#leader.on) .app{min-height:100dvh!important;padding-bottom:0!important;box-sizing:border-box}
+ #leader.on{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;animation:none!important;transform:none!important;overflow:hidden!important;height:calc(100dvh - 17vw - var(--riki-ref-nav))!important;min-height:0!important;padding:0 4.23vw 2.8vw!important}
+ #leader .lbc{flex:0 0 auto!important;height:clamp(35vw,calc(100dvh - 135vw - env(safe-area-inset-bottom,0px)),49.65vw)!important;min-height:0!important;margin:4.23vw 0 0!important;padding:3.8vw 4.2vw!important}
+ #leader .lbc .t{flex:none}
+ #leader .lbc .r{margin-top:1.8vw!important;align-items:center!important}
+ #leader .lbc .pw{margin-bottom:0!important;align-self:center!important}
+ #leader .lbc .ends{height:11.7vw!important}
+ #leader .lbc p{margin:1.5vw 0 0!important;line-height:1.2!important}
+ #leader .tph{flex:0 0 11vw!important;height:11vw!important;margin:clamp(2.5vw,calc(100dvh - 178vw),10vw) 0 2vw!important;padding:0 4.2vw 1vw!important}
+ #leader #lbRows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scrollbar-width:none}
+ #leader #lbRows::-webkit-scrollbar{display:none}
+ #leader .lr{flex:none!important;height:18vw!important;min-height:18vw!important;margin-bottom:2.5vw!important;gap:2.65vw!important;box-sizing:border-box!important}
+ #leader .lr b{font-size:4.15vw!important;font-family:Roboto,Arial,sans-serif!important;font-weight:600!important}
+ #leader.on > .lbme{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;display:grid!important;grid-template-columns:9vw 10.3vw minmax(0,1fr) 10.5vw 16.7vw!important;align-self:stretch!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 17.6vw!important;height:17.6vw!important;min-height:17.6vw!important;margin:0!important;padding:0 3.1vw!important;box-sizing:border-box!important;z-index:auto!important;box-shadow:0 2px 0 #191919!important}
+ #leader .lbme .lpt{flex:none!important}
+}
+</style>
+<style id="riki-header-visibility-690">
+/* Honor the active screen controller, including mobile layouts. */
+#hMain[style*="display: none"],#hPill[style*="display: none"]{display:none!important}
+</style>
+<style id="riki-crash-reference-576">
+/* 576.mp4 — visual proportions measured from the 720px recording. */
+body.e-rk #rocket.on,body.e-rk #rocket.on #rkStage{background:#191919!important;background-image:none!important}
+#rocket.on #erkT,#rocket.on #erkC b{font-family:Roboto,Arial,sans-serif!important;font-weight:800!important;line-height:1!important;font-variant-numeric:tabular-nums}
+#rocket.on #erkT{text-shadow:0 7px 18px #0007!important;letter-spacing:-.025em!important}
+#rocket.on #erkT.on{animation:none!important}
+#rocket.on #erkC{background:radial-gradient(circle,color-mix(in srgb,var(--cc) 17%,#191919) 0%,#191919 72%)!important}
+#rocket.on #rkBtn,#rocket.on #erkH span,#rocket.on #rkPl .er{font-family:Roboto,Arial,sans-serif!important}
+@media(max-width:699px){
+ body.e-rk #rocket.on #rkStage{height:79.3vw!important;max-height:none!important}
+ #rocket.on #erkT{font-size:16.15vw!important;top:50%!important;transform:translateY(-50%)!important}
+ #rocket.on #erkC{width:36vw!important;height:36vw!important;margin:-18vw 0 0 -18vw!important;top:50%!important}
+ #rocket.on #erkC b{font-size:15.5vw!important}
+ #rocket.on #erkG{width:35vw!important;height:35vw!important}
+ #rocket.on #erkH{left:4.17vw!important;right:4.17vw!important;bottom:2.2vw!important;height:8.35vw!important;gap:1.65vw!important}
+ #rocket.on #erkH span{min-width:14.6vw!important;height:8.35vw!important;border-radius:3vw!important;font-size:3.15vw!important;font-weight:700!important;justify-content:center}
+ #rocket.on #rkBtn{height:15.55vw!important;width:91.66%!important;margin-inline:4.17vw!important;border-radius:4.3vw!important;font-size:4.5vw!important;font-weight:700!important}
+ #rocket.on #rkPl{margin:2.2vw 4.17vw 0!important;padding:3.2vw!important;gap:2.1vw!important;background:#262626!important;border-radius:6.2vw 6.2vw 0 0!important;box-sizing:border-box!important}
+ #rocket.on #rkPl .er{height:18.7vw!important;min-height:18.7vw!important;padding-inline:3.2vw!important;border-radius:4.1vw!important;gap:2.65vw!important}
+ #rocket.on #rkPl .er .av{width:10.4vw!important;height:10.4vw!important}
+ #rocket.on #rkPl .er .nm b{font-size:3.65vw!important;font-weight:600!important}
+ #rocket.on #rkPl .er .nm small{font-size:3.2vw!important;height:5.25vw!important}
+ #rocket.on #rkPl .er .v{font-size:3.6vw!important;height:8.3vw!important}
+ #rocket.on #rkPl .er .gt:not(:empty){width:12.5vw!important;height:12.5vw!important}
+ body.e-rk #hPill .pill{font-family:Roboto,Arial,sans-serif!important}
+ body.e-rk #hPill .pill .balv{font-size:4.15vw!important;font-weight:700!important}
+ body:has(#rocket.on) nav .nvi{width:7.5vw!important;height:7.5vw!important}
+}
+</style>
+<style id="riki-original-bottom-navigation">
+/* Port the navigation geometry, SVG shapes and states from index-Cm4ZVu8n.js (Xu). */
+html:root{--navh:calc(73px + env(safe-area-inset-bottom,0px))!important}
+html body nav#riki-reference-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;display:flex!important;justify-content:center!important;box-sizing:border-box!important;background:#1e1e1e!important;border:0!important;border-top:1px solid #363636!important;padding:0 0 env(safe-area-inset-bottom,0px)!important;min-height:var(--navh)!important;box-shadow:none!important;backdrop-filter:none!important;}
+html body nav#riki-reference-nav .in{width:100%!important;max-width:448px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;margin:0 auto!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;align-items:stretch!important;justify-items:stretch!important;}
+html body nav#riki-reference-nav button[data-go]{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:72px!important;height:72px!important;box-sizing:border-box!important;margin:0!important;padding:12px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#999!important;font-size:12px!important;line-height:15px!important;font-weight:500!important;box-shadow:none!important;transition:color .2s ease,transform .2s ease!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+html body nav#riki-reference-nav button[data-go]::before{content:none!important;display:none!important;}
+html body nav#riki-reference-nav button[data-go]::after{content:none;position:absolute;inset:8px;border-radius:12px;z-index:-1;pointer-events:none;transition:background .2s ease,opacity .2s ease;}
+html body nav#riki-reference-nav button[data-go].on{color:#8774e1!important;}
+html body nav#riki-reference-nav button[data-go].on::before{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:0!important;margin:0!important;transform:translateX(-50%)!important;width:32px!important;height:4px!important;border-radius:0 0 999px 999px!important;background:linear-gradient(90deg,#8774e1,#7b68d4)!important;pointer-events:none;}
+html body nav#riki-reference-nav button[data-go].on::after{content:"";background:rgba(135,116,225,.2);}
+html body nav#riki-reference-nav button[data-go="home"]{font-weight:700!important;}
+html body nav#riki-reference-nav button[data-go="home"]::after{content:"";background:rgba(54,54,54,.3);border:1px solid rgba(68,68,68,.3);}
+html body nav#riki-reference-nav button[data-go="home"].on{color:white!important;}
+html body nav#riki-reference-nav button[data-go="home"].on::after{background:linear-gradient(135deg,#8774e1,#7b68d4);border:1px solid rgba(135,116,225,.3);box-shadow:0 5px 12px rgba(0,0,0,.25);}
+html body nav#riki-reference-nav button[data-go] .nvi{display:block!important;width:22px!important;height:22px!important;flex:none!important;background:currentColor!important;mask-size:contain!important;-webkit-mask-size:contain!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important;mask-position:center!important;-webkit-mask-position:center!important;opacity:1!important;pointer-events:none;transition:transform .2s ease!important;}
+html body nav#riki-reference-nav button[data-go="home"] .nvi{width:28px!important;height:28px!important;}
+html body nav#riki-reference-nav button[data-go="home"].on .nvi{transform:scale(1.1);}
+html body nav#riki-reference-nav button[data-go]:active{transform:scale(.96)!important;}
+html body nav#riki-reference-nav button[data-go]:focus-visible{outline:2px solid #b9aef8!important;outline-offset:-3px!important;}
+html body nav#riki-reference-nav #earnBadge{top:6px!important;left:calc(50% + 7px)!important;pointer-events:none;}
+html body nav#riki-reference-nav button[data-go="backpack"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2021.73a2%202%200%200%200%202%200l7-4A2%202%200%200%200%2021%2016V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.73z%22%2F%3E%3Cpath%20d%3D%22M12%2022V12%22%2F%3E%3Cpolyline%20points%3D%223.29%207%2012%2012%2020.71%207%22%2F%3E%3Cpath%20d%3D%22m7.5%204.27%209%205.15%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2021.73a2%202%200%200%200%202%200l7-4A2%202%200%200%200%2021%2016V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.73z%22%2F%3E%3Cpath%20d%3D%22M12%2022V12%22%2F%3E%3Cpolyline%20points%3D%223.29%207%2012%2012%2020.71%207%22%2F%3E%3Cpath%20d%3D%22m7.5%204.27%209%205.15%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body nav#riki-reference-nav button[data-go="invite"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body nav#riki-reference-nav button[data-go="home"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8M3%2010a2%202%200%200%201%20.709-1.528l7-5.999a2%202%200%200%201%202.582%200l7%205.999A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8M3%2010a2%202%200%200%201%20.709-1.528l7-5.999a2%202%200%200%201%202.582%200l7%205.999A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body nav#riki-reference-nav button[data-go="leader"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209H4.5a2.5%202.5%200%200%201%200-5H6%22%2F%3E%3Cpath%20d%3D%22M18%209h1.5a2.5%202.5%200%200%200%200-5H18%22%2F%3E%3Cpath%20d%3D%22M4%2022h16%22%2F%3E%3Cpath%20d%3D%22M10%2014.66V17c0%20.55-.47.98-.97%201.21C7.85%2018.75%207%2020.24%207%2022%22%2F%3E%3Cpath%20d%3D%22M14%2014.66V17c0%20.55.47.98.97%201.21C16.15%2018.75%2017%2020.24%2017%2022%22%2F%3E%3Cpath%20d%3D%22M18%202H6v7a6%206%200%200%200%2012%200V2Z%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209H4.5a2.5%202.5%200%200%201%200-5H6%22%2F%3E%3Cpath%20d%3D%22M18%209h1.5a2.5%202.5%200%200%200%200-5H18%22%2F%3E%3Cpath%20d%3D%22M4%2022h16%22%2F%3E%3Cpath%20d%3D%22M10%2014.66V17c0%20.55-.47.98-.97%201.21C7.85%2018.75%207%2020.24%207%2022%22%2F%3E%3Cpath%20d%3D%22M14%2014.66V17c0%20.55.47.98.97%201.21C16.15%2018.75%2017%2020.24%2017%2022%22%2F%3E%3Cpath%20d%3D%22M18%202H6v7a6%206%200%200%200%2012%200V2Z%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body nav#riki-reference-nav button[data-go="earn"] .nvi{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M18.09%2010.37A6%206%200%201%201%2010.34%2018%22%2F%3E%3Cpath%20d%3D%22M7%206h1v4%22%2F%3E%3Cpath%20d%3D%22m16.71%2013.88.7.71-2.82%202.82%22%2F%3E%3C%2Fsvg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M18.09%2010.37A6%206%200%201%201%2010.34%2018%22%2F%3E%3Cpath%20d%3D%22M7%206h1v4%22%2F%3E%3Cpath%20d%3D%22m16.71%2013.88.7.71-2.82%202.82%22%2F%3E%3C%2Fsvg%3E")!important;}
+
+@media(max-width:350px){html body nav#riki-reference-nav button[data-go]{font-size:10px!important;padding-inline:2px!important;}}
+@media(prefers-reduced-motion:reduce){html body nav#riki-reference-nav button[data-go],html body nav#riki-reference-nav button[data-go] .nvi,html body nav#riki-reference-nav button[data-go]::after{transition:none!important;}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="g3d" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="b"/>
+ <feSpecularLighting in="b" surfaceScale="3.5" specularConstant=".85" specularExponent="18" lighting-color="#ffffff" result="sp"><fePointLight x="-30" y="-50" z="80"/></feSpecularLighting>
+ <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+ <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
+</filter>
+</defs></svg>
+<div class="app">
+
+<header id="hMain">
+  <div class="avw"><span class="av big me-av myav"></span><img class="avb2" src="assets/ui/av_badge.png" alt=""></div>
+  <div class="bal"><small>Your balance</small><div class="bv"><span class="gm"></span><span class="balv">0</span></div></div>
+  <button class="depbtn" data-dep><img class="dpi" src="assets/ui/ic_wallet_dep.png" alt="">Deposit</button>
+</header>
+<header id="hPill">
+  <div class="hic" id="hIcons">
+    <span class="avw2"><span class="av me-av myav" id="hAv"></span><img class="avb2" src="assets/ui/av_badge.png" alt=""></span>
+    <button class="ib" id="hHist"><img src="assets/hub2/ic_history.png" alt=""></button>
+    <button class="ib" id="hHelp"><img src="assets/hub2/ic_help.png" alt=""></button>
+    <button class="ib" id="hTop"><img src="assets/hub2/ic_trophy.png" alt=""><b id="hRank">-</b></button>
+  </div>
+  <div class="pill"><span class="gw"><span class="gm"></span></span><span class="balv">0</span><button class="plus" data-dep>+</button></div>
+</header>
+
+<!-- HOME (1:1 Epic Gift) -->
+<section class="screen on" id="home">
+  <div class="live"><div class="lbl">Live</div><div class="feed" id="feed"><div class="fempty">Loading live drops...</div></div></div>
+
+  <div class="epic-home-banners">
+    <button class="epic-ban" data-go="rocket">
+      <span class="epic-ban-badge epic-ban-badge--hot">⚡ HOT</span>
+      <video class="bv" src="assets/home/v/ban_rocket.mp4?v=20261206-motion3" poster="assets/home/ban_rocket.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Rocket"></video>
+    </button>
+
+    <button class="epic-ban" data-go="pvphub">
+      <span class="epic-ban-badge epic-ban-badge--new">⚡ NEW</span>
+      <video class="bv" src="assets/home/v/ban_pvp.mp4?v=20261206-motion3" poster="assets/home/ban_pvp.png?v=20261206-motion3" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="PvP Hub"></video>
+    </button>
+
+    <button class="epic-ban" data-go="playhub">
+      <span class="epic-ban-badge epic-ban-badge--new">✨ NEW</span>
+      <video class="bv" src="assets/home/v/ban_playhub.mp4" poster="assets/home/v/ban_playhub.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+    </button>
     </div>
-    <div class="tvstk l" id="tvIav"></div><div class="tvstk r" id="tvFav"></div>
-    <div class="ball idle" id="tvBall" aria-hidden="true"><img class="pvt-orb-original" src="assets/tvt/ball.png" alt="" draggable="false"></div>
-    <div class="apill top" id="tvMsg"></div><div class="tvbub" id="tvBub"></div><div class="apill bot" id="tvWin"></div>
-    <span id="tvIa" hidden></span><span id="tvFa" hidden></span>
-  </div>
-  <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
-  <div class="dock">
-    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
-    <div class="pvt-amount-tools" data-pvt-amount="tv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
-    <div class="jb"><button class="jice" data-team="ice"><img src="assets/hub2/ic_snow.png" alt=""><span>Join Ice</span></button><button class="jfire" data-team="fire"><img src="assets/hub2/ic_flame.png" alt=""><span>Join Fire</span></button></div>
-  </div>
-</section>
 
-<!-- UPGRADE -->
-<section class="screen" id="upgrade">
-  <div class="upcard">
-    <div class="uplab"><span><i>1</i>Your Gift</span><span class="off" id="upL2"><i>2</i>Target Gift</span></div>
-    <div class="uprow">
-      <div class="ubox" id="upFrom"></div>
-      <div class="ubolt" data-icon="bolt"></div>
-      <div class="ubox off" id="upTo"></div>
+  <div class="home-bottom-grid">
+    <div class="home-bottom-card home-bottom-card--timer">
+      <i class="home-bottom-icon">⏱</i>
+      <button class="home-bottom-btn" id="homeDailyTimer">21h 40m</button>
     </div>
-    <div class="upmode"><div class="tog" data-tog="up"><button data-m="gift" data-icon="gift" class="on"></button><button data-m="coin"><span class="gm"></span></button></div><div class="inp" id="upAmtW" style="display:none"><input id="upAmt" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
-  </div>
-  <div class="uwheel"><div class="uwo" id="uwo"></div><div class="uwi" id="uwi"></div>
-    <svg class="uptr" viewBox="0 0 28 44"><path d="M14 44 L3 18 Q2 8 14 2 Q26 8 25 18Z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/><circle cx="14" cy="15" r="4" fill="#fef3c7"/></svg>
-    <div class="uwc"><b id="upCh">0%</b><small id="upLv">—</small></div></div>
-  <button class="bigbtn" id="upBtn">Select gifts</button>
-</section>
-
-<!-- MINES -->
-<section class="screen dockpad" id="mines">
-  <div class="mchips" id="mChips"></div>
-  <div class="mbox2"><div class="mg" id="mGrid"></div></div>
-  <div class="dock">
-    <button class="bigbtn" id="mBtn" style="margin:0 0 10px">Enter a bet amount</button>
-    <div class="brow"><div class="tog" data-tog="mn"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="mBet" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><span class="gm"></span></div>
-      <div class="msel" id="mSel"><button id="mSelB"><span data-icon="bomb"></span><span id="mCntV">3</span><span data-icon="down"></span></button><div class="dd" id="mDD"></div></div></div>
-  </div>
-</section>
-
-<!-- SPINS -->
-<section class="screen" id="spins" style="padding-bottom:89px">
-  <div class="spbox">
-    <div class="sgrid" id="sGrid"></div>
-    <div class="spctl"><button id="spMinus">−</button><div class="inp"><input id="spBet" type="number" inputmode="decimal" value="0.20" step="0.05"><span class="gm"></span></div><button id="spPlus">+</button></div>
-    <div class="spopt"><div><small>Speed</small><div class="speeds" id="spSpeed"><button data-s="1" class="on"></button><button data-s="2"></button><button data-s="3"></button></div></div>
-      <div style="text-align:right"><small>Auto Bet</small><label class="sw"><input type="checkbox" id="spAuto"><i></i></label></div></div>
-    <button class="spinbtn" id="spBtn" data-icon="refresh"></button>
-  </div>
-  <div class="spfeat"><button class="bf" id="spBuy"><span data-icon="gift"></span><div>Buy Features<em><span class="gm"></span><span id="spBuyV">20.00</span></em></div></button>
-    <button class="dc" id="spDC"><span data-icon="bolt"></span><div>Double Chance<em><span class="gm"></span><span id="spDCV">0.05</span></em></div></button></div>
-  <div class="note" id="spInfo" style="margin-top:10px;text-align:center"></div>
-</section>
-
-<!-- PLINKO -->
-<section class="screen dockpad" id="plinko">
-  <div class="plboard"><canvas id="plCv"></canvas></div>
-  <div class="dock">
-    <div class="seg" id="plDiff"><button data-d="easy">Easy</button><button data-d="med" class="on">Medium</button><button data-d="hard">Hard</button></div>
-    <div class="brow"><div class="tog" data-tog="pl"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="plBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
-    <button class="bigbtn" id="plBtn">Place Bet</button>
-  </div>
-</section>
-
-<!-- DICE -->
-<section class="screen dockpad" id="dice">
-  <div class="dcard"><small>0 – 100</small>
-    <div class="dtk"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-    <div class="dbar"><div class="dtrack"><i class="rd" id="dRd"></i><i class="gr" id="dGr"></i></div><input type="range" id="dT" min="2" max="98" step=".01" value="50"><div class="dres" id="dRes"></div></div>
-  </div>
-  <div class="dcard" style="margin-top:10px">
-    <div class="dgrid"><div><div class="dlab">Multiplier</div><div class="dfield"><input id="dMu" type="number" inputmode="decimal" step=".01"><span data-icon="x"></span></div></div>
-      <div><div class="dlab" id="dModeL">Higher</div><div class="dfield"><input id="dTv" type="number" inputmode="decimal" step=".01"><button id="dSwap" data-icon="swap"></button></div></div></div>
-    <div class="dlab" style="margin-top:12px">Chance Of Winning</div><div class="dfield"><input id="dCh" type="number" inputmode="decimal" step=".01"><span data-icon="pct"></span></div>
-  </div>
-  <div class="dock">
-    <div class="brow"><div class="tog" data-tog="dc"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="dBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
-    <button class="bigbtn" id="dBtn">Place Bet</button>
-  </div>
-</section>
-
-<!-- CRAFTS -->
-<section class="screen" id="crafts">
-  <div class="cmode">
-    <div class="cmh"><i data-icon="shuffle"></i><div><b>Craft Mode</b><small>Combine your gifts to craft a new one</small></div></div>
-    <div class="copts" id="cOpts"></div>
-  </div>
-  <div class="cslots" id="cSlots"><div class="csh">Craft Slots <span id="cCnt">0/10</span></div><div class="csg" id="cGrid"></div></div>
-  <button class="cbtn" id="cBtn"><span data-icon="sparkle"></span><span id="cBtnT">Add at least 2 gifts to start</span></button>
-  <div class="how"><div class="howh"><i>!</i>How it works<button id="howT">Hide details ⌃</button></div>
-    <div class="howb" id="howB">Put at least 2 gifts into the craft slots and choose a mode. <b>Safe</b> multiplies the value by 2, <b>Normal</b> by 8, <b>Risky</b> by 100. The higher the multiplier, the lower the chance. On success you get a new, more valuable gift, otherwise the gifts in the slots are lost.</div></div>
-</section>
-
-
-
-
-
-<!-- BACKPACK -->
-<section class="screen" id="backpack">
-  <div class="box" style="display:flex;align-items:center"><div><b>Backpack</b><p style="margin:2px 0 0">Total: <b id="bpTotal" style="color:#fff"></b></p></div><button class="depbtn" id="sellAll" style="font-size:10px;padding:7px 9px">Sell all</button></div>
-  <div class="grid" id="bpGrid"></div>
-</section>
-
-<!-- INVITE -->
-<section class="screen" id="invite">
-  <div class="box"><b>Invite friends</b><p>Get 5 tickets for every friend and 10% of their deposits.</p><div class="link" id="refLink"></div>
-  <div class="two" style="margin-top:3px"><button class="bigbtn p" id="copyRef">Copy</button><button class="bigbtn ok" id="shareRef">Share</button></div></div>
-  <div class="box"><b>Statistics</b><p>Invited: <b id="refN" style="color:#fff">0</b> · Bonus: <b id="refB" style="color:#fff">0</b> TON</p></div>
-</section>
-
-<!-- LEADERBOARD -->
-<section class="screen" id="leader">
-  <h4 style="margin-top:3px">Leaderboard</h4>
-  <div class="seg lbtabs" id="lbTabs"><button data-t="pvp" class="on">PvP</button><button data-t="rich">Boylar</button><button data-t="nft">NFT</button></div>
-  <div id="lbList"></div>
-</section>
-
-<!-- EARN -->
-<section class="screen" id="earn"><h4 style="margin-top:3px">Tasks</h4><div id="taskList"></div></section>
-</div>
-
-<nav id="riki-reference-nav" aria-label="Main navigation"><div class="in">
-  <button data-go="backpack"><i class="nvi"></i>Backpack</button>
-  <button data-go="invite"><i class="nvi"></i>Invite</button>
-  <button data-go="home" class="on"><i class="nvi"></i>Home</button>
-  <button data-go="leader"><i class="nvi"></i>Leaderboard</button>
-  <button data-go="earn"><i class="nvi"></i>Earn<span class="badge" id="earnBadge" style="display:none"></span></button>
-</div></nav>
-
-<!-- modals -->
-<div class="modal" id="betM"><div class="mbox">
-  <div class="mhead">Place bet<button class="mx" data-close>✕</button></div>
-  <div class="mbody">
-    <div class="tabs" id="btTabs"><button data-t="gift">Gifts</button><button data-t="coin" class="on">Balance</button></div>
-    <div class="mcard">
-      <div id="btCoin"><div class="mrow"><span>Available Balance</span><b><span class="balv"></span><span class="gm"></span></b></div>
-        <div class="mrow" style="margin:4px 0 7px">Bet Amount</div><div class="inp" style="border-color:#2f7cf6"><input id="btAmt" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><span class="gm"></span></div>
-        <div class="amts" style="margin-top:7px"><button data-q="0.5">½</button><button data-q="2">x2</button><button data-q="max">Max</button></div></div>
-      <div id="btGift" style="display:none"><div class="grid" id="btGifts"></div></div>
-      <div class="mrow" style="margin:13px 0 0">Auto cashout<label class="sw"><input type="checkbox" id="btAutoOn"><i></i></label></div>
-      <div class="inp" id="btAutoW" style="display:none;margin-top:7px"><input id="btAuto" type="number" value="2" step="0.1"><span>x</span></div>
-      <button class="mbtn ok" id="btGo">Place Bet 🚀</button>
+    <div class="home-bottom-card home-bottom-card--free">
+      <b class="home-bottom-free">FREE</b>
+      <div class="home-bottom-free-items">
+        <span>🎁</span><span>🍬</span><span>🔑</span>
+      </div>
     </div>
   </div>
-</div></div>
-<div class="modal" id="gpM"><div class="mbox">
-  <div class="mhead"><span id="gpT">Select a gift</span><button class="mx" data-close>✕</button></div>
-  <div class="mbody"><input class="gpsearch" id="gpQ" placeholder="Search..."><div class="grid" id="gpGrid"></div><div class="pickbar" id="gpBar"><b id="gpSum"></b><button id="gpOk">Done</button></div></div>
-</div></div>
-<div class="modal depm" id="depM"><div class="mbox">
-  <div class="mhead">Deposit<button class="mx" data-close>✕</button></div>
-  <div class="mbody">
-    <div class="tabs" id="depTabs"><button data-t="ton" class="on">💎 TON</button><button data-t="stars">⭐ Stars</button><button data-t="gift">🎁 Gift</button></div>
-    <div id="depBody"></div>
-  </div>
-</div></div>
-</div>
-<div class="modal" id="nftM"><div class="mbox nftbox">
-  <div class="nfthero" id="nftHero"><button class="mx" data-close style="position:absolute;right:9px;top:9px;z-index:3;background:#0006">✕</button><div class="nftart" id="nftArt"></div><div class="nftname" id="nftName"></div><div class="nftsn" id="nftSn"></div></div>
-  <div class="mbody"><div class="nfttab" id="nftTab"></div><div class="nftbtns" id="nftBtns"></div></div>
-</div></div>
-<div class="modal" id="infoM"><div class="mbox">
-  <div class="mhead"><span id="infoT"></span><button class="mx" data-close>✕</button></div>
-  <div class="mbody" id="infoB"></div>
-</div></div>
-<div class="res-ov" id="resOv"></div>
-<div id="toast"></div>
+</section>
 
-<script src="js/i18n.js?v=20261204x"></script>
-<script src="js/vendor/lottie.min.js"></script>
-<script type="module">import { ANIMATIONS, giftVariant } from './js/local-gift-lottie.js'; window.RIKI_ANIMATIONS = ANIMATIONS; window.RIKI_PICK_VARIANT = giftVariant;</script>
-<script src="js/avatars2.js?v=20261204x"></script>
-<script src="js/app.js?v=20261207-navigation"></script>
-<script src="js/boxdata.js?v=20261204x"></script>
-<script src="js/screens.js?v=20261206-profile-language-menu"></script>
-<script src="js/epic-rocket.js?v=20261206-trailfix"></script>
-<script src="js/ios-video.js?v=20261204x"></script>
-<script src="js/race.js?v=20261204x"></script>
-<script src="js/pvptvt2.js?v=zip-v5-local-preview-1"></script>
-<script id="riki-desktop-fullscreen">
-(function () {
-  var tg = window.Telegram && window.Telegram.WebApp;
-  if (!tg) return;
-  var desktop = /^(tdesktop|macos|unigram)$/i.test(tg.platform || '');
-  if (!desktop) return;
-  document.documentElement.classList.add('riki-desktop-client');
-  function openWide() {
-    try {
-      if (tg.expand) tg.expand();
-      if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function' &&
-          (!tg.isVersionAtLeast || tg.isVersionAtLeast('8.0'))) {
-        tg.requestFullscreen();
-      }
-    } catch (err) { console.warn('Desktop fullscreen:', err); }
-  }
-  if (typeof tg.onEvent === 'function') {
-    tg.onEvent('fullscreenFailed', function (event) {
-      console.warn('Telegram desktop fullscreen unavailable:', event && event.error);
-    });
-  }
-  function start() {
-    try { tg.ready(); } catch (_) {}
-    openWide();
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, {once:true});
-  } else { start(); }
-})();
-</script>
-<script src="js/capture-playhub.js?v=1"></script>
-<script src="js/local-points-preview.js?v=20261206-reference-ui-motion"></script>
-</body></html>
+<!-- PLAY HUB -->
+<section class="screen" id="playhub">
+  <div class="live"><div class="lbl">Live</div><div class="feed" id="feed2"></div></div>
+  <!-- 11:14 yozuvi 4:52–5:37: har kartada harakat (videodan uzluksiz sikl); Crafts Dice yonida yarim karta -->
+  <button class="hubimg hv wide" data-go="upgrade"><video src="assets/playhub/v/upgrade.mp4?v=20261204x" poster="assets/playhub/v/upgrade.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+  <div class="hubg">
+    <button class="hubimg hv" data-go="race"><video src="assets/playhub/v/race.mp4?v=20261204x" poster="assets/playhub/v/race.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+    <button class="hubimg hv" data-go="mines"><video src="assets/playhub/v/mines.mp4?v=20261204x" poster="assets/playhub/v/mines.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+    <button class="hubimg hv" data-go="spins"><video src="assets/playhub/v/spins.mp4?v=20261204x" poster="assets/playhub/v/spins.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+    <button class="hubimg hv" data-go="plinko"><video src="assets/playhub/v/plinko.mp4?v=20261204x" poster="assets/playhub/v/plinko.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+    <button class="hubimg hv" data-go="dice"><video src="assets/playhub/v/dice.mp4?v=20261204x" poster="assets/playhub/v/dice.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+    <button class="hubimg hv" data-go="crafts"><video src="assets/playhub/v/crafts.mp4?v=20261204x" poster="assets/playhub/v/crafts.jpg?v=20261204x" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+  </div>
+</section>
+
+<!-- RACE (Screen_Recording_2026-11-27_145037.mp4) -->
+<section class="screen dockpad" id="race"></section>
+
+<!-- ROCKET -->
+<section class="screen" id="rocket">
+  <div class="rkstage" id="rkStage"><div id="stars"></div><div class="rkmodel" id="rkModel"></div>
+    <div class="rkship" id="rkShip"></div><div class="boomfx"></div>
+    <div class="rkc"><div class="rkmul" id="rkMul">1.00x</div><div class="rksub" id="rkSub"></div></div>
+    <div class="rkprog"><i id="rkBar"></i></div>
+  </div>
+  <div class="hchips" id="rkHist"></div>
+  <button class="bigbtn ok" id="rkBtn" style="margin-top:0">Place bet</button>
+  <div class="plist" id="rkPl"></div>
+</section>
+
+<!-- PVP HUB -->
+<section class="screen" id="pvphub">
+  <div class="e-pv" data-go="pvp">
+    <div class="h"><img src="assets/hub2/ic_pvp_swords.png" alt=""><b>PvP</b><span class="st" id="phStarts"></span></div>
+    <small>Winner takes all</small>
+    <div class="slots" id="phSlots"></div>
+    <div class="f"><span>Total pot</span><span class="gm"></span><b id="phPot"></b><span class="phavs" id="phAvs"></span><button class="joinb">Join <i>›</i></button></div>
+  </div>
+  <div class="e-tv dyn" data-go="tvt">
+    <div class="tvbg"><i class="bi"></i><i class="bf"></i><svg class="bz" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,12 14,24 5,37 15,50 6,63 14,76 4,88 11,100" fill="none"/></svg></div>
+    <div class="h"><img src="assets/hub2/ic_tvt_shield.png" alt=""><b>TvT</b><span class="livep st"></span></div>
+    <small>Winning team splits the pot</small>
+    <div class="r"><div class="l"><img src="assets/hub2/ic_snow.png" alt="">Ice <i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thIn"></span></i><i class="c" id="thIx"></i></div>
+      <div class="rr"><i class="c" id="thFx"></i><i class="c"><img src="assets/hub2/ic_people.png" alt=""><span id="thFn"></span></i>Fire <img src="assets/hub2/ic_flame.png" alt=""></div></div>
+    <div class="v"><b><span class="gm"></span><span id="thI"></span></b><b><span id="thF"></span><span class="gm"></span></b></div>
+    <button class="joinw">Join <i>›</i></button>
+  </div>
+  <div class="e-lb">
+    <div class="h"><img class="ti" src="assets/hub2/ic_lb.png" alt=""><b>PvP leaderboard</b><img class="q" src="assets/hub2/ic_q_badge.png" alt=""><span class="ends" id="lbEnds"></span></div>
+    <div class="pz"><div class="p p2"><em>2nd</em><i data-pz="1"></i></div><div class="p p1"><em>1st</em><i data-pz="0"></i></div><div class="p p3"><em>3rd</em><i data-pz="2"></i></div></div>
+    <div id="phLb"></div>
+  </div>
+</section>
+
+<!-- PVP BATTLE -->
+<section class="screen dockpad" id="pvp">
+  <div class="pvarc"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div><div class="arcring idle" id="pvRing"></div>
+    <div class="arcc"><div class="livepill" id="pvTimer">--:--</div><small>TOTAL POOL</small><b><span class="gm"></span><span id="pvPool">0.00</span></b><i id="pvGame"></i></div></div>
+  <div class="strip" id="pvStrip"><div class="strack" id="pvTrack"></div><div class="sline"></div></div>
+  <div class="phead"><span style="color:#fff">Players</span><span><span data-icon="users"></span><b id="pvCnt">0</b></span></div>
+  <div id="pvPl"></div>
+  <div class="dock">
+    <div class="brow"><div class="tog y" data-tog="pv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="pvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="pvt-gem-suffix" src="assets/epic2/gram.png" alt="" aria-hidden="true"></div></div>
+    <div class="pvt-amount-tools" data-pvt-amount="pv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
+    <button class="bigbtn" id="pvJoin">Join the Battle</button>
+  </div>
+</section>
+
+<!-- TVT -->
+<section class="screen dockpad" id="tvt">
+  <div class="tvcard" id="tvArena">
+    <img class="tvbase" src="assets/tvt/arena_base.png" alt="" draggable="false"><div class="pvt-ambient" aria-hidden="true"></div><div class="pvt-light-wave" aria-hidden="true"></div>
+    <div class="tv-winner-surface" id="tvWinnerSurface" aria-hidden="true"></div><svg id="tvWinnerEdge" aria-hidden="true" viewBox="0 0 20 100" preserveAspectRatio="none"><polyline points="10,0 4,14 14,28 5,45 11,61 15,79 4,91 10,100" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="tv-finish-pcts" aria-hidden="true"><span id="tvFinishIcePct"></span><span id="tvFinishFirePct"></span></div>
+    <div class="tvice" id="tvIce"><span class="ip" id="tvIp">50%</span></div>
+    <div id="tvFire"><span class="fp" id="tvFp">50%</span></div>
+    <div class="tvh">
+      <div class="side sice"><small><img src="assets/hub2/ic_snow.png" alt="">Ice</small><b><img class="tgs" src="assets/epic2/gram.png" alt=""><span id="tvIt">0.00</span></b><i id="tvIx">x0</i></div>
+      <div class="ringc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27.2" stroke="#2e2e33" stroke-width="4.5" fill="#141218"/><circle id="tvRing" cx="32" cy="32" r="27.2" stroke="#f9bd23" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="170.9" stroke-dashoffset="170.9" transform="rotate(-90 32 32)"/></svg><b id="tvTimer">VS</b></div>
+      <div class="side sfire"><small>Fire<img src="assets/hub2/ic_flame.png" alt=""></small><b><span id="tvFt">0.00</span><img class="tgs" src="assets/epic2/gram.png" alt=""></b><i id="tvFx">x0</i></div>
+    </div>
+    <div class="tvstk l" id="tvIav"></div><div class="tvstk r" id="tvFav"></div>
+    <div class="ball idle" id="tvBall" aria-hidden="true"><img class="pvt-orb-original" src="assets/tvt/ball.png" alt="" draggable="false"></div>
+    <div class="apill top" id="tvMsg"></div><div class="tvbub" id="tvBub"></div><div class="apill bot" id="tvWin"></div>
+    <span id="tvIa" hidden></span><span id="tvFa" hidden></span>
+  </div>
+  <div class="tvlist"><div class="tabs3" id="tvTabs"><button data-f="all" class="on">All <span id="tcA"></span></button><button data-f="ice"><img src="assets/hub2/ic_snow.png" alt="">Ice <span id="tcI"></span></button><button data-f="fire"><img src="assets/hub2/ic_flame.png" alt="">Fire <span id="tcF"></span></button></div><div id="tvRows"></div></div>
+  <div class="dock">
+    <div class="brow"><div class="tog y" data-tog="tv"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/pvp/ic_gem_dark.png" alt=""></button></div><div class="inp"><input id="tvAmt" type="number" inputmode="decimal" aria-label="Amount" placeholder="TON amount" step="0.01"><img class="tgs" src="assets/epic2/gram.png" alt=""></div></div>
+    <div class="pvt-amount-tools" data-pvt-amount="tv" hidden><button type="button" data-pvt-step="-1" aria-label="Decrease practice points">−</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Practice points"><button type="button" data-pvt-step="1" aria-label="Increase practice points">+</button></div>
+    <div class="jb"><button class="jice" data-team="ice"><img src="assets/hub2/ic_snow.png" alt=""><span>Join Ice</span></button><button class="jfire" data-team="fire"><img src="assets/hub2/ic_flame.png" alt=""><span>Join Fire</span></button></div>
+  </div>
+</section>
+
+<!-- UPGRADE -->
+<section class="screen" id="upgrade">
+  <div class="upcard">
+    <div class="uplab"><span><i>1</i>Your Gift</span><span class="off" id="upL2"><i>2</i>Target Gift</span></div>
+    <div class="uprow">
+      <div class="ubox" id="upFrom"></div>
+      <div class="ubolt" data-icon="bolt"></div>
+      <div class="ubox off" id="upTo"></div>
+    </div>
+    <div class="upmode"><div class="tog" data-tog="up"><button data-m="gift" data-icon="gift" class="on"></button><button data-m="coin"><span class="gm"></span></button></div><div class="inp" id="upAmtW" style="display:none"><input id="upAmt" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+  </div>
+  <div class="uwheel"><div class="uwo" id="uwo"></div><div class="uwi" id="uwi"></div>
+    <svg class="uptr" viewBox="0 0 28 44"><path d="M14 44 L3 18 Q2 8 14 2 Q26 8 25 18Z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/><circle cx="14" cy="15" r="4" fill="#fef3c7"/></svg>
+    <div class="uwc"><b id="upCh">0%</b><small id="upLv">—</small></div></div>
+  <button class="bigbtn" id="upBtn">Select gifts</button>
+</section>
+
+<!-- MINES -->
+<section class="screen dockpad" id="mines">
+  <div class="mchips" id="mChips"></div>
+  <div class="mbox2"><div class="mg" id="mGrid"></div></div>
+  <div class="dock">
+    <button class="bigbtn" id="mBtn" style="margin:0 0 10px">Enter a bet amount</button>
+    <div class="brow"><div class="tog" data-tog="mn"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="mBet" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><span class="gm"></span></div>
+      <div class="msel" id="mSel"><button id="mSelB"><span data-icon="bomb"></span><span id="mCntV">3</span><span data-icon="down"></span></button><div class="dd" id="mDD"></div></div></div>
+  </div>
+</section>
+
+<!-- SPINS -->
+<section class="screen" id="spins" style="padding-bottom:89px">
+  <div class="spbox">
+    <div class="sgrid" id="sGrid"></div>
+    <div class="spctl"><button id="spMinus">−</button><div class="inp"><input id="spBet" type="number" inputmode="decimal" value="0.20" step="0.05"><span class="gm"></span></div><button id="spPlus">+</button></div>
+    <div class="spopt"><div><small>Speed</small><div class="speeds" id="spSpeed"><button data-s="1" class="on"></button><button data-s="2"></button><button data-s="3"></button></div></div>
+      <div style="text-align:right"><small>Auto Bet</small><label class="sw"><input type="checkbox" id="spAuto"><i></i></label></div></div>
+    <button class="spinbtn" id="spBtn" data-icon="refresh"></button>
+  </div>
+  <div class="spfeat"><button class="bf" id="spBuy"><span data-icon="gift"></span><div>Buy Features<em><span class="gm"></span><span id="spBuyV">20.00</span></em></div></button>
+    <button class="dc" id="spDC"><span data-icon="bolt"></span><div>Double Chance<em><span class="gm"></span><span id="spDCV">0.05</span></em></div></button></div>
+  <div class="note" id="spInfo" style="margin-top:10px;text-align:center"></div>
+</section>
+
+<!-- PLINKO -->
+<section class="screen dockpad" id="plinko">
+  <div class="plboard"><canvas id="plCv"></canvas></div>
+  <div class="dock">
+    <div class="seg" id="plDiff"><button data-d="easy">Easy</button><button data-d="med" class="on">Medium</button><button data-d="hard">Hard</button></div>
+    <div class="brow"><div class="tog" data-tog="pl"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="plBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+    <button class="bigbtn" id="plBtn">Place Bet</button>
+  </div>
+</section>
+
+<!-- DICE -->
+<section class="screen dockpad" id="dice">
+  <div class="dcard"><small>0 – 100</small>
+    <div class="dtk"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    <div class="dbar"><div class="dtrack"><i class="rd" id="dRd"></i><i class="gr" id="dGr"></i></div><input type="range" id="dT" min="2" max="98" step=".01" value="50"><div class="dres" id="dRes"></div></div>
+  </div>
+  <div class="dcard" style="margin-top:10px">
+    <div class="dgrid"><div><div class="dlab">Multiplier</div><div class="dfield"><input id="dMu" type="number" inputmode="decimal" step=".01"><span data-icon="x"></span></div></div>
+      <div><div class="dlab" id="dModeL">Higher</div><div class="dfield"><input id="dTv" type="number" inputmode="decimal" step=".01"><button id="dSwap" data-icon="swap"></button></div></div></div>
+    <div class="dlab" style="margin-top:12px">Chance Of Winning</div><div class="dfield"><input id="dCh" type="number" inputmode="decimal" step=".01"><span data-icon="pct"></span></div>
+  </div>
+  <div class="dock">
+    <div class="brow"><div class="tog" data-tog="dc"><button data-m="gift" data-icon="gift"></button><button data-m="coin" class="on"><span class="gm"></span></button></div><div class="inp"><input id="dBet" type="number" inputmode="decimal" placeholder="TON amount" step="0.01"><span class="gm"></span></div></div>
+    <button class="bigbtn" id="dBtn">Place Bet</button>
+  </div>
+</section>
+
+<!-- CRAFTS -->
+<section class="screen" id="crafts">
+  <div class="cmode">
+    <div class="cmh"><i data-icon="shuffle"></i><div><b>Craft Mode</b><small>Combine your gifts to craft a new one</small></div></div>
+    <div class="copts" id="cOpts"></div>
+  </div>
+  <div class="cslots" id="cSlots"><div class="csh">Craft Slots <span id="cCnt">0/10</span></div><div class="csg" id="cGrid"></div></div>
+  <button class="cbtn" id="cBtn"><span data-icon="sparkle"></span><span id="cBtnT">Add at least 2 gifts to start</span></button>
+  <div class="how"><div class="howh"><i>!</i>How it works<button id="howT">Hide details ⌃</button></div>
+    <div class="howb" id="howB">Put at least 2 gifts into the craft slots and choose a mode. <b>Safe</b> multiplies the value by 2, <b>Normal</b> by 8, <b>Risky</b> by 100. The higher the multiplier, the lower the chance. On success you get a new, more valuable gift, otherwise the gifts in the slots are lost.</div></div>
+</section>
+
+
+
+
+
+<!-- BACKPACK -->
+<section class="screen" id="backpack">
+  <div class="box" style="display:flex;align-items:center"><div><b>Backpack</b><p style="margin:2px 0 0">Total: <b id="bpTotal" style="color:#fff"></b></p></div><button class="depbtn" id="sellAll" style="font-size:10px;padding:7px 9px">Sell all</button></div>
+  <div class="grid" id="bpGrid"></div>
+</section>
+
+<!-- INVITE -->
+<section class="screen" id="invite">
+  <div class="box"><b>Invite friends</b><p>Get 5 tickets for every friend and 10% of their deposits.</p><div class="link" id="refLink"></div>
+  <div class="two" style="margin-top:3px"><button class="bigbtn p" id="copyRef">Copy</button><button class="bigbtn ok" id="shareRef">Share</button></div></div>
+  <div class="box"><b>Statistics</b><p>Invited: <b id="refN" style="color:#fff">0</b> · Bonus: <b id="refB" style="color:#fff">0</b> TON</p></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="screen" id="leader">
+  <h4 style="margin-top:3px">Leaderboard</h4>
+  <div class="seg lbtabs" id="lbTabs"><button data-t="pvp" class="on">PvP</button><button data-t="rich">Boylar</button><button data-t="nft">NFT</button></div>
+  <div id="lbList"></div>
+</section>
+
+<!-- EARN -->
+<section class="screen" id="earn"><h4 style="margin-top:3px">Tasks</h4><div id="taskList"></div></section>
+</div>
+
+<nav id="riki-reference-nav" aria-label="Main navigation"><div class="in">
+  <button data-go="backpack"><i class="nvi"></i>Backpack</button>
+  <button data-go="invite"><i class="nvi"></i>Invite</button>
+  <button data-go="home" class="on"><i class="nvi"></i>Home</button>
+  <button data-go="leader"><i class="nvi"></i>Leaderboard</button>
+  <button data-go="earn"><i class="nvi"></i>Earn<span class="badge" id="earnBadge" style="display:none"></span></button>
+</div></nav>
+
+<!-- modals -->
+<div class="modal" id="betM"><div class="mbox">
+  <div class="mhead">Place bet<button class="mx" data-close>✕</button></div>
+  <div class="mbody">
+    <div class="tabs" id="btTabs"><button data-t="gift">Gifts</button><button data-t="coin" class="on">Balance</button></div>
+    <div class="mcard">
+      <div id="btCoin"><div class="mrow"><span>Available Balance</span><b><span class="balv"></span><span class="gm"></span></b></div>
+        <div class="mrow" style="margin:4px 0 7px">Bet Amount</div><div class="inp" style="border-color:#2f7cf6"><input id="btAmt" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><span class="gm"></span></div>
+        <div class="amts" style="margin-top:7px"><button data-q="0.5">½</button><button data-q="2">x2</button><button data-q="max">Max</button></div></div>
+      <div id="btGift" style="display:none"><div class="grid" id="btGifts"></div></div>
+      <div class="mrow" style="margin:13px 0 0">Auto cashout<label class="sw"><input type="checkbox" id="btAutoOn"><i></i></label></div>
+      <div class="inp" id="btAutoW" style="display:none;margin-top:7px"><input id="btAuto" type="number" value="2" step="0.1"><span>x</span></div>
+      <button class="mbtn ok" id="btGo">Place Bet 🚀</button>
+    </div>
+  </div>
+</div></div>
+<div class="modal" id="gpM"><div class="mbox">
+  <div class="mhead"><span id="gpT">Select a gift</span><button class="mx" data-close>✕</button></div>
+  <div class="mbody"><input class="gpsearch" id="gpQ" placeholder="Search..."><div class="grid" id="gpGrid"></div><div class="pickbar" id="gpBar"><b id="gpSum"></b><button id="gpOk">Done</button></div></div>
+</div></div>
+<div class="modal depm" id="depM"><div class="mbox">
+  <div class="mhead">Deposit<button class="mx" data-close>✕</button></div>
+  <div class="mbody">
+    <div class="tabs" id="depTabs"><button data-t="ton" class="on">💎 TON</button><button data-t="stars">⭐ Stars</button><button data-t="gift">🎁 Gift</button></div>
+    <div id="depBody"></div>
+  </div>
+</div></div>
+</div>
+<div class="modal" id="nftM"><div class="mbox nftbox">
+  <div class="nfthero" id="nftHero"><button class="mx" data-close style="position:absolute;right:9px;top:9px;z-index:3;background:#0006">✕</button><div class="nftart" id="nftArt"></div><div class="nftname" id="nftName"></div><div class="nftsn" id="nftSn"></div></div>
+  <div class="mbody"><div class="nfttab" id="nftTab"></div><div class="nftbtns" id="nftBtns"></div></div>
+</div></div>
+<div class="modal" id="infoM"><div class="mbox">
+  <div class="mhead"><span id="infoT"></span><button class="mx" data-close>✕</button></div>
+  <div class="mbody" id="infoB"></div>
+</div></div>
+<div class="res-ov" id="resOv"></div>
+<div id="toast"></div>
+
+<script src="js/i18n.js?v=20261204x"></script>
+<script src="js/vendor/lottie.min.js"></script>
+<script type="module">import { ANIMATIONS, giftVariant } from './js/local-gift-lottie.js'; window.RIKI_ANIMATIONS = ANIMATIONS; window.RIKI_PICK_VARIANT = giftVariant;</script>
+<script src="js/avatars2.js?v=20261204x"></script>
+<script src="js/app.js?v=20261207-navigation"></script>
+<script src="js/boxdata.js?v=20261204x"></script>
+<script src="js/screens.js?v=20261206-profile-language-menu"></script>
+<script src="js/epic-rocket.js?v=20261206-trailfix"></script>
+<script src="js/ios-video.js?v=20261204x"></script>
+<script src="js/race.js?v=20261204x"></script>
+<script src="js/pvptvt2.js?v=zip-v5-local-preview-1"></script>
+<script id="riki-desktop-fullscreen">
+(function () {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  var desktop = /^(tdesktop|macos|unigram)$/i.test(tg.platform || '');
+  if (!desktop) return;
+  document.documentElement.classList.add('riki-desktop-client');
+  function openWide() {
+    try {
+      if (tg.expand) tg.expand();
+      if (!tg.isFullscreen && typeof tg.requestFullscreen === 'function' &&
+          (!tg.isVersionAtLeast || tg.isVersionAtLeast('8.0'))) {
+        tg.requestFullscreen();
+      }
+    } catch (err) { console.warn('Desktop fullscreen:', err); }
+  }
+  if (typeof tg.onEvent === 'function') {
+    tg.onEvent('fullscreenFailed', function (event) {
+      console.warn('Telegram desktop fullscreen unavailable:', event && event.error);
+    });
+  }
+  function start() {
+    try { tg.ready(); } catch (_) {}
+    openWide();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, {once:true});
+  } else { start(); }
+})();
+</script>
+<script src="js/capture-playhub.js?v=1"></script>
+<script src="js/local-points-preview.js?v=20261206-reference-ui-motion"></script>
+</body></html>
