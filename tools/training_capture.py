@@ -101,8 +101,13 @@ def check(page, screen, modal):
         page.wait_for_selector("#profile .lgdd.on", state="visible", timeout=5000)
         page.locator("#pfLang").click()
         page.wait_for_selector("#profile .lgdd.on", state="hidden", timeout=5000)
-        if page.locator("#profile .ref-stats .ref-stat").count() < 1:
-            raise RuntimeError("Profile stat row missing")
+        # Restored reference layout: hero, VIP status, PLAYBONUS, VIP levels.
+        # The custom stat cards were removed, so they must not come back.
+        for sel in ("#profile .pfhero", "#profile .vipc", "#profile .pbc", "#profile .vipl"):
+            if not page.locator(sel).count():
+                raise RuntimeError(f"Profile block missing: {sel}")
+        if page.locator("#profile .ref-stats").count():
+            raise RuntimeError("Custom profile stat cards are present again")
     if screen == "settings":
         if not page.locator("#settings").inner_text().strip():
             raise RuntimeError("Settings content missing")
@@ -179,6 +184,12 @@ def run(output, viewports, shots_only, screens=None):
                             page.wait_for_timeout(150)
                             if not shots_only:
                                 check(page, screen, modal)
+                                # Some checks navigate away (Play Hub opens Dice, then Home).
+                                # Return to the captured screen so the shot is not misleading.
+                                if not modal and screen in ("home", "playhub", "pvphub"):
+                                    page.evaluate(GO, screen)
+                                    page.wait_for_selector(f"#{screen}.on", state="visible", timeout=8000)
+                                    page.wait_for_timeout(450)
                             row["overflow"] = page.evaluate(
                                 "Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
                             # An image is broken only when it finished loading
