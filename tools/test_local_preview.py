@@ -5,7 +5,7 @@ import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from local_points_preview import Handler
+from local_points_preview import VisualTestHandler as Handler
 
 WIDTHS = (320, 360, 375, 390, 412, 430, 768, 1024, 1440, 1920)
 SCREENS = ("home", "playhub", "pvphub", "pvp", "tvt", "rocket", "upgrade",

@@ -1,4 +1,4 @@
-"""Serve the isolated training frontend on loopback, optionally behind a dedicated HTTPS reverse proxy."""
+"""Isolated loopback server for automated visual tests only; standalone preview retired."""
 import argparse
 import mimetypes
 import json
@@ -44,6 +44,7 @@ def build_sha(root):
 
 class Handler(BaseHTTPRequestHandler):
     root = ROOT
+    visual_test = False
 
     def end_headers(self):
         self.send_header("Content-Security-Policy", CSP)
@@ -54,6 +55,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve(self, send_body):
         url = urlsplit(self.path)
+        if not self.visual_test:
+            self.send_error(410, "Standalone preview retired")
+            return
+        if url.path == "/__visual_test__/local-points-preview.js":
+            payload = (self.root / "tools" / "fixtures" / "local-points-preview.js").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
         if url.path == '/build.json':
             payload = json.dumps({'sha': build_sha(self.root)}).encode('utf-8')
             self.send_response(200)
@@ -84,6 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             # No external script/font bootstrap in the isolated deployment.
             html = re.sub(r'<link[^>]+href="https?://[^"]+"[^>]*>', '', html, flags=re.I)
             html = re.sub(r'<script[^>]+src="https?://[^"]+"[^>]*></script>', '', html, flags=re.I)
+            html = html.replace("</body>", '<script src="/__visual_test__/local-points-preview.js"></script></body>', 1)
             payload = html.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -113,10 +127,15 @@ class Handler(BaseHTTPRequestHandler):
     do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = reject
 
 
+class VisualTestHandler(Handler):
+    """Explicitly used only by automated visual capture on loopback."""
+    visual_test = True
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-        print(f"Local preview: http://127.0.0.1:{server.server_port}/?practice=1", flush=True)
+        print("Standalone preview retired; this endpoint returns HTTP 410.", flush=True)
         server.serve_forever()

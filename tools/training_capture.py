@@ -14,7 +14,7 @@ import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from local_points_preview import Handler
+from local_points_preview import VisualTestHandler as Handler
 
 SCREENS = ("home", "playhub", "race", "rocket", "pvphub", "pvp", "tvt", "upgrade",
            "mines", "spins", "plinko", "dice", "crafts", "backpack", "invite",

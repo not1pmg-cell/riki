@@ -9,6 +9,7 @@ on:
       - 'js/**'
       - 'assets/**'
       - 'tools/local_points_preview.py'
+      - 'tools/fixtures/**'
       - 'tools/audit_reference_imports.py'
       - 'reference_files/assets/**'
       - 'tools/training_capture.py'
