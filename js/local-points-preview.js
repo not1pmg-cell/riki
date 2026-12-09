@@ -351,6 +351,52 @@
   document.head.appendChild(visualStyle);
 
   const explain = () => info('RIKI Training — simulation', '<div class="helpb">Virtual GRAM and virtual items in this training copy have no real value. Deposits, withdrawals, transfers, wallets and external links are disabled.</div>');
+  // Support is informational only. Never grant points in response to payment.
+  const showSupport = () => info('Support RIKI', '<div class="helpb">Supporting RIKI is optional. Donation checkout is not connected in this version. Donations never award game points or prizes. Free Bonus is available to everyone without payment. All game points are virtual and have no monetary value.</div>');
+  const bonusKey = 'rikiFreeBonusV1';
+  const bonusMin = 10000, bonusMax = 100000000;
+  const bonusButton = document.createElement('button');
+  bonusButton.type = 'button';
+  bonusButton.id = 'rikiFreeBonus';
+  bonusButton.className = 'riki-free-bonus';
+  const validBonus = amount => Number.isInteger(amount) && amount >= bonusMin && amount <= bonusMax;
+  function storedBonus() {
+    const state = JSON.parse(localStorage.getItem(CFG.STORAGE_KEY) || '{}');
+    return state && state[bonusKey];
+  }
+  function updateBonusButton() {
+    let amount = S[bonusKey];
+    try { amount = validBonus(amount) ? amount : storedBonus(); } catch (_) {}
+    bonusButton.disabled = validBonus(amount);
+    bonusButton.textContent = bonusButton.disabled ? 'Free Bonus claimed' : 'Free Bonus · 10K–100M virtual points';
+  }
+  function claimFreeBonus() {
+    try {
+      if (validBonus(S[bonusKey]) || validBonus(storedBonus())) { updateBonusButton(); return; }
+      if (!Number.isFinite(S.bal) || S.bal < 0) throw new Error('Invalid local balance');
+      const amount = bonusMin + Math.floor(Math.random() * (bonusMax - bonusMin + 1));
+      const next = { ...S, bal: Math.round((S.bal + amount) * 100) / 100, [bonusKey]: amount };
+      // Save the claim and balance together before changing the visible state.
+      localStorage.setItem(CFG.STORAGE_KEY, JSON.stringify(next));
+      S.bal = next.bal;
+      S[bonusKey] = amount;
+      renderBal();
+      save();
+      updateBonusButton();
+      info('Free Bonus', '<div class="helpb">+' + amount.toLocaleString('en-US') + ' free virtual points (GRAM). No payment required. No cash value. This bonus is available once per local profile.</div>');
+    } catch (_) {
+      info('Free Bonus unavailable', '<div class="helpb">Local storage is unavailable. No points were charged. Please reopen RIKI.</div>');
+    }
+  }
+  bonusButton.addEventListener('click', claimFreeBonus);
+  const homeBanners = document.querySelector('#home .epic-home-banners');
+  if (homeBanners) homeBanners.insertAdjacentElement('afterend', bonusButton);
+  updateBonusButton();
+  visualStyle.textContent += `
+    .riki-free-bonus {display:block;box-sizing:border-box;width:100%;min-height:40px;margin:10px 0;padding:9px 10px;border:1px solid #3a354b;border-radius:12px;background:#2b2638;color:#e4dcff;font:600 13px/1.3 Roboto,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;cursor:pointer;}
+    .riki-free-bonus:disabled {background:#252525;border-color:#383838;color:#aaa;cursor:default;}
+    .riki-free-bonus:focus-visible {outline:2px solid #b9aef8;outline-offset:2px;}
+  `;
   const pill = document.querySelector('#hPill .pill');
   if (pill) {
     const marker = document.createElement('small');
@@ -361,14 +407,14 @@
   const originalGo = go;
   document.title = 'RIKI Training — virtual GRAM';
   const depositButton = document.querySelector('#hMain [data-dep]');
-  if (depositButton) { depositButton.textContent = 'Simulation'; depositButton.setAttribute('aria-label','Simulation information: virtual GRAM only'); }
+  if (depositButton) { depositButton.textContent = 'Support'; depositButton.setAttribute('aria-label','Support RIKI: optional support information'); }
   // One marker only: the header button, the settings panel and this title.
   // A second full-width banner pushed every screen down and broke the reference geometry.
   go = window.go = function (id, noPush) {
     if (['topup','withdraw','transfer'].includes(id)) { explain(); return; }
     return originalGo(id, noPush);
   };
-  openDeposit = window.openDeposit = explain;
+  openDeposit = window.openDeposit = showSupport;
   const originalOpen = openM;
   openM = function (id) {
     if (['depM','dtM','trM'].includes(id)) { explain(); return; }
@@ -382,6 +428,7 @@
     if (a.tagName === 'A' && !a.hasAttribute('data-dep')) {
       try { if (new URL(a.href, location.href).origin === location.origin && !a.href.startsWith('javascript:')) return; } catch (_) {}
     }
-    event.preventDefault(); event.stopImmediatePropagation(); explain();
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (a.hasAttribute('data-dep')) showSupport(); else explain();
   }, true);
 })();

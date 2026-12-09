@@ -56,6 +56,31 @@ def check(page, screen, modal):
     if screen == "home":
         if page.locator("#home .epic-ban").count() < 2:
             raise RuntimeError("Home banners missing")
+        # Support must never change the balance or open a payment flow.
+        before = page.evaluate("S.bal")
+        page.locator("#hMain [data-dep]").click()
+        page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
+        if "Donation checkout is not connected" not in page.locator("#infoB").inner_text():
+            raise RuntimeError("Support disclosure missing")
+        if page.evaluate("S.bal") != before:
+            raise RuntimeError("Support changed virtual balance")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#infoM.on", state="hidden", timeout=5000)
+        bonus = page.locator("#rikiFreeBonus")
+        bonus.click()
+        page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
+        if not page.evaluate("Number.isInteger(S.rikiFreeBonusV1) && S.rikiFreeBonusV1 >= 10000 && S.rikiFreeBonusV1 <= 100000000 && JSON.parse(localStorage.getItem(CFG.STORAGE_KEY)).rikiFreeBonusV1 === S.rikiFreeBonusV1"):
+            raise RuntimeError("Free bonus range or persistence invalid")
+        if abs(page.evaluate("S.bal - S.rikiFreeBonusV1") - before) > 0.001:
+            raise RuntimeError("Incorrect free points credit")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#infoM.on", state="hidden", timeout=5000)
+        after = page.evaluate("S.bal")
+        if not bonus.is_disabled():
+            raise RuntimeError("Free bonus may be claimed twice")
+        page.evaluate("document.getElementById('rikiFreeBonus').dispatchEvent(new Event('click'))")
+        if page.evaluate("S.bal") != after:
+            raise RuntimeError("Repeated free bonus changed balance")
         page.locator("#home .epic-ban").first.click()
         page.wait_for_timeout(400)
         page.locator("nav [data-go=home]").click()
