@@ -361,7 +361,33 @@
   const originalGo = go;
   document.title = 'RIKI Training — virtual GRAM';
   const depositButton = document.querySelector('#hMain [data-dep]');
-  if (depositButton) { depositButton.textContent = 'Simulation'; depositButton.setAttribute('aria-label','Simulation information: virtual GRAM only'); }
+  // Support information and a genuinely free welcome bonus; no payment
+  // event, referral, invoice or wallet operation can grant this award.
+  function showSupport() {
+    info('Support RIKI', '<div class="helpb"><b>Donations</b><p>Supporting RIKI is optional. Payments are not enabled in this version and do not grant game points.</p></div><div class="helpb"><b>Free welcome bonus</b><p>Claim once per browser. Random 10,000–100,000,000 virtual GRAM; no payment, subscription or donation required. Virtual points have no cash value.</p><button type="button" class="btn" id="rikiFreeWelcome" style="width:100%;margin-top:10px;padding:12px" '+(S.rikiFreeWelcome ? 'disabled' : '')+'>'+(S.rikiFreeWelcome ? 'Already claimed' : 'Claim free bonus')+'</button><p id="rikiFreeWelcomeStatus" role="status" aria-live="polite"></p></div>');
+    const claim = document.getElementById('rikiFreeWelcome');
+    const status = document.getElementById('rikiFreeWelcomeStatus');
+    claim.addEventListener('click', () => {
+      if (!LOCAL_POINTS_PREVIEW || NET.on || tg || CFG.CUR !== 'GRAM' || S.rikiFreeWelcome) return;
+      claim.disabled = true;
+      try {
+        const saved = JSON.parse(localStorage.getItem(CFG.STORAGE_KEY) || '{}');
+        if (saved.rikiFreeWelcome) { claim.textContent = 'Already claimed'; return; }
+        const award = 10000 + Math.floor(Math.random() * 99990001);
+        const next = {...S, bal: Math.round((Number(S.bal) + award)*100)/100, rikiFreeWelcome: award};
+        if (!Number.isFinite(next.bal)) throw new Error('Invalid balance');
+        localStorage.setItem(CFG.STORAGE_KEY, JSON.stringify(next));
+        S = next;
+        renderBal(); save();
+        claim.textContent = 'Already claimed';
+        status.textContent = '+' + award.toLocaleString('en-US') + ' virtual GRAM added.';
+      } catch (_) {
+        claim.disabled = false;
+        status.textContent = 'Could not save your bonus. Check browser storage and try again.';
+      }
+    });
+  }
+  if (depositButton) { depositButton.textContent = 'Support'; depositButton.setAttribute('aria-label','Support RIKI and free virtual bonus'); }
   // One marker only: the header button, the settings panel and this title.
   // A second full-width banner pushed every screen down and broke the reference geometry.
   go = window.go = function (id, noPush) {
@@ -382,6 +408,7 @@
     if (a.tagName === 'A' && !a.hasAttribute('data-dep')) {
       try { if (new URL(a.href, location.href).origin === location.origin && !a.href.startsWith('javascript:')) return; } catch (_) {}
     }
-    event.preventDefault(); event.stopImmediatePropagation(); explain();
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (a === depositButton) showSupport(); else explain();
   }, true);
 })();

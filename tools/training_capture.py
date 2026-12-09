@@ -56,6 +56,34 @@ def check(page, screen, modal):
     if screen == "home":
         if page.locator("#home .epic-ban").count() < 2:
             raise RuntimeError("Home banners missing")
+        # Exercise only a fresh isolated browser; never a server account.
+        before = page.evaluate("JSON.stringify(S)")
+        saved_before = page.evaluate("localStorage.getItem(CFG.STORAGE_KEY)")
+        try:
+            page.locator("#hMain [data-dep]").click()
+            page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
+            if "no payment" not in page.locator("#infoB").inner_text():
+                raise RuntimeError("Free bonus payment separation missing")
+            page.locator("#rikiFreeWelcome").click()
+            award = page.evaluate("S.rikiFreeWelcome")
+            if not 10000 <= award <= 100000000:
+                raise RuntimeError("Free bonus outside range")
+            if not page.evaluate("JSON.parse(localStorage.getItem(CFG.STORAGE_KEY)).rikiFreeWelcome === S.rikiFreeWelcome"):
+                raise RuntimeError("Free bonus was not persisted")
+            if not page.locator("#rikiFreeWelcome").is_disabled():
+                raise RuntimeError("Repeat free bonus enabled")
+            page.keyboard.press("Escape")
+            page.locator("#hMain [data-dep]").click()
+            if not page.locator("#rikiFreeWelcome").is_disabled():
+                raise RuntimeError("Bonus became claimable again")
+            page.keyboard.press("Escape")
+        finally:
+            page.evaluate("""([state, stored]) => {
+                clearTimeout(saveT); S = JSON.parse(state); renderBal();
+                if (stored === null) localStorage.removeItem(CFG.STORAGE_KEY);
+                else localStorage.setItem(CFG.STORAGE_KEY, stored);
+            }""", [before, saved_before])
+        page.wait_for_selector("#infoM.on", state="hidden", timeout=5000)
         page.locator("#home .epic-ban").first.click()
         page.wait_for_timeout(400)
         page.locator("nav [data-go=home]").click()
