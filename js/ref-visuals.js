@@ -16,6 +16,110 @@
     return table[variant] || table.gift || null;
   }
 
+  /* Virtual collection animations: bounded lifecycle, no external assets,
+     no game, wallet, inventory or account mutations. */
+  var virtualRecords = new Map();
+  var virtualObserver = null;
+  var collectionWatcher = null;
+  var preferenceWatcher = null;
+  var motionPreference = null;
+  var virtualCollection = null;
+
+  function isVirtualCollection(el) {
+    return typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW &&
+      el && typeof el.closest === 'function' && !!el.closest('#backpack');
+  }
+  function shouldReduceMotion() {
+    return document.documentElement.classList.contains('riki-training-reduced') ||
+      !!(motionPreference && motionPreference.matches);
+  }
+  function synchronizeAnimation(record) {
+    if (!record.anim) return;
+    var reduced = shouldReduceMotion();
+    var play = record.visible && !document.hidden && !record.manuallyPaused && !reduced;
+    if (reduced) {
+      if (record.mode !== 'reduced') record.anim.goToAndStop(0, true);
+      record.mode = 'reduced';
+    } else if (play) {
+      if (record.mode !== 'playing') record.anim.play();
+      record.mode = 'playing';
+    } else {
+      if (record.mode !== 'paused') record.anim.pause();
+      record.mode = 'paused';
+    }
+  }
+  function destroyVirtual(el, record) {
+    if (virtualObserver) virtualObserver.unobserve(el);
+    if (record.anim) {
+      try { record.anim.destroy(); } catch (_) {}
+    }
+    virtualRecords.delete(el);
+    delete el.dataset.rlottiePlayed;
+    el.classList.remove('rl-on');
+  }
+  function updateVirtual(el, record) {
+    if (!el.isConnected || !isVirtualCollection(el)) { destroyVirtual(el, record); return; }
+    if (!record.anim && record.visible && !document.hidden && window.lottie) {
+      var data = variantData(el.dataset.rlottie);
+      if (data) {
+        try {
+          record.anim = window.lottie.loadAnimation({
+            container: el, renderer: 'svg', loop: true, autoplay: false,
+            animationData: JSON.parse(JSON.stringify(data))
+          });
+          el.dataset.rlottiePlayed = '1';
+          el.classList.add('rl-on');
+          // Some renderers emit DOMLoaded after the initial visibility check.
+          if (record.anim.addEventListener) record.anim.addEventListener('DOMLoaded', function () {
+            if (!virtualRecords.has(el)) return;
+            record.mode = null;
+            synchronizeAnimation(record);
+          });
+        } catch (_) { return; }
+      }
+    }
+    synchronizeAnimation(record);
+  }
+  function refreshVirtual() {
+    virtualRecords.forEach(function (record, el) { updateVirtual(el, record); });
+  }
+  function installVirtualLifecycle() {
+    if (virtualCollection) return;
+    virtualCollection = document.getElementById('backpack');
+    if (!virtualCollection) return;
+    if (typeof window.matchMedia === 'function') {
+      motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motionPreference.addEventListener) motionPreference.addEventListener('change', refreshVirtual);
+      else if (motionPreference.addListener) motionPreference.addListener(refreshVirtual);
+    }
+    if (typeof IntersectionObserver === 'function') {
+      virtualObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var record = virtualRecords.get(entry.target);
+          if (!record) return;
+          record.visible = entry.isIntersecting;
+          updateVirtual(entry.target, record);
+        });
+      }, {rootMargin:'0px'});
+    }
+    if (typeof MutationObserver === 'function') {
+      collectionWatcher = new MutationObserver(refreshVirtual);
+      collectionWatcher.observe(virtualCollection, {childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+      preferenceWatcher = new MutationObserver(refreshVirtual);
+      preferenceWatcher.observe(document.documentElement, {attributes:true,attributeFilter:['class']});
+    }
+    document.addEventListener('visibilitychange', refreshVirtual);
+    document.addEventListener('riki:animations-ready', refreshVirtual);
+  }
+  function mountVirtual(el) {
+    installVirtualLifecycle();
+    if (!virtualCollection || virtualRecords.has(el)) return;
+    var record = {anim:null,visible:!virtualObserver,manuallyPaused:false,mode:null};
+    virtualRecords.set(el, record);
+    if (virtualObserver) virtualObserver.observe(el);
+    else updateVirtual(el, record);
+  }
+
   function startOne(el) {
     if (!el || started.has(el) || el.dataset.rlottiePlayed === '1') return;
     if (!window.lottie) return;
@@ -40,7 +144,11 @@
 
   function scan(root) {
     var scope = root && root.querySelectorAll ? root : document;
-    var nodes = scope.querySelectorAll('[data-rlottie]:not([data-rlottie-played])');
+    var nodes = Array.from(scope.querySelectorAll('[data-rlottie]:not([data-rlottie-played])')).filter(function (el) {
+      if (isVirtualCollection(el)) { mountVirtual(el); return false; }
+      return true;
+    });
+    if (!nodes.length) return;
     if (typeof IntersectionObserver !== 'function') {
       nodes.forEach(startOne);
       return;
@@ -53,8 +161,16 @@
     nodes.forEach(function (node) { io.observe(node); });
   }
 
-  function pause(el) { var a = started.get(el); if (a) { try { a.pause(); } catch (e) {} } }
-  function play(el) { var a = started.get(el); if (a) { try { a.play(); } catch (e) {} } }
+  function pause(el) {
+    var record = virtualRecords.get(el);
+    if (record) { record.manuallyPaused = true; synchronizeAnimation(record); return; }
+    var a = started.get(el); if (a) { try { a.pause(); } catch (e) {} }
+  }
+  function play(el) {
+    var record = virtualRecords.get(el);
+    if (record) { record.manuallyPaused = false; updateVirtual(el, record); return; }
+    var a = started.get(el); if (a) { try { a.play(); } catch (e) {} }
+  }
 
   window.refMountLottie = scan;
   window.refLottiePause = pause;
