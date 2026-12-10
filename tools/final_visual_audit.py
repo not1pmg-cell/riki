@@ -1,0 +1,1124 @@
+"""Capture deterministic RIKI screen comparisons at the requested viewports.
+
+Run before and after a UI change:
+    python tools/final_visual_audit.py --results-dir visual-results/before
+    python tools/final_visual_audit.py --results-dir visual-results/after
+
+The runner blocks every non-local request and never submits game, wallet, or
+payment actions. Reference screenshots are existing local source frames.
+"""
+from __future__ import annotations
+
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+import threading
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import visual_audit as visual
+
+SCREEN_REFERENCES = {
+    "home": "frames2/01_home.png",
+    "playhub": "frames2/30_playhub.png",
+    "race": "frames3/r_012.0.png",
+    "rocket": "frames/37_rocket_waiting.png",
+    "pvphub": "frames2/14_pvphub.png",
+    "pvp": "frames2/18_pvp_place_bet_empty.png",
+    "tvt": "frames/02_tvt_waiting.png",
+    "upgrade": "frames/45_upgrade_empty.png",
+    "mines": "frames/52_mines_empty.png",
+    "spins": "frames/57_spins_empty.png",
+    "plinko": "frames2/37_plinko.png",
+    "dice": "frames2/39_dice.png",
+    "crafts": "frames/72_crafts_empty.png",
+    "backpack": "frames/14_backpack_empty.png",
+    "invite": "frames2/59_invite.png",
+    "leader": "frames2/53_leaderboard.png",
+    "earn": "frames2/55_earn_daily_tasks.png",
+    "profile": "frames2/48_profile.png",
+    "settings": None,
+}
+
+VIEWPORTS = (
+    ("360x800", 360, 800),
+    ("390x844", 390, 844),
+    ("412x915", 412, 915),
+    ("768x1024", 768, 1024),
+    ("1280x800", 1280, 800),
+    ("1920x1080", 1920, 1080),
+)
+
+KNOWN_STATE_REFERENCES = {
+    "Crash": "frames2/12_rocket_crash_221x.png",
+    "PvP winner and rewards": "frames2/17_pvp_winner_sheet.png",
+    "Game Details": "frames2/19_pvp_game_details.png",
+    "Loading": "frames/43_loading_checking_system.png",
+}
+
+SCREEN_FILES = {
+    "race": ["js/race.js", "css/race.css"],
+}
+
+STATE_NOTES = {
+    "home": "Feed entries, profile balance, and account-specific progression differ in the isolated guest session.",
+    "playhub": "The local MP4 posters normalize screenshots; playback is checked separately, and the reference includes account/server-driven feed content.",
+    "race": "The reference shows a live betting-open countdown. The isolated test blocks the backend, so it shows no live round and keeps betting disabled; round ID, countdown, bets, and balances remain dynamic.",
+    "rocket": "The reference is the empty waiting state. Crash/win sheets require a real authoritative round and are not fabricated.",
+    "pvphub": "Only the empty lobby is compared; online player and leaderboard data are server-owned.",
+    "pvp": "The reference is the empty betting state; round timer, game ID, and pool values are dynamic.",
+    "tvt": "The reference is the empty waiting state. Live team totals and countdown are server-owned.",
+    "upgrade": "The empty pre-round reference matches the isolated inventory; no upgrade is executed.",
+    "mines": "The empty pre-round reference matches the isolated screen; no wager or tile reveal is performed.",
+    "spins": "The empty board reference matches the safe initial state; no spin or feature purchase is performed.",
+    "plinko": "The reference includes a configured difficulty and bet; local controls are not submitted.",
+    "dice": "The reference contains configured probability and bet values; no roll is submitted.",
+    "crafts": "The reference is the empty inventory mode screen; no craft is executed.",
+    "backpack": "Backpack is the app's inventory screen; account-owned gifts are not seeded.",
+    "invite": "Referral counts, names, and earnings are account/server data and are not seeded.",
+    "leader": "The correct leaderboard frame is used; its live rows require server data.",
+    "earn": "Task progress and claims are account/server data; no claim is attempted.",
+    "profile": "The reference includes a populated profile and VIP progress; the local session is a guest.",
+    "settings": "No Settings reference screenshot was found in the supplied frame archives.",
+}
+
+
+class QuietStaticHandler(SimpleHTTPRequestHandler):
+    def log_message(self, _format: str, *args: object) -> None:
+        return
+
+
+def _relative(path: Path) -> str:
+    return path.resolve().relative_to(ROOT).as_posix()
+
+
+def _capture_projection(path: Path, viewport_width: int) -> tuple[Path | None, int]:
+    with visual.Image.open(path) as image:
+        capture = image.convert("RGBA")
+    panel_width = min(viewport_width, 468)
+    if viewport_width > 468:
+        left = (capture.width - panel_width) // 2
+        capture = capture.crop((left, 0, left + panel_width, capture.height))
+    return None, panel_width
+
+
+def _browser_capture(
+    app_root: Path,
+    results_dir: Path,
+    only_screen: str | None,
+) -> dict:
+    from playwright.sync_api import sync_playwright
+
+    handler = partial(QuietStaticHandler, directory=str(app_root))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    origin = "http://127.0.0.1:%d" % server.server_port
+    origin_host = urlparse(origin).netloc
+    blocked_requests: set[str] = set()
+    local_http_errors: set[str] = set()
+    blocked_resource_failures: list[str] = []
+    output = {"screens": [], "navigation": [], "modals": [], "animations": [], "loading": []}
+
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            for viewport_name, width, height in VIEWPORTS:
+                context = browser.new_context(viewport={"width": width, "height": height})
+
+                def guard(route) -> None:
+                    request_url = urlparse(route.request.url)
+                    if request_url.netloc != origin_host:
+                        blocked_requests.add(request_url.netloc or request_url.scheme)
+                        route.abort()
+                    elif request_url.path.startswith(
+                        ("/api/", "/wallet/", "/payments/", "/tonconnect/")
+                    ):
+                        blocked_requests.add(request_url.path)
+                        route.abort()
+                    else:
+                        route.continue_()
+
+                context.route("**/*", guard)
+                context.route_web_socket("**/*", lambda websocket: websocket.close())
+                page = context.new_page()
+                page_errors: list[str] = []
+                console_errors: list[str] = []
+                page_blocked_resource_failures: list[str] = []
+                error_cursors = {"page": 0, "console": 0, "blocked": 0}
+
+                def on_console(message) -> None:
+                    if message.type != "error":
+                        return
+                    if message.text.startswith(
+                        "Failed to load resource: net::ERR_FAILED"
+                    ):
+                        page_blocked_resource_failures.append(message.text)
+                        blocked_resource_failures.append(message.text)
+                    else:
+                        console_errors.append(message.text)
+
+                page.on("pageerror", lambda error: page_errors.append(str(error)))
+                page.on("console", on_console)
+                page.on(
+                    "response",
+                    lambda response: local_http_errors.add(
+                        "%d %s" % (response.status, urlparse(response.url).path)
+                    )
+                    if urlparse(response.url).netloc == origin_host and response.status >= 400
+                    else None,
+                )
+                page.goto(origin + "/index.html", wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(120)
+                loading_path = results_dir / ("loading-" + viewport_name + ".png")
+                loading_path.parent.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(loading_path), animations="disabled")
+                loading_ref = ROOT / KNOWN_STATE_REFERENCES["Loading"]
+                if loading_ref.is_file():
+                    projected = visual._reference_app_view(loading_ref)
+                    loading_diff = results_dir / ("loading-" + viewport_name + "-diff.png")
+                    with visual.Image.open(loading_path) as shot:
+                        capture = shot.convert("RGBA")
+                    panel_width = min(width, 468)
+                    if width > 468:
+                        left = (capture.width - panel_width) // 2
+                        capture = capture.crop((left, 0, left + panel_width, capture.height))
+                    top = 74 if width > 468 else 0
+                    ref_top = 66 if width > 468 else 0
+                    differing, total, percent, _, _ = visual._pixelmatch(
+                        projected,
+                        capture,
+                        loading_diff,
+                        capture_top=top,
+                        reference_top=ref_top,
+                    )
+                    output["loading"].append(
+                        {
+                            "viewport": viewport_name,
+                            "reference": _relative(loading_ref),
+                            "capture": _relative(loading_path),
+                            "diff": _relative(loading_diff),
+                            "mismatch_percent": percent,
+                            "different_pixels": differing,
+                            "total_pixels": total,
+                            "explicit_loading_ui": page.locator(
+                                '[aria-busy="true"], [data-loading-screen], #loading'
+                            ).count()
+                            > 0,
+                        }
+                    )
+                else:
+                    output["loading"].append(
+                        {
+                            "viewport": viewport_name,
+                            "reference": _relative(loading_ref),
+                            "capture": _relative(loading_path),
+                            "diff": None,
+                            "mismatch_percent": None,
+                            "explicit_loading_ui": page.locator(
+                                '[aria-busy="true"], [data-loading-screen], #loading'
+                            ).count()
+                            > 0,
+                        }
+                    )
+                page.wait_for_timeout(1000)
+                page.add_style_tag(
+                    content="*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}"
+                )
+                page.evaluate(
+                    """() => document.querySelectorAll('video').forEach(video => {
+                      video.pause();
+                      try { video.currentTime = 0; } catch (_) {}
+                    })"""
+                )
+
+                selected = (
+                    {only_screen: SCREEN_REFERENCES[only_screen]}
+                    if only_screen
+                    else SCREEN_REFERENCES
+                )
+                nav_home = page.locator('nav [data-go="home"]').first
+                nav_checks = []
+                for nav_id in ("backpack", "invite", "home", "leader", "earn"):
+                    button = page.locator('nav [data-go="%s"]' % nav_id).first
+                    if button.count():
+                        button.click()
+                        page.wait_for_timeout(40)
+                        active = page.locator("#" + nav_id).evaluate(
+                            "(el) => el.classList.contains('on') && getComputedStyle(el).display !== 'none'"
+                        )
+                        nav_checks.append({"target": nav_id, "active": bool(active)})
+                        if nav_home.count() and nav_id != "home":
+                            nav_home.click()
+                            page.wait_for_timeout(30)
+                output["navigation"].append(
+                    {"viewport": viewport_name, "checks": nav_checks}
+                )
+
+                for screen_id, reference_name in selected.items():
+                    used_button = page.evaluate(
+                        """(id) => {
+                          const button = [...document.querySelectorAll('[data-go]')].find(el => {
+                            if (el.dataset.go !== id || el.matches(':disabled,[aria-disabled="true"]')) return false;
+                            const rect = el.getBoundingClientRect();
+                            const style = getComputedStyle(el);
+                            return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+                          });
+                          if (!button) return false;
+                          button.click();
+                          return true;
+                        }""",
+                        screen_id,
+                    )
+                    if not used_button:
+                        page.evaluate("(id) => go(id)", screen_id)
+                    page.wait_for_timeout(100)
+                    video_frames = page.evaluate(
+                        """async () => {
+                          const videos = [...document.querySelectorAll('.screen.on video')];
+                          return Promise.all(videos.map(async video => {
+                            const source = video.currentSrc || video.src;
+                            if (video.poster) {
+                              const poster = document.createElement('img');
+                              poster.className = 'visual-audit-video-poster';
+                              poster.src = video.poster;
+                              poster.alt = '';
+                              poster.setAttribute('aria-hidden', 'true');
+                              Object.assign(poster.style, {
+                                position: 'absolute',
+                                inset: '0',
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                pointerEvents: 'none',
+                                zIndex: '1'
+                              });
+                              const parent = video.parentElement;
+                              if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+                              parent.insertBefore(poster, video.nextSibling);
+                              video.style.visibility = 'hidden';
+                              const ready = poster.complete
+                                ? poster.naturalWidth > 0
+                                : await new Promise(resolve => {
+                                    const timer = setTimeout(() => resolve(false), 2500);
+                                    poster.addEventListener('load', () => {
+                                      clearTimeout(timer);
+                                      resolve(true);
+                                    }, { once: true });
+                                    poster.addEventListener('error', () => {
+                                      clearTimeout(timer);
+                                      resolve(false);
+                                    }, { once: true });
+                                  });
+                              return {
+                                src: new URL(source, location.href).pathname,
+                                screenshot_source: new URL(video.poster, location.href).pathname,
+                                ready,
+                                paused: video.paused,
+                                normalized_to_poster: true
+                              };
+                            }
+                            video.pause();
+                            if (video.readyState >= 1 && video.currentTime > 0) {
+                              const seeked = new Promise(resolve => {
+                                const timer = setTimeout(resolve, 1000);
+                                video.addEventListener('seeked', () => {
+                                  clearTimeout(timer);
+                                  resolve();
+                                }, { once: true });
+                              });
+                              try { video.currentTime = 0; } catch (_) {}
+                              await seeked;
+                            }
+                            return {
+                              src: new URL(source, location.href).pathname,
+                              screenshot_source: 'decoded video frame at 0s',
+                              ready: video.readyState >= 2,
+                              paused: video.paused,
+                              normalized_to_poster: false
+                            };
+                          }));
+                        }"""
+                    )
+                    measurement = visual._measure_screen(page, screen_id)
+                    safe_race_state = None
+                    if screen_id == "race":
+                        safe_race_state = page.evaluate(
+                            """() => {
+                              const button = document.querySelector('#rBtn');
+                              const ring = document.querySelector('#rRing');
+                              const noRound = !!window.RC && !window.RC.d;
+                              return {
+                                no_live_round: noRound,
+                                status: document.querySelector('#rSt b')?.textContent || null,
+                                countdown: document.querySelector('#rSec')?.textContent || null,
+                                bet_disabled: !!button?.disabled,
+                                timer_hidden: !ring || getComputedStyle(ring).opacity === '0'
+                              };
+                            }"""
+                        )
+                        if safe_race_state["no_live_round"]:
+                            safe_race_state["pass"] = (
+                                safe_race_state["status"] in ("Waiting", "Offline")
+                                and safe_race_state["countdown"] == "—"
+                                and safe_race_state["bet_disabled"]
+                                and safe_race_state["timer_hidden"]
+                            )
+                    capture_path = results_dir / (screen_id + "-" + viewport_name + ".png")
+                    capture_path.parent.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(capture_path), animations="disabled")
+                    reference_path = ROOT / reference_name if reference_name else None
+                    diff_path = None
+                    mismatch = different = total = None
+                    compare_width = compare_height = None
+                    if reference_path and reference_path.is_file():
+                        with visual.Image.open(capture_path) as image:
+                            capture = image.convert("RGBA")
+                        panel_width = min(width, 468)
+                        if width > 468:
+                            left = (capture.width - panel_width) // 2
+                            capture = capture.crop((left, 0, left + panel_width, capture.height))
+                        diff_path = results_dir / (
+                            screen_id + "-" + viewport_name + "-reference-diff.png"
+                        )
+                        reference = visual._reference_app_view(reference_path)
+                        top = 74 if width > 468 else 0
+                        ref_top = 66 if width > 468 else 0
+                        different, total, mismatch, compare_width, compare_height = (
+                            visual._pixelmatch(
+                                reference,
+                                capture,
+                                diff_path,
+                                capture_top=top,
+                                reference_top=ref_top,
+                            )
+                        )
+                    route_active = bool(
+                        measurement.get("found")
+                        and measurement.get("active")
+                        and measurement.get("visible")
+                    )
+                    overflow = page.evaluate(
+                        "() => document.documentElement.scrollWidth > window.innerWidth"
+                    )
+                    broken_images = page.evaluate(
+                        """(id) => {
+                          const roots = [document.getElementById(id), document.querySelector('#hMain'), document.querySelector('nav')].filter(Boolean);
+                          return roots.flatMap(root => [...root.querySelectorAll('img')])
+                            .filter(img => img.complete && img.naturalWidth === 0)
+                            .map(img => img.currentSrc || img.src);
+                        }""",
+                        screen_id,
+                    )
+                    output["screens"].append(
+                        {
+                            "screen": screen_id,
+                            "viewport": viewport_name,
+                            "reference": _relative(reference_path) if reference_path and reference_path.is_file() else None,
+                            "capture": _relative(capture_path),
+                            "diff": _relative(diff_path) if diff_path else None,
+                            "status": "measured" if mismatch is not None else "unmeasured: no reference",
+                            "mismatch_percent": mismatch,
+                            "different_pixels": different,
+                            "total_pixels": total,
+                            "compared_width": compare_width,
+                            "compared_height": compare_height,
+                            "measurement": measurement,
+                            "route_active": route_active,
+                            "navigation_method": "data-go button" if used_button else "direct route",
+                            "horizontal_overflow": bool(overflow),
+                            "broken_images": broken_images,
+                            "runtime_errors": page_errors[error_cursors["page"] :],
+                            "console_errors": console_errors[error_cursors["console"] :],
+                            "blocked_resource_failures": len(
+                                page_blocked_resource_failures[
+                                    error_cursors["blocked"] :
+                                ]
+                            ),
+                            "safe_race_state": safe_race_state,
+                            "video_frames": video_frames,
+                        }
+                    )
+                    error_cursors["page"] = len(page_errors)
+                    error_cursors["console"] = len(console_errors)
+                    error_cursors["blocked"] = len(page_blocked_resource_failures)
+                    print(
+                        "%s %s: %s"
+                        % (
+                            screen_id,
+                            viewport_name,
+                            ("%.2f%%" % mismatch) if mismatch is not None else "unmeasured",
+                        ),
+                        flush=True,
+                    )
+
+                if not only_screen:
+                    output["modals"].extend(
+                        _safe_modal_checks(page, viewport_name, results_dir)
+                    )
+                context.close()
+
+            if not only_screen:
+                output["animations"] = _check_local_videos(browser, origin, origin_host, guard)
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        server_thread.join(timeout=2)
+
+    output["blocked_requests"] = sorted(blocked_requests)
+    output["local_http_errors"] = sorted(local_http_errors)
+    output["blocked_resource_failures"] = len(blocked_resource_failures)
+    output["viewport_sizes"] = [
+        {"name": name, "width": width, "height": height}
+        for name, width, height in VIEWPORTS
+    ]
+    output["app_root"] = str(app_root)
+    return output
+
+
+def _safe_modal_checks(page, viewport_name: str, results_dir: Path) -> list[dict]:
+    results = []
+    for screen_id in ("home", "rocket", "pvphub", "pvp", "tvt", "upgrade", "mines", "spins", "plinko", "dice", "crafts"):
+        page.evaluate("(id) => go(id)", screen_id)
+        button = page.locator("#hHelp")
+        if not button.count():
+            results.append({"viewport": viewport_name, "screen": screen_id, "name": "help", "opened": False, "closed": False, "capture": None})
+            continue
+        button.evaluate("(el) => el.click()")
+        page.wait_for_timeout(30)
+        modal = page.locator(".modal.on").first
+        opened = modal.count() > 0
+        capture = None
+        closed = False
+        if opened:
+            capture_path = results_dir / "modals" / (
+                screen_id + "-help-" + viewport_name + ".png"
+            )
+            capture_path.parent.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(capture_path), animations="disabled")
+            capture = _relative(capture_path)
+            close = modal.locator("[data-close]").first
+            if close.count():
+                closed = close.evaluate(
+                    """el => {
+                      const root = el.closest('.modal');
+                      el.click();
+                      return !!root && !root.classList.contains('on');
+                    }"""
+                )
+                page.wait_for_timeout(20)
+        results.append(
+            {"viewport": viewport_name, "screen": screen_id, "name": "game help", "opened": opened, "closed": closed, "capture": capture}
+        )
+
+    for screen_id, selector, name in (
+        ("profile", "#vipQ", "VIP help"),
+        ("leader", "#lbQ", "leaderboard help"),
+    ):
+        page.evaluate("(id) => go(id)", screen_id)
+        button = page.locator(selector).first
+        opened = False
+        closed = False
+        capture = None
+        if button.count():
+            button.evaluate("(el) => el.click()")
+            page.wait_for_timeout(30)
+            modal = page.locator(".modal.on").first
+            opened = modal.count() > 0
+            if opened:
+                capture_path = results_dir / "modals" / (
+                    screen_id + "-" + name.lower().replace(" ", "-") + "-" + viewport_name + ".png"
+                )
+                capture_path.parent.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(capture_path), animations="disabled")
+                capture = _relative(capture_path)
+                close = modal.locator("[data-close]").first
+                if close.count():
+                    closed = close.evaluate(
+                        """el => {
+                          const root = el.closest('.modal');
+                          el.click();
+                          return !!root && !root.classList.contains('on');
+                        }"""
+                    )
+                    page.wait_for_timeout(20)
+        results.append(
+            {"viewport": viewport_name, "screen": screen_id, "name": name, "opened": opened, "closed": closed, "capture": capture}
+        )
+
+    page.evaluate("(id) => go(id)", "race")
+    for name, function_name in (
+        ("Race help", "rcHow"),
+        ("Race history", "rcHist"),
+        ("Race all bets", "rcAllBets"),
+        ("Race gift selection", "rcGiftSheet"),
+    ):
+        opened = False
+        closed = False
+        capture = None
+        status = "tested"
+        reason = None
+        try:
+            if function_name == "rcHist":
+                page.evaluate("() => window.rcHist('all')")
+            elif function_name == "rcAllBets":
+                button = page.locator("#rAllB")
+                if not button.count():
+                    status = "not_tested"
+                    reason = (
+                        "No live race data; the All bets control is unavailable "
+                        "in the isolated state."
+                    )
+                    results.append(
+                        {
+                            "viewport": viewport_name,
+                            "screen": "race",
+                            "name": name,
+                            "opened": False,
+                            "closed": False,
+                            "capture": None,
+                            "status": status,
+                            "reason": reason,
+                        }
+                    )
+                    continue
+                button.evaluate("(el) => el.click()")
+            elif function_name == "rcGiftSheet":
+                page.locator('.rtog button[data-m="gift"]').evaluate(
+                    "(el) => el.click()"
+                )
+            else:
+                page.evaluate("(name) => window[name]()", function_name)
+            page.wait_for_timeout(30)
+            modal = page.locator(".modal.on").first
+            opened = modal.count() > 0
+            if opened:
+                capture_path = results_dir / "modals" / (
+                    "race-" + name.lower().replace(" ", "-") + "-" + viewport_name + ".png"
+                )
+                capture_path.parent.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(capture_path), animations="disabled")
+                capture = _relative(capture_path)
+                close = modal.locator("[data-close]").first
+                if close.count():
+                    closed = close.evaluate(
+                        """el => {
+                          const root = el.closest('.modal');
+                          el.click();
+                          return !!root && !root.classList.contains('on');
+                        }"""
+                    )
+                    page.wait_for_timeout(20)
+        except Exception as error:
+            results.append(
+                {"viewport": viewport_name, "screen": "race", "name": name, "opened": False, "closed": False, "capture": None, "error": str(error)[:200]}
+            )
+            continue
+        results.append(
+            {
+                "viewport": viewport_name,
+                "screen": "race",
+                "name": name,
+                "opened": opened,
+                "closed": closed,
+                "capture": capture,
+                "status": status,
+                "reason": reason,
+            }
+        )
+    return results
+
+
+def _check_local_videos(browser, origin: str, origin_host: str, guard) -> list[dict]:
+    context = browser.new_context(viewport={"width": 390, "height": 844})
+    context.route("**/*", guard)
+    context.route_web_socket("**/*", lambda websocket: websocket.close())
+    page = context.new_page()
+    page.goto(origin + "/index.html", wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(900)
+    result = []
+    for screen_id in ("home", "playhub"):
+        page.evaluate("(id) => go(id)", screen_id)
+        page.wait_for_timeout(150)
+        videos = page.evaluate(
+            """async () => {
+              const found = [...document.querySelectorAll('.screen.on video')];
+              const before = found.map(video => video.currentTime);
+              await Promise.all(found.map(video => video.play().catch(() => null)));
+              await new Promise(resolve => setTimeout(resolve, 600));
+              return found.map((video, index) => ({
+                src: new URL(video.currentSrc || video.src, location.href).pathname,
+                ready: video.readyState >= 2,
+                duration: Number.isFinite(video.duration) ? video.duration : null,
+                advanced: video.currentTime > before[index] + 0.05,
+                error: video.error ? video.error.code : null
+              }));
+            }"""
+        )
+        result.extend(
+            {"screen": screen_id, **video} for video in videos
+        )
+    context.close()
+    return result
+
+
+def _load_results(path: Path) -> dict:
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def write_report(before: dict, after: dict, baseline_commit: str, report_path: Path) -> None:
+    after_by_key = {(row["screen"], row["viewport"]): row for row in after["screens"]}
+    before_by_key = {(row["screen"], row["viewport"]): row for row in before["screens"]}
+    for key, current in after_by_key.items():
+        previous = before_by_key[key]
+        old_image = ROOT / previous["capture"]
+        new_image = ROOT / current["capture"]
+        if not old_image.is_file() or not new_image.is_file():
+            current["change_diff"] = None
+            current["change_mismatch_percent"] = None
+            continue
+        diff_path = new_image.parent / "changes" / (
+            key[0] + "-" + key[1] + "-before-after-diff.png"
+        )
+        diff_path.parent.mkdir(parents=True, exist_ok=True)
+        with visual.Image.open(old_image) as old_capture, visual.Image.open(new_image) as new_capture:
+            different, total, percent, _, _ = visual._pixelmatch(
+                old_capture.convert("RGBA"),
+                new_capture.convert("RGBA"),
+                diff_path,
+            )
+        current["change_diff"] = _relative(diff_path)
+        current["change_mismatch_percent"] = percent
+        current["change_different_pixels"] = different
+        current["change_total_pixels"] = total
+    before_loading = {row["viewport"]: row for row in before.get("loading", [])}
+    viewport_widths = {name: width for name, width, _ in VIEWPORTS}
+    for row in before_loading.values():
+        if row.get("mismatch_percent") is not None or not row.get("reference"):
+            continue
+        reference_path = ROOT / row["reference"]
+        capture_path = ROOT / row["capture"]
+        if not reference_path.is_file() or not capture_path.is_file():
+            continue
+        width = viewport_widths[row["viewport"]]
+        with visual.Image.open(capture_path) as shot:
+            capture = shot.convert("RGBA")
+        panel_width = min(width, 468)
+        if width > 468:
+            left = (capture.width - panel_width) // 2
+            capture = capture.crop((left, 0, left + panel_width, capture.height))
+        diff_path = capture_path.parent / ("loading-" + row["viewport"] + "-diff.png")
+        reference = visual._reference_app_view(reference_path)
+        differing, total, percent, _, _ = visual._pixelmatch(
+            reference,
+            capture,
+            diff_path,
+            capture_top=74 if width > 468 else 0,
+            reference_top=66 if width > 468 else 0,
+        )
+        row.update(
+            {
+                "diff": _relative(diff_path),
+                "mismatch_percent": percent,
+                "different_pixels": differing,
+                "total_pixels": total,
+            }
+        )
+    after_loading = {row["viewport"]: row for row in after.get("loading", [])}
+    for name, current in after_loading.items():
+        previous = before_loading.get(name)
+        if not previous:
+            continue
+        old_image = ROOT / previous["capture"]
+        new_image = ROOT / current["capture"]
+        if not old_image.is_file() or not new_image.is_file():
+            continue
+        diff_path = new_image.parent / "changes" / (
+            "loading-" + name + "-before-after-diff.png"
+        )
+        diff_path.parent.mkdir(parents=True, exist_ok=True)
+        with visual.Image.open(old_image) as old_capture, visual.Image.open(new_image) as new_capture:
+            different, total, percent, _, _ = visual._pixelmatch(
+                old_capture.convert("RGBA"),
+                new_capture.convert("RGBA"),
+                diff_path,
+            )
+        current["change_diff"] = _relative(diff_path)
+        current["change_mismatch_percent"] = percent
+        current["change_different_pixels"] = different
+        current["change_total_pixels"] = total
+    screens = list(SCREEN_REFERENCES)
+    lines = [
+        "# RIKI visual integration comparison",
+        "",
+        "Baseline UI commit: `%s`." % baseline_commit,
+        "Generated from `tools/final_visual_audit.py` with Playwright and Pixelmatch (`threshold=0.1`, anti-aliasing exclusion). All source screenshots are local captures. Full-size screenshots and difference images are saved under ignored `visual-results/`.",
+        "",
+        "Screenshots are deterministic local states: CSS transitions are paused, video elements with posters use those static posters for screenshots, API/wallet/payment/remote HTTP and WebSocket requests are blocked, and no balances or game outcomes are changed. Account-owned data is not seeded. A percentage is a raw pixel difference on the shared, top-aligned app viewport, not a fidelity score.",
+        "",
+        "## Per-screen and viewport results",
+        "",
+    ]
+    for screen in screens:
+        reference = SCREEN_REFERENCES[screen]
+        lines.extend(
+            [
+                "### `%s`" % screen,
+                "",
+                "- **Reference:** `%s`." % reference if reference else "- **Reference:** none found in the supplied archives; unmeasured.",
+                "- **State note:** %s" % STATE_NOTES.get(screen, ""),
+                "- **Screen-specific source changes:** %s." % (", ".join("`%s`" % item for item in SCREEN_FILES.get(screen, [])) or "none in this integration"),
+                "",
+                "| Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |",
+                "|---|---:|---:|---|---|---|---|---|",
+            ]
+        )
+        for viewport_name, _, _ in VIEWPORTS:
+            old = before_by_key[(screen, viewport_name)]
+            new = after_by_key[(screen, viewport_name)]
+            old_val = "%.2f%%" % old["mismatch_percent"] if old["mismatch_percent"] is not None else "Not measured"
+            new_val = "%.2f%%" % new["mismatch_percent"] if new["mismatch_percent"] is not None else "Not measured"
+            ref_diff = "`%s`" % new["diff"] if new["diff"] else "—"
+            change_diff = "—"
+            if new.get("change_diff"):
+                change_diff = "`%s` (%.2f%%)" % (
+                    new["change_diff"],
+                    new["change_mismatch_percent"],
+                )
+            errors = []
+            if not new["route_active"]:
+                errors.append("route inactive")
+            if new["horizontal_overflow"]:
+                errors.append("horizontal overflow")
+            if new["broken_images"]:
+                errors.append("%d broken images" % len(new["broken_images"]))
+            if new["runtime_errors"]:
+                errors.append("%d JS exceptions" % len(new["runtime_errors"]))
+            if new.get("console_errors"):
+                errors.append("%d console errors" % len(new["console_errors"]))
+            if new.get("blocked_resource_failures"):
+                errors.append(
+                    "%d blocked resource-load failures"
+                    % new["blocked_resource_failures"]
+                )
+            if not errors:
+                errors.append("route active; no local image/runtime failure")
+            lines.append(
+                "| %s | %s | %s | `%s` | `%s` | %s | %s | %s |"
+                % (
+                    viewport_name,
+                    old_val,
+                    new_val,
+                    old["capture"],
+                    new["capture"],
+                    ref_diff,
+                    change_diff,
+                    "; ".join(errors),
+                )
+            )
+        lines.extend(["", ""])
+
+    lines.extend(["## Navigation checks", ""])
+    lines.extend(["| Viewport | Target route | Active after click |", "|---|---|---:|"])
+    for batch in after.get("navigation", []):
+        for check in batch.get("checks", []):
+            lines.append(
+                "| %s | `%s` | %s |"
+                % (batch["viewport"], check["target"], check["active"])
+            )
+
+    lines.extend(["", "## Loading-state startup capture", ""])
+    lines.append(
+        "The archive contains a loading reference, but RIKI has no dedicated loading-screen node. These are startup captures after DOM content is available; their measured differences are not evidence that RIKI implements the source loader."
+    )
+    lines.extend(
+        [
+            "",
+            "| Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Explicit loading UI |",
+            "|---|---:|---:|---|---|---|---|---:|",
+        ]
+    )
+    for row in after.get("loading", []):
+        old = before_loading.get(row["viewport"], {})
+        before_val = (
+            "%.2f%%" % old["mismatch_percent"]
+            if old.get("mismatch_percent") is not None
+            else "Not measured"
+        )
+        final_val = (
+            "%.2f%%" % row["mismatch_percent"]
+            if row.get("mismatch_percent") is not None
+            else "Not measured"
+        )
+        final_diff = "`%s`" % row["diff"] if row.get("diff") else "—"
+        change_diff = (
+            "`%s` (%.2f%%)"
+            % (row["change_diff"], row["change_mismatch_percent"])
+            if row.get("change_diff")
+            else "—"
+        )
+        lines.append(
+            "| %s | %s | %s | `%s` | `%s` | %s | %s | %s |"
+            % (
+                row["viewport"],
+                before_val,
+                final_val,
+                old.get("capture", "not captured"),
+                row["capture"],
+                final_diff,
+                change_diff,
+                row["explicit_loading_ui"],
+            )
+        )
+
+    lines.extend(["", "## Discrete states and reference coverage", ""])
+    lines.append(
+        "- **Race:** measured against `frames3/r_012.0.png`; the previously reported “no Race reference” was incorrect."
+    )
+    lines.append(
+        "- **Leaderboard:** corrected to `frames2/53_leaderboard.png`; the previous mapping incorrectly pointed to an Earn screenshot."
+    )
+    lines.append(
+        "- **Inventory:** represented by the existing `backpack` route; there is no separate Inventory route in the active app."
+    )
+    lines.append(
+        "- **Market:** no mounted Market screen or `ENTER.market` route exists in the frontend; the only current mention is the P2P link in the empty-inventory message. It is not reported as tested."
+    )
+    lines.append(
+        "- **Settings:** route captured at all six sizes, but no matching Settings reference was found in the supplied frame archives."
+    )
+    lines.append(
+        "- **Crash, PvP Winner/Rewards, and Game Details:** authorized references exist, but opening these states requires an authoritative live outcome/round. No fake outcome, wager, claim, or server data was generated; these remain untested."
+    )
+    lines.append(
+        "- **Loading:** the supplied `frames/43_loading_checking_system.png` was located. Startup captures record whether RIKI exposes an explicit loading-screen node; a visual comparison to the reference is not treated as an implemented RIKI loading screen."
+    )
+    lines.extend(["", "## Interactions, assets, and animation", ""])
+    lines.append("- Navigation tabs are clicked and their target route state verified at each viewport.")
+    lines.append("- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All bets is not available without a live round and is reported as untested.")
+    lines.append("- Local Home and Play Hub videos are played briefly in a separate context and checked for decode readiness, finite duration, and advancing frames; screenshots use the authored poster stills when available so they do not depend on video decode timing.")
+    lines.append("- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because doing so requires private backend state and could change balances. The reference material provides still frames, not a replayable frame-timed source video.")
+    lines.append("- Settings has no source screenshot; dynamic account values, Game Details, Crash, Winner/Rewards, and server-owned rows are not assigned invented pixel-match results.")
+    lines.append("")
+
+    modal_rows = after.get("modals", [])
+    if modal_rows:
+        lines.extend(
+            [
+                "| Viewport | Safe modal | Open | Close | Status / reason | Screenshot |",
+                "|---|---|---:|---:|---|---|",
+            ]
+        )
+        for item in modal_rows:
+            untested = item.get("status") == "not_tested"
+            lines.append(
+                "| %s | %s / `%s` | %s | %s | %s | %s |"
+                % (
+                    item["viewport"],
+                    item["screen"],
+                    item["name"],
+                    "N/A" if untested else "PASS" if item["opened"] else "FAIL",
+                    "N/A" if untested else "PASS" if item["closed"] else "FAIL",
+                    item.get("reason") or item.get("error") or item.get("status") or "tested",
+                    "`%s`" % item["capture"] if item.get("capture") else "not captured",
+                )
+            )
+        lines.append("")
+
+    race_checks = [
+        row["safe_race_state"]
+        for row in after["screens"]
+        if row.get("screen") == "race" and row.get("safe_race_state")
+    ]
+    if race_checks:
+        lines.extend(["### Race disconnected-state check", ""])
+        lines.append(
+            "| Viewport | No live round | Status | Countdown | Bet disabled | Timer hidden | Result |"
+        )
+        lines.append("|---|---:|---|---|---:|---:|---|")
+        for row, check in zip(
+            (item for item in after["screens"] if item.get("screen") == "race"),
+            race_checks,
+        ):
+            lines.append(
+                "| %s | %s | %s | %s | %s | %s | %s |"
+                % (
+                    row["viewport"],
+                    check["no_live_round"],
+                    check["status"],
+                    check["countdown"],
+                    check["bet_disabled"],
+                    check["timer_hidden"],
+                    "PASS" if check.get("pass") else "not applicable / FAIL",
+                )
+            )
+        lines.append("")
+
+    video_rows = after.get("animations", [])
+    screenshot_video_rows = [
+        (row, video)
+        for row in after["screens"]
+        for video in row.get("video_frames", [])
+    ]
+    if screenshot_video_rows:
+        lines.extend(
+            [
+                "### Screenshot video normalization",
+                "",
+                "| Screen | Viewport | MP4 | Screenshot still | Still ready | Poster normalized |",
+                "|---|---|---|---|---:|---:|",
+            ]
+        )
+        for row, video in screenshot_video_rows:
+            lines.append(
+                "| `%s` | %s | `%s` | `%s` | %s | %s |"
+                % (
+                    row["screen"],
+                    row["viewport"],
+                    video["src"],
+                    video["screenshot_source"],
+                    video["ready"],
+                    video["normalized_to_poster"],
+                )
+            )
+        lines.append("")
+
+    if video_rows:
+        lines.extend(
+            [
+                "| Screen | Local video | Ready | Duration | Advanced | Decode error |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+        )
+        for item in video_rows:
+            lines.append(
+                "| `%s` | `%s` | %s | %s | %s | %s |"
+                % (
+                    item["screen"],
+                    item["src"],
+                    item["ready"],
+                    item["duration"] if item["duration"] is not None else "unknown",
+                    item["advanced"],
+                    item["error"] or "none",
+                )
+            )
+        lines.append("")
+
+    lines.extend(["## Asset inventory and integration", ""])
+    manifest_path = ROOT / "reference_files" / "yuklanganlar_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    visual_types = {"raster image", "SVG/vector icon", "Lottie animation"}
+    visual_rows = [row for row in manifest["files"] if row["file_type"] in visual_types]
+    connected_assets = [row for row in visual_rows if row.get("active_frontend_use")]
+    unused_assets = [row for row in visual_rows if not row.get("active_frontend_use")]
+    excluded_files = [
+        row for row in manifest["files"]
+        if row["integration_status"] == "excluded"
+    ]
+    lines.append(
+        "The recursive source inventory contains %d files (%d visual assets). Initial import status: %s. %d visual-source rows are linked to active RIKI UI, and %d visual-source rows remain unconnected; excluded non-visual/source files: %d. The listed screenshots and pixel diffs are generated under ignored `visual-results/` and are intentionally not embedded in this source-only commit."
+        % (
+            manifest["discovered_file_count"],
+            len(visual_rows),
+            ", ".join(
+                "%d %s" % (count, status)
+                for status, count in sorted(manifest["counts_by_integration_status"].items())
+            ),
+            len(connected_assets),
+            len(unused_assets),
+            len(excluded_files),
+        )
+    )
+    lines.append(
+        "Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The TGS animation is not forced into the empty-player state: static source-bundle inspection shows `PvPPlaceholder` is used as a 136px carousel segment in the PvP winner animation, while RIKI has no matching placeholder segment in its winner carousel and the available reference frames do not show it. Its placement remains unsupported rather than being added decoratively."
+    )
+    lines.append(
+        "Exact per-file connection/exclusion reasons are listed in `reference_files/yuklanganlar_manifest.json` and `reference_files/YUKLANGANLAR_INTEGRATION.md`."
+    )
+    lines.extend(["", "### Connected reference assets", ""])
+    lines.extend(
+        "- `%s` → `%s`"
+        % (row["original_path"], row["destination_path"])
+        for row in connected_assets
+    )
+    lines.extend(["", "### Unconnected visual assets", ""])
+    for row in unused_assets:
+        original = row["original_path"]
+        if original.startswith("epicgift.app/assets/mines/"):
+            reason = "State-specific Mines art is not used in the empty-board comparison; no outcome is seeded."
+        elif original.startswith("epicgift.app/assets/play-hub/"):
+            reason = "Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain."
+        elif original == "epicgift.app/assets/animation/pvp/UFC.tgs":
+            reason = "The source bundle uses this as a PvP winner-carousel segment; the matching animated segment/state is absent from the safe RIKI view."
+        elif "logo" in original.lower():
+            reason = "Epic Gift logo is not substituted for RIKI branding."
+        elif original.startswith("epicgift.app/assets/placeholders/") or "/avatars/bots/" in original:
+            reason = "Account- or outcome-specific placeholder artwork is not shown without authoritative live data."
+        else:
+            reason = "No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen."
+        lines.append("- `%s` — %s" % (original, reason))
+    lines.extend(["", "### Excluded files", ""])
+    lines.extend(
+        "- `%s` — %s" % (row["original_path"], row["exclusion_reason"])
+        for row in excluded_files
+    )
+    lines.extend(["", "## Errors and blocked traffic", ""])
+    lines.append("- Local HTTP errors: %s." % (", ".join("`%s`" % item for item in after.get("local_http_errors", [])) or "none"))
+    lines.append("- Blocked external/API requests: %s." % (", ".join("`%s`" % item for item in after.get("blocked_requests", [])) or "none attempted"))
+    page_errors = sorted({error for row in after["screens"] for error in row["runtime_errors"]})
+    lines.append("- Uncaught browser exceptions: %s." % ("; ".join("`%s`" % error[:180] for error in page_errors) or "none"))
+    console_errors = sorted({error for row in after["screens"] for error in row.get("console_errors", [])})
+    lines.append("- Browser console errors (excluding failed resource-load messages): %s." % ("; ".join("`%s`" % error[:180] for error in console_errors) or "none"))
+    lines.append(
+        "- Failed resource-load messages recorded separately: %d; the audit intentionally aborts external/API requests for isolation."
+        % after.get("blocked_resource_failures", 0)
+    )
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--app-root", type=Path, default=ROOT)
+    parser.add_argument("--results-dir", type=Path, required=True)
+    parser.add_argument("--screen", choices=sorted(SCREEN_REFERENCES))
+    parser.add_argument("--write-report", action="store_true")
+    parser.add_argument("--before-json", type=Path)
+    parser.add_argument("--baseline-commit", default="249878ad78ac078d0d1a03503f14ba95db6b42cc")
+    args = parser.parse_args()
+    if not args.app_root.is_dir():
+        parser.error("app root does not exist: %s" % args.app_root)
+    results_dir = args.results_dir if args.results_dir.is_absolute() else ROOT / args.results_dir
+    result = _browser_capture(args.app_root.resolve(), results_dir.resolve(), args.screen)
+    result["baseline_commit"] = args.baseline_commit
+    json_path = results_dir / "results.json"
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    if args.write_report:
+        if not args.before_json:
+            parser.error("--write-report requires --before-json")
+        before_path = args.before_json if args.before_json.is_absolute() else ROOT / args.before_json
+        before_result = _load_results(before_path.resolve())
+        write_report(
+            before_result,
+            result,
+            args.baseline_commit,
+            ROOT / "reference_files" / "VISUAL_MATCH_REPORT.md",
+        )
+        before_path.write_text(
+            json.dumps(before_result, indent=2),
+            encoding="utf-8",
+        )
+        print("Report: reference_files/VISUAL_MATCH_REPORT.md")
+    json_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print("JSON:", _relative(json_path))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

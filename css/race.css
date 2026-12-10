@@ -88,6 +88,7 @@
 #race .rgo2 b{font-size:14.6px;font-weight:700}
 #race .rgo2 small{font-size:8.6px;font-weight:600;color:#6f6f6f}
 #race .rgo2 small:empty{display:none}
+#race .rgo2:disabled{cursor:not-allowed;opacity:.72}
 #race .rgo2.on{background:linear-gradient(90deg,#8a73e0,#7c62d6);border-color:transparent;color:#fff}
 #race .rgo2.on small{color:rgba(255,255,255,.75)}
 #race .rgo2:active{transform:scale(.98)}
@@ -172,6 +173,9 @@
 .rsheet .rfv button img{width:15px;opacity:.7}
 .rsheet .rfn{margin-top:14px;font-size:11px;line-height:1.5;color:#77757d}
 .rsheet .rhs{display:block;color:#9a98a3;font-size:12px;margin:-6px 0 12px}
+.rsheet .rhow-hero{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 0 12px}
+.rsheet .rhow-hero .rhow-art{width:64px;height:64px;object-fit:contain;flex:none}
+.rsheet .rhow-hero .rhs{margin:0}
 .rsheet .rstp{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:#222127;margin-bottom:8px}
 .rsheet .rstp i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#7c5cf7;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
 .rsheet .rstp b{display:block;font-size:13px;font-weight:800}

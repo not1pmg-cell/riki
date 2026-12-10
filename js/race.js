@@ -9,6 +9,28 @@ const RC_N = ['Plush Pepe', 'Resistance Dog', 'Scared Cat', 'Kissed Frog', 'Joll
 const RC_S = ['Pepe', 'Dog', 'Cat', 'Frog', 'Chimp', 'Snoop'];
 const RC_K = ['pepe', 'dog', 'cat', 'frog', 'chimp', 'snoop'];
 const RC_SLUG = ['plush_pepe', 'resistance_dog', 'scared_cat', 'kissed_frog', 'jolly_chimp', 'snoop_dogg'];
+const RC_RUN_FALLBACK = [
+  'assets/imported/yuklanganlar/epicgift.app/assets/race/racers/plushpepe.webp',
+  'assets/imported/yuklanganlar/epicgift.app/assets/race/racers/resistancedog.webp',
+  null,
+  null,
+  'assets/imported/yuklanganlar/epicgift.app/assets/race/racers/jollychimp.webp',
+  null,
+];
+const RC_THEME_ASSETS = Object.freeze({
+  'candy-night': 'candy-night',
+  coast: 'coast',
+  city: 'day-city',
+  'day-city': 'day-city',
+  desert: 'desert',
+  forest: 'forest',
+  mountains: 'mountains',
+  sakura: 'sakura',
+  shanghai: 'shanghai',
+  skyline: 'skyline',
+  space: 'space',
+  tokyo: 'tokyo',
+});
 // koeffitsiyent ranglari (r_012 kartalardan o'lchangan)
 const RC_C = ['#ebbd3d', '#e3335a', '#7f62d5', '#40abff', '#3dcf69', '#98adc0'];
 // iz ranglari (f_0215: o'rta nuqta)
@@ -17,30 +39,31 @@ const PLACE = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 // Lider progressi (GO dan, s) — f_0001..0270 "Leader %" chizig'i o'lchovi; g'olib 7.75 s da marradan o'tadi
 const LEAD = [[0, 0], [.5, .02], [1, .08], [1.5, .18], [2.1, .26], [2.7, .33], [3.9, .49], [4.3, .55], [5.5, .72], [5.9, .81], [6.3, .87], [6.5, .92], [7.1, .95], [7.75, 1], [10.1, 1.12]];
 const T_GO = .1, T_FINAL = 5.75, T_PHOTO = 6.5, T_WIN = 7.75;   // "Final stretch" 29.75, "Photo finish" 30.5, g'olib pufagi 31.75 (GO = 24.0)
-const RC = { d: null, sel: -1, mode: 'coin', raf: 0, seenRes: 0, lastBet: null, histTab: 'all', anim: null, pollT: 0 };
+const RC = { d: null, sel: -1, mode: 'coin', raf: 0, seenRes: 0, lastBet: null, histTab: 'all', anim: null, pollT: 0, connectionError: false };
 window.RC = RC;
 const lerpTab = (tab, t) => { if (t <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (t <= tab[i][0]) { const [a, va] = tab[i - 1], [b, vb] = tab[i]; return va + (vb - va) * (t - a) / (b - a) } return tab[tab.length - 1][1] };
 const imgR = i => `${ASSET}webp/by_name/${RC_SLUG[i]}.webp`;
-const runImg = (i, cls = '') => `<img class="rcimg ${cls}" src="${imgR(i)}" onerror="this.onerror=null;this.src='assets/race/run_${RC_K[i]}.png'" alt="">`;
-const gem = '<img class="rgem" src="assets/epic2/gram.svg" alt="">';
+const runImg = (i, cls = '') => `<img class="rcimg ${cls}" src="${imgR(i)}" onerror="this.onerror=null;this.src='${RC_RUN_FALLBACK[i] || `assets/race/run_${RC_K[i]}.png`}'" alt="">`;
+const bannerFor = theme => `assets/imported/yuklanganlar/epicgift.app/assets/race/${Object.prototype.hasOwnProperty.call(RC_THEME_ASSETS, theme) ? RC_THEME_ASSETS[theme] : 'forest'}.svg`;
+const gem = '<img class="rgem" src="assets/imported/yuklanganlar/epicgift.app/assets/race/gram.svg" alt="">';
 const fmtA = v => { const n = Math.round(v * 100) / 100; return String(n) };
 const chances = k => { const w = k.map(x => Math.round(1e6 / x)), T = w.reduce((a, b) => a + b, 0); return w.map(x => x / T * 100) };
 
 function rcHTML() {
   $id('race').innerHTML = `
-  <div class="rtrack" id="rTrack"><img class="rban" id="rBan" src="assets/race/banner_forest.png" alt="">
-    <div class="rst"><span class="rpill" id="rSt"><i></i><b>Betting Open</b></span><span class="rid" id="rId">#—</span></div>
+  <div class="rtrack" id="rTrack"><img class="rban" id="rBan" src="${bannerFor('forest')}" alt="">
+    <div class="rst"><span class="rpill n" id="rSt"><i></i><b>Connecting</b></span><span class="rid" id="rId">#—</span></div>
     <div class="rbub" id="rBub"></div>
     <div class="rlanes" id="rLanes">${RC_N.map((n, i) => `<div class="rln" data-i="${i}"><div class="rlb" id="rLb${i}"></div><div class="rtr" id="rTr${i}"></div><div class="rrun" id="rRun${i}">${runImg(i)}<img class="rcrown" src="assets/race/crown.png" alt=""></div></div>`).join('')}
       <i class="rstart" id="rStart"></i><img class="rfin" id="rFin" src="assets/race/finish.png" alt="">
-      <div class="rring" id="rRing"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="31" fill="#29233a"/><circle cx="33" cy="33" r="26.5" fill="#14121e"/><circle id="rArc" cx="33" cy="33" r="26.5" fill="none" stroke="#9a6cfb" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="166.5" transform="rotate(-90 33 33)"/></svg><b id="rSec">12</b><small>SEC</small></div>
+      <div class="rring" id="rRing"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="31" fill="#29233a"/><circle cx="33" cy="33" r="26.5" fill="#14121e"/><circle id="rArc" cx="33" cy="33" r="26.5" fill="none" stroke="#9a6cfb" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="166.5" transform="rotate(-90 33 33)"/></svg><b id="rSec">—</b><small>SEC</small></div>
       <b class="rbig" id="rBig"></b><img class="rgo" id="rGo" src="assets/race/go.png" alt="">
       <div class="rwin" id="rWin"></div>
     </div></div>
   <div class="rinfo" id="rInfo"></div>
   <div class="rcards" id="rCards">${RC_N.map((n, i) => `<button class="rcard" data-i="${i}"><span class="rpl" id="rPl${i}"></span><img class="rart" src="assets/race/card_${RC_K[i]}.png" alt=""><b>${n}</b><span class="rk"><em style="color:${RC_C[i]}" id="rK${i}">—</em><small id="rP${i}"></small></span><span class="ra">${gem}<i id="rA${i}">0</i></span></button>`).join('')}</div>
   <div class="dock rdock"><div class="brow"><div class="tog rtog"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="coin" class="on"><img class="tgk" src="assets/epic2/gram.svg" alt=""></button></div><div class="inp"><input id="rAmt" type="number" inputmode="decimal" placeholder="${CUR} amount" step="0.01"><img class="tgs" src="assets/epic2/gram.svg" alt=""></div></div>
-    <button class="rgo2" id="rBtn"><b>Select a racer above</b><small></small></button></div>`;
+    <button class="rgo2" id="rBtn" disabled><b>Waiting for live race</b><small></small></button></div>`;
   $$('#rCards .rcard').forEach(b => b.onclick = () => { RC.sel = +b.dataset.i; hap(); rcStatic(); });
   $$('#race .rtog button').forEach(b => b.onclick = () => { if (b.dataset.m === 'gift') return rcGiftSheet(); });
   $id('rAmt').oninput = rcStatic;
@@ -50,14 +73,14 @@ function rcHTML() {
 // ---- server holati
 async function rcPull() {
   if (cur !== 'race') return;
-  try { const d = await lvPull('race'); rcSet(d) } catch (e) { if (!RC.d) rcSet(null) }
+  try { const d = await lvPull('race'); RC.connectionError = false; rcSet(d) } catch (e) { if (!RC.d) { RC.connectionError = true; rcSet(null) } }
   clearTimeout(RC.pollT); RC.pollT = setTimeout(rcPull, RC.d && RC.d.phase === 'race' ? 1500 : 800);
 }
 function rcSet(d) {
   const prev = RC.d; RC.d = d;
   if (!d) { $id('rId').textContent = '#—'; rcStatic(); return }
-  if (prev && prev.id !== d.id) { RC.anim = null; $id('rBan').src = `assets/race/banner_${d.theme === 'city' ? 'city' : 'forest'}.png` }
-  if (!prev) $id('rBan').src = `assets/race/banner_${d.theme === 'city' ? 'city' : 'forest'}.png`;
+  if (prev && prev.id !== d.id) { RC.anim = null; $id('rBan').src = bannerFor(d.theme) }
+  if (!prev) $id('rBan').src = bannerFor(d.theme);
   $id('rId').textContent = '#' + d.id;
   if (d.phase !== 'wait') $id('rBub').classList.remove('on');
   const last = (d.bets || []).slice(-1)[0];
@@ -146,7 +169,7 @@ function rcFrame() {
 }
 function rcPill(st) {
   const p = $id('rSt'); if (p.dataset.s === st) return; p.dataset.s = st;
-  p.querySelector('b').textContent = T(st); p.className = 'rpill ' + (st === 'Betting Open' ? 'g' : st === 'Starting' ? 'y' : st === 'Finished' ? 'n' : 'r');
+  p.querySelector('b').textContent = T(st); p.className = 'rpill ' + (st === 'Betting Open' ? 'g' : st === 'Starting' ? 'y' : ['Finished', 'Waiting', 'Offline'].includes(st) ? 'n' : 'r');
 }
 function rcBubble(b) {
   const e = $id('rBub'); e.innerHTML = `<b>${esc(b.name)}</b> ${T('bet')} ${gem}<b>${fmtA(b.amt)}</b> ${T('on')} <b>${RC_N[b.racer]}</b>`;
@@ -156,6 +179,24 @@ function rcBubble(b) {
 // ---- statik qismlar (kartalar, info qatori, tugma, yo'lak tikishlari)
 function rcStatic() {
   const d = RC.d, k = d ? d.coefs : [50, 20, 12, 8, 4, 2], ch = chances(k), bets = d ? d.bets || [] : [];
+  if (!d) {
+    rcPill(RC.connectionError ? 'Offline' : 'Waiting');
+    $id('rRing').style.opacity = 0;
+    $id('rBig').style.opacity = 0;
+    $id('rGo').style.opacity = 0;
+    $id('rSec').textContent = '—';
+    $id('rWin').classList.remove('on');
+    $id('rBub').classList.remove('on');
+    const startX = $id('rLanes').clientWidth * .235;
+    RC_N.forEach((_, i) => {
+      $id('rRun' + i).style.transform = `translateX(${startX}px)`;
+      $id('rTr' + i).style.opacity = 0;
+      $id('rRun' + i).classList.remove('lead');
+    });
+    $id('rStart').style.transform = 'translateX(0)';
+    $id('rFin').style.opacity = 0;
+    $id('rLanes').style.backgroundPositionX = '0px';
+  } else if (d.phase === 'wait') rcPill('Betting Open');
   RC_N.forEach((_, i) => {
     $id('rK' + i).textContent = k[i] + 'x'; $id('rP' + i).textContent = ch[i].toFixed(2) + '%';
     const sum = bets.filter(b => b.racer === i).reduce((a, b) => a + b.amt, 0); $id('rA' + i).textContent = fmtA(sum);
@@ -169,7 +210,8 @@ function rcStatic() {
   });
   const pot = bets.reduce((a, b) => a + b.amt, 0), pl = new Set(bets.map(b => b.uid)).size;
   const info = $id('rInfo');
-  if (!d || d.phase === 'wait') info.innerHTML = `<span class="ri1"><img src="assets/race/ic_users.png" alt="">${pl} ${T('players')} · ${T('Pot')} ${gem}<b>${fmtA(pot)}</b></span><button class="rsh" id="rShB"><img src="assets/race/ic_shield.png" alt=""></button><button class="rall" id="rAllB">${T('All bets')} <i>›</i></button>`;
+  if (!d) info.innerHTML = `<span class="ri1">${T(RC.connectionError ? 'Live race unavailable' : 'Waiting for live race data')}</span>`;
+  else if (d.phase === 'wait') info.innerHTML = `<span class="ri1"><img src="assets/race/ic_users.png" alt="">${pl} ${T('players')} · ${T('Pot')} ${gem}<b>${fmtA(pot)}</b></span><button class="rsh" id="rShB"><img src="assets/race/ic_shield.png" alt=""></button><button class="rall" id="rAllB">${T('All bets')} <i>›</i></button>`;
   else if (d.phase === 'race') { if (!$id('rLeadF')) info.innerHTML = `<span class="ri2">${T('Leader')} <span class="rla" id="rLeadA"></span><span class="rlbar"><i id="rLeadF"></i></span><b id="rLeadP">0%</b></span><button class="rsh" id="rShB"><img src="assets/race/ic_shield.png" alt=""></button><button class="rall" id="rAllB">${T('All bets')} <i>›</i></button>` }
   else { const wn = new Set(bets.filter(b => b.win > 0).map(b => b.uid)).size, nx = Math.max(0, Math.ceil((d.resAt + d.resultMs - srvNow()) / 1000)); info.innerHTML = `<span class="ri1"><img src="assets/race/ic_users.png" alt="">${wn} ${T('winners')} · <em>${T('next in')} ${nx}s</em></span><button class="rsh" id="rShB"><img src="assets/race/ic_shield.png" alt=""></button><button class="rall" id="rAllB">${T('All bets')} <i>›</i></button>` }
   const sb = $id('rShB'); if (sb) sb.onclick = () => rcFair(d && d.phase === 'done' ? null : 'cur');
@@ -177,9 +219,11 @@ function rcStatic() {
   // tugma
   const btn = $id('rBtn'), amt = parseFloat($id('rAmt').value) || 0;
   let t1 = 'Place Bet', t2 = '', on = false;
-  if (d && d.phase !== 'wait') { t1 = 'Race in progress'; const left = Math.max(0, Math.ceil(((d.phase === 'race' ? d.raceAt + d.raceMs + d.resultMs : d.resAt + d.resultMs) - srvNow()) / 1000)); t2 = `${T('Bets open in')} ${left} s` }
+  if (!d) { t1 = RC.connectionError ? 'Live race unavailable' : 'Waiting for live race'; }
+  else if (d.phase !== 'wait') { t1 = 'Race in progress'; const left = Math.max(0, Math.ceil(((d.phase === 'race' ? d.raceAt + d.raceMs + d.resultMs : d.resAt + d.resultMs) - srvNow()) / 1000)); t2 = `${T('Bets open in')} ${left} s` }
   else if (RC.sel < 0) t1 = 'Select a racer above';
   else if (amt > 0) { on = true; t1 = `${T('Bet on')} ${RC_S[RC.sel]}`; t2 = `${fmtA(amt)} ${CUR} → ${fmtA(amt * k[RC.sel])} ${CUR}` }
+  btn.disabled = !d || d.phase !== 'wait' || RC.sel < 0;
   btn.querySelector('b').textContent = T(t1); btn.querySelector('small').textContent = t2; btn.classList.toggle('on', on); btn.classList.toggle('two', !!t2);
 }
 
@@ -274,7 +318,8 @@ async function rcFair(id) {
 }
 function rcHow() {
   const d = RC.d, k = d ? d.coefs : [50, 20, 12, 8, 4, 2], ch = chances(k);
-  rcSheet('rHowM', `<div class="rshh"><b>${T('How Race works')}</b><button class="rx" data-close>✕</button></div><small class="rhs">${T('Pick, bet, watch')}</small>
+  rcSheet('rHowM', `<div class="rshh"><b>${T('How Race works')}</b><button class="rx" data-close>✕</button></div>
+   <div class="rhow-hero"><img class="rhow-art" src="assets/imported/yuklanganlar/epicgift.app/assets/race/how-to/pepe.png" alt=""><small class="rhs">${T('Pick, bet, watch')}</small></div>
    <div class="rstp"><i>1</i><div><b>${T('Pick a racer')}</b><small>${T('Higher multiplier means a lower chance to win')}</small></div></div>
    <div class="rstp"><i>2</i><div><b>${T('Place your bet')}</b><small>${T('Bet TON or gifts before the countdown ends')}</small></div></div>
    <div class="rstp"><i>3</i><div><b>${T('Watch the race')}</b><small>${T('The winner is decided by the published, verifiable weights')}</small></div></div>

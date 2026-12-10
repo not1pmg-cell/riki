@@ -69,6 +69,19 @@ REFERENCED_UPLOADS = {
         f"epicgift.app/assets/images/vip/{name}.png"
         for name in ("iron", "bronze", "silver", "gold", "platinum", "diamond", "obsidian")
     ),
+    *(
+        f"epicgift.app/assets/race/{name}.svg"
+        for name in (
+            "candy-night", "coast", "day-city", "desert", "forest",
+            "mountains", "sakura", "shanghai", "skyline", "space", "tokyo",
+        )
+    ),
+    "epicgift.app/assets/race/gram.svg",
+    "epicgift.app/assets/race/how-to/pepe.png",
+    *(
+        f"epicgift.app/assets/race/racers/{name}.webp"
+        for name in ("jollychimp", "plushpepe", "resistancedog")
+    ),
 }
 
 
@@ -225,6 +238,29 @@ def _existing_visual_hashes() -> dict[str, list[str]]:
     return result
 
 
+def _active_frontend_use(original: str) -> str:
+    if original.endswith(("/images/free2.png", "/images/free24.png")):
+        return "Home free-reward card artwork"
+    if "/assets/images/vip/" in original:
+        return "Profile VIP tier badge artwork"
+    if original in {
+        "epicgift.app/assets/play-hub/home-card-upgrade.webp",
+        "epicgift.app/assets/play-hub/home-card-mines.webp",
+        "epicgift.app/assets/play-hub/home-card-plinko.webp",
+    }:
+        return "Play Hub video poster fallback"
+    if original.startswith("epicgift.app/assets/race/"):
+        if original.endswith(".svg") and "/racers/" not in original:
+            return "Race theme banner or currency icon"
+        if "/racers/" in original:
+            return "Race runner image fallback"
+        if "/how-to/" in original:
+            return "Race help-sheet illustration"
+    if original.startswith("epicgift.app/assets/images/"):
+        return "Home mystery-box tile artwork"
+    return "Referenced by active RIKI screen code or media fallback"
+
+
 def integrate(source_root: Path) -> dict:
     if not source_root.is_dir():
         raise FileNotFoundError("Source directory does not exist: %s" % source_root)
@@ -282,7 +318,7 @@ def integrate(source_root: Path) -> dict:
             row["dependency_status"] = _relative_dependency_counts(path, source_root / "epicgift.app")
             row["exclusion_reason"] = None
             if original in REFERENCED_UPLOADS:
-                row["active_frontend_use"] = "referenced by RIKI screen templates or media fallback"
+                row["active_frontend_use"] = _active_frontend_use(original)
         rows.append(row)
 
     counts_by_type = Counter(row["file_type"] for row in rows)

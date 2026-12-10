@@ -18,6 +18,8 @@ python tools\integrate_uploaded_assets.py "C:\Users\Flex 5\Downloads\yuklanganla
 | Vizual fayl | 136 (111 raster, 24 SVG, 1 TGS) |
 | Import qilingan yangi vizual fayl | 101 |
 | RIKI ichida SHA-256 bo'yicha aynan bir xil bo'lgani uchun qayta ishlatilgan | 35 |
+| Faol RIKI ekranlariga ulangan source vizual qatorlari | 50 |
+| Hozircha ulanmagan source vizual qatorlari | 86 |
 | Xavfsiz integratsiya uchun chiqarib tashlangan | 34 |
 | Manbada mahalliy shrift / audio / video | 0 / 0 / 0 |
 
@@ -29,6 +31,13 @@ manbalari o'zgartirilmadi. Manbada mos art mavjud bo'lgan home qutilari va Free
 kartalari shu artga o'tkazildi. VIP ekranida yetti darajaning yuqori
 aniqlikdagi diamond rasmlari ishlatiladi. Mos keluvchi `Epic` quti rasmi
 bo'lmagani uchun u RIKI'ning avvalgi assetidan foydalanishda davom etadi.
+
+Race ekranida barcha 11 tasdiqlangan mavzu SVG banneri theme allowlist orqali
+ulanadi (`city` eski qiymati `day-city` ga moslanadi). Manbadagi Plush Pepe,
+Resistance Dog va Jolly Chimp WEBP rasmlari mavjud runner tasvirlari yuklanmasa
+fallback sifatida ishlatiladi; Race yordam oynasida esa `how-to/pepe.png`
+mos art sifatida ko'rsatiladi. API javobisiz timer va tikish tugmasi faol
+ko'rinmaydi: ulanish holati aniq ko'rsatiladi va tikish o'chiriladi.
 
 TGS fayli mahalliy asset sifatida saqlandi; u 512×512, 60 FPS, 3 soniya va
 10 qatlamli, tashqi rasm dependency'si yo'q. Unga mos, tasdiqlangan animatsion
@@ -60,11 +69,10 @@ pixel darajasidagi farqlardir, fidelity balli yoki 100% moslik da'vosi emas.
 Serverga bog'liq holatlar va JavaScript animatsiyalarining vaqti screenshot
 taqqoslashda tasdiqlanmagan.
 
-Playwright tekshiruvi 390×844 va 1280×800 o'lchamlarda barcha 19 marshrutni
-ochdi; 17 ekranda mavjud frame bilan Pixelmatch hisoblandi, Race va Settings
-uchun taqqoslash frame'i yo'q. Ma'lumot beruvchi uchta yordam modalini ochib
-yopish ham tekshirildi. Qo'shimcha local smoke test Home, Play Hub va Profile
-bo'ylab yurib, yuklangan art'ning 83 DOM instansiyasi, to'qqiz VIP badge va
-uchta poster fallback'ni tekshirdi; rasm decode xatolari, mahalliy HTTP xatolari
-yoki JavaScript runtime xatolari kuzatilmadi. Tashqi, API, wallet va payment
-so'rovlari bloklandi; tikish, to'lov yoki hisobga kirish amali bajarilmadi.
+Olti talab qilingan viewportda 19 marshrut Playwright bilan tekshiriladi;
+Settings uchun source screenshot topilmagan, qolgan marshrutlarning source
+frame taqqoslashlari alohida hisobotda. Race disconnected holatida countdown
+yo'qligi va tikish tugmasi o'chganligi ham avtomatik tekshiriladi. Barcha
+xavfsiz yordam oynalari screenshot qilinadi, ochish/yopish tekshiriladi.
+Tashqi, API, wallet va payment so'rovlari bloklanadi; live round, tikish,
+to'lov yoki hisobga kirish amali bajarilmaydi.
