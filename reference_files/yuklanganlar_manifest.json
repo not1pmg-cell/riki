@@ -1,0 +1,1605 @@
+{
+  "title": "yuklanganlar recursive integration manifest",
+  "generated_by": "tools/integrate_uploaded_assets.py",
+  "source_directory_name": "yuklanganlar",
+  "discovered_file_count": 170,
+  "discovered_bytes": 26347371,
+  "counts_by_file_type": {
+    "HTML": 2,
+    "JSON": 9,
+    "JavaScript/TypeScript": 20,
+    "Lottie animation": 1,
+    "SVG/vector icon": 24,
+    "TXT": 1,
+    "archive": 1,
+    "raster image": 111,
+    "stylesheet": 1
+  },
+  "counts_by_extension": {
+    ".css": 1,
+    ".html": 2,
+    ".js": 6,
+    ".json": 9,
+    ".mjs": 14,
+    ".png": 47,
+    ".svg": 24,
+    ".tgs": 1,
+    ".txt": 1,
+    ".webp": 64,
+    ".zip": 1
+  },
+  "counts_by_integration_status": {
+    "excluded": 34,
+    "integrated-and-present": 101,
+    "reused-identical-existing-asset": 35
+  },
+  "integrated_visual_assets": 101,
+  "newly_copied_visual_assets_this_run": 0,
+  "visual_assets_reused_or_deduplicated": 35,
+  "files": [
+    {
+      "original_path": "api.epicgift.app/config.txt",
+      "file_type": "TXT",
+      "size_bytes": 344,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Captured production API/config data is not frontend source and may contain private account, wallet, or server data."
+    },
+    {
+      "original_path": "api.epicgift.app/giftbox/available.json",
+      "file_type": "JSON",
+      "size_bytes": 688425,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Captured production API/config data is not frontend source and may contain private account, wallet, or server data."
+    },
+    {
+      "original_path": "api.epicgift.app/health.json",
+      "file_type": "JSON",
+      "size_bytes": 35,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Captured production API/config data is not frontend source and may contain private account, wallet, or server data."
+    },
+    {
+      "original_path": "api.epicgift.app/ton/proof-payload.json",
+      "file_type": "JSON",
+      "size_bytes": 86,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Captured production API/config data is not frontend source and may contain private account, wallet, or server data."
+    },
+    {
+      "original_path": "api.epicgift.app/user.json",
+      "file_type": "JSON",
+      "size_bytes": 579,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Captured production API/config data is not frontend source and may contain private account, wallet, or server data."
+    },
+    {
+      "original_path": "epicgift.app/_rendered_dom.html",
+      "file_type": "HTML",
+      "size_bytes": 186987,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "local HTML src/href/poster refs: 109 found, 103 resolved",
+      "exclusion_reason": "Production rendered-DOM snapshot includes third-party scripts and potentially user/session state."
+    },
+    {
+      "original_path": "epicgift.app/api/gift/top-live-unboxed.json",
+      "file_type": "JSON",
+      "size_bytes": 3280,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "not linked into the active RIKI frontend",
+      "exclusion_reason": "Captured production API response; data is mutable/account-specific and must not be committed."
+    },
+    {
+      "original_path": "epicgift.app/api/health.json",
+      "file_type": "JSON",
+      "size_bytes": 35,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "not linked into the active RIKI frontend",
+      "exclusion_reason": "Captured production API response; data is mutable/account-specific and must not be committed."
+    },
+    {
+      "original_path": "epicgift.app/api/task-v2/feed-status.json",
+      "file_type": "JSON",
+      "size_bytes": 238,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "not linked into the active RIKI frontend",
+      "exclusion_reason": "Captured production API response; data is mutable/account-specific and must not be committed."
+    },
+    {
+      "original_path": "epicgift.app/api/user/info.json",
+      "file_type": "JSON",
+      "size_bytes": 688924,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "not linked into the active RIKI frontend",
+      "exclusion_reason": "Captured production API response; data is mutable/account-specific and must not be committed."
+    },
+    {
+      "original_path": "epicgift.app/assets/2d82b92e720462f8dd3b-Bh4Fahcw.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 18011,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/2d82b92e720462f8dd3b-Bh4Fahcw.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/animation/pvp/UFC.tgs",
+      "file_type": "Lottie animation",
+      "size_bytes": 282018,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/animation/pvp/UFC.tgs",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained compressed animation; no imported runtime copied",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/avatars/bots/ember.webp",
+      "file_type": "raster image",
+      "size_bytes": 7986,
+      "destination_path": "assets/imported/capture/epic/avatars/bots/ember.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/avatars/bots/ice.webp",
+      "file_type": "raster image",
+      "size_bytes": 7220,
+      "destination_path": "assets/imported/capture/epic/avatars/bots/ice.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/avatars/bots/pvp.webp",
+      "file_type": "raster image",
+      "size_bytes": 4894,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/avatars/bots/pvp.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/confetti.module-BVAT6wYb.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 10666,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/eruda-DicBS9K9.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 478740,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/images/18.png",
+      "file_type": "raster image",
+      "size_bytes": 96357,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/18.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/arm.png",
+      "file_type": "raster image",
+      "size_bytes": 82842,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/arm.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/black_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 114133,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/black_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/cap_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 92822,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/cap_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/elite.png",
+      "file_type": "raster image",
+      "size_bytes": 101065,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/elite.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/farm2.png",
+      "file_type": "raster image",
+      "size_bytes": 81493,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/farm2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/free2.png",
+      "file_type": "raster image",
+      "size_bytes": 75334,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/free2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/free24.png",
+      "file_type": "raster image",
+      "size_bytes": 80568,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/free24.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/gem_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 90648,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/gem_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/gram_symbol.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 1003,
+      "destination_path": "assets/imported/capture/epic/images/gram_symbol.svg",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/heart.png",
+      "file_type": "raster image",
+      "size_bytes": 89125,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/heart.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/heaven.png",
+      "file_type": "raster image",
+      "size_bytes": 110831,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/heaven.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/hell.png",
+      "file_type": "raster image",
+      "size_bytes": 112928,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/hell.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/kitty_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 78558,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/kitty_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/logo_clean_bg.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 72964,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/logo_clean_bg.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/magic_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 76826,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/magic_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/money.png",
+      "file_type": "raster image",
+      "size_bytes": 94246,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/money.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/movie.png",
+      "file_type": "raster image",
+      "size_bytes": 105161,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/movie.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/onyx_black_v3.png",
+      "file_type": "raster image",
+      "size_bytes": 111038,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/onyx_black_v3.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/oscar_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 73293,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/oscar_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/parfume_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 76940,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/parfume_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/peach_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 93038,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/peach_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/pepe_model.png",
+      "file_type": "raster image",
+      "size_bytes": 89238,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/pepe_model.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/pepe_v2.png",
+      "file_type": "raster image",
+      "size_bytes": 77885,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/pepe_v2.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/rings.png",
+      "file_type": "raster image",
+      "size_bytes": 82397,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/rings.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/snoop.png",
+      "file_type": "raster image",
+      "size_bytes": 94487,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/snoop.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/space.png",
+      "file_type": "raster image",
+      "size_bytes": 102411,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/space.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/spins/symbols/crystal1.png",
+      "file_type": "raster image",
+      "size_bytes": 14970,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/spins/symbols/crystal1.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/telegram.png",
+      "file_type": "raster image",
+      "size_bytes": 88231,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/telegram.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/telegram_star.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 1252,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/telegram_star.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/bronze.png",
+      "file_type": "raster image",
+      "size_bytes": 24306,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/bronze.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/diamond.png",
+      "file_type": "raster image",
+      "size_bytes": 25191,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/diamond.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/gold.png",
+      "file_type": "raster image",
+      "size_bytes": 24129,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/gold.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/iron.png",
+      "file_type": "raster image",
+      "size_bytes": 23257,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/iron.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/obsidian.png",
+      "file_type": "raster image",
+      "size_bytes": 23570,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/obsidian.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/platinum.png",
+      "file_type": "raster image",
+      "size_bytes": 23922,
+      "destination_path": "assets/epic2/vip_platinum.png",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip/silver.png",
+      "file_type": "raster image",
+      "size_bytes": 20785,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip/silver.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/images/vip.png",
+      "file_type": "raster image",
+      "size_bytes": 95472,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/vip.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/images/winter2027.png",
+      "file_type": "raster image",
+      "size_bytes": 126401,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/images/winter2027.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/index-DgOJ-6kF.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 177027,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/lottie-DOyqLiUt.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 307895,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/main-B2YQLeP9.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 4017090,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 4 found, 4 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/main-B2YQLeP9~8dae1ceb.js",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 4017090,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 4 found, 4 resolved",
+      "exclusion_reason": "Opaque production bundle/debug/runtime code is not executed or wired into RIKI; existing vanilla frontend and financial safeguards remain authoritative."
+    },
+    {
+      "original_path": "epicgift.app/assets/main-BGMrFd4c.css",
+      "file_type": "stylesheet",
+      "size_bytes": 281004,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "local CSS url() references: 1 found, 1 resolved",
+      "exclusion_reason": "Bundled production stylesheet is coupled to the excluded runtime and external asset/font assumptions; not applied wholesale."
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/bomb.png",
+      "file_type": "raster image",
+      "size_bytes": 14163,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/bomb.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/chevron-down.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 341,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/chevron-down.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/gem.png",
+      "file_type": "raster image",
+      "size_bytes": 18902,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/gem.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/gift-tile-1.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 5165,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/gift-tile-1.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/gift-tile-2.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 5171,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/gift-tile-2.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/mines/gift-tile-3.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 5152,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/mines/gift-tile-3.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/grambalance01.png",
+      "file_type": "raster image",
+      "size_bytes": 93952,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/grambalance01.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/grambalance02.png",
+      "file_type": "raster image",
+      "size_bytes": 93952,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/grambalance01.png",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/grambalance20.png",
+      "file_type": "raster image",
+      "size_bytes": 93952,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/grambalance01.png",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/jollychimp.png",
+      "file_type": "raster image",
+      "size_bytes": 222886,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/jollychimp.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/nothing.png",
+      "file_type": "raster image",
+      "size_bytes": 19162,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/nothing.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/plushpepe.png",
+      "file_type": "raster image",
+      "size_bytes": 73198,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/plushpepe.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/placeholders/resistancedog.png",
+      "file_type": "raster image",
+      "size_bytes": 150084,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/placeholders/resistancedog.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/crafts-decor.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 45408,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/crafts-decor.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/crafts-decor~ecfdd415.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 45408,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/crafts-decor.svg",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/dice-arm.webp",
+      "file_type": "raster image",
+      "size_bytes": 11954,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/dice-arm.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/dice-brick.webp",
+      "file_type": "raster image",
+      "size_bytes": 12430,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/dice-brick.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/dice-calendar.webp",
+      "file_type": "raster image",
+      "size_bytes": 19226,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/dice-calendar.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/dice-peach.webp",
+      "file_type": "raster image",
+      "size_bytes": 10206,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/dice-peach.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/dice-pepe.webp",
+      "file_type": "raster image",
+      "size_bytes": 17096,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/dice-pepe.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-mines.webp",
+      "file_type": "raster image",
+      "size_bytes": 24648,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-mines~55167423.webp",
+      "file_type": "raster image",
+      "size_bytes": 24648,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-plinko.webp",
+      "file_type": "raster image",
+      "size_bytes": 27254,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-plinko~d534a415.webp",
+      "file_type": "raster image",
+      "size_bytes": 27254,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-upgrade.webp",
+      "file_type": "raster image",
+      "size_bytes": 29866,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null,
+      "active_frontend_use": "referenced by RIKI screen templates or media fallback"
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-card-upgrade~e000892f.webp",
+      "file_type": "raster image",
+      "size_bytes": 29866,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/home-hub-bg.webp",
+      "file_type": "raster image",
+      "size_bytes": 9168,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-hub-bg.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-board.webp",
+      "file_type": "raster image",
+      "size_bytes": 6028,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-board.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-board~082b58aa.webp",
+      "file_type": "raster image",
+      "size_bytes": 6028,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-board.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-cap.webp",
+      "file_type": "raster image",
+      "size_bytes": 4686,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-cap.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-diamonds.webp",
+      "file_type": "raster image",
+      "size_bytes": 9326,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-diamonds.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-frog.webp",
+      "file_type": "raster image",
+      "size_bytes": 6564,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-frog.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-crafts-ringbox.webp",
+      "file_type": "raster image",
+      "size_bytes": 6396,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-crafts-ringbox.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-dice-board.webp",
+      "file_type": "raster image",
+      "size_bytes": 8070,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-dice-board.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-dice-board~8f80c096.webp",
+      "file_type": "raster image",
+      "size_bytes": 8070,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-dice-board.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-mines-board.webp",
+      "file_type": "raster image",
+      "size_bytes": 12392,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-mines-board.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-mines-board~a629411b.webp",
+      "file_type": "raster image",
+      "size_bytes": 12392,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-mines-board.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-mines-gem.webp",
+      "file_type": "raster image",
+      "size_bytes": 12262,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-mines-gem.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-mines-tnt.webp",
+      "file_type": "raster image",
+      "size_bytes": 6416,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-mines-tnt.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-plinko-board.webp",
+      "file_type": "raster image",
+      "size_bytes": 11240,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-plinko-board.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-plinko-board~dcdedbb7.webp",
+      "file_type": "raster image",
+      "size_bytes": 11240,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-plinko-board.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-race-board.webp",
+      "file_type": "raster image",
+      "size_bytes": 7394,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-race-board.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-spins-chimp.webp",
+      "file_type": "raster image",
+      "size_bytes": 12184,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-spins-chimp.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-spins-heart.webp",
+      "file_type": "raster image",
+      "size_bytes": 11646,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-spins-heart.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-spins-lolli.webp",
+      "file_type": "raster image",
+      "size_bytes": 7682,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-spins-lolli.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-spins-pepe.webp",
+      "file_type": "raster image",
+      "size_bytes": 9656,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-spins-pepe.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/hub-spins-rocket.webp",
+      "file_type": "raster image",
+      "size_bytes": 10224,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/hub-spins-rocket.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-bg.webp",
+      "file_type": "raster image",
+      "size_bytes": 1896,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-bg.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-decor.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 60022,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-decor.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-decor~6ed1b27f.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 60022,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-decor.svg",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-heart.webp",
+      "file_type": "raster image",
+      "size_bytes": 21116,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-heart.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-helmet.webp",
+      "file_type": "raster image",
+      "size_bytes": 14546,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-helmet.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/play-hub/upgrade-ringbox.webp",
+      "file_type": "raster image",
+      "size_bytes": 13052,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/play-hub/upgrade-ringbox.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-f0.webp",
+      "file_type": "raster image",
+      "size_bytes": 3024,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-f0.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-f1.webp",
+      "file_type": "raster image",
+      "size_bytes": 1776,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-f1.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-f2.webp",
+      "file_type": "raster image",
+      "size_bytes": 2276,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-f2.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-f3.webp",
+      "file_type": "raster image",
+      "size_bytes": 942,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-f3.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-i0.webp",
+      "file_type": "raster image",
+      "size_bytes": 2654,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-i0.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-i1.webp",
+      "file_type": "raster image",
+      "size_bytes": 2036,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-i1.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-i2.webp",
+      "file_type": "raster image",
+      "size_bytes": 2406,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-i2.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-i3.webp",
+      "file_type": "raster image",
+      "size_bytes": 898,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-i3.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-l.webp",
+      "file_type": "raster image",
+      "size_bytes": 2170,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-l.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-ava-r.webp",
+      "file_type": "raster image",
+      "size_bytes": 2224,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-ava-r.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-bg.webp",
+      "file_type": "raster image",
+      "size_bytes": 7456,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-bg.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-bokeh.webp",
+      "file_type": "raster image",
+      "size_bytes": 780,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-bokeh.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-bolt.webp",
+      "file_type": "raster image",
+      "size_bytes": 4264,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-bolt.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-burst.webp",
+      "file_type": "raster image",
+      "size_bytes": 25534,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-burst.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-champion.webp",
+      "file_type": "raster image",
+      "size_bytes": 8460,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-champion.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-chip-big.webp",
+      "file_type": "raster image",
+      "size_bytes": 1392,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/pvp/home-pvp-chip-big.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-chip-l.webp",
+      "file_type": "raster image",
+      "size_bytes": 554,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/pvp/home-pvp-chip-l.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-chip-r.webp",
+      "file_type": "raster image",
+      "size_bytes": 752,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/pvp/home-pvp-chip-r.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-halo.webp",
+      "file_type": "raster image",
+      "size_bytes": 24070,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-halo.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-solo.webp",
+      "file_type": "raster image",
+      "size_bytes": 29052,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-solo.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-team.webp",
+      "file_type": "raster image",
+      "size_bytes": 27144,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-team.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/pvp/home-pvp-vs.webp",
+      "file_type": "raster image",
+      "size_bytes": 874,
+      "destination_path": "assets/imported/capture/epic/pvp/home-pvp-vs.webp",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/candy-night.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 12617,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/candy-night.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/coast.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 2849,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/coast.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/day-city.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 13854,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/day-city.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/desert.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 5494,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/desert.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/forest.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 19703,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/forest.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/gram.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 1778,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/gram.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/how-to/pepe.png",
+      "file_type": "raster image",
+      "size_bytes": 419150,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/how-to/pepe.png",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/mountains.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 1694,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/mountains.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/racers/jollychimp.webp",
+      "file_type": "raster image",
+      "size_bytes": 19978,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/racers/jollychimp.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/racers/plushpepe.webp",
+      "file_type": "raster image",
+      "size_bytes": 16812,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/racers/plushpepe.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/racers/resistancedog.webp",
+      "file_type": "raster image",
+      "size_bytes": 11766,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/racers/resistancedog.webp",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/sakura.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 19836,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/sakura.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/shanghai.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 21553,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/shanghai.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/skyline.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 991,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/skyline.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/space.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 9033,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/space.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/race/tokyo.svg",
+      "file_type": "SVG/vector icon",
+      "size_bytes": 14920,
+      "destination_path": "assets/imported/yuklanganlar/epicgift.app/assets/race/tokyo.svg",
+      "integration_status": "integrated-and-present",
+      "dependency_status": "self-contained vector image; external references not fetched",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/assets/rocket-banner/rocket.png",
+      "file_type": "raster image",
+      "size_bytes": 46872,
+      "destination_path": "assets/imported/capture/epic/rocket-banner/rocket.png",
+      "integration_status": "reused-identical-existing-asset",
+      "dependency_status": "standalone raster image",
+      "exclusion_reason": null
+    },
+    {
+      "original_path": "epicgift.app/index.html",
+      "file_type": "HTML",
+      "size_bytes": 8395,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "local HTML src/href/poster refs: 14 found, 11 resolved",
+      "exclusion_reason": "Production shell includes third-party analytics/beacon credentials and remote runtime wiring."
+    },
+    {
+      "original_path": "epicgift.app/tonconnect-manifest.json",
+      "file_type": "JSON",
+      "size_bytes": 221,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "not linked into the active RIKI frontend",
+      "exclusion_reason": "Production wallet manifest points to an external application/domain; do not replace RIKI wallet configuration."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/chunk-HDDX7F4A.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 597,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/chunk-ODPU3M3Z.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 25420,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/chunk-TRZ6EGBZ.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 60063,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 9 found, 9 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/chunk-ZWH2ESXT.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 296,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 0 found, 0 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/dotlottie-audio-75C54RUV.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 37203,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/dotlottie-player.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 37893,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 4 found, 4 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/dotlottie-state-machine-manager-2E7RUGJG-NTQ25VSR.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 61815,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 3 found, 3 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_canvas-CDSUBMCL-MZNYH5VV.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 268305,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_html-X3TYKVQI-L6774NQS.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 271076,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_light-KMJEUZFY-TNG7ODX7.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 169721,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_light_canvas-B5UTTNXA-PRI6IBWW.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 204717,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_light_html-SLCECTRT-SYWXEBDN.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 194030,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_svg-MJGYILXD-NRTSROOT.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 244607,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app/vendor/dotlottie/lottie_worker-Q23FJ6ZR-YP5OKMTN.mjs",
+      "file_type": "JavaScript/TypeScript",
+      "size_bytes": 323045,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "static local imports: 2 found, 2 resolved",
+      "exclusion_reason": "Bundled third-party dotLottie runtime is not imported; runtime license/compatibility and its dependency closure are not part of RIKI."
+    },
+    {
+      "original_path": "epicgift.app.zip",
+      "file_type": "archive",
+      "size_bytes": 8141576,
+      "destination_path": null,
+      "integration_status": "excluded",
+      "dependency_status": "outside the frontend asset tree",
+      "exclusion_reason": "Duplicate package of the extracted tree; retaining it would duplicate content and endpoint snapshots."
+    }
+  ]
+}

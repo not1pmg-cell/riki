@@ -63,10 +63,10 @@ Per-file counts of literal style clues; these count declarations/strings in mini
 
 ## Available visual assets
 
-- Total files under `assets/`: **1557**.
-- Extension counts: .css 4, .jpg 13, .js 169, .mp4 10, .png 452, .svg 3, .tgs 50, .webp 855, [no extension] 1.
-- Top-level asset directories: . (172 files), bots (3 files), box (859 files), bp (5 files), epic (232 files), epic2 (17 files), home (12 files), hub2 (18 files), hub3 (6 files), imported (32 files), inv (4 files), lb (6 files), mines (2 files), mines2 (9 files), nav (5 files), playhub (14 files), pvp (3 files), race (28 files), reference-ui (1 files), rocket (70 files), tvt (13 files), ui (29 files), up (7 files), video-pvt (10 files).
-- Raster, vector, animation, and style categories: Raster/vector images: .jpg: 13, .png: 452, .svg: 3, .webp: 855; Animation/video: .mp4: 10, .tgs: 50; Font binaries: none; Stylesheets: .css: 4.
+- Total files under `assets/`: **1658**.
+- Extension counts: .css 4, .jpg 13, .js 169, .mp4 10, .png 495, .svg 24, .tgs 51, .webp 891, [no extension] 1.
+- Top-level asset directories: . (172 files), bots (3 files), box (859 files), bp (5 files), epic (232 files), epic2 (17 files), home (12 files), hub2 (18 files), hub3 (6 files), imported (133 files), inv (4 files), lb (6 files), mines (2 files), mines2 (9 files), nav (5 files), playhub (14 files), pvp (3 files), race (28 files), reference-ui (1 files), rocket (70 files), tvt (13 files), ui (29 files), up (7 files), video-pvt (10 files).
+- Raster, vector, animation, and style categories: Raster/vector images: .jpg: 13, .png: 495, .svg: 24, .webp: 891; Animation/video: .mp4: 10, .tgs: 51; Font binaries: none; Stylesheets: .css: 4.
 - Local font binaries: none.
 - Font families referenced by the 52 bundles and project CSS: `-apple-system`, `BlinkMacSystemFont`, `Cantarell`, `Consolas`, `Helvetica Neue`, `IBM Plex Mono`, `Inter`, `Manrope`, `Menlo`, `Minecraft Rus`, `Onest`, `Open Sans`, `Oxygen`, `Roboto`, `Segoe UI`, `Ubuntu`, `monospace`, `monospace!important`, `sans-serif`, `sans-serif!important`, `system-ui`, `ui-monospace`, `var(--disp)`, `var(--font-mono)`, `var(--font-sans)`.
 - External font references: Google Fonts is linked by `index.html`; network-loaded fonts are not bundled in the project.

@@ -669,8 +669,21 @@ function boxOdds(bx, boost) {
 function rollOut(outs) { let r = Math.random(); for (const o of outs) { if (r < o.w) return o; r -= o.w } return outs[0] }
 // v14: qutilar va promo kartalarida Telegram sovg'alarining 3D rasmlari (o'z SVG chizmalarimiz o'rniga)
 function gStack(names, cls) { const g = names.map(n => gOk(n) || byName(n)).filter(Boolean); return `<div class="gstk ${cls || ''}">${g.map((x, i) => `<span class="gs${i}">${GI(x)}</span>`).join('')}</div>` }
+const UPLOADED_ASSETS = 'assets/imported/yuklanganlar/epicgift.app/assets/';
+const UPLOADED_BOX_ART = {
+  adult: 'images/18.png', arm: 'images/arm.png', black: 'images/black_v2.png',
+  cap: 'images/cap_v2.png', elite: 'images/elite.png', farm: 'images/farm2.png',
+  gem: 'images/gem_v2.png', heart: 'images/heart.png', heaven: 'images/heaven.png',
+  hell: 'images/hell.png', kitty: 'images/kitty_v2.png', money: 'images/money.png',
+  movie: 'images/movie.png', onyx: 'images/onyx_black_v3.png',
+  oscar: 'images/oscar_v2.png', perfume: 'images/parfume_v2.png',
+  peach: 'images/peach_v2.png', pepe: 'images/pepe_v2.png',
+  ring: 'images/rings.png', space: 'images/space.png', telegram: 'images/telegram.png',
+  vip: 'images/vip.png', winter: 'images/winter2027.png'
+};
 function boxArt(bx) {
-  return `<div class="art cover gart" style="--bc:${bx.c}"><img src="assets/box/${bx.id}.png" alt="${esc(bx.n)}" decoding="async" draggable="false"></div>`;
+  const image = UPLOADED_BOX_ART[bx.id] ? `${UPLOADED_ASSETS}${UPLOADED_BOX_ART[bx.id]}` : `assets/box/${bx.id}.png`;
+  return `<div class="art cover gart" style="--bc:${bx.c}"><img src="${image}" alt="${esc(bx.n)}" decoding="async" draggable="false"></div>`;
 }
 function boxCard(bx) {
   const rib = bx.tag === 'lim' ? `<span class="rib lim"><img class="capture-leaf" src="assets/imported/capture/epic/images/leaf-icon.svg" alt="" draggable="false">LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
@@ -683,8 +696,8 @@ function boxCard(bx) {
 // HOME: Rocket / PvP Hub / Play Hub bannerlari index.html da.
 // Ulardan keyin Epic kabi: Free24 + Free kartalari, so'ng barcha qutilar bitta 2 ustunli gridda.
 const homeRoot = $('#home');
-const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"><img src="assets/box/free24.png" alt="Free 24h" decoding="async" draggable="false"><div class="cdov" id="f24cd"><i>${IC.clock}</i><span></span></div></div><div class="ft"><b>Free<br>24h</b><em class="fy">${IC.cal}FREE</em></div></button>
-  <button class="bx fre" data-box="free"><div class="art cover"><img src="assets/box/free.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
+const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"><img src="${UPLOADED_ASSETS}images/free24.png" alt="Free 24h" decoding="async" draggable="false"><div class="cdov" id="f24cd"><i>${IC.clock}</i><span></span></div></div><div class="ft"><b>Free<br>24h</b><em class="fy">${IC.cal}FREE</em></div></button>
+  <button class="bx fre" data-box="free"><div class="art cover"><img src="${UPLOADED_ASSETS}images/free2.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
 if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
   anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
@@ -1449,7 +1462,11 @@ document.body.insertAdjacentHTML('beforeend', `<div class="modal" id="vipHM"><di
   <h4>PLAYBONUS</h4><p>Part of your bets comes back to you as a bonus. See the PLAYBONUS section for details.</p>
   <div class="vhf">VIP levels are based on your total turnover and do not reset. Some bonuses may be granted individually depending on your activity.</div></div></div>`);
 const VIPS = [['Iron', 1000, '#9ca3af'], ['Bronze', 5000, '#d97706'], ['Silver', 10000, '#cbd5e1'], ['Gold', 25000, '#fbbf24'], ['Platinum', 50000, '#a5f3fc'], ['Diamond', 250000, '#c084fc'], ['Obsidian', 1000000, '#334155']];
-const dmd = c => { const v = VIPS.find(x => x[2] === c); return `<img class="dm" src="assets/epic2/vip_${v ? v[0].toLowerCase() : 'iron'}.png" alt="" draggable="false">` };   // Epic VIP olmoslari
+const VIP_ASSET_OVERRIDES = { platinum: 'assets/epic2/vip_platinum.png' };
+const dmd = c => {
+  const v = VIPS.find(x => x[2] === c), tier = v ? v[0].toLowerCase() : 'iron';
+  return `<img class="dm" src="${VIP_ASSET_OVERRIDES[tier] || `${UPLOADED_ASSETS}images/vip/${tier}.png`}" alt="" draggable="false">`;
+};   // Epic VIP olmoslari
 sec('profile');
 ENTER.profile = () => {
   const t = Math.max(S.wag, wOn() && NET.wallet ? NET.wallet.turnover || 0 : 0), lvl = VIPS.filter(v => t >= v[1]).pop(), nx = VIPS.find(v => t < v[1]) || VIPS[VIPS.length - 1];

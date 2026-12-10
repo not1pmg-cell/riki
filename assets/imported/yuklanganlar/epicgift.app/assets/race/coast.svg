@@ -1,0 +1,38 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="420" height="65" viewBox="0 0 420 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Scene &#226;&#128;&#148; Coast" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M420 0H0V65H420V0Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_2" opacity="0.45" d="M70 38C79.9411 38 88 29.9411 88 20C88 10.0589 79.9411 2 70 2C60.0589 2 52 10.0589 52 20C52 29.9411 60.0589 38 70 38Z" fill="#FFF4B0"/>
+<g id="Group" opacity="0.9">
+</g>
+<g id="Group_2" opacity="0.8">
+</g>
+<path id="Vector_10" d="M420 36H0V65H420V36Z" fill="url(#paint1_linear_0_4)"/>
+<path id="Vector_15" d="M229.278 49.0148C231.945 47.0148 234.611 47.0148 237.278 49.0148C239.945 51.0148 242.611 51.0148 245.278 49.0148" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_17" d="M315.334 49.4244C318.001 47.4244 320.668 47.4244 323.334 49.4244C326.001 51.4244 328.668 51.4244 331.334 49.4244" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_18" d="M399.721 52.8236C402.387 50.8236 405.054 50.8236 407.721 52.8236C410.387 54.8236 413.054 54.8236 415.721 52.8236" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_19" d="M182.461 55.7599C185.127 53.7599 187.794 53.7599 190.461 55.7599C193.127 57.7599 195.794 57.7599 198.461 55.7599" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_20" d="M275.9 50.4554C278.567 48.4554 281.234 48.4554 283.9 50.4554C286.567 52.4554 289.234 52.4554 291.9 50.4554" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_23" d="M188.318 41.3198C190.985 39.3198 193.651 39.3198 196.318 41.3198C198.985 43.3198 201.651 43.3198 204.318 41.3198" stroke-width="1.2" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_27" d="M230 65C276.667 53.6667 340 50.6667 420 56V65H230Z" fill="#F2DCA6"/>
+<path id="Vector_28" d="M356 60C353.333 49.3333 354.667 39.3333 360 30" stroke-width="2.4" stroke-linecap="round" stroke="#5A3A1C"/>
+<g id="Group_3">
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="0" y1="0" x2="0" y2="65" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5CCBFF"/>
+<stop offset="1" stop-color="#E2F8FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="0" y1="36" x2="0" y2="65" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18A0EC"/>
+<stop offset="1" stop-color="#0B66B0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_4" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.42"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_4">
+<rect width="420" height="65" fill="white"/>
+</clipPath>
+</defs>
+</svg>
