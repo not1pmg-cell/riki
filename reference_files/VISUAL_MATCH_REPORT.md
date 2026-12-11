@@ -1,9 +1,38 @@
 # RIKI visual integration comparison
 
-Baseline UI commit: `249878ad78ac078d0d1a03503f14ba95db6b42cc`.
+Baseline UI commit: `dec024e4b95c3b8eedc8067f9a9f25a7040aad3a`.
 Generated from `tools/final_visual_audit.py` with Playwright and Pixelmatch (`threshold=0.1`, anti-aliasing exclusion). All source screenshots are local captures. Full-size screenshots and difference images are saved under ignored `visual-results/`.
 
-Screenshots are deterministic local states: CSS transitions are paused, video elements with posters use those static posters for screenshots, API/wallet/payment/remote HTTP and WebSocket requests are blocked, and no balances or game outcomes are changed. Account-owned data is not seeded. A percentage is a raw pixel difference on the shared, top-aligned app viewport, not a fidelity score.
+Application HTML/CSS/JavaScript was unchanged during this continuation; this update adds isolated QA and reporting only. Before/after application captures therefore measure the same UI revision and do not imply visual corrections.
+
+Reference-comparison screenshots use deterministic local states: CSS transitions are paused, video elements with posters use those static posters, API/wallet/payment/remote HTTP and WebSocket requests are blocked, and account-owned data is not seeded. Optional mock-state checks use an isolated Playwright context and temporary in-memory guest values only; no live balance, wallet, wager, or backend is changed. A percentage is a raw pixel difference on the shared, top-aligned app viewport, not a fidelity score.
+
+Exact pixel-for-pixel adaptation of another service's proprietary interface is not part of this RIKI work. No comparison areas were masked, no threshold was lowered, and the remaining mismatch values are not described as dynamic-only or as below the requested 1% threshold.
+
+## Screens ranked by average reference difference
+
+| Rank | Screen | Before mean | Final mean | Final max |
+|---:|---|---:|---:|---:|
+| 1 | `playhub` | 58.74% | 58.74% | 63.03% |
+| 2 | `home` | 53.75% | 53.75% | 61.72% |
+| 3 | `spins` | 31.91% | 31.91% | 35.29% |
+| 4 | `pvphub` | 30.90% | 30.90% | 38.24% |
+| 5 | `leader` | 27.86% | 27.86% | 30.53% |
+| 6 | `plinko` | 25.99% | 25.99% | 27.57% |
+| 7 | `race` | 25.69% | 25.69% | 30.64% |
+| 8 | `profile` | 21.33% | 21.33% | 24.92% |
+| 9 | `backpack` | 18.79% | 18.79% | 26.48% |
+| 10 | `tvt` | 16.82% | 16.82% | 17.42% |
+| 11 | `dice` | 16.51% | 16.51% | 18.07% |
+| 12 | `invite` | 14.88% | 14.88% | 16.12% |
+| 13 | `earn` | 13.99% | 13.99% | 15.80% |
+| 14 | `crafts` | 12.66% | 12.66% | 13.88% |
+| 15 | `pvp` | 11.99% | 11.99% | 12.40% |
+| 16 | `rocket` | 10.94% | 10.94% | 12.18% |
+| 17 | `upgrade` | 9.67% | 9.67% | 14.58% |
+| 18 | `mines` | 9.12% | 9.12% | 12.34% |
+
+`settings` has no supplied reference and is therefore not ranked or assigned a pixel percentage; it remains built from RIKI's shared `.box`, `.mrow`, `.seg`, `.sw`, typography, and spacing styles.
 
 ## Per-screen and viewport results
 
@@ -15,12 +44,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 46.41% | 46.39% | `visual-results/before/home-360x800.png` | `visual-results/after/home-360x800.png` | `visual-results/after/home-360x800-reference-diff.png` | `visual-results/after/changes/home-360x800-before-after-diff.png` (0.05%) | 13 blocked resource-load failures |
-| 390x844 | 46.93% | 46.93% | `visual-results/before/home-390x844.png` | `visual-results/after/home-390x844.png` | `visual-results/after/home-390x844-reference-diff.png` | `visual-results/after/changes/home-390x844-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
-| 412x915 | 50.51% | 50.51% | `visual-results/before/home-412x915.png` | `visual-results/after/home-412x915.png` | `visual-results/after/home-412x915-reference-diff.png` | `visual-results/after/changes/home-412x915-before-after-diff.png` (0.04%) | 13 blocked resource-load failures |
-| 768x1024 | 58.48% | 58.48% | `visual-results/before/home-768x1024.png` | `visual-results/after/home-768x1024.png` | `visual-results/after/home-768x1024-reference-diff.png` | `visual-results/after/changes/home-768x1024-before-after-diff.png` (0.00%) | 15 blocked resource-load failures |
-| 1280x800 | 61.72% | 61.72% | `visual-results/before/home-1280x800.png` | `visual-results/after/home-1280x800.png` | `visual-results/after/home-1280x800-reference-diff.png` | `visual-results/after/changes/home-1280x800-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
-| 1920x1080 | 58.48% | 58.48% | `visual-results/before/home-1920x1080.png` | `visual-results/after/home-1920x1080.png` | `visual-results/after/home-1920x1080-reference-diff.png` | `visual-results/after/changes/home-1920x1080-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 360x800 | 46.39% | 46.39% | `visual-results/after/home-360x800.png` | `visual-results/after/home-360x800.png` | `visual-results/after/home-360x800-reference-diff.png` | `visual-results/after/changes/home-360x800-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 390x844 | 46.93% | 46.93% | `visual-results/after/home-390x844.png` | `visual-results/after/home-390x844.png` | `visual-results/after/home-390x844-reference-diff.png` | `visual-results/after/changes/home-390x844-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 412x915 | 50.51% | 50.51% | `visual-results/after/home-412x915.png` | `visual-results/after/home-412x915.png` | `visual-results/after/home-412x915-reference-diff.png` | `visual-results/after/changes/home-412x915-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 768x1024 | 58.48% | 58.48% | `visual-results/after/home-768x1024.png` | `visual-results/after/home-768x1024.png` | `visual-results/after/home-768x1024-reference-diff.png` | `visual-results/after/changes/home-768x1024-before-after-diff.png` (0.00%) | 15 blocked resource-load failures |
+| 1280x800 | 61.72% | 61.72% | `visual-results/after/home-1280x800.png` | `visual-results/after/home-1280x800.png` | `visual-results/after/home-1280x800-reference-diff.png` | `visual-results/after/changes/home-1280x800-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 1920x1080 | 58.48% | 58.48% | `visual-results/after/home-1920x1080.png` | `visual-results/after/home-1920x1080.png` | `visual-results/after/home-1920x1080-reference-diff.png` | `visual-results/after/changes/home-1920x1080-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
 
 
 ### `playhub`
@@ -31,12 +60,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 59.14% | 59.14% | `visual-results/before/playhub-360x800.png` | `visual-results/after/playhub-360x800.png` | `visual-results/after/playhub-360x800-reference-diff.png` | `visual-results/after/changes/playhub-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 51.30% | 51.30% | `visual-results/before/playhub-390x844.png` | `visual-results/after/playhub-390x844.png` | `visual-results/after/playhub-390x844-reference-diff.png` | `visual-results/after/changes/playhub-390x844-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
-| 412x915 | 55.55% | 55.55% | `visual-results/before/playhub-412x915.png` | `visual-results/after/playhub-412x915.png` | `visual-results/after/playhub-412x915-reference-diff.png` | `visual-results/after/changes/playhub-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 61.72% | 61.72% | `visual-results/before/playhub-768x1024.png` | `visual-results/after/playhub-768x1024.png` | `visual-results/after/playhub-768x1024-reference-diff.png` | `visual-results/after/changes/playhub-768x1024-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
-| 1280x800 | 63.03% | 63.03% | `visual-results/before/playhub-1280x800.png` | `visual-results/after/playhub-1280x800.png` | `visual-results/after/playhub-1280x800-reference-diff.png` | `visual-results/after/changes/playhub-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 61.72% | 61.72% | `visual-results/before/playhub-1920x1080.png` | `visual-results/after/playhub-1920x1080.png` | `visual-results/after/playhub-1920x1080-reference-diff.png` | `visual-results/after/changes/playhub-1920x1080-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 360x800 | 59.14% | 59.14% | `visual-results/after/playhub-360x800.png` | `visual-results/after/playhub-360x800.png` | `visual-results/after/playhub-360x800-reference-diff.png` | `visual-results/after/changes/playhub-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 51.30% | 51.30% | `visual-results/after/playhub-390x844.png` | `visual-results/after/playhub-390x844.png` | `visual-results/after/playhub-390x844-reference-diff.png` | `visual-results/after/changes/playhub-390x844-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 412x915 | 55.55% | 55.55% | `visual-results/after/playhub-412x915.png` | `visual-results/after/playhub-412x915.png` | `visual-results/after/playhub-412x915-reference-diff.png` | `visual-results/after/changes/playhub-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 61.72% | 61.72% | `visual-results/after/playhub-768x1024.png` | `visual-results/after/playhub-768x1024.png` | `visual-results/after/playhub-768x1024-reference-diff.png` | `visual-results/after/changes/playhub-768x1024-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 1280x800 | 63.03% | 63.03% | `visual-results/after/playhub-1280x800.png` | `visual-results/after/playhub-1280x800.png` | `visual-results/after/playhub-1280x800-reference-diff.png` | `visual-results/after/changes/playhub-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 61.72% | 61.72% | `visual-results/after/playhub-1920x1080.png` | `visual-results/after/playhub-1920x1080.png` | `visual-results/after/playhub-1920x1080-reference-diff.png` | `visual-results/after/changes/playhub-1920x1080-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
 
 
 ### `race`
@@ -47,12 +76,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 29.65% | 30.64% | `visual-results/before/race-360x800.png` | `visual-results/continuation-race/race-360x800.png` | `visual-results/continuation-race/race-360x800-reference-diff.png` | `visual-results/continuation-race/changes/race-360x800-before-after-diff.png` (4.45%) | 27 blocked resource-load failures |
-| 390x844 | 29.01% | 29.03% | `visual-results/before/race-390x844.png` | `visual-results/continuation-race/race-390x844.png` | `visual-results/continuation-race/race-390x844-reference-diff.png` | `visual-results/continuation-race/changes/race-390x844-before-after-diff.png` (3.91%) | 22 blocked resource-load failures |
-| 412x915 | 27.33% | 27.47% | `visual-results/before/race-412x915.png` | `visual-results/continuation-race/race-412x915.png` | `visual-results/continuation-race/race-412x915-reference-diff.png` | `visual-results/continuation-race/changes/race-412x915-before-after-diff.png` (3.48%) | 27 blocked resource-load failures |
-| 768x1024 | 22.20% | 22.33% | `visual-results/before/race-768x1024.png` | `visual-results/continuation-race/race-768x1024.png` | `visual-results/continuation-race/race-768x1024-reference-diff.png` | `visual-results/continuation-race/changes/race-768x1024-before-after-diff.png` (1.36%) | 27 blocked resource-load failures |
-| 1280x800 | 22.20% | 22.34% | `visual-results/before/race-1280x800.png` | `visual-results/continuation-race/race-1280x800.png` | `visual-results/continuation-race/race-1280x800-reference-diff.png` | `visual-results/continuation-race/changes/race-1280x800-before-after-diff.png` (1.04%) | 27 blocked resource-load failures |
-| 1920x1080 | 22.20% | 22.33% | `visual-results/before/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080-reference-diff.png` | `visual-results/continuation-race/changes/race-1920x1080-before-after-diff.png` (0.52%) | 25 blocked resource-load failures |
+| 360x800 | 30.64% | 30.64% | `visual-results/continuation-race/race-360x800.png` | `visual-results/continuation-race/race-360x800.png` | `visual-results/continuation-race/race-360x800-reference-diff.png` | `visual-results/continuation-race/changes/race-360x800-before-after-diff.png` (0.00%) | 27 blocked resource-load failures |
+| 390x844 | 29.03% | 29.03% | `visual-results/continuation-race/race-390x844.png` | `visual-results/continuation-race/race-390x844.png` | `visual-results/continuation-race/race-390x844-reference-diff.png` | `visual-results/continuation-race/changes/race-390x844-before-after-diff.png` (0.00%) | 22 blocked resource-load failures |
+| 412x915 | 27.47% | 27.47% | `visual-results/continuation-race/race-412x915.png` | `visual-results/continuation-race/race-412x915.png` | `visual-results/continuation-race/race-412x915-reference-diff.png` | `visual-results/continuation-race/changes/race-412x915-before-after-diff.png` (0.00%) | 27 blocked resource-load failures |
+| 768x1024 | 22.33% | 22.33% | `visual-results/continuation-race/race-768x1024.png` | `visual-results/continuation-race/race-768x1024.png` | `visual-results/continuation-race/race-768x1024-reference-diff.png` | `visual-results/continuation-race/changes/race-768x1024-before-after-diff.png` (0.00%) | 27 blocked resource-load failures |
+| 1280x800 | 22.34% | 22.34% | `visual-results/continuation-race/race-1280x800.png` | `visual-results/continuation-race/race-1280x800.png` | `visual-results/continuation-race/race-1280x800-reference-diff.png` | `visual-results/continuation-race/changes/race-1280x800-before-after-diff.png` (0.00%) | 27 blocked resource-load failures |
+| 1920x1080 | 22.33% | 22.33% | `visual-results/continuation-race/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080-reference-diff.png` | `visual-results/continuation-race/changes/race-1920x1080-before-after-diff.png` (0.00%) | 25 blocked resource-load failures |
 
 
 ### `rocket`
@@ -63,12 +92,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 10.96% | 10.96% | `visual-results/before/rocket-360x800.png` | `visual-results/after/rocket-360x800.png` | `visual-results/after/rocket-360x800-reference-diff.png` | `visual-results/after/changes/rocket-360x800-before-after-diff.png` (0.00%) | 6 blocked resource-load failures |
-| 390x844 | 10.16% | 10.16% | `visual-results/before/rocket-390x844.png` | `visual-results/after/rocket-390x844.png` | `visual-results/after/rocket-390x844-reference-diff.png` | `visual-results/after/changes/rocket-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 11.22% | 11.22% | `visual-results/before/rocket-412x915.png` | `visual-results/after/rocket-412x915.png` | `visual-results/after/rocket-412x915-reference-diff.png` | `visual-results/after/changes/rocket-412x915-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
-| 768x1024 | 10.55% | 10.55% | `visual-results/before/rocket-768x1024.png` | `visual-results/after/rocket-768x1024.png` | `visual-results/after/rocket-768x1024-reference-diff.png` | `visual-results/after/changes/rocket-768x1024-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
-| 1280x800 | 12.18% | 12.18% | `visual-results/before/rocket-1280x800.png` | `visual-results/after/rocket-1280x800.png` | `visual-results/after/rocket-1280x800-reference-diff.png` | `visual-results/after/changes/rocket-1280x800-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
-| 1920x1080 | 10.56% | 10.56% | `visual-results/before/rocket-1920x1080.png` | `visual-results/after/rocket-1920x1080.png` | `visual-results/after/rocket-1920x1080-reference-diff.png` | `visual-results/after/changes/rocket-1920x1080-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
+| 360x800 | 10.96% | 10.96% | `visual-results/after/rocket-360x800.png` | `visual-results/after/rocket-360x800.png` | `visual-results/after/rocket-360x800-reference-diff.png` | `visual-results/after/changes/rocket-360x800-before-after-diff.png` (0.00%) | 6 blocked resource-load failures |
+| 390x844 | 10.16% | 10.16% | `visual-results/after/rocket-390x844.png` | `visual-results/after/rocket-390x844.png` | `visual-results/after/rocket-390x844-reference-diff.png` | `visual-results/after/changes/rocket-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 11.22% | 11.22% | `visual-results/after/rocket-412x915.png` | `visual-results/after/rocket-412x915.png` | `visual-results/after/rocket-412x915-reference-diff.png` | `visual-results/after/changes/rocket-412x915-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 768x1024 | 10.55% | 10.55% | `visual-results/after/rocket-768x1024.png` | `visual-results/after/rocket-768x1024.png` | `visual-results/after/rocket-768x1024-reference-diff.png` | `visual-results/after/changes/rocket-768x1024-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
+| 1280x800 | 12.18% | 12.18% | `visual-results/after/rocket-1280x800.png` | `visual-results/after/rocket-1280x800.png` | `visual-results/after/rocket-1280x800-reference-diff.png` | `visual-results/after/changes/rocket-1280x800-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
+| 1920x1080 | 10.56% | 10.56% | `visual-results/after/rocket-1920x1080.png` | `visual-results/after/rocket-1920x1080.png` | `visual-results/after/rocket-1920x1080-reference-diff.png` | `visual-results/after/changes/rocket-1920x1080-before-after-diff.png` (0.00%) | 3 blocked resource-load failures |
 
 
 ### `pvphub`
@@ -79,12 +108,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 36.34% | 35.74% | `visual-results/before/pvphub-360x800.png` | `visual-results/after/pvphub-360x800.png` | `visual-results/after/pvphub-360x800-reference-diff.png` | `visual-results/after/changes/pvphub-360x800-before-after-diff.png` (1.18%) | 9 blocked resource-load failures |
-| 390x844 | 22.99% | 25.06% | `visual-results/before/pvphub-390x844.png` | `visual-results/after/pvphub-390x844.png` | `visual-results/after/pvphub-390x844-reference-diff.png` | `visual-results/after/changes/pvphub-390x844-before-after-diff.png` (3.11%) | 9 blocked resource-load failures |
-| 412x915 | 19.45% | 19.45% | `visual-results/before/pvphub-412x915.png` | `visual-results/after/pvphub-412x915.png` | `visual-results/after/pvphub-412x915-reference-diff.png` | `visual-results/after/changes/pvphub-412x915-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
-| 768x1024 | 33.45% | 33.45% | `visual-results/before/pvphub-768x1024.png` | `visual-results/after/pvphub-768x1024.png` | `visual-results/after/pvphub-768x1024-reference-diff.png` | `visual-results/after/changes/pvphub-768x1024-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
-| 1280x800 | 37.82% | 38.24% | `visual-results/before/pvphub-1280x800.png` | `visual-results/after/pvphub-1280x800.png` | `visual-results/after/pvphub-1280x800-reference-diff.png` | `visual-results/after/changes/pvphub-1280x800-before-after-diff.png` (0.30%) | 9 blocked resource-load failures |
-| 1920x1080 | 33.91% | 33.44% | `visual-results/before/pvphub-1920x1080.png` | `visual-results/after/pvphub-1920x1080.png` | `visual-results/after/pvphub-1920x1080-reference-diff.png` | `visual-results/after/changes/pvphub-1920x1080-before-after-diff.png` (0.17%) | 11 blocked resource-load failures |
+| 360x800 | 35.74% | 35.74% | `visual-results/after/pvphub-360x800.png` | `visual-results/after/pvphub-360x800.png` | `visual-results/after/pvphub-360x800-reference-diff.png` | `visual-results/after/changes/pvphub-360x800-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
+| 390x844 | 25.06% | 25.06% | `visual-results/after/pvphub-390x844.png` | `visual-results/after/pvphub-390x844.png` | `visual-results/after/pvphub-390x844-reference-diff.png` | `visual-results/after/changes/pvphub-390x844-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
+| 412x915 | 19.45% | 19.45% | `visual-results/after/pvphub-412x915.png` | `visual-results/after/pvphub-412x915.png` | `visual-results/after/pvphub-412x915-reference-diff.png` | `visual-results/after/changes/pvphub-412x915-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
+| 768x1024 | 33.45% | 33.45% | `visual-results/after/pvphub-768x1024.png` | `visual-results/after/pvphub-768x1024.png` | `visual-results/after/pvphub-768x1024-reference-diff.png` | `visual-results/after/changes/pvphub-768x1024-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
+| 1280x800 | 38.24% | 38.24% | `visual-results/after/pvphub-1280x800.png` | `visual-results/after/pvphub-1280x800.png` | `visual-results/after/pvphub-1280x800-reference-diff.png` | `visual-results/after/changes/pvphub-1280x800-before-after-diff.png` (0.00%) | 9 blocked resource-load failures |
+| 1920x1080 | 33.44% | 33.44% | `visual-results/after/pvphub-1920x1080.png` | `visual-results/after/pvphub-1920x1080.png` | `visual-results/after/pvphub-1920x1080-reference-diff.png` | `visual-results/after/changes/pvphub-1920x1080-before-after-diff.png` (0.00%) | 11 blocked resource-load failures |
 
 
 ### `pvp`
@@ -95,12 +124,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 12.30% | 12.30% | `visual-results/before/pvp-360x800.png` | `visual-results/after/pvp-360x800.png` | `visual-results/after/pvp-360x800-reference-diff.png` | `visual-results/after/changes/pvp-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 12.00% | 12.00% | `visual-results/before/pvp-390x844.png` | `visual-results/after/pvp-390x844.png` | `visual-results/after/pvp-390x844-reference-diff.png` | `visual-results/after/changes/pvp-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 12.12% | 12.12% | `visual-results/before/pvp-412x915.png` | `visual-results/after/pvp-412x915.png` | `visual-results/after/pvp-412x915-reference-diff.png` | `visual-results/after/changes/pvp-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 12.38% | 12.38% | `visual-results/before/pvp-768x1024.png` | `visual-results/after/pvp-768x1024.png` | `visual-results/after/pvp-768x1024-reference-diff.png` | `visual-results/after/changes/pvp-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 10.75% | 10.75% | `visual-results/before/pvp-1280x800.png` | `visual-results/after/pvp-1280x800.png` | `visual-results/after/pvp-1280x800-reference-diff.png` | `visual-results/after/changes/pvp-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 12.40% | 12.40% | `visual-results/before/pvp-1920x1080.png` | `visual-results/after/pvp-1920x1080.png` | `visual-results/after/pvp-1920x1080-reference-diff.png` | `visual-results/after/changes/pvp-1920x1080-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 360x800 | 12.30% | 12.30% | `visual-results/after/pvp-360x800.png` | `visual-results/after/pvp-360x800.png` | `visual-results/after/pvp-360x800-reference-diff.png` | `visual-results/after/changes/pvp-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 12.00% | 12.00% | `visual-results/after/pvp-390x844.png` | `visual-results/after/pvp-390x844.png` | `visual-results/after/pvp-390x844-reference-diff.png` | `visual-results/after/changes/pvp-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 12.12% | 12.12% | `visual-results/after/pvp-412x915.png` | `visual-results/after/pvp-412x915.png` | `visual-results/after/pvp-412x915-reference-diff.png` | `visual-results/after/changes/pvp-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 12.38% | 12.38% | `visual-results/after/pvp-768x1024.png` | `visual-results/after/pvp-768x1024.png` | `visual-results/after/pvp-768x1024-reference-diff.png` | `visual-results/after/changes/pvp-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 10.75% | 10.75% | `visual-results/after/pvp-1280x800.png` | `visual-results/after/pvp-1280x800.png` | `visual-results/after/pvp-1280x800-reference-diff.png` | `visual-results/after/changes/pvp-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 12.40% | 12.40% | `visual-results/after/pvp-1920x1080.png` | `visual-results/after/pvp-1920x1080.png` | `visual-results/after/pvp-1920x1080-reference-diff.png` | `visual-results/after/changes/pvp-1920x1080-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
 
 
 ### `tvt`
@@ -111,12 +140,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 17.26% | 17.26% | `visual-results/before/tvt-360x800.png` | `visual-results/after/tvt-360x800.png` | `visual-results/after/tvt-360x800-reference-diff.png` | `visual-results/after/changes/tvt-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 16.79% | 16.79% | `visual-results/before/tvt-390x844.png` | `visual-results/after/tvt-390x844.png` | `visual-results/after/tvt-390x844-reference-diff.png` | `visual-results/after/changes/tvt-390x844-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
-| 412x915 | 17.19% | 17.19% | `visual-results/before/tvt-412x915.png` | `visual-results/after/tvt-412x915.png` | `visual-results/after/tvt-412x915-reference-diff.png` | `visual-results/after/changes/tvt-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 17.42% | 17.42% | `visual-results/before/tvt-768x1024.png` | `visual-results/after/tvt-768x1024.png` | `visual-results/after/tvt-768x1024-reference-diff.png` | `visual-results/after/changes/tvt-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 14.85% | 14.85% | `visual-results/before/tvt-1280x800.png` | `visual-results/after/tvt-1280x800.png` | `visual-results/after/tvt-1280x800-reference-diff.png` | `visual-results/after/changes/tvt-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 17.42% | 17.42% | `visual-results/before/tvt-1920x1080.png` | `visual-results/after/tvt-1920x1080.png` | `visual-results/after/tvt-1920x1080-reference-diff.png` | `visual-results/after/changes/tvt-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 17.26% | 17.26% | `visual-results/after/tvt-360x800.png` | `visual-results/after/tvt-360x800.png` | `visual-results/after/tvt-360x800-reference-diff.png` | `visual-results/after/changes/tvt-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 16.79% | 16.79% | `visual-results/after/tvt-390x844.png` | `visual-results/after/tvt-390x844.png` | `visual-results/after/tvt-390x844-reference-diff.png` | `visual-results/after/changes/tvt-390x844-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 412x915 | 17.19% | 17.19% | `visual-results/after/tvt-412x915.png` | `visual-results/after/tvt-412x915.png` | `visual-results/after/tvt-412x915-reference-diff.png` | `visual-results/after/changes/tvt-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 17.42% | 17.42% | `visual-results/after/tvt-768x1024.png` | `visual-results/after/tvt-768x1024.png` | `visual-results/after/tvt-768x1024-reference-diff.png` | `visual-results/after/changes/tvt-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 14.85% | 14.85% | `visual-results/after/tvt-1280x800.png` | `visual-results/after/tvt-1280x800.png` | `visual-results/after/tvt-1280x800-reference-diff.png` | `visual-results/after/changes/tvt-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 17.42% | 17.42% | `visual-results/after/tvt-1920x1080.png` | `visual-results/after/tvt-1920x1080.png` | `visual-results/after/tvt-1920x1080-reference-diff.png` | `visual-results/after/changes/tvt-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `upgrade`
@@ -127,12 +156,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 14.58% | 14.58% | `visual-results/before/upgrade-360x800.png` | `visual-results/after/upgrade-360x800.png` | `visual-results/after/upgrade-360x800-reference-diff.png` | `visual-results/after/changes/upgrade-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 13.53% | 13.53% | `visual-results/before/upgrade-390x844.png` | `visual-results/after/upgrade-390x844.png` | `visual-results/after/upgrade-390x844-reference-diff.png` | `visual-results/after/changes/upgrade-390x844-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
-| 412x915 | 12.04% | 12.04% | `visual-results/before/upgrade-412x915.png` | `visual-results/after/upgrade-412x915.png` | `visual-results/after/upgrade-412x915-reference-diff.png` | `visual-results/after/changes/upgrade-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 5.85% | 5.85% | `visual-results/before/upgrade-768x1024.png` | `visual-results/after/upgrade-768x1024.png` | `visual-results/after/upgrade-768x1024-reference-diff.png` | `visual-results/after/changes/upgrade-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 6.19% | 6.19% | `visual-results/before/upgrade-1280x800.png` | `visual-results/after/upgrade-1280x800.png` | `visual-results/after/upgrade-1280x800-reference-diff.png` | `visual-results/after/changes/upgrade-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 5.83% | 5.83% | `visual-results/before/upgrade-1920x1080.png` | `visual-results/after/upgrade-1920x1080.png` | `visual-results/after/upgrade-1920x1080-reference-diff.png` | `visual-results/after/changes/upgrade-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 14.58% | 14.58% | `visual-results/after/upgrade-360x800.png` | `visual-results/after/upgrade-360x800.png` | `visual-results/after/upgrade-360x800-reference-diff.png` | `visual-results/after/changes/upgrade-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 13.53% | 13.53% | `visual-results/after/upgrade-390x844.png` | `visual-results/after/upgrade-390x844.png` | `visual-results/after/upgrade-390x844-reference-diff.png` | `visual-results/after/changes/upgrade-390x844-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 412x915 | 12.04% | 12.04% | `visual-results/after/upgrade-412x915.png` | `visual-results/after/upgrade-412x915.png` | `visual-results/after/upgrade-412x915-reference-diff.png` | `visual-results/after/changes/upgrade-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 5.85% | 5.85% | `visual-results/after/upgrade-768x1024.png` | `visual-results/after/upgrade-768x1024.png` | `visual-results/after/upgrade-768x1024-reference-diff.png` | `visual-results/after/changes/upgrade-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 6.19% | 6.19% | `visual-results/after/upgrade-1280x800.png` | `visual-results/after/upgrade-1280x800.png` | `visual-results/after/upgrade-1280x800-reference-diff.png` | `visual-results/after/changes/upgrade-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 5.83% | 5.83% | `visual-results/after/upgrade-1920x1080.png` | `visual-results/after/upgrade-1920x1080.png` | `visual-results/after/upgrade-1920x1080-reference-diff.png` | `visual-results/after/changes/upgrade-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `mines`
@@ -143,12 +172,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 7.81% | 7.81% | `visual-results/before/mines-360x800.png` | `visual-results/after/mines-360x800.png` | `visual-results/after/mines-360x800-reference-diff.png` | `visual-results/after/changes/mines-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 5.52% | 5.52% | `visual-results/before/mines-390x844.png` | `visual-results/after/mines-390x844.png` | `visual-results/after/mines-390x844-reference-diff.png` | `visual-results/after/changes/mines-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 6.42% | 6.42% | `visual-results/before/mines-412x915.png` | `visual-results/after/mines-412x915.png` | `visual-results/after/mines-412x915-reference-diff.png` | `visual-results/after/changes/mines-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 11.48% | 11.48% | `visual-results/before/mines-768x1024.png` | `visual-results/after/mines-768x1024.png` | `visual-results/after/mines-768x1024-reference-diff.png` | `visual-results/after/changes/mines-768x1024-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
-| 1280x800 | 12.34% | 12.34% | `visual-results/before/mines-1280x800.png` | `visual-results/after/mines-1280x800.png` | `visual-results/after/mines-1280x800-reference-diff.png` | `visual-results/after/changes/mines-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 11.17% | 11.17% | `visual-results/before/mines-1920x1080.png` | `visual-results/after/mines-1920x1080.png` | `visual-results/after/mines-1920x1080-reference-diff.png` | `visual-results/after/changes/mines-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 7.81% | 7.81% | `visual-results/after/mines-360x800.png` | `visual-results/after/mines-360x800.png` | `visual-results/after/mines-360x800-reference-diff.png` | `visual-results/after/changes/mines-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 5.52% | 5.52% | `visual-results/after/mines-390x844.png` | `visual-results/after/mines-390x844.png` | `visual-results/after/mines-390x844-reference-diff.png` | `visual-results/after/changes/mines-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 6.42% | 6.42% | `visual-results/after/mines-412x915.png` | `visual-results/after/mines-412x915.png` | `visual-results/after/mines-412x915-reference-diff.png` | `visual-results/after/changes/mines-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 11.48% | 11.48% | `visual-results/after/mines-768x1024.png` | `visual-results/after/mines-768x1024.png` | `visual-results/after/mines-768x1024-reference-diff.png` | `visual-results/after/changes/mines-768x1024-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 1280x800 | 12.34% | 12.34% | `visual-results/after/mines-1280x800.png` | `visual-results/after/mines-1280x800.png` | `visual-results/after/mines-1280x800-reference-diff.png` | `visual-results/after/changes/mines-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 11.17% | 11.17% | `visual-results/after/mines-1920x1080.png` | `visual-results/after/mines-1920x1080.png` | `visual-results/after/mines-1920x1080-reference-diff.png` | `visual-results/after/changes/mines-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `spins`
@@ -159,12 +188,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 35.29% | 35.29% | `visual-results/before/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-360x800-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
-| 390x844 | 32.54% | 32.54% | `visual-results/before/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844-reference-diff.png` | `visual-results/continuation-spins/changes/spins-390x844-before-after-diff.png` (0.00%) | 31 blocked resource-load failures |
-| 412x915 | 31.05% | 31.05% | `visual-results/before/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915-reference-diff.png` | `visual-results/continuation-spins/changes/spins-412x915-before-after-diff.png` (0.00%) | 41 blocked resource-load failures |
-| 768x1024 | 28.99% | 28.99% | `visual-results/before/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024-reference-diff.png` | `visual-results/continuation-spins/changes/spins-768x1024-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
-| 1280x800 | 34.62% | 34.62% | `visual-results/before/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1280x800-before-after-diff.png` (0.00%) | 44 blocked resource-load failures |
-| 1920x1080 | 28.99% | 28.99% | `visual-results/before/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1920x1080-before-after-diff.png` (0.00%) | 42 blocked resource-load failures |
+| 360x800 | 35.29% | 35.29% | `visual-results/continuation-spins/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-360x800-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
+| 390x844 | 32.54% | 32.54% | `visual-results/continuation-spins/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844-reference-diff.png` | `visual-results/continuation-spins/changes/spins-390x844-before-after-diff.png` (0.00%) | 31 blocked resource-load failures |
+| 412x915 | 31.05% | 31.05% | `visual-results/continuation-spins/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915-reference-diff.png` | `visual-results/continuation-spins/changes/spins-412x915-before-after-diff.png` (0.00%) | 41 blocked resource-load failures |
+| 768x1024 | 28.99% | 28.99% | `visual-results/continuation-spins/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024-reference-diff.png` | `visual-results/continuation-spins/changes/spins-768x1024-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
+| 1280x800 | 34.62% | 34.62% | `visual-results/continuation-spins/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1280x800-before-after-diff.png` (0.00%) | 44 blocked resource-load failures |
+| 1920x1080 | 28.99% | 28.99% | `visual-results/continuation-spins/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1920x1080-before-after-diff.png` (0.00%) | 42 blocked resource-load failures |
 
 
 ### `plinko`
@@ -175,12 +204,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 27.57% | 27.57% | `visual-results/before/plinko-360x800.png` | `visual-results/after/plinko-360x800.png` | `visual-results/after/plinko-360x800-reference-diff.png` | `visual-results/after/changes/plinko-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 25.97% | 25.97% | `visual-results/before/plinko-390x844.png` | `visual-results/after/plinko-390x844.png` | `visual-results/after/plinko-390x844-reference-diff.png` | `visual-results/after/changes/plinko-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 26.45% | 26.45% | `visual-results/before/plinko-412x915.png` | `visual-results/after/plinko-412x915.png` | `visual-results/after/plinko-412x915-reference-diff.png` | `visual-results/after/changes/plinko-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 25.59% | 25.59% | `visual-results/before/plinko-768x1024.png` | `visual-results/after/plinko-768x1024.png` | `visual-results/after/plinko-768x1024-reference-diff.png` | `visual-results/after/changes/plinko-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 25.39% | 25.39% | `visual-results/before/plinko-1280x800.png` | `visual-results/after/plinko-1280x800.png` | `visual-results/after/plinko-1280x800-reference-diff.png` | `visual-results/after/changes/plinko-1280x800-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
-| 1920x1080 | 24.99% | 24.99% | `visual-results/before/plinko-1920x1080.png` | `visual-results/after/plinko-1920x1080.png` | `visual-results/after/plinko-1920x1080-reference-diff.png` | `visual-results/after/changes/plinko-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 27.57% | 27.57% | `visual-results/after/plinko-360x800.png` | `visual-results/after/plinko-360x800.png` | `visual-results/after/plinko-360x800-reference-diff.png` | `visual-results/after/changes/plinko-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 25.97% | 25.97% | `visual-results/after/plinko-390x844.png` | `visual-results/after/plinko-390x844.png` | `visual-results/after/plinko-390x844-reference-diff.png` | `visual-results/after/changes/plinko-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 26.45% | 26.45% | `visual-results/after/plinko-412x915.png` | `visual-results/after/plinko-412x915.png` | `visual-results/after/plinko-412x915-reference-diff.png` | `visual-results/after/changes/plinko-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 25.59% | 25.59% | `visual-results/after/plinko-768x1024.png` | `visual-results/after/plinko-768x1024.png` | `visual-results/after/plinko-768x1024-reference-diff.png` | `visual-results/after/changes/plinko-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 25.39% | 25.39% | `visual-results/after/plinko-1280x800.png` | `visual-results/after/plinko-1280x800.png` | `visual-results/after/plinko-1280x800-reference-diff.png` | `visual-results/after/changes/plinko-1280x800-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 1920x1080 | 24.99% | 24.99% | `visual-results/after/plinko-1920x1080.png` | `visual-results/after/plinko-1920x1080.png` | `visual-results/after/plinko-1920x1080-reference-diff.png` | `visual-results/after/changes/plinko-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `dice`
@@ -191,12 +220,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 17.80% | 17.80% | `visual-results/before/dice-360x800.png` | `visual-results/after/dice-360x800.png` | `visual-results/after/dice-360x800-reference-diff.png` | `visual-results/after/changes/dice-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 16.74% | 16.74% | `visual-results/before/dice-390x844.png` | `visual-results/after/dice-390x844.png` | `visual-results/after/dice-390x844-reference-diff.png` | `visual-results/after/changes/dice-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 18.07% | 18.07% | `visual-results/before/dice-412x915.png` | `visual-results/after/dice-412x915.png` | `visual-results/after/dice-412x915-reference-diff.png` | `visual-results/after/changes/dice-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 15.25% | 15.25% | `visual-results/before/dice-768x1024.png` | `visual-results/after/dice-768x1024.png` | `visual-results/after/dice-768x1024-reference-diff.png` | `visual-results/after/changes/dice-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 15.79% | 15.79% | `visual-results/before/dice-1280x800.png` | `visual-results/after/dice-1280x800.png` | `visual-results/after/dice-1280x800-reference-diff.png` | `visual-results/after/changes/dice-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 15.40% | 15.40% | `visual-results/before/dice-1920x1080.png` | `visual-results/after/dice-1920x1080.png` | `visual-results/after/dice-1920x1080-reference-diff.png` | `visual-results/after/changes/dice-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 17.80% | 17.80% | `visual-results/after/dice-360x800.png` | `visual-results/after/dice-360x800.png` | `visual-results/after/dice-360x800-reference-diff.png` | `visual-results/after/changes/dice-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 16.74% | 16.74% | `visual-results/after/dice-390x844.png` | `visual-results/after/dice-390x844.png` | `visual-results/after/dice-390x844-reference-diff.png` | `visual-results/after/changes/dice-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 18.07% | 18.07% | `visual-results/after/dice-412x915.png` | `visual-results/after/dice-412x915.png` | `visual-results/after/dice-412x915-reference-diff.png` | `visual-results/after/changes/dice-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 15.25% | 15.25% | `visual-results/after/dice-768x1024.png` | `visual-results/after/dice-768x1024.png` | `visual-results/after/dice-768x1024-reference-diff.png` | `visual-results/after/changes/dice-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 15.79% | 15.79% | `visual-results/after/dice-1280x800.png` | `visual-results/after/dice-1280x800.png` | `visual-results/after/dice-1280x800-reference-diff.png` | `visual-results/after/changes/dice-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 15.40% | 15.40% | `visual-results/after/dice-1920x1080.png` | `visual-results/after/dice-1920x1080.png` | `visual-results/after/dice-1920x1080-reference-diff.png` | `visual-results/after/changes/dice-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `crafts`
@@ -207,12 +236,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 12.53% | 12.53% | `visual-results/before/crafts-360x800.png` | `visual-results/after/crafts-360x800.png` | `visual-results/after/crafts-360x800-reference-diff.png` | `visual-results/after/changes/crafts-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 11.39% | 11.39% | `visual-results/before/crafts-390x844.png` | `visual-results/after/crafts-390x844.png` | `visual-results/after/crafts-390x844-reference-diff.png` | `visual-results/after/changes/crafts-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 10.71% | 10.71% | `visual-results/before/crafts-412x915.png` | `visual-results/after/crafts-412x915.png` | `visual-results/after/crafts-412x915-reference-diff.png` | `visual-results/after/changes/crafts-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 13.75% | 13.75% | `visual-results/before/crafts-768x1024.png` | `visual-results/after/crafts-768x1024.png` | `visual-results/after/crafts-768x1024-reference-diff.png` | `visual-results/after/changes/crafts-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 13.88% | 13.88% | `visual-results/before/crafts-1280x800.png` | `visual-results/after/crafts-1280x800.png` | `visual-results/after/crafts-1280x800-reference-diff.png` | `visual-results/after/changes/crafts-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 13.73% | 13.73% | `visual-results/before/crafts-1920x1080.png` | `visual-results/after/crafts-1920x1080.png` | `visual-results/after/crafts-1920x1080-reference-diff.png` | `visual-results/after/changes/crafts-1920x1080-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 360x800 | 12.53% | 12.53% | `visual-results/after/crafts-360x800.png` | `visual-results/after/crafts-360x800.png` | `visual-results/after/crafts-360x800-reference-diff.png` | `visual-results/after/changes/crafts-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 11.39% | 11.39% | `visual-results/after/crafts-390x844.png` | `visual-results/after/crafts-390x844.png` | `visual-results/after/crafts-390x844-reference-diff.png` | `visual-results/after/changes/crafts-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 10.71% | 10.71% | `visual-results/after/crafts-412x915.png` | `visual-results/after/crafts-412x915.png` | `visual-results/after/crafts-412x915-reference-diff.png` | `visual-results/after/changes/crafts-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 13.75% | 13.75% | `visual-results/after/crafts-768x1024.png` | `visual-results/after/crafts-768x1024.png` | `visual-results/after/crafts-768x1024-reference-diff.png` | `visual-results/after/changes/crafts-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 13.88% | 13.88% | `visual-results/after/crafts-1280x800.png` | `visual-results/after/crafts-1280x800.png` | `visual-results/after/crafts-1280x800-reference-diff.png` | `visual-results/after/changes/crafts-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 13.73% | 13.73% | `visual-results/after/crafts-1920x1080.png` | `visual-results/after/crafts-1920x1080.png` | `visual-results/after/crafts-1920x1080-reference-diff.png` | `visual-results/after/changes/crafts-1920x1080-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
 
 
 ### `backpack`
@@ -223,12 +252,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 20.39% | 20.39% | `visual-results/before/backpack-360x800.png` | `visual-results/after/backpack-360x800.png` | `visual-results/after/backpack-360x800-reference-diff.png` | `visual-results/after/changes/backpack-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 10.58% | 10.58% | `visual-results/before/backpack-390x844.png` | `visual-results/after/backpack-390x844.png` | `visual-results/after/backpack-390x844-reference-diff.png` | `visual-results/after/changes/backpack-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 13.10% | 13.10% | `visual-results/before/backpack-412x915.png` | `visual-results/after/backpack-412x915.png` | `visual-results/after/backpack-412x915-reference-diff.png` | `visual-results/after/changes/backpack-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 21.10% | 21.10% | `visual-results/before/backpack-768x1024.png` | `visual-results/after/backpack-768x1024.png` | `visual-results/after/backpack-768x1024-reference-diff.png` | `visual-results/after/changes/backpack-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 26.48% | 26.48% | `visual-results/before/backpack-1280x800.png` | `visual-results/after/backpack-1280x800.png` | `visual-results/after/backpack-1280x800-reference-diff.png` | `visual-results/after/changes/backpack-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 21.08% | 21.08% | `visual-results/before/backpack-1920x1080.png` | `visual-results/after/backpack-1920x1080.png` | `visual-results/after/backpack-1920x1080-reference-diff.png` | `visual-results/after/changes/backpack-1920x1080-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 360x800 | 20.39% | 20.39% | `visual-results/after/backpack-360x800.png` | `visual-results/after/backpack-360x800.png` | `visual-results/after/backpack-360x800-reference-diff.png` | `visual-results/after/changes/backpack-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 10.58% | 10.58% | `visual-results/after/backpack-390x844.png` | `visual-results/after/backpack-390x844.png` | `visual-results/after/backpack-390x844-reference-diff.png` | `visual-results/after/changes/backpack-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 13.10% | 13.10% | `visual-results/after/backpack-412x915.png` | `visual-results/after/backpack-412x915.png` | `visual-results/after/backpack-412x915-reference-diff.png` | `visual-results/after/changes/backpack-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 21.10% | 21.10% | `visual-results/after/backpack-768x1024.png` | `visual-results/after/backpack-768x1024.png` | `visual-results/after/backpack-768x1024-reference-diff.png` | `visual-results/after/changes/backpack-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 26.48% | 26.48% | `visual-results/after/backpack-1280x800.png` | `visual-results/after/backpack-1280x800.png` | `visual-results/after/backpack-1280x800-reference-diff.png` | `visual-results/after/changes/backpack-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 21.08% | 21.08% | `visual-results/after/backpack-1920x1080.png` | `visual-results/after/backpack-1920x1080.png` | `visual-results/after/backpack-1920x1080-reference-diff.png` | `visual-results/after/changes/backpack-1920x1080-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
 
 
 ### `invite`
@@ -239,12 +268,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 16.12% | 16.12% | `visual-results/before/invite-360x800.png` | `visual-results/after/invite-360x800.png` | `visual-results/after/invite-360x800-reference-diff.png` | `visual-results/after/changes/invite-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 14.54% | 14.54% | `visual-results/before/invite-390x844.png` | `visual-results/after/invite-390x844.png` | `visual-results/after/invite-390x844-reference-diff.png` | `visual-results/after/changes/invite-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 15.00% | 15.00% | `visual-results/before/invite-412x915.png` | `visual-results/after/invite-412x915.png` | `visual-results/after/invite-412x915-reference-diff.png` | `visual-results/after/changes/invite-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 14.05% | 14.05% | `visual-results/before/invite-768x1024.png` | `visual-results/after/invite-768x1024.png` | `visual-results/after/invite-768x1024-reference-diff.png` | `visual-results/after/changes/invite-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 15.51% | 15.51% | `visual-results/before/invite-1280x800.png` | `visual-results/after/invite-1280x800.png` | `visual-results/after/invite-1280x800-reference-diff.png` | `visual-results/after/changes/invite-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 14.03% | 14.03% | `visual-results/before/invite-1920x1080.png` | `visual-results/after/invite-1920x1080.png` | `visual-results/after/invite-1920x1080-reference-diff.png` | `visual-results/after/changes/invite-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 16.12% | 16.12% | `visual-results/after/invite-360x800.png` | `visual-results/after/invite-360x800.png` | `visual-results/after/invite-360x800-reference-diff.png` | `visual-results/after/changes/invite-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 14.54% | 14.54% | `visual-results/after/invite-390x844.png` | `visual-results/after/invite-390x844.png` | `visual-results/after/invite-390x844-reference-diff.png` | `visual-results/after/changes/invite-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 15.00% | 15.00% | `visual-results/after/invite-412x915.png` | `visual-results/after/invite-412x915.png` | `visual-results/after/invite-412x915-reference-diff.png` | `visual-results/after/changes/invite-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 14.05% | 14.05% | `visual-results/after/invite-768x1024.png` | `visual-results/after/invite-768x1024.png` | `visual-results/after/invite-768x1024-reference-diff.png` | `visual-results/after/changes/invite-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 15.51% | 15.51% | `visual-results/after/invite-1280x800.png` | `visual-results/after/invite-1280x800.png` | `visual-results/after/invite-1280x800-reference-diff.png` | `visual-results/after/changes/invite-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 14.03% | 14.03% | `visual-results/after/invite-1920x1080.png` | `visual-results/after/invite-1920x1080.png` | `visual-results/after/invite-1920x1080-reference-diff.png` | `visual-results/after/changes/invite-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `leader`
@@ -255,12 +284,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 28.52% | 28.50% | `visual-results/before/leader-360x800.png` | `visual-results/after/leader-360x800.png` | `visual-results/after/leader-360x800-reference-diff.png` | `visual-results/after/changes/leader-360x800-before-after-diff.png` (0.08%) | 2 blocked resource-load failures |
-| 390x844 | 25.62% | 25.63% | `visual-results/before/leader-390x844.png` | `visual-results/after/leader-390x844.png` | `visual-results/after/leader-390x844-reference-diff.png` | `visual-results/after/changes/leader-390x844-before-after-diff.png` (0.05%) | 6 blocked resource-load failures |
-| 412x915 | 25.05% | 25.04% | `visual-results/before/leader-412x915.png` | `visual-results/after/leader-412x915.png` | `visual-results/after/leader-412x915-reference-diff.png` | `visual-results/after/changes/leader-412x915-before-after-diff.png` (0.05%) | route active; no local image/runtime failure |
-| 768x1024 | 29.28% | 29.27% | `visual-results/before/leader-768x1024.png` | `visual-results/after/leader-768x1024.png` | `visual-results/after/leader-768x1024-reference-diff.png` | `visual-results/after/changes/leader-768x1024-before-after-diff.png` (0.03%) | route active; no local image/runtime failure |
-| 1280x800 | 30.51% | 30.53% | `visual-results/before/leader-1280x800.png` | `visual-results/after/leader-1280x800.png` | `visual-results/after/leader-1280x800-reference-diff.png` | `visual-results/after/changes/leader-1280x800-before-after-diff.png` (0.02%) | route active; no local image/runtime failure |
-| 1920x1080 | 28.21% | 28.20% | `visual-results/before/leader-1920x1080.png` | `visual-results/after/leader-1920x1080.png` | `visual-results/after/leader-1920x1080-reference-diff.png` | `visual-results/after/changes/leader-1920x1080-before-after-diff.png` (0.01%) | route active; no local image/runtime failure |
+| 360x800 | 28.50% | 28.50% | `visual-results/after/leader-360x800.png` | `visual-results/after/leader-360x800.png` | `visual-results/after/leader-360x800-reference-diff.png` | `visual-results/after/changes/leader-360x800-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 390x844 | 25.63% | 25.63% | `visual-results/after/leader-390x844.png` | `visual-results/after/leader-390x844.png` | `visual-results/after/leader-390x844-reference-diff.png` | `visual-results/after/changes/leader-390x844-before-after-diff.png` (0.00%) | 6 blocked resource-load failures |
+| 412x915 | 25.04% | 25.04% | `visual-results/after/leader-412x915.png` | `visual-results/after/leader-412x915.png` | `visual-results/after/leader-412x915-reference-diff.png` | `visual-results/after/changes/leader-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 29.27% | 29.27% | `visual-results/after/leader-768x1024.png` | `visual-results/after/leader-768x1024.png` | `visual-results/after/leader-768x1024-reference-diff.png` | `visual-results/after/changes/leader-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 30.53% | 30.53% | `visual-results/after/leader-1280x800.png` | `visual-results/after/leader-1280x800.png` | `visual-results/after/leader-1280x800-reference-diff.png` | `visual-results/after/changes/leader-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 28.20% | 28.20% | `visual-results/after/leader-1920x1080.png` | `visual-results/after/leader-1920x1080.png` | `visual-results/after/leader-1920x1080-reference-diff.png` | `visual-results/after/changes/leader-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `earn`
@@ -271,12 +300,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 15.80% | 15.80% | `visual-results/before/earn-360x800.png` | `visual-results/after/earn-360x800.png` | `visual-results/after/earn-360x800-reference-diff.png` | `visual-results/after/changes/earn-360x800-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
-| 390x844 | 14.76% | 14.76% | `visual-results/before/earn-390x844.png` | `visual-results/after/earn-390x844.png` | `visual-results/after/earn-390x844-reference-diff.png` | `visual-results/after/changes/earn-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 15.39% | 15.39% | `visual-results/before/earn-412x915.png` | `visual-results/after/earn-412x915.png` | `visual-results/after/earn-412x915-reference-diff.png` | `visual-results/after/changes/earn-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 768x1024 | 12.49% | 12.49% | `visual-results/before/earn-768x1024.png` | `visual-results/after/earn-768x1024.png` | `visual-results/after/earn-768x1024-reference-diff.png` | `visual-results/after/changes/earn-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 13.03% | 13.03% | `visual-results/before/earn-1280x800.png` | `visual-results/after/earn-1280x800.png` | `visual-results/after/earn-1280x800-reference-diff.png` | `visual-results/after/changes/earn-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 12.49% | 12.49% | `visual-results/before/earn-1920x1080.png` | `visual-results/after/earn-1920x1080.png` | `visual-results/after/earn-1920x1080-reference-diff.png` | `visual-results/after/changes/earn-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 15.80% | 15.80% | `visual-results/after/earn-360x800.png` | `visual-results/after/earn-360x800.png` | `visual-results/after/earn-360x800-reference-diff.png` | `visual-results/after/changes/earn-360x800-before-after-diff.png` (0.00%) | 4 blocked resource-load failures |
+| 390x844 | 14.76% | 14.76% | `visual-results/after/earn-390x844.png` | `visual-results/after/earn-390x844.png` | `visual-results/after/earn-390x844-reference-diff.png` | `visual-results/after/changes/earn-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 15.39% | 15.39% | `visual-results/after/earn-412x915.png` | `visual-results/after/earn-412x915.png` | `visual-results/after/earn-412x915-reference-diff.png` | `visual-results/after/changes/earn-412x915-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 768x1024 | 12.49% | 12.49% | `visual-results/after/earn-768x1024.png` | `visual-results/after/earn-768x1024.png` | `visual-results/after/earn-768x1024-reference-diff.png` | `visual-results/after/changes/earn-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 13.03% | 13.03% | `visual-results/after/earn-1280x800.png` | `visual-results/after/earn-1280x800.png` | `visual-results/after/earn-1280x800-reference-diff.png` | `visual-results/after/changes/earn-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 12.49% | 12.49% | `visual-results/after/earn-1920x1080.png` | `visual-results/after/earn-1920x1080.png` | `visual-results/after/earn-1920x1080-reference-diff.png` | `visual-results/after/changes/earn-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `profile`
@@ -287,12 +316,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 19.55% | 19.55% | `visual-results/before/profile-360x800.png` | `visual-results/after/profile-360x800.png` | `visual-results/after/profile-360x800-reference-diff.png` | `visual-results/after/changes/profile-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 390x844 | 18.64% | 18.64% | `visual-results/before/profile-390x844.png` | `visual-results/after/profile-390x844.png` | `visual-results/after/profile-390x844-reference-diff.png` | `visual-results/after/changes/profile-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 412x915 | 20.33% | 20.33% | `visual-results/before/profile-412x915.png` | `visual-results/after/profile-412x915.png` | `visual-results/after/profile-412x915-reference-diff.png` | `visual-results/after/changes/profile-412x915-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
-| 768x1024 | 22.27% | 22.27% | `visual-results/before/profile-768x1024.png` | `visual-results/after/profile-768x1024.png` | `visual-results/after/profile-768x1024-reference-diff.png` | `visual-results/after/changes/profile-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1280x800 | 24.92% | 24.92% | `visual-results/before/profile-1280x800.png` | `visual-results/after/profile-1280x800.png` | `visual-results/after/profile-1280x800-reference-diff.png` | `visual-results/after/changes/profile-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
-| 1920x1080 | 22.27% | 22.27% | `visual-results/before/profile-1920x1080.png` | `visual-results/after/profile-1920x1080.png` | `visual-results/after/profile-1920x1080-reference-diff.png` | `visual-results/after/changes/profile-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 360x800 | 19.55% | 19.55% | `visual-results/after/profile-360x800.png` | `visual-results/after/profile-360x800.png` | `visual-results/after/profile-360x800-reference-diff.png` | `visual-results/after/changes/profile-360x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 390x844 | 18.64% | 18.64% | `visual-results/after/profile-390x844.png` | `visual-results/after/profile-390x844.png` | `visual-results/after/profile-390x844-reference-diff.png` | `visual-results/after/changes/profile-390x844-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 412x915 | 20.33% | 20.33% | `visual-results/after/profile-412x915.png` | `visual-results/after/profile-412x915.png` | `visual-results/after/profile-412x915-reference-diff.png` | `visual-results/after/changes/profile-412x915-before-after-diff.png` (0.00%) | 2 blocked resource-load failures |
+| 768x1024 | 22.27% | 22.27% | `visual-results/after/profile-768x1024.png` | `visual-results/after/profile-768x1024.png` | `visual-results/after/profile-768x1024-reference-diff.png` | `visual-results/after/changes/profile-768x1024-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1280x800 | 24.92% | 24.92% | `visual-results/after/profile-1280x800.png` | `visual-results/after/profile-1280x800.png` | `visual-results/after/profile-1280x800-reference-diff.png` | `visual-results/after/changes/profile-1280x800-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
+| 1920x1080 | 22.27% | 22.27% | `visual-results/after/profile-1920x1080.png` | `visual-results/after/profile-1920x1080.png` | `visual-results/after/profile-1920x1080-reference-diff.png` | `visual-results/after/changes/profile-1920x1080-before-after-diff.png` (0.00%) | route active; no local image/runtime failure |
 
 
 ### `settings`
@@ -303,12 +332,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | Not measured | Not measured | `visual-results/before/settings-360x800.png` | `visual-results/continuation-settings/settings-360x800.png` | — | `visual-results/continuation-settings/changes/settings-360x800-before-after-diff.png` (0.97%) | 19 blocked resource-load failures |
-| 390x844 | Not measured | Not measured | `visual-results/before/settings-390x844.png` | `visual-results/continuation-settings/settings-390x844.png` | — | `visual-results/continuation-settings/changes/settings-390x844-before-after-diff.png` (0.92%) | 13 blocked resource-load failures |
-| 412x915 | Not measured | Not measured | `visual-results/before/settings-412x915.png` | `visual-results/continuation-settings/settings-412x915.png` | — | `visual-results/continuation-settings/changes/settings-412x915-before-after-diff.png` (0.98%) | 19 blocked resource-load failures |
-| 768x1024 | Not measured | Not measured | `visual-results/before/settings-768x1024.png` | `visual-results/continuation-settings/settings-768x1024.png` | — | `visual-results/continuation-settings/changes/settings-768x1024-before-after-diff.png` (0.54%) | 19 blocked resource-load failures |
-| 1280x800 | Not measured | Not measured | `visual-results/before/settings-1280x800.png` | `visual-results/continuation-settings/settings-1280x800.png` | — | `visual-results/continuation-settings/changes/settings-1280x800-before-after-diff.png` (0.41%) | 19 blocked resource-load failures |
-| 1920x1080 | Not measured | Not measured | `visual-results/before/settings-1920x1080.png` | `visual-results/continuation-settings/settings-1920x1080.png` | — | `visual-results/continuation-settings/changes/settings-1920x1080-before-after-diff.png` (0.20%) | 19 blocked resource-load failures |
+| 360x800 | Not measured | Not measured | `visual-results/continuation-settings/settings-360x800.png` | `visual-results/continuation-settings/settings-360x800.png` | — | `visual-results/continuation-settings/changes/settings-360x800-before-after-diff.png` (0.00%) | 19 blocked resource-load failures |
+| 390x844 | Not measured | Not measured | `visual-results/continuation-settings/settings-390x844.png` | `visual-results/continuation-settings/settings-390x844.png` | — | `visual-results/continuation-settings/changes/settings-390x844-before-after-diff.png` (0.00%) | 13 blocked resource-load failures |
+| 412x915 | Not measured | Not measured | `visual-results/continuation-settings/settings-412x915.png` | `visual-results/continuation-settings/settings-412x915.png` | — | `visual-results/continuation-settings/changes/settings-412x915-before-after-diff.png` (0.00%) | 19 blocked resource-load failures |
+| 768x1024 | Not measured | Not measured | `visual-results/continuation-settings/settings-768x1024.png` | `visual-results/continuation-settings/settings-768x1024.png` | — | `visual-results/continuation-settings/changes/settings-768x1024-before-after-diff.png` (0.00%) | 19 blocked resource-load failures |
+| 1280x800 | Not measured | Not measured | `visual-results/continuation-settings/settings-1280x800.png` | `visual-results/continuation-settings/settings-1280x800.png` | — | `visual-results/continuation-settings/changes/settings-1280x800-before-after-diff.png` (0.00%) | 19 blocked resource-load failures |
+| 1920x1080 | Not measured | Not measured | `visual-results/continuation-settings/settings-1920x1080.png` | `visual-results/continuation-settings/settings-1920x1080.png` | — | `visual-results/continuation-settings/changes/settings-1920x1080-before-after-diff.png` (0.00%) | 19 blocked resource-load failures |
 
 
 ## Navigation checks
@@ -352,12 +381,12 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Explicit loading UI |
 |---|---:|---:|---|---|---|---|---:|
-| 360x800 | 45.36% | 0.54% | `visual-results/before/loading-360x800.png` | `visual-results/after/loading-360x800.png` | `visual-results/after/loading-360x800-diff.png` | `visual-results/after/changes/loading-360x800-before-after-diff.png` (42.46%) | False |
-| 390x844 | 46.04% | 0.52% | `visual-results/before/loading-390x844.png` | `visual-results/after/loading-390x844.png` | `visual-results/after/loading-390x844-diff.png` | `visual-results/after/changes/loading-390x844-before-after-diff.png` (42.77%) | False |
-| 412x915 | 0.50% | 0.49% | `visual-results/before/loading-412x915.png` | `visual-results/after/loading-412x915.png` | `visual-results/after/loading-412x915-diff.png` | `visual-results/after/changes/loading-412x915-before-after-diff.png` (0.00%) | False |
-| 768x1024 | 0.49% | 0.49% | `visual-results/before/loading-768x1024.png` | `visual-results/after/loading-768x1024.png` | `visual-results/after/loading-768x1024-diff.png` | `visual-results/after/changes/loading-768x1024-before-after-diff.png` (0.00%) | False |
-| 1280x800 | 0.73% | 0.73% | `visual-results/before/loading-1280x800.png` | `visual-results/after/loading-1280x800.png` | `visual-results/after/loading-1280x800-diff.png` | `visual-results/after/changes/loading-1280x800-before-after-diff.png` (0.00%) | False |
-| 1920x1080 | 0.47% | 0.47% | `visual-results/before/loading-1920x1080.png` | `visual-results/after/loading-1920x1080.png` | `visual-results/after/loading-1920x1080-diff.png` | `visual-results/after/changes/loading-1920x1080-before-after-diff.png` (0.00%) | False |
+| 360x800 | 0.54% | 0.54% | `visual-results/after/loading-360x800.png` | `visual-results/after/loading-360x800.png` | `visual-results/after/loading-360x800-diff.png` | `visual-results/after/changes/loading-360x800-before-after-diff.png` (0.00%) | False |
+| 390x844 | 0.52% | 0.52% | `visual-results/after/loading-390x844.png` | `visual-results/after/loading-390x844.png` | `visual-results/after/loading-390x844-diff.png` | `visual-results/after/changes/loading-390x844-before-after-diff.png` (0.00%) | False |
+| 412x915 | 0.49% | 0.49% | `visual-results/after/loading-412x915.png` | `visual-results/after/loading-412x915.png` | `visual-results/after/loading-412x915-diff.png` | `visual-results/after/changes/loading-412x915-before-after-diff.png` (0.00%) | False |
+| 768x1024 | 0.49% | 0.49% | `visual-results/after/loading-768x1024.png` | `visual-results/after/loading-768x1024.png` | `visual-results/after/loading-768x1024-diff.png` | `visual-results/after/changes/loading-768x1024-before-after-diff.png` (0.00%) | False |
+| 1280x800 | 0.73% | 0.73% | `visual-results/after/loading-1280x800.png` | `visual-results/after/loading-1280x800.png` | `visual-results/after/loading-1280x800-diff.png` | `visual-results/after/changes/loading-1280x800-before-after-diff.png` (0.00%) | False |
+| 1920x1080 | 0.47% | 0.47% | `visual-results/after/loading-1920x1080.png` | `visual-results/after/loading-1920x1080.png` | `visual-results/after/loading-1920x1080-diff.png` | `visual-results/after/changes/loading-1920x1080-before-after-diff.png` (0.00%) | False |
 
 ## Discrete states and reference coverage
 
@@ -366,7 +395,7 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 - **Inventory:** represented by the existing `backpack` route; there is no separate Inventory route in the active app.
 - **Market:** no mounted Market screen or `ENTER.market` route exists in the frontend; the only current mention is the P2P link in the empty-inventory message. It is not reported as tested.
 - **Settings:** route captured at all six sizes, but no matching Settings reference was found in the supplied frame archives.
-- **Crash, PvP Winner/Rewards, and Game Details:** authorized references exist, but opening these states requires an authoritative live outcome/round. No fake outcome, wager, claim, or server data was generated; these remain untested.
+- **Crash, PvP Winner/Rewards, and Game Details:** reference screenshots exist, but opening live outcomes requires authoritative server state. Race win/loss and Spins result fixtures are tested only as isolated functional mocks; they are not pixel-compared to those references.
 - **Loading:** the supplied `frames/43_loading_checking_system.png` was located. Startup captures record whether RIKI exposes an explicit loading-screen node; a visual comparison to the reference is not treated as an implemented RIKI loading screen.
 
 ## Interactions, assets, and animation
@@ -374,8 +403,10 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 - Navigation tabs are clicked and their target route state verified at each viewport.
 - Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All Bets is opened with an in-memory synthetic round and verified to display its mock row and close; no API, wallet, wager, or balance mutation is used.
 - Local Home and Play Hub videos are played briefly in a separate context and checked for decode readiness, finite duration, and advancing frames; screenshots use the authored poster stills when available so they do not depend on video decode timing.
-- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because doing so requires private backend state and could change balances. The reference material provides still frames, not a replayable frame-timed source video.
+- Test-only in-memory fixtures verify Race finish, win/loss results, modal close, balance display delta, insufficient-balance rejection, waiting/offline states, and Spins multiplier-win/bonus presentation. The win presentation took 3,876 ms in this run; no live API POST occurred. These are functional state checks, not reference pixel comparisons.
+- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because they require private backend state. The reference archives contain still frames but no usable frame-timed game footage; animated visual parity is therefore unverified.
 - Settings has no source screenshot; dynamic account values, Game Details, Crash, Winner/Rewards, and server-owned rows are not assigned invented pixel-match results.
+- Optional test-only state fixtures run with `python tools/final_visual_audit.py --results-dir visual-results/state-checks --mock-states --telegram-checks`. They exercise only existing RIKI renderers in a fresh Playwright context; there is no production `?mock=` switch and all API/wallet routes remain blocked.
 
 | Viewport | Safe modal | Open | Close | Status / reason | Screenshot |
 |---|---|---:|---:|---|---|
@@ -600,9 +631,29 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 |---|---:|---:|---:|---:|---:|---:|---|
 | `/assets/imported/yuklanganlar/epicgift.app/assets/animation/pvp/UFC.tgs` | 60 | 180 | 3.00 | True | True | True | PASS |
 
+### Local-only result/error state checks
+
+| Screen | State | Viewport | Result | Pixel comparison | Screenshot |
+|---|---|---|---|---|---|
+| `race` | Race finish animation | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/race-finish-animation-390x844.png` |
+| `race` | Race result win | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/race-result-win-390x844.png` |
+| `race` | Race result loss | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/race-result-loss-390x844.png` |
+| `race` | Race insufficient balance | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/race-insufficient-balance-390x844.png` |
+| `spins` | Spins multiplier win presentation | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/spins-multiplier-win-presentation-390x844.png` |
+| `spins` | Spins bonus result modal | 390x844 | PASS | Not compared: no matching state reference supplied. | `visual-results/continuation-focused-final/mock-states/spins-bonus-result-modal-390x844.png` |
+
+### Telegram WebApp adapter checks
+
+| Environment stub | Result | Tested behaviors |
+|---|---|---|
+| mobile Telegram stub | PASS | `ready, expand, setHeaderColor:#2a2a2d, setBackgroundColor:#1e1e20, disableVerticalSwipes, BackButton.onClick, BackButton.show, BackButton.hide` |
+| desktop Telegram stub | PASS | `ready, expand, setHeaderColor:#2a2a2d, setBackgroundColor:#1e1e20, disableVerticalSwipes, BackButton.onClick, onEvent:fullscreenFailed, ready, expand, requestFullscreen` |
+
+The stubs supply Telegram theme parameters and verify `ready`, `expand`, header/background setters, BackButton show/hide/callback behavior, and desktop fullscreen requests. The current app hardcodes header/background colors and does not consume `themeParams`, register viewport-change handlers, or use MainButton. CSS safe-area padding uses browser `env(safe-area-inset-*)`; Telegram runtime safe-area change handling remains unverified.
+
 ## Asset inventory and integration
 
-The recursive source inventory contains 170 files (136 visual assets). Import status: 34 excluded, 101 integrated-and-present, 35 reused-identical-existing-asset. Previously connected source rows: 50; newly connected in this continuation: 4 (including byte-identical aliases served by the canonical path); currently 54 visual-source rows are linked to active RIKI UI and 82 remain unconnected. Excluded files: 34. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`.
+The recursive source inventory contains 170 files (136 visual assets). Import status: 34 excluded, 101 integrated-and-present, 35 reused-identical-existing-asset. Previously connected source rows at the starting commit: 54; newly connected during this continuation: 0; currently 54 visual-source rows are linked to active RIKI UI and 82 remain unconnected. Excluded files: 34. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`.
 Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The source crystal1 symbol now renders in the Spins multiplier tokens. The TGS 'Fist Bump' animation remains unconnected: the available authorized PvP winner reference does not show that animation, so its placement cannot be matched without inventing a visual.
 Exact per-file connection/exclusion reasons are listed in `reference_files/yuklanganlar_manifest.json` and `reference_files/YUKLANGANLAR_INTEGRATION.md`.
 

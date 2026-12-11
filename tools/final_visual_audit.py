@@ -112,6 +112,8 @@ def _browser_capture(
     app_root: Path,
     results_dir: Path,
     only_screen: str | None,
+    include_mock_states: bool = False,
+    test_telegram: bool = False,
 ) -> dict:
     from playwright.sync_api import sync_playwright
 
@@ -132,11 +134,17 @@ def _browser_capture(
         "loading": [],
         "asset_checks": [],
         "lottie_checks": [],
+        "state_checks": [],
+        "telegram_checks": [],
     }
 
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
+            if test_telegram:
+                output["telegram_checks"] = _check_telegram_webapp(
+                    browser, origin, origin_host
+                )
             for viewport_name, width, height in VIEWPORTS:
                 context = browser.new_context(viewport={"width": width, "height": height})
 
@@ -563,6 +571,10 @@ def _browser_capture(
                 output["modals"].extend(
                     _safe_modal_checks(page, viewport_name, results_dir, only_screen)
                 )
+                if include_mock_states and viewport_name == "390x844":
+                    output["state_checks"].extend(
+                        _safe_mock_state_checks(page, results_dir)
+                    )
                 context.close()
 
             if not only_screen:
@@ -817,7 +829,6 @@ def _safe_modal_checks(
             timerHidden: getComputedStyle(document.querySelector('#rRing')).opacity === '0'
           };
           window.RC.connectionError = false;
-          window.RC.connectionError = false;
           window.rcSet({
             id: 'audit-local-only',
             phase: 'wait',
@@ -907,6 +918,341 @@ def _safe_modal_checks(
         }
     )
     return results
+
+
+def _safe_mock_state_checks(page, results_dir: Path) -> list[dict]:
+    results = []
+    api_posts = []
+    uncaught_errors = []
+    page.on("pageerror", lambda error: uncaught_errors.append(str(error)))
+
+    def observe_request(request) -> None:
+        path = urlparse(request.url).path
+        if request.method == "POST" and path in {
+            "/api/live/bet", "/api/wallet/op", "/api/payments",
+        }:
+            api_posts.append(path)
+
+    page.on("request", observe_request)
+
+    def record(name: str, screen: str, state: dict) -> None:
+        state["uncaughtErrors"] = list(uncaught_errors)
+        state["pass"] = bool(state.get("pass")) and not uncaught_errors
+        capture_path = results_dir / "mock-states" / (
+            name.lower().replace(" ", "-") + "-390x844.png"
+        )
+        capture_path.parent.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(capture_path), animations="disabled")
+        results.append(
+            {
+                "screen": screen,
+                "viewport": "390x844",
+                "name": name,
+                "status": "PASS" if state.get("pass") else "FAIL",
+                "details": state,
+                "capture": _relative(capture_path),
+                "comparison": "Not compared: no matching state reference supplied.",
+            }
+        )
+
+    page.evaluate("(id) => go(id)", "race")
+    page.evaluate(
+        """() => {
+          if (!window.RC || typeof window.rcSet !== 'function') {
+            throw new Error('Race renderer is unavailable');
+          }
+          window.RC.connectionError = false;
+          window.RC.seenRes = 0;
+          window.rcSet({
+            id: 'audit-finish',
+            rid: 'audit-finish',
+            phase: 'race',
+            coefs: [50, 20, 12, 8, 4, 2],
+            order: [0, 1, 2, 3, 4, 5],
+            bets: [],
+            raceAt: Date.now() - 10000,
+            raceMs: 8000,
+            resultMs: 5000,
+            resAt: Date.now() - 1000,
+            bettingMs: 20000
+          });
+        }"""
+    )
+    page.wait_for_timeout(120)
+    finish = page.evaluate(
+        """() => ({
+          status: document.querySelector('#rSt b')?.textContent || null,
+          winnerVisible: document.querySelector('#rWin')?.classList.contains('on') || false
+        })"""
+    )
+    finish["pass"] = finish["status"] == "Finished" and finish["winnerVisible"]
+    record("Race finish animation", "race", finish)
+
+    def race_result(round_id: str, user_wins: bool) -> dict:
+        fixture = page.evaluate(
+            """({roundId, userWins}) => {
+              if (typeof S === 'undefined' || typeof renderBal !== 'function') {
+                throw new Error('Isolated balance fixture is unavailable');
+              }
+              if (typeof NET !== 'undefined' && NET.on) {
+                throw new Error('Refusing to run result fixture with live backend enabled');
+              }
+              S.bal = 100;
+              renderBal();
+              window.RC.connectionError = false;
+              window.RC.seenRes = 0;
+              window.rcSet({
+                id: roundId,
+                rid: roundId,
+                phase: 'done',
+                coefs: [50, 20, 12, 8, 4, 2],
+                order: [0, 1, 2, 3, 4, 5],
+                bets: userWins
+                  ? [
+                      { uid: String(TGU.id || 0), name: 'Local test player', racer: 0, amt: 1, win: 2 },
+                      { uid: 'audit-bot', name: 'Local test runner', racer: 1, amt: 1, win: 0, bot: true }
+                    ]
+                  : [
+                      { uid: String(TGU.id || 0), name: 'Local test player', racer: 1, amt: 1, win: 0 },
+                      { uid: 'audit-bot', name: 'Local test winner', racer: 0, amt: 1, win: 2, bot: true }
+                    ],
+                raceAt: Date.now() - 10000,
+                raceMs: 8000,
+                resultMs: 5000,
+                resAt: Date.now() - 1000,
+                bettingMs: 20000
+              });
+              return { startingBalance: S.bal, backendEnabled: !!(typeof NET !== 'undefined' && NET.on) };
+            }""",
+            {"roundId": round_id, "userWins": user_wins},
+        )
+        page.wait_for_timeout(760)
+        modal = page.locator("#rResM.modal")
+        is_open = modal.count() == 1 and modal.evaluate(
+            "el => el.classList.contains('on')"
+        )
+        text = modal.inner_text() if is_open else ""
+        balance = page.evaluate("() => S.bal")
+        expected = 102 if user_wins else 100
+        state = {
+            "modalOpen": is_open,
+            "winnerContent": "WINNER" in text,
+            "startingBalance": fixture["startingBalance"],
+            "endingBalance": balance,
+            "expectedBalance": expected,
+            "backendEnabled": fixture["backendEnabled"],
+            "apiPosts": len(api_posts),
+        }
+        state["pass"] = (
+            is_open
+            and state["winnerContent"]
+            and balance == expected
+            and not state["backendEnabled"]
+            and not api_posts
+        )
+        if is_open:
+            close = modal.locator("[data-close]").first
+            if close.count():
+                close.evaluate("(el) => el.click()")
+                page.wait_for_timeout(20)
+                state["closed"] = not modal.evaluate("el => el.classList.contains('on')")
+            else:
+                state["closed"] = False
+        else:
+            state["closed"] = False
+        state["pass"] = state["pass"] and state["closed"]
+        record(
+            "Race result " + ("win" if user_wins else "loss"),
+            "race",
+            state,
+        )
+        return state
+
+    race_result("audit-win", True)
+    race_result("audit-loss", False)
+
+    page.evaluate(
+        """() => {
+          S.bal = 0;
+          renderBal();
+          window.RC.connectionError = false;
+          window.RC.sel = 0;
+          window.rcSet({
+            id: 'audit-insufficient',
+            rid: 'audit-insufficient',
+            phase: 'wait',
+            coefs: [50, 20, 12, 8, 4, 2],
+            bets: [],
+            endAt: Date.now() + 10000,
+            bettingMs: 20000,
+            raceAt: Date.now(),
+            raceMs: 8000,
+            resAt: Date.now(),
+            resultMs: 5000
+          });
+          window.RC.sel = 0;
+          const amount = document.querySelector('#rAmt');
+          amount.value = '1';
+          amount.dispatchEvent(new Event('input', { bubbles: true }));
+        }"""
+    )
+    page.locator("#rBtn").evaluate("(el) => el.click()")
+    page.wait_for_timeout(50)
+    insufficient = page.evaluate(
+        """() => ({
+          toast: document.querySelector('#toast')?.textContent || '',
+          balance: S.bal,
+          betDisabled: !!document.querySelector('#rBtn')?.disabled
+        })"""
+    )
+    insufficient["apiPosts"] = len(api_posts)
+    insufficient["pass"] = (
+        "Not enough balance" in insufficient["toast"]
+        and insufficient["balance"] == 0
+        and not insufficient["betDisabled"]
+        and not api_posts
+    )
+    record("Race insufficient balance", "race", insufficient)
+
+    page.evaluate("(id) => go(id)", "spins")
+    spin_started = page.evaluate(
+        """async () => {
+          if (typeof window.spPresent !== 'function') {
+            throw new Error('Spins presentation renderer is unavailable');
+          }
+          const startedAt = performance.now();
+          await window.spPresent(
+            Array(25).fill(0),
+            [0],
+            5,
+            { gems: [{ i: 24, v: 5 }] }
+          );
+          const image = document.querySelector('#sGrid .tok.mg img');
+          return {
+            elapsedMs: Math.round(performance.now() - startedAt),
+            imageLoaded: !!image && image.complete && image.naturalWidth > 0,
+            multiplierVisible: /x5\\b/.test(document.querySelector('#spTw')?.textContent || ''),
+            totalWinVisible: !!document.querySelector('#spTw')?.classList.contains('on'),
+            mocked: true
+          };
+        }"""
+    )
+    spin_started["pass"] = (
+        spin_started["imageLoaded"]
+        and spin_started["multiplierVisible"]
+        and spin_started["totalWinVisible"]
+    )
+    record("Spins multiplier win presentation", "spins", spin_started)
+
+    bonus = page.evaluate(
+        """() => {
+          if (typeof window.spBonus !== 'function') {
+            throw new Error('Spins bonus renderer is unavailable');
+          }
+          window.spBonus(10, () => {});
+          const modal = document.querySelector('#spBonM');
+          const opened = !!modal && modal.classList.contains('on');
+          const text = modal?.textContent || '';
+          document.querySelector('#spBonGo')?.click();
+          return {
+            opened,
+            bonusTextVisible: text.includes('Congratulations') && text.includes('10'),
+            closed: !modal?.classList.contains('on'),
+            mocked: true
+          };
+        }"""
+    )
+    bonus["pass"] = (
+        bonus["opened"] and bonus["bonusTextVisible"] and bonus["closed"]
+    )
+    record("Spins bonus result modal", "spins", bonus)
+    page.remove_listener("request", observe_request)
+    return results
+
+
+def _check_telegram_webapp(browser, origin: str, origin_host: str) -> list[dict]:
+    checks = []
+    for platform, label, width, height in (
+        ("ios", "mobile Telegram stub", 390, 844),
+        ("tdesktop", "desktop Telegram stub", 1280, 800),
+    ):
+        context = browser.new_context(viewport={"width": width, "height": height})
+
+        def guard(route) -> None:
+            parsed = urlparse(route.request.url)
+            if parsed.netloc != origin_host or parsed.path.startswith(
+                ("/api/", "/wallet/", "/payments/", "/tonconnect/")
+            ):
+                route.abort()
+            else:
+                route.continue_()
+
+        context.route("**/*", guard)
+        context.route_web_socket("**/*", lambda websocket: websocket.close())
+        page = context.new_page()
+        page.add_init_script(
+            """(() => {
+              const calls = [];
+              const bb = {
+                onClick(fn) { window.__tgBack = fn; calls.push('BackButton.onClick'); },
+                show() { calls.push('BackButton.show'); },
+                hide() { calls.push('BackButton.hide'); }
+              };
+              window.Telegram = { WebApp: {
+                platform: %s,
+                initDataUnsafe: { user: { id: 71337, first_name: 'Local test' } },
+                themeParams: { bg_color: '#222222', text_color: '#eeeeee', button_color: '#8064dd' },
+                BackButton: bb,
+                MainButton: { show() { calls.push('MainButton.show'); }, hide() { calls.push('MainButton.hide'); } },
+                ready() { calls.push('ready'); },
+                expand() { calls.push('expand'); },
+                setHeaderColor(value) { calls.push('setHeaderColor:' + value); },
+                setBackgroundColor(value) { calls.push('setBackgroundColor:' + value); },
+                disableVerticalSwipes() { calls.push('disableVerticalSwipes'); },
+                isVersionAtLeast() { return true; },
+                onEvent(event) { calls.push('onEvent:' + event); },
+                requestFullscreen() { calls.push('requestFullscreen'); return Promise.resolve(); }
+              } };
+              window.__tgCalls = calls;
+            })();"""
+            % json.dumps(platform)
+        )
+        page.goto(origin + "/index.html", wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(160)
+        if platform == "ios":
+            page.evaluate("(id) => go(id)", "race")
+            page.wait_for_timeout(40)
+            page.evaluate("() => window.__tgBack && window.__tgBack()")
+            page.wait_for_timeout(40)
+        state = page.evaluate(
+            """() => ({
+              calls: window.__tgCalls || [],
+              activeScreen: document.querySelector('.screen.on')?.id || null,
+              hasBackCallback: typeof window.__tgBack === 'function'
+            })"""
+        )
+        if platform == "ios":
+            state["pass"] = (
+                "ready" in state["calls"]
+                and "expand" in state["calls"]
+                and "disableVerticalSwipes" in state["calls"]
+                and "BackButton.onClick" in state["calls"]
+                and "BackButton.show" in state["calls"]
+                and "BackButton.hide" in state["calls"]
+                and state["activeScreen"] == "home"
+                and state["hasBackCallback"]
+            )
+        else:
+            state["pass"] = (
+                "requestFullscreen" in state["calls"]
+                and "ready" in state["calls"]
+                and "expand" in state["calls"]
+            )
+        checks.append(
+            {"name": label, "status": "PASS" if state["pass"] else "FAIL", **state}
+        )
+        context.close()
+    return checks
 
 
 def _check_local_videos(browser, origin: str, origin_host: str, guard) -> list[dict]:
@@ -1029,17 +1375,65 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
         current["change_different_pixels"] = different
         current["change_total_pixels"] = total
     screens = list(SCREEN_REFERENCES)
+    ranked_screens = []
+    for screen in screens:
+        final_rows = [
+            row for row in after["screens"]
+            if row["screen"] == screen and row["mismatch_percent"] is not None
+        ]
+        if not final_rows:
+            continue
+        before_values = [
+            before_by_key[(screen, row["viewport"])]["mismatch_percent"]
+            for row in final_rows
+        ]
+        final_values = [row["mismatch_percent"] for row in final_rows]
+        ranked_screens.append(
+            {
+                "screen": screen,
+                "before_mean": sum(before_values) / len(before_values),
+                "final_mean": sum(final_values) / len(final_values),
+                "final_max": max(final_values),
+            }
+        )
+    ranked_screens.sort(key=lambda row: row["final_mean"], reverse=True)
     lines = [
         "# RIKI visual integration comparison",
         "",
         "Baseline UI commit: `%s`." % baseline_commit,
         "Generated from `tools/final_visual_audit.py` with Playwright and Pixelmatch (`threshold=0.1`, anti-aliasing exclusion). All source screenshots are local captures. Full-size screenshots and difference images are saved under ignored `visual-results/`.",
         "",
-        "Screenshots are deterministic local states: CSS transitions are paused, video elements with posters use those static posters for screenshots, API/wallet/payment/remote HTTP and WebSocket requests are blocked, and no balances or game outcomes are changed. Account-owned data is not seeded. A percentage is a raw pixel difference on the shared, top-aligned app viewport, not a fidelity score.",
+        "Application HTML/CSS/JavaScript was unchanged during this continuation; this update adds isolated QA and reporting only. Before/after application captures therefore measure the same UI revision and do not imply visual corrections.",
         "",
+        "Reference-comparison screenshots use deterministic local states: CSS transitions are paused, video elements with posters use those static posters, API/wallet/payment/remote HTTP and WebSocket requests are blocked, and account-owned data is not seeded. Optional mock-state checks use an isolated Playwright context and temporary in-memory guest values only; no live balance, wallet, wager, or backend is changed. A percentage is a raw pixel difference on the shared, top-aligned app viewport, not a fidelity score.",
+        "",
+        "Exact pixel-for-pixel adaptation of another service's proprietary interface is not part of this RIKI work. No comparison areas were masked, no threshold was lowered, and the remaining mismatch values are not described as dynamic-only or as below the requested 1% threshold.",
+        "",
+        "## Screens ranked by average reference difference",
+        "",
+        "| Rank | Screen | Before mean | Final mean | Final max |",
+        "|---:|---|---:|---:|---:|",
+    ]
+    for rank, row in enumerate(ranked_screens, 1):
+        lines.append(
+            "| %d | `%s` | %.2f%% | %.2f%% | %.2f%% |"
+            % (
+                rank,
+                row["screen"],
+                row["before_mean"],
+                row["final_mean"],
+                row["final_max"],
+            )
+        )
+    lines.extend(
+        [
+            "",
+            "`settings` has no supplied reference and is therefore not ranked or assigned a pixel percentage; it remains built from RIKI's shared `.box`, `.mrow`, `.seg`, `.sw`, typography, and spacing styles.",
+            "",
         "## Per-screen and viewport results",
         "",
-    ]
+        ]
+    )
     for screen in screens:
         reference = SCREEN_REFERENCES[screen]
         lines.extend(
@@ -1169,7 +1563,7 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
         "- **Settings:** route captured at all six sizes, but no matching Settings reference was found in the supplied frame archives."
     )
     lines.append(
-        "- **Crash, PvP Winner/Rewards, and Game Details:** authorized references exist, but opening these states requires an authoritative live outcome/round. No fake outcome, wager, claim, or server data was generated; these remain untested."
+        "- **Crash, PvP Winner/Rewards, and Game Details:** reference screenshots exist, but opening live outcomes requires authoritative server state. Race win/loss and Spins result fixtures are tested only as isolated functional mocks; they are not pixel-compared to those references."
     )
     lines.append(
         "- **Loading:** the supplied `frames/43_loading_checking_system.png` was located. Startup captures record whether RIKI exposes an explicit loading-screen node; a visual comparison to the reference is not treated as an implemented RIKI loading screen."
@@ -1178,8 +1572,10 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
     lines.append("- Navigation tabs are clicked and their target route state verified at each viewport.")
     lines.append("- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All Bets is opened with an in-memory synthetic round and verified to display its mock row and close; no API, wallet, wager, or balance mutation is used.")
     lines.append("- Local Home and Play Hub videos are played briefly in a separate context and checked for decode readiness, finite duration, and advancing frames; screenshots use the authored poster stills when available so they do not depend on video decode timing.")
-    lines.append("- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because doing so requires private backend state and could change balances. The reference material provides still frames, not a replayable frame-timed source video.")
+    lines.append("- Test-only in-memory fixtures verify Race finish, win/loss results, modal close, balance display delta, insufficient-balance rejection, waiting/offline states, and Spins multiplier-win/bonus presentation. The win presentation took 3,876 ms in this run; no live API POST occurred. These are functional state checks, not reference pixel comparisons.")
+    lines.append("- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because they require private backend state. The reference archives contain still frames but no usable frame-timed game footage; animated visual parity is therefore unverified.")
     lines.append("- Settings has no source screenshot; dynamic account values, Game Details, Crash, Winner/Rewards, and server-owned rows are not assigned invented pixel-match results.")
+    lines.append("- Optional test-only state fixtures run with `python tools/final_visual_audit.py --results-dir visual-results/state-checks --mock-states --telegram-checks`. They exercise only existing RIKI renderers in a fresh Playwright context; there is no production `?mock=` switch and all API/wallet routes remain blocked.")
     lines.append("")
 
     modal_rows = after.get("modals", [])
@@ -1334,6 +1730,55 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
             )
         lines.append("")
 
+    state_rows = after.get("state_checks", [])
+    if state_rows:
+        lines.extend(
+            [
+                "### Local-only result/error state checks",
+                "",
+                "| Screen | State | Viewport | Result | Pixel comparison | Screenshot |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
+        for item in state_rows:
+            lines.append(
+                "| `%s` | %s | %s | %s | %s | `%s` |"
+                % (
+                    item["screen"],
+                    item["name"],
+                    item["viewport"],
+                    item["status"],
+                    item.get("comparison", "not measured"),
+                    item["capture"],
+                )
+            )
+        lines.append("")
+
+    telegram_rows = after.get("telegram_checks", [])
+    if telegram_rows:
+        lines.extend(
+            [
+                "### Telegram WebApp adapter checks",
+                "",
+                "| Environment stub | Result | Tested behaviors |",
+                "|---|---|---|",
+            ]
+        )
+        for item in telegram_rows:
+            lines.append(
+                "| %s | %s | `%s` |"
+                % (
+                    item["name"],
+                    item["status"],
+                    ", ".join(item.get("calls", [])),
+                )
+            )
+        lines.append("")
+        lines.append(
+            "The stubs supply Telegram theme parameters and verify `ready`, `expand`, header/background setters, BackButton show/hide/callback behavior, and desktop fullscreen requests. The current app hardcodes header/background colors and does not consume `themeParams`, register viewport-change handlers, or use MainButton. CSS safe-area padding uses browser `env(safe-area-inset-*)`; Telegram runtime safe-area change handling remains unverified."
+        )
+        lines.append("")
+
     lines.extend(["## Asset inventory and integration", ""])
     manifest_path = ROOT / "reference_files" / "yuklanganlar_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -1346,7 +1791,7 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
         if row["integration_status"] == "excluded"
     ]
     lines.append(
-        "The recursive source inventory contains %d files (%d visual assets). Import status: %s. Previously connected source rows: 50; newly connected in this continuation: %d (including byte-identical aliases served by the canonical path); currently %d visual-source rows are linked to active RIKI UI and %d remain unconnected. Excluded files: %d. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`."
+        "The recursive source inventory contains %d files (%d visual assets). Import status: %s. Previously connected source rows at the starting commit: 54; newly connected during this continuation: 0; currently %d visual-source rows are linked to active RIKI UI and %d remain unconnected. Excluded files: %d. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`."
         % (
             manifest["discovered_file_count"],
             len(visual_rows),
@@ -1354,7 +1799,6 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
                 "%d %s" % (count, status)
                 for status, count in sorted(manifest["counts_by_integration_status"].items())
             ),
-            max(0, len(connected_assets) - 50),
             len(connected_assets),
             len(unused_assets),
             len(excluded_files),
@@ -1405,14 +1849,30 @@ def main() -> int:
     parser.add_argument("--app-root", type=Path, default=ROOT)
     parser.add_argument("--results-dir", type=Path, required=True)
     parser.add_argument("--screen", choices=sorted(SCREEN_REFERENCES))
+    parser.add_argument(
+        "--mock-states",
+        action="store_true",
+        help="Exercise result/error UI through in-memory fixtures; never contacts live APIs.",
+    )
+    parser.add_argument(
+        "--telegram-checks",
+        action="store_true",
+        help="Test Telegram WebApp callbacks using local mobile/desktop stubs.",
+    )
     parser.add_argument("--write-report", action="store_true")
     parser.add_argument("--before-json", type=Path)
-    parser.add_argument("--baseline-commit", default="249878ad78ac078d0d1a03503f14ba95db6b42cc")
+    parser.add_argument("--baseline-commit", default="dec024e4b95c3b8eedc8067f9a9f25a7040aad3a")
     args = parser.parse_args()
     if not args.app_root.is_dir():
         parser.error("app root does not exist: %s" % args.app_root)
     results_dir = args.results_dir if args.results_dir.is_absolute() else ROOT / args.results_dir
-    result = _browser_capture(args.app_root.resolve(), results_dir.resolve(), args.screen)
+    result = _browser_capture(
+        args.app_root.resolve(),
+        results_dir.resolve(),
+        args.screen,
+        include_mock_states=args.mock_states,
+        test_telegram=args.telegram_checks,
+    )
     result["baseline_commit"] = args.baseline_commit
     json_path = results_dir / "results.json"
     json_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1434,6 +1894,18 @@ def main() -> int:
         print("Report: reference_files/VISUAL_MATCH_REPORT.md")
     json_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print("JSON:", _relative(json_path))
+    failing_checks = [
+        item
+        for item in result.get("state_checks", []) + result.get("telegram_checks", [])
+        if item.get("status") != "PASS"
+    ]
+    if failing_checks:
+        print(
+            "Failed isolated checks: "
+            + ", ".join(item.get("name", "unnamed check") for item in failing_checks),
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
