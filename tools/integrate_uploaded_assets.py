@@ -69,6 +69,7 @@ REFERENCED_UPLOADS = {
         f"epicgift.app/assets/images/vip/{name}.png"
         for name in ("iron", "bronze", "silver", "gold", "platinum", "diamond", "obsidian")
     ),
+    "epicgift.app/assets/images/spins/symbols/crystal1.png",
     *(
         f"epicgift.app/assets/race/{name}.svg"
         for name in (
@@ -256,9 +257,164 @@ def _active_frontend_use(original: str) -> str:
             return "Race runner image fallback"
         if "/how-to/" in original:
             return "Race help-sheet illustration"
+    if original == "epicgift.app/assets/images/spins/symbols/crystal1.png":
+        return "Spins multiplier-crystal symbol"
     if original.startswith("epicgift.app/assets/images/"):
         return "Home mystery-box tile artwork"
     return "Referenced by active RIKI screen code or media fallback"
+
+
+def _unused_visual_reason(original: str) -> str:
+    name = PurePosixPath(original).name
+    if original.endswith(".tgs"):
+        return (
+            "The self-contained 512x512, 60 FPS, 3-second 'Fist Bump' animation "
+            "is tagged for PvP, but the supplied winner reference contains no "
+            "fist-bump element or matching animation placement."
+        )
+    if re.fullmatch(r"[a-f0-9]{20,}-[^/]+\.svg", name, re.I):
+        return (
+            "Filename is a content hash with no screen/component identity; "
+            "no matching SVG placement appears in the supplied references."
+        )
+    if "/avatars/bots/" in original:
+        return (
+            "Captured PvP bot avatar belongs to the source account/content set; "
+            "RIKI keeps its existing app-owned bot/avatar treatment."
+        )
+    if "/images/" in original and "logo_clean_bg" in name:
+        return "Epic Gift logo artwork is not substituted for RIKI branding."
+    if "/images/" in original and "gram_symbol" in name:
+        return (
+            "This captured Gram symbol differs from RIKI's active currency icon; "
+            "the existing RIKI currency mark is preserved."
+        )
+    if "/images/" in original and "telegram_star" in name:
+        return (
+            "Telegram Stars payment icon is not mapped to GRAM or a RIKI payment "
+            "control; currency semantics are kept separate."
+        )
+    if "/images/" in original and name == "vip.png":
+        return (
+            "Single source VIP mascot is not a tier badge; the Profile uses the "
+            "seven tier-specific badges instead."
+        )
+    if "/images/" in original:
+        return (
+            "Gift/mascot artwork has no verified matching RIKI catalog item or "
+            "screen slot in the supplied references; no item identity is guessed."
+        )
+    if "/mines/" in original:
+        if name == "chevron-down.svg":
+            return (
+                "The source select-chevron is not required by RIKI's existing "
+                "mine-count control, which uses its app-owned icon."
+            )
+        if name.startswith("gift-tile-"):
+            return (
+                "Source gift-tile variant has no matching tile in the supplied "
+                "Mines references; RIKI's existing Mines cell assets are retained."
+            )
+        if name == "bomb.png":
+            return (
+                "Source TNT-device illustration is not the mine artwork shown "
+                "in the supplied RIKI Mines states."
+            )
+        return (
+            "Source Mines effect artwork does not match the measured RIKI tile "
+            "state; the existing Mines gem/reveal assets remain in use."
+        )
+    if "/placeholders/" in original:
+        if "grambalance" in name:
+            return (
+                "Captured balance placeholder depicts a fixed balance value; "
+                "RIKI does not replace live balance content with it."
+            )
+        if name == "nothing.png":
+            return (
+                "Decorative 'nothing' outcome icon is not shown in an authorized "
+                "RIKI empty-state reference."
+            )
+        return (
+            "Captured runner/outcome placeholder is server-state artwork; it is "
+            "not used without the corresponding authoritative result."
+        )
+    if "/play-hub/" in original:
+        if name.startswith("home-card-"):
+            return (
+                "This duplicate card poster is already served from the canonical "
+                "asset path used by the Play Hub video."
+            )
+        if name.startswith("dice-"):
+            return (
+                "Dice prize illustration is source game content, not a RIKI "
+                "catalog item; no matching prize is hard-coded."
+            )
+        if name.startswith("hub-"):
+            return (
+                "Still gameplay-board art duplicates a source promotional/game "
+                "view; RIKI's active screen uses its measured board and video."
+            )
+        if name.startswith("upgrade-"):
+            return (
+                "Upgrade promo/item art has no equivalent static slot in the "
+                "active RIKI Upgrade screen; the live gift catalog remains dynamic."
+            )
+        if name == "home-hub-bg.webp":
+            return (
+                "Captured Play Hub background belongs to a different source card "
+                "composition than RIKI's current video-backed layout."
+            )
+        if name.startswith("crafts-decor"):
+            return (
+                "Source decorative SVG is not present in the RIKI Crafts reference "
+                "composition; its game controls and assets remain app-owned."
+            )
+    if "/pvp/" in original:
+        if "-ava-" in name:
+            return (
+                "Captured player avatar is account/server content, not a reusable "
+                "RIKI screen asset; runtime player avatars remain data-driven."
+            )
+        if "champion" in name:
+            return (
+                "Captured champion portrait depicts a specific winner/person; "
+                "RIKI does not hard-code it into winner or rewards states."
+            )
+        if "bg" in name:
+            return (
+                "PvP background is not the measured empty-hub/card background; "
+                "the existing RIKI card art matches the reference."
+            )
+        if "bokeh" in name or "halo" in name or "burst" in name:
+            return (
+                "PvP glow/burst artwork is outcome or animation-specific and is "
+                "not visible in the authorized empty-state reference."
+            )
+        if "bolt" in name:
+            return (
+                "PvP lightning decoration has no matching placement in the "
+                "authorized empty lobby or winner screenshot."
+            )
+        if "chip" in name:
+            return (
+                "PvP chip artwork is tied to populated wager/result states; the "
+                "empty lobby reference contains no chips."
+            )
+        if name in {"home-pvp-solo.webp", "home-pvp-team.webp", "home-pvp-vs.webp"}:
+            return (
+                "Mode badge art has no corresponding mode-selection control in "
+                "the current RIKI PvP Hub."
+            )
+    if "/rocket-banner/" in original:
+        return (
+            "Rocket banner mascot is a static promotional image; the active "
+            "Rocket screen uses its animated model and measured waiting state."
+        )
+    return (
+        "No matching active RIKI component was verified for this individual "
+        "asset; inserting it would create an unsupported or duplicate visual."
+    )
 
 
 def integrate(source_root: Path) -> dict:
@@ -320,6 +476,29 @@ def integrate(source_root: Path) -> dict:
             if original in REFERENCED_UPLOADS:
                 row["active_frontend_use"] = _active_frontend_use(original)
         rows.append(row)
+
+    active_by_destination = {
+        row["destination_path"]: row
+        for row in rows
+        if row.get("active_frontend_use") and row.get("destination_path")
+    }
+    for row in rows:
+        if row["file_type"] not in {
+            "raster image", "SVG/vector icon", "Lottie animation",
+        } or row.get("active_frontend_use"):
+            continue
+        canonical = active_by_destination.get(row.get("destination_path"))
+        if canonical and row["integration_status"] in {
+            "reused-identical-existing-asset",
+            "deduplicated-identical-upload-asset",
+        }:
+            row["active_frontend_use"] = (
+                "Byte-identical source variant of %s; the canonical asset is "
+                "already connected as %s."
+                % (canonical["original_path"], canonical["active_frontend_use"])
+            )
+        else:
+            row["unused_reason"] = _unused_visual_reason(row["original_path"])
 
     counts_by_type = Counter(row["file_type"] for row in rows)
     counts_by_status = Counter(row["integration_status"] for row in rows)

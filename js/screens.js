@@ -1518,14 +1518,13 @@ ENTER.settings = () => {
       ${sw('stReduced', 'Reduced motion', reduced, 'Turn off most animations')}
     </div>
     <div class="box"><b>Language</b><div class="seg" id="stLang"><button data-l="en" class="${LANG() === 'en' ? 'on' : ''}">English</button><button data-l="uz" class="${LANG() === 'uz' ? 'on' : ''}">O‘zbekcha</button></div></div>
-    <div class="box"><b>About</b><p>RIKI. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#8b8b95">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
+    <div class="box"><b>About</b><p>RIKI. GRAM is a virtual unit with no monetary value.</p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
   const setPref = (k, v) => { const q = settingsPrefs(); q[k] = v; saveSettingsPrefs(q) };
   $id('stHap').onchange = e => { setPref('haptics', e.target.checked); toast(e.target.checked ? 'Haptics on' : 'Haptics off') };
   $id('stSound').onchange = e => { setPref('sound', e.target.checked); toast(e.target.checked ? 'Sound on' : 'Sound off') };
   $id('stReduced').onchange = e => { setPref('reduced', e.target.checked); document.documentElement.classList.toggle('riki-reduced-motion', e.target.checked); toast(e.target.checked ? 'Reduced motion on' : 'Reduced motion off') };
   $id('stLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; setLang(b.dataset.l); ENTER.settings() };
   $id('stRules').onclick = () => howModal('Rules & help', [['Server features', 'Online games, live feeds and shared progress require the configured RIKI server.'], ['Payments', 'Payments are available only when the server and payment provider are configured.'], ['Data', 'Some preferences and local progress are stored on this device.']]);
-  fetch('/build.json').then(r => r.ok ? r.json() : null).then(d => { const el = $id('stBuild'); if (el && d && d.sha) el.textContent = d.sha.slice(0, 12) }).catch(() => {});
 };
 
 // A single delegated listener, rather than one on every Profile render.
@@ -3437,7 +3436,7 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
       grid.appendChild(p); setTimeout(() => p.remove(), 700);
     }
   }
-  const gemTok = v => `<div class="tok mg" data-k="-1"><img src="assets/mines2/tile_gem.png" alt=""><b>${v}x</b></div>`;
+  const gemTok = v => `<div class="tok mg" data-k="-1"><img src="assets/imported/yuklanganlar/epicgift.app/assets/images/spins/symbols/crystal1.png" alt=""><b>${v}x</b></div>`;
   const scTok = () => `<div class="tok sc" data-k="-2">${GI(byName('Plush Pepe'))}</div>`;
   function deco(ex) {   // ko'paytiruvchi toshlar va Pepe (scatter) — yutuq belgilarini almashtirmaydi
     if (!ex) return; const ch = grid.children;

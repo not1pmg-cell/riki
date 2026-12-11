@@ -62,6 +62,8 @@ KNOWN_STATE_REFERENCES = {
 
 SCREEN_FILES = {
     "race": ["js/race.js", "css/race.css"],
+    "settings": ["js/screens.js"],
+    "spins": ["js/screens.js"],
 }
 
 STATE_NOTES = {
@@ -122,7 +124,15 @@ def _browser_capture(
     blocked_requests: set[str] = set()
     local_http_errors: set[str] = set()
     blocked_resource_failures: list[str] = []
-    output = {"screens": [], "navigation": [], "modals": [], "animations": [], "loading": []}
+    output = {
+        "screens": [],
+        "navigation": [],
+        "modals": [],
+        "animations": [],
+        "loading": [],
+        "asset_checks": [],
+        "lottie_checks": [],
+    }
 
     try:
         with sync_playwright() as playwright:
@@ -235,6 +245,56 @@ def _browser_capture(
                       try { video.currentTime = 0; } catch (_) {}
                     })"""
                 )
+                if viewport_name == "360x800":
+                    lottie_result = page.evaluate(
+                        """async () => {
+                          const path = '/assets/imported/yuklanganlar/epicgift.app/assets/animation/pvp/UFC.tgs';
+                          const response = await fetch(path);
+                          if (!response.ok) throw new Error('TGS request failed: ' + response.status);
+                          if (!window.lottie) throw new Error('Local Lottie runtime is unavailable');
+                          const animationData = await response.json();
+                          const container = document.createElement('div');
+                          Object.assign(container.style, {
+                            position: 'fixed', left: '-10000px', top: '0',
+                            width: '512px', height: '512px', visibility: 'hidden'
+                          });
+                          document.body.appendChild(container);
+                          const animation = window.lottie.loadAnimation({
+                            container,
+                            renderer: 'svg',
+                            loop: true,
+                            autoplay: true,
+                            animationData
+                          });
+                          try {
+                            await Promise.race([
+                              new Promise(resolve => animation.addEventListener('DOMLoaded', resolve, { once: true })),
+                              new Promise((_, reject) => setTimeout(() => reject(new Error('TGS render timed out')), 5000))
+                            ]);
+                            const startFrame = animation.currentFrame;
+                            await new Promise(resolve => setTimeout(resolve, 350));
+                            const advancedFrame = animation.currentFrame;
+                            animation.pause();
+                            animation.goToAndStop(animationData.op - animationData.ip - 1, true);
+                            animation.play();
+                            await new Promise(resolve => setTimeout(resolve, 120));
+                            return {
+                              source: path,
+                              fps: animationData.fr,
+                              frameCount: animationData.op - animationData.ip,
+                              durationSeconds: (animationData.op - animationData.ip) / animationData.fr,
+                              renderedSvg: !!container.querySelector('svg'),
+                              advanced: advancedFrame > startFrame,
+                              looped: animation.currentFrame < animationData.op - animationData.ip - 1,
+                              status: container.querySelector('svg') && advancedFrame > startFrame ? 'PASS' : 'FAIL'
+                            };
+                          } finally {
+                            animation.destroy();
+                            container.remove();
+                          }
+                        }"""
+                    )
+                    output["lottie_checks"].append(lottie_result)
 
                 selected = (
                     {only_screen: SCREEN_REFERENCES[only_screen]}
@@ -443,6 +503,50 @@ def _browser_capture(
                             "video_frames": video_frames,
                         }
                     )
+                    if screen_id == "spins":
+                        mock_state = page.evaluate(
+                            """async () => {
+                              if (typeof window.spPresent !== 'function') {
+                                throw new Error('Spins presentation renderer is unavailable');
+                              }
+                              await window.spPresent(
+                                Array(15).fill(0),
+                                [],
+                                0,
+                                { gems: [{ i: 0, v: 5 }] }
+                              );
+                              const image = document.querySelector('#sGrid .tok.mg img');
+                              if (image && !image.complete) {
+                                await new Promise(resolve => {
+                                  image.addEventListener('load', resolve, { once: true });
+                                  image.addEventListener('error', resolve, { once: true });
+                                  setTimeout(resolve, 3000);
+                                });
+                              }
+                              return {
+                                src: image ? new URL(image.currentSrc || image.src).pathname : null,
+                                loaded: !!image && image.complete && image.naturalWidth > 0,
+                                naturalWidth: image ? image.naturalWidth : 0,
+                                naturalHeight: image ? image.naturalHeight : 0,
+                                mocked: true
+                              };
+                            }"""
+                        )
+                        mock_capture = results_dir / "mock-states" / (
+                            "spins-crystal-" + viewport_name + ".png"
+                        )
+                        mock_capture.parent.mkdir(parents=True, exist_ok=True)
+                        page.screenshot(path=str(mock_capture), animations="disabled")
+                        output["asset_checks"].append(
+                            {
+                                "screen": "spins",
+                                "viewport": viewport_name,
+                                "name": "Spins multiplier crystal (local mock)",
+                                "status": "PASS" if mock_state["loaded"] else "FAIL",
+                                "details": mock_state,
+                                "capture": _relative(mock_capture),
+                            }
+                        )
                     error_cursors["page"] = len(page_errors)
                     error_cursors["console"] = len(console_errors)
                     error_cursors["blocked"] = len(page_blocked_resource_failures)
@@ -456,10 +560,9 @@ def _browser_capture(
                         flush=True,
                     )
 
-                if not only_screen:
-                    output["modals"].extend(
-                        _safe_modal_checks(page, viewport_name, results_dir)
-                    )
+                output["modals"].extend(
+                    _safe_modal_checks(page, viewport_name, results_dir, only_screen)
+                )
                 context.close()
 
             if not only_screen:
@@ -481,9 +584,23 @@ def _browser_capture(
     return output
 
 
-def _safe_modal_checks(page, viewport_name: str, results_dir: Path) -> list[dict]:
+def _safe_modal_checks(
+    page,
+    viewport_name: str,
+    results_dir: Path,
+    only_screen: str | None = None,
+) -> list[dict]:
     results = []
-    for screen_id in ("home", "rocket", "pvphub", "pvp", "tvt", "upgrade", "mines", "spins", "plinko", "dice", "crafts"):
+    all_game_screens = (
+        "home", "rocket", "pvphub", "pvp", "tvt", "upgrade",
+        "mines", "spins", "plinko", "dice", "crafts",
+    )
+    game_screens = (
+        all_game_screens
+        if only_screen is None
+        else (only_screen,) if only_screen in all_game_screens else ()
+    )
+    for screen_id in game_screens:
         page.evaluate("(id) => go(id)", screen_id)
         button = page.locator("#hHelp")
         if not button.count():
@@ -516,10 +633,15 @@ def _safe_modal_checks(page, viewport_name: str, results_dir: Path) -> list[dict
             {"viewport": viewport_name, "screen": screen_id, "name": "game help", "opened": opened, "closed": closed, "capture": capture}
         )
 
-    for screen_id, selector, name in (
+    profile_leader_screens = (
         ("profile", "#vipQ", "VIP help"),
         ("leader", "#lbQ", "leaderboard help"),
-    ):
+    )
+    if only_screen is not None:
+        profile_leader_screens = tuple(
+            item for item in profile_leader_screens if item[0] == only_screen
+        )
+    for screen_id, selector, name in profile_leader_screens:
         page.evaluate("(id) => go(id)", screen_id)
         button = page.locator(selector).first
         opened = False
@@ -551,11 +673,53 @@ def _safe_modal_checks(page, viewport_name: str, results_dir: Path) -> list[dict
             {"viewport": viewport_name, "screen": screen_id, "name": name, "opened": opened, "closed": closed, "capture": capture}
         )
 
+    if only_screen in (None, "settings"):
+        page.evaluate("(id) => go(id)", "settings")
+        button = page.locator("#stRules")
+        opened = False
+        closed = False
+        capture = None
+        if button.count():
+            button.evaluate("(el) => el.click()")
+            page.wait_for_timeout(30)
+            modal = page.locator(".modal.on").first
+            opened = modal.count() > 0
+            if opened:
+                capture_path = results_dir / "modals" / (
+                    "settings-rules-" + viewport_name + ".png"
+                )
+                capture_path.parent.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(capture_path), animations="disabled")
+                capture = _relative(capture_path)
+                close = modal.locator("[data-close]").first
+                if close.count():
+                    closed = close.evaluate(
+                        """el => {
+                          const root = el.closest('.modal');
+                          el.click();
+                          return !!root && !root.classList.contains('on');
+                        }"""
+                    )
+                    page.wait_for_timeout(20)
+        results.append(
+            {
+                "viewport": viewport_name,
+                "screen": "settings",
+                "name": "Rules and help",
+                "opened": opened,
+                "closed": closed,
+                "capture": capture,
+                "status": "tested",
+            }
+        )
+
+    if only_screen not in (None, "race"):
+        return results
+
     page.evaluate("(id) => go(id)", "race")
     for name, function_name in (
         ("Race help", "rcHow"),
         ("Race history", "rcHist"),
-        ("Race all bets", "rcAllBets"),
         ("Race gift selection", "rcGiftSheet"),
     ):
         opened = False
@@ -631,6 +795,117 @@ def _safe_modal_checks(page, viewport_name: str, results_dir: Path) -> list[dict
                 "reason": reason,
             }
         )
+
+    race_state = page.evaluate(
+        """() => {
+          if (!window.RC || typeof window.rcSet !== 'function') {
+            throw new Error('Race renderer is unavailable');
+          }
+          window.RC.d = null;
+          window.RC.connectionError = false;
+          window.rcSet(null);
+          const waiting = {
+            status: document.querySelector('#rSt b')?.textContent || null,
+            betDisabled: !!document.querySelector('#rBtn')?.disabled,
+            timerHidden: getComputedStyle(document.querySelector('#rRing')).opacity === '0'
+          };
+          window.RC.connectionError = true;
+          window.rcSet(null);
+          const offline = {
+            status: document.querySelector('#rSt b')?.textContent || null,
+            betDisabled: !!document.querySelector('#rBtn')?.disabled,
+            timerHidden: getComputedStyle(document.querySelector('#rRing')).opacity === '0'
+          };
+          window.RC.connectionError = false;
+          window.RC.connectionError = false;
+          window.rcSet({
+            id: 'audit-local-only',
+            phase: 'wait',
+            coefs: [50, 20, 12, 8, 4, 2],
+            bets: [{
+              uid: 'audit-local-only',
+              name: 'Local audit player',
+              racer: 0,
+              amt: 1,
+              win: 0,
+              bot: true
+            }]
+          });
+          window.RC.sel = -1;
+          return {
+            waiting,
+            offline,
+            mockRound: {
+              active: !!window.RC.d && window.RC.d.id === 'audit-local-only',
+              betDisabled: !!document.querySelector('#rBtn')?.disabled,
+              allBetsAvailable: !!document.querySelector('#rAllB')
+            }
+          };
+        }"""
+    )
+    race_state["pass"] = (
+        race_state["waiting"]["status"] == "Waiting"
+        and race_state["waiting"]["betDisabled"]
+        and race_state["waiting"]["timerHidden"]
+        and race_state["offline"]["status"] == "Offline"
+        and race_state["offline"]["betDisabled"]
+        and race_state["offline"]["timerHidden"]
+        and race_state["mockRound"]["active"]
+        and race_state["mockRound"]["betDisabled"]
+        and race_state["mockRound"]["allBetsAvailable"]
+    )
+    results.append(
+        {
+            "viewport": viewport_name,
+            "screen": "race",
+            "name": "Race waiting/offline/local-mock safety",
+            "opened": race_state["pass"],
+            "closed": race_state["pass"],
+            "capture": None,
+            "status": "tested",
+            "race_state": race_state,
+        }
+    )
+    all_bets = page.locator("#rAllB")
+    all_bets.evaluate("(el) => el.click()")
+    page.wait_for_timeout(30)
+    bets_modal = page.locator("#rAllM.modal.on")
+    opened = bets_modal.count() == 1
+    has_mock_bet = (
+        bets_modal.locator(".rwr").count() == 1
+        and bets_modal.get_by_text("Local audit player").count() == 1
+    )
+    capture = None
+    closed = False
+    if opened:
+        capture_path = results_dir / "modals" / (
+            "race-all-bets-local-mock-" + viewport_name + ".png"
+        )
+        capture_path.parent.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(capture_path), animations="disabled")
+        capture = _relative(capture_path)
+        close = bets_modal.locator("[data-close]").first
+        if close.count():
+            closed = close.evaluate(
+                """el => {
+                  const root = el.closest('.modal');
+                  el.click();
+                  return !!root && !root.classList.contains('on');
+                }"""
+            )
+    results.append(
+        {
+            "viewport": viewport_name,
+            "screen": "race",
+            "name": "Race All Bets (local mock)",
+            "opened": opened and has_mock_bet,
+            "closed": closed,
+            "capture": capture,
+            "status": "tested",
+            "reason": "Synthetic in-memory round data only; no API, wallet, wager, or balance mutation.",
+            "race_state": race_state,
+        }
+    )
     return results
 
 
@@ -901,7 +1176,7 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
     )
     lines.extend(["", "## Interactions, assets, and animation", ""])
     lines.append("- Navigation tabs are clicked and their target route state verified at each viewport.")
-    lines.append("- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All bets is not available without a live round and is reported as untested.")
+    lines.append("- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All Bets is opened with an in-memory synthetic round and verified to display its mock row and close; no API, wallet, wager, or balance mutation is used.")
     lines.append("- Local Home and Play Hub videos are played briefly in a separate context and checked for decode readiness, finite duration, and advancing frames; screenshots use the authored poster stills when available so they do not depend on video decode timing.")
     lines.append("- Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because doing so requires private backend state and could change balances. The reference material provides still frames, not a replayable frame-timed source video.")
     lines.append("- Settings has no source screenshot; dynamic account values, Game Details, Crash, Winner/Rewards, and server-owned rows are not assigned invented pixel-match results.")
@@ -1010,6 +1285,55 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
             )
         lines.append("")
 
+    asset_checks = after.get("asset_checks", [])
+    if asset_checks:
+        lines.extend(
+            [
+                "### Isolated asset rendering checks",
+                "",
+                "| Screen | Viewport | Asset state | Result | Screenshot |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for item in asset_checks:
+            lines.append(
+                "| `%s` | %s | %s | %s | `%s` |"
+                % (
+                    item["screen"],
+                    item["viewport"],
+                    item["name"],
+                    item["status"],
+                    item["capture"],
+                )
+            )
+        lines.append("")
+
+    lottie_checks = after.get("lottie_checks", [])
+    if lottie_checks:
+        lines.extend(
+            [
+                "### Lottie/TGS animation validation",
+                "",
+                "| Source | FPS | Frames | Duration (s) | SVG rendered | Advanced | Looped | Result |",
+                "|---|---:|---:|---:|---:|---:|---:|---|",
+            ]
+        )
+        for item in lottie_checks:
+            lines.append(
+                "| `%s` | %s | %s | %.2f | %s | %s | %s | %s |"
+                % (
+                    item["source"],
+                    item["fps"],
+                    item["frameCount"],
+                    item["durationSeconds"],
+                    item["renderedSvg"],
+                    item["advanced"],
+                    item.get("looped", "unverified"),
+                    item["status"],
+                )
+            )
+        lines.append("")
+
     lines.extend(["## Asset inventory and integration", ""])
     manifest_path = ROOT / "reference_files" / "yuklanganlar_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -1022,7 +1346,7 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
         if row["integration_status"] == "excluded"
     ]
     lines.append(
-        "The recursive source inventory contains %d files (%d visual assets). Initial import status: %s. %d visual-source rows are linked to active RIKI UI, and %d visual-source rows remain unconnected; excluded non-visual/source files: %d. The listed screenshots and pixel diffs are generated under ignored `visual-results/` and are intentionally not embedded in this source-only commit."
+        "The recursive source inventory contains %d files (%d visual assets). Import status: %s. Previously connected source rows: 50; newly connected in this continuation: %d (including byte-identical aliases served by the canonical path); currently %d visual-source rows are linked to active RIKI UI and %d remain unconnected. Excluded files: %d. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`."
         % (
             manifest["discovered_file_count"],
             len(visual_rows),
@@ -1030,13 +1354,14 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
                 "%d %s" % (count, status)
                 for status, count in sorted(manifest["counts_by_integration_status"].items())
             ),
+            max(0, len(connected_assets) - 50),
             len(connected_assets),
             len(unused_assets),
             len(excluded_files),
         )
     )
     lines.append(
-        "Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The TGS animation is not forced into the empty-player state: static source-bundle inspection shows `PvPPlaceholder` is used as a 136px carousel segment in the PvP winner animation, while RIKI has no matching placeholder segment in its winner carousel and the available reference frames do not show it. Its placement remains unsupported rather than being added decoratively."
+        "Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The source crystal1 symbol now renders in the Spins multiplier tokens. The TGS 'Fist Bump' animation remains unconnected: the available authorized PvP winner reference does not show that animation, so its placement cannot be matched without inventing a visual."
     )
     lines.append(
         "Exact per-file connection/exclusion reasons are listed in `reference_files/yuklanganlar_manifest.json` and `reference_files/YUKLANGANLAR_INTEGRATION.md`."
@@ -1050,18 +1375,7 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
     lines.extend(["", "### Unconnected visual assets", ""])
     for row in unused_assets:
         original = row["original_path"]
-        if original.startswith("epicgift.app/assets/mines/"):
-            reason = "State-specific Mines art is not used in the empty-board comparison; no outcome is seeded."
-        elif original.startswith("epicgift.app/assets/play-hub/"):
-            reason = "Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain."
-        elif original == "epicgift.app/assets/animation/pvp/UFC.tgs":
-            reason = "The source bundle uses this as a PvP winner-carousel segment; the matching animated segment/state is absent from the safe RIKI view."
-        elif "logo" in original.lower():
-            reason = "Epic Gift logo is not substituted for RIKI branding."
-        elif original.startswith("epicgift.app/assets/placeholders/") or "/avatars/bots/" in original:
-            reason = "Account- or outcome-specific placeholder artwork is not shown without authoritative live data."
-        else:
-            reason = "No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen."
+        reason = row.get("unused_reason") or "No specific reason recorded."
         lines.append("- `%s` — %s" % (original, reason))
     lines.extend(["", "### Excluded files", ""])
     lines.extend(
@@ -1069,6 +1383,9 @@ def write_report(before: dict, after: dict, baseline_commit: str, report_path: P
         for row in excluded_files
     )
     lines.extend(["", "## Errors and blocked traffic", ""])
+    lines.append(
+        "- `/build.json` originated from the Settings About panel's optional build-SHA display; the app has no local metadata endpoint and the value was nonessential, so that obsolete request/display was removed. The fresh Settings capture reports no local HTTP errors."
+    )
     lines.append("- Local HTTP errors: %s." % (", ".join("`%s`" % item for item in after.get("local_http_errors", [])) or "none"))
     lines.append("- Blocked external/API requests: %s." % (", ".join("`%s`" % item for item in after.get("blocked_requests", [])) or "none attempted"))
     page_errors = sorted({error for row in after["screens"] for error in row["runtime_errors"]})

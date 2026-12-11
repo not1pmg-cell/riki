@@ -47,12 +47,12 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 29.65% | 30.64% | `visual-results/before/race-360x800.png` | `visual-results/after/race-360x800.png` | `visual-results/after/race-360x800-reference-diff.png` | `visual-results/after/changes/race-360x800-before-after-diff.png` (4.45%) | 6 blocked resource-load failures |
-| 390x844 | 29.01% | 29.03% | `visual-results/before/race-390x844.png` | `visual-results/after/race-390x844.png` | `visual-results/after/race-390x844-reference-diff.png` | `visual-results/after/changes/race-390x844-before-after-diff.png` (3.91%) | 10 blocked resource-load failures |
-| 412x915 | 27.33% | 27.47% | `visual-results/before/race-412x915.png` | `visual-results/after/race-412x915.png` | `visual-results/after/race-412x915-reference-diff.png` | `visual-results/after/changes/race-412x915-before-after-diff.png` (3.48%) | 8 blocked resource-load failures |
-| 768x1024 | 22.20% | 22.33% | `visual-results/before/race-768x1024.png` | `visual-results/after/race-768x1024.png` | `visual-results/after/race-768x1024-reference-diff.png` | `visual-results/after/changes/race-768x1024-before-after-diff.png` (1.36%) | 6 blocked resource-load failures |
-| 1280x800 | 22.20% | 22.34% | `visual-results/before/race-1280x800.png` | `visual-results/after/race-1280x800.png` | `visual-results/after/race-1280x800-reference-diff.png` | `visual-results/after/changes/race-1280x800-before-after-diff.png` (1.04%) | 6 blocked resource-load failures |
-| 1920x1080 | 22.20% | 21.71% | `visual-results/before/race-1920x1080.png` | `visual-results/after/race-1920x1080.png` | `visual-results/after/race-1920x1080-reference-diff.png` | `visual-results/after/changes/race-1920x1080-before-after-diff.png` (0.51%) | 10 blocked resource-load failures |
+| 360x800 | 29.65% | 30.64% | `visual-results/before/race-360x800.png` | `visual-results/continuation-race/race-360x800.png` | `visual-results/continuation-race/race-360x800-reference-diff.png` | `visual-results/continuation-race/changes/race-360x800-before-after-diff.png` (4.45%) | 27 blocked resource-load failures |
+| 390x844 | 29.01% | 29.03% | `visual-results/before/race-390x844.png` | `visual-results/continuation-race/race-390x844.png` | `visual-results/continuation-race/race-390x844-reference-diff.png` | `visual-results/continuation-race/changes/race-390x844-before-after-diff.png` (3.91%) | 22 blocked resource-load failures |
+| 412x915 | 27.33% | 27.47% | `visual-results/before/race-412x915.png` | `visual-results/continuation-race/race-412x915.png` | `visual-results/continuation-race/race-412x915-reference-diff.png` | `visual-results/continuation-race/changes/race-412x915-before-after-diff.png` (3.48%) | 27 blocked resource-load failures |
+| 768x1024 | 22.20% | 22.33% | `visual-results/before/race-768x1024.png` | `visual-results/continuation-race/race-768x1024.png` | `visual-results/continuation-race/race-768x1024-reference-diff.png` | `visual-results/continuation-race/changes/race-768x1024-before-after-diff.png` (1.36%) | 27 blocked resource-load failures |
+| 1280x800 | 22.20% | 22.34% | `visual-results/before/race-1280x800.png` | `visual-results/continuation-race/race-1280x800.png` | `visual-results/continuation-race/race-1280x800-reference-diff.png` | `visual-results/continuation-race/changes/race-1280x800-before-after-diff.png` (1.04%) | 27 blocked resource-load failures |
+| 1920x1080 | 22.20% | 22.33% | `visual-results/before/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080.png` | `visual-results/continuation-race/race-1920x1080-reference-diff.png` | `visual-results/continuation-race/changes/race-1920x1080-before-after-diff.png` (0.52%) | 25 blocked resource-load failures |
 
 
 ### `rocket`
@@ -155,16 +155,16 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 - **Reference:** `frames/57_spins_empty.png`.
 - **State note:** The empty board reference matches the safe initial state; no spin or feature purchase is performed.
-- **Screen-specific source changes:** none in this integration.
+- **Screen-specific source changes:** `js/screens.js`.
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | 35.29% | 35.29% | `visual-results/before/spins-360x800.png` | `visual-results/after/spins-360x800.png` | `visual-results/after/spins-360x800-reference-diff.png` | `visual-results/after/changes/spins-360x800-before-after-diff.png` (0.00%) | 21 blocked resource-load failures |
-| 390x844 | 32.54% | 32.54% | `visual-results/before/spins-390x844.png` | `visual-results/after/spins-390x844.png` | `visual-results/after/spins-390x844-reference-diff.png` | `visual-results/after/changes/spins-390x844-before-after-diff.png` (0.00%) | 24 blocked resource-load failures |
-| 412x915 | 31.05% | 31.05% | `visual-results/before/spins-412x915.png` | `visual-results/after/spins-412x915.png` | `visual-results/after/spins-412x915-reference-diff.png` | `visual-results/after/changes/spins-412x915-before-after-diff.png` (0.00%) | 21 blocked resource-load failures |
-| 768x1024 | 28.99% | 28.99% | `visual-results/before/spins-768x1024.png` | `visual-results/after/spins-768x1024.png` | `visual-results/after/spins-768x1024-reference-diff.png` | `visual-results/after/changes/spins-768x1024-before-after-diff.png` (0.00%) | 25 blocked resource-load failures |
-| 1280x800 | 34.62% | 34.62% | `visual-results/before/spins-1280x800.png` | `visual-results/after/spins-1280x800.png` | `visual-results/after/spins-1280x800-reference-diff.png` | `visual-results/after/changes/spins-1280x800-before-after-diff.png` (0.00%) | 23 blocked resource-load failures |
-| 1920x1080 | 28.99% | 28.99% | `visual-results/before/spins-1920x1080.png` | `visual-results/after/spins-1920x1080.png` | `visual-results/after/spins-1920x1080-reference-diff.png` | `visual-results/after/changes/spins-1920x1080-before-after-diff.png` (0.00%) | 21 blocked resource-load failures |
+| 360x800 | 35.29% | 35.29% | `visual-results/before/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800.png` | `visual-results/continuation-spins/spins-360x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-360x800-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
+| 390x844 | 32.54% | 32.54% | `visual-results/before/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844.png` | `visual-results/continuation-spins/spins-390x844-reference-diff.png` | `visual-results/continuation-spins/changes/spins-390x844-before-after-diff.png` (0.00%) | 31 blocked resource-load failures |
+| 412x915 | 31.05% | 31.05% | `visual-results/before/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915.png` | `visual-results/continuation-spins/spins-412x915-reference-diff.png` | `visual-results/continuation-spins/changes/spins-412x915-before-after-diff.png` (0.00%) | 41 blocked resource-load failures |
+| 768x1024 | 28.99% | 28.99% | `visual-results/before/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024.png` | `visual-results/continuation-spins/spins-768x1024-reference-diff.png` | `visual-results/continuation-spins/changes/spins-768x1024-before-after-diff.png` (0.00%) | 46 blocked resource-load failures |
+| 1280x800 | 34.62% | 34.62% | `visual-results/before/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800.png` | `visual-results/continuation-spins/spins-1280x800-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1280x800-before-after-diff.png` (0.00%) | 44 blocked resource-load failures |
+| 1920x1080 | 28.99% | 28.99% | `visual-results/before/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080.png` | `visual-results/continuation-spins/spins-1920x1080-reference-diff.png` | `visual-results/continuation-spins/changes/spins-1920x1080-before-after-diff.png` (0.00%) | 42 blocked resource-load failures |
 
 
 ### `plinko`
@@ -299,16 +299,16 @@ Screenshots are deterministic local states: CSS transitions are paused, video el
 
 - **Reference:** none found in the supplied archives; unmeasured.
 - **State note:** No Settings reference screenshot was found in the supplied frame archives.
-- **Screen-specific source changes:** none in this integration.
+- **Screen-specific source changes:** `js/screens.js`.
 
 | Viewport | Before mismatch | Final mismatch | Before screenshot | After screenshot | Final reference diff | Before→after diff | Route / assets / errors |
 |---|---:|---:|---|---|---|---|---|
-| 360x800 | Not measured | Not measured | `visual-results/before/settings-360x800.png` | `visual-results/after/settings-360x800.png` | — | `visual-results/after/changes/settings-360x800-before-after-diff.png` (0.00%) | 1 console errors |
-| 390x844 | Not measured | Not measured | `visual-results/before/settings-390x844.png` | `visual-results/after/settings-390x844.png` | — | `visual-results/after/changes/settings-390x844-before-after-diff.png` (0.00%) | 1 console errors |
-| 412x915 | Not measured | Not measured | `visual-results/before/settings-412x915.png` | `visual-results/after/settings-412x915.png` | — | `visual-results/after/changes/settings-412x915-before-after-diff.png` (0.00%) | 1 console errors; 4 blocked resource-load failures |
-| 768x1024 | Not measured | Not measured | `visual-results/before/settings-768x1024.png` | `visual-results/after/settings-768x1024.png` | — | `visual-results/after/changes/settings-768x1024-before-after-diff.png` (0.00%) | 1 console errors |
-| 1280x800 | Not measured | Not measured | `visual-results/before/settings-1280x800.png` | `visual-results/after/settings-1280x800.png` | — | `visual-results/after/changes/settings-1280x800-before-after-diff.png` (0.00%) | 1 console errors |
-| 1920x1080 | Not measured | Not measured | `visual-results/before/settings-1920x1080.png` | `visual-results/after/settings-1920x1080.png` | — | `visual-results/after/changes/settings-1920x1080-before-after-diff.png` (0.00%) | 1 console errors |
+| 360x800 | Not measured | Not measured | `visual-results/before/settings-360x800.png` | `visual-results/continuation-settings/settings-360x800.png` | — | `visual-results/continuation-settings/changes/settings-360x800-before-after-diff.png` (0.97%) | 19 blocked resource-load failures |
+| 390x844 | Not measured | Not measured | `visual-results/before/settings-390x844.png` | `visual-results/continuation-settings/settings-390x844.png` | — | `visual-results/continuation-settings/changes/settings-390x844-before-after-diff.png` (0.92%) | 13 blocked resource-load failures |
+| 412x915 | Not measured | Not measured | `visual-results/before/settings-412x915.png` | `visual-results/continuation-settings/settings-412x915.png` | — | `visual-results/continuation-settings/changes/settings-412x915-before-after-diff.png` (0.98%) | 19 blocked resource-load failures |
+| 768x1024 | Not measured | Not measured | `visual-results/before/settings-768x1024.png` | `visual-results/continuation-settings/settings-768x1024.png` | — | `visual-results/continuation-settings/changes/settings-768x1024-before-after-diff.png` (0.54%) | 19 blocked resource-load failures |
+| 1280x800 | Not measured | Not measured | `visual-results/before/settings-1280x800.png` | `visual-results/continuation-settings/settings-1280x800.png` | — | `visual-results/continuation-settings/changes/settings-1280x800-before-after-diff.png` (0.41%) | 19 blocked resource-load failures |
+| 1920x1080 | Not measured | Not measured | `visual-results/before/settings-1920x1080.png` | `visual-results/continuation-settings/settings-1920x1080.png` | — | `visual-results/continuation-settings/changes/settings-1920x1080-before-after-diff.png` (0.20%) | 19 blocked resource-load failures |
 
 
 ## Navigation checks
@@ -372,7 +372,7 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 ## Interactions, assets, and animation
 
 - Navigation tabs are clicked and their target route state verified at each viewport.
-- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All bets is not available without a live round and is reported as untested.
+- Safe game-help, VIP-help, leaderboard-help, and Race help/history/gift-selection sheets are opened and closed without submitting game actions. Race All Bets is opened with an in-memory synthetic round and verified to display its mock row and close; no API, wallet, wager, or balance mutation is used.
 - Local Home and Play Hub videos are played briefly in a separate context and checked for decode readiness, finite duration, and advancing frames; screenshots use the authored poster stills when available so they do not depend on video decode timing.
 - Live Race/Crash/PvP/TvT outcomes and server-driven animations are not played because doing so requires private backend state and could change balances. The reference material provides still frames, not a replayable frame-timed source video.
 - Settings has no source screenshot; dynamic account values, Game Details, Crash, Winner/Rewards, and server-owned rows are not assigned invented pixel-match results.
@@ -386,16 +386,11 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 360x800 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-360x800.png` |
 | 360x800 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-360x800.png` |
 | 360x800 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-360x800.png` |
-| 360x800 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-360x800.png` |
 | 360x800 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-360x800.png` |
 | 360x800 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-360x800.png` |
 | 360x800 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-360x800.png` |
 | 360x800 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-360x800.png` |
 | 360x800 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-360x800.png` |
-| 360x800 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-360x800.png` |
-| 360x800 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-360x800.png` |
-| 360x800 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 360x800 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-360x800.png` |
 | 390x844 | home / `game help` | PASS | PASS | tested | `visual-results/after/modals/home-help-390x844.png` |
 | 390x844 | rocket / `game help` | PASS | PASS | tested | `visual-results/after/modals/rocket-help-390x844.png` |
 | 390x844 | pvphub / `game help` | PASS | PASS | tested | `visual-results/after/modals/pvphub-help-390x844.png` |
@@ -403,16 +398,11 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 390x844 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-390x844.png` |
 | 390x844 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-390x844.png` |
 | 390x844 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-390x844.png` |
-| 390x844 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-390x844.png` |
 | 390x844 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-390x844.png` |
 | 390x844 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-390x844.png` |
 | 390x844 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-390x844.png` |
 | 390x844 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-390x844.png` |
 | 390x844 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-390x844.png` |
-| 390x844 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-390x844.png` |
-| 390x844 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-390x844.png` |
-| 390x844 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 390x844 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-390x844.png` |
 | 412x915 | home / `game help` | PASS | PASS | tested | `visual-results/after/modals/home-help-412x915.png` |
 | 412x915 | rocket / `game help` | PASS | PASS | tested | `visual-results/after/modals/rocket-help-412x915.png` |
 | 412x915 | pvphub / `game help` | PASS | PASS | tested | `visual-results/after/modals/pvphub-help-412x915.png` |
@@ -420,16 +410,11 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 412x915 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-412x915.png` |
 | 412x915 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-412x915.png` |
 | 412x915 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-412x915.png` |
-| 412x915 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-412x915.png` |
 | 412x915 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-412x915.png` |
 | 412x915 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-412x915.png` |
 | 412x915 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-412x915.png` |
 | 412x915 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-412x915.png` |
 | 412x915 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-412x915.png` |
-| 412x915 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-412x915.png` |
-| 412x915 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-412x915.png` |
-| 412x915 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 412x915 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-412x915.png` |
 | 768x1024 | home / `game help` | PASS | PASS | tested | `visual-results/after/modals/home-help-768x1024.png` |
 | 768x1024 | rocket / `game help` | PASS | PASS | tested | `visual-results/after/modals/rocket-help-768x1024.png` |
 | 768x1024 | pvphub / `game help` | PASS | PASS | tested | `visual-results/after/modals/pvphub-help-768x1024.png` |
@@ -437,16 +422,11 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 768x1024 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-768x1024.png` |
 | 768x1024 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-768x1024.png` |
 | 768x1024 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-768x1024.png` |
-| 768x1024 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-768x1024.png` |
 | 768x1024 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-768x1024.png` |
 | 768x1024 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-768x1024.png` |
 | 768x1024 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-768x1024.png` |
 | 768x1024 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-768x1024.png` |
 | 768x1024 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-768x1024.png` |
-| 768x1024 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-768x1024.png` |
-| 768x1024 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-768x1024.png` |
-| 768x1024 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 768x1024 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-768x1024.png` |
 | 1280x800 | home / `game help` | PASS | PASS | tested | `visual-results/after/modals/home-help-1280x800.png` |
 | 1280x800 | rocket / `game help` | PASS | PASS | tested | `visual-results/after/modals/rocket-help-1280x800.png` |
 | 1280x800 | pvphub / `game help` | PASS | PASS | tested | `visual-results/after/modals/pvphub-help-1280x800.png` |
@@ -454,16 +434,11 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 1280x800 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-1280x800.png` |
 | 1280x800 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-1280x800.png` |
 | 1280x800 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-1280x800.png` |
-| 1280x800 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-1280x800.png` |
 | 1280x800 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-1280x800.png` |
 | 1280x800 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-1280x800.png` |
 | 1280x800 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-1280x800.png` |
 | 1280x800 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-1280x800.png` |
 | 1280x800 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-1280x800.png` |
-| 1280x800 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-1280x800.png` |
-| 1280x800 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-1280x800.png` |
-| 1280x800 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 1280x800 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-1280x800.png` |
 | 1920x1080 | home / `game help` | PASS | PASS | tested | `visual-results/after/modals/home-help-1920x1080.png` |
 | 1920x1080 | rocket / `game help` | PASS | PASS | tested | `visual-results/after/modals/rocket-help-1920x1080.png` |
 | 1920x1080 | pvphub / `game help` | PASS | PASS | tested | `visual-results/after/modals/pvphub-help-1920x1080.png` |
@@ -471,75 +446,87 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | 1920x1080 | tvt / `game help` | PASS | PASS | tested | `visual-results/after/modals/tvt-help-1920x1080.png` |
 | 1920x1080 | upgrade / `game help` | PASS | PASS | tested | `visual-results/after/modals/upgrade-help-1920x1080.png` |
 | 1920x1080 | mines / `game help` | PASS | PASS | tested | `visual-results/after/modals/mines-help-1920x1080.png` |
-| 1920x1080 | spins / `game help` | PASS | PASS | tested | `visual-results/after/modals/spins-help-1920x1080.png` |
 | 1920x1080 | plinko / `game help` | PASS | PASS | tested | `visual-results/after/modals/plinko-help-1920x1080.png` |
 | 1920x1080 | dice / `game help` | PASS | PASS | tested | `visual-results/after/modals/dice-help-1920x1080.png` |
 | 1920x1080 | crafts / `game help` | PASS | PASS | tested | `visual-results/after/modals/crafts-help-1920x1080.png` |
 | 1920x1080 | profile / `VIP help` | PASS | PASS | tested | `visual-results/after/modals/profile-vip-help-1920x1080.png` |
 | 1920x1080 | leader / `leaderboard help` | PASS | PASS | tested | `visual-results/after/modals/leader-leaderboard-help-1920x1080.png` |
-| 1920x1080 | race / `Race help` | PASS | PASS | tested | `visual-results/after/modals/race-race-help-1920x1080.png` |
-| 1920x1080 | race / `Race history` | PASS | PASS | tested | `visual-results/after/modals/race-race-history-1920x1080.png` |
-| 1920x1080 | race / `Race all bets` | N/A | N/A | No live race data; the All bets control is unavailable in the isolated state. | not captured |
-| 1920x1080 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/after/modals/race-race-gift-selection-1920x1080.png` |
+| 360x800 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-360x800.png` |
+| 360x800 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-360x800.png` |
+| 360x800 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-360x800.png` |
+| 360x800 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 360x800 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-360x800.png` |
+| 390x844 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-390x844.png` |
+| 390x844 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-390x844.png` |
+| 390x844 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-390x844.png` |
+| 390x844 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 390x844 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-390x844.png` |
+| 412x915 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-412x915.png` |
+| 412x915 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-412x915.png` |
+| 412x915 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-412x915.png` |
+| 412x915 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 412x915 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-412x915.png` |
+| 768x1024 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-768x1024.png` |
+| 768x1024 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-768x1024.png` |
+| 768x1024 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-768x1024.png` |
+| 768x1024 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 768x1024 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-768x1024.png` |
+| 1280x800 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-1280x800.png` |
+| 1280x800 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-1280x800.png` |
+| 1280x800 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-1280x800.png` |
+| 1280x800 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 1280x800 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-1280x800.png` |
+| 1920x1080 | race / `Race help` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-help-1920x1080.png` |
+| 1920x1080 | race / `Race history` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-history-1920x1080.png` |
+| 1920x1080 | race / `Race gift selection` | PASS | PASS | tested | `visual-results/continuation-race/modals/race-race-gift-selection-1920x1080.png` |
+| 1920x1080 | race / `Race waiting/offline/local-mock safety` | PASS | PASS | tested | not captured |
+| 1920x1080 | race / `Race All Bets (local mock)` | PASS | PASS | Synthetic in-memory round data only; no API, wallet, wager, or balance mutation. | `visual-results/continuation-race/modals/race-all-bets-local-mock-1920x1080.png` |
+| 360x800 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-360x800.png` |
+| 390x844 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-390x844.png` |
+| 412x915 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-412x915.png` |
+| 768x1024 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-768x1024.png` |
+| 1280x800 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-1280x800.png` |
+| 1920x1080 | spins / `game help` | PASS | PASS | tested | `visual-results/continuation-spins/modals/spins-help-1920x1080.png` |
+| 360x800 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-360x800.png` |
+| 390x844 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-390x844.png` |
+| 412x915 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-412x915.png` |
+| 768x1024 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-768x1024.png` |
+| 1280x800 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-1280x800.png` |
+| 1920x1080 | settings / `Rules and help` | PASS | PASS | tested | `visual-results/continuation-settings/modals/settings-rules-1920x1080.png` |
 
 ### Race disconnected-state check
 
 | Viewport | No live round | Status | Countdown | Bet disabled | Timer hidden | Result |
 |---|---:|---|---|---:|---:|---|
+| 1280x800 | True | Offline | — | True | True | PASS |
+| 1920x1080 | True | Offline | — | True | True | PASS |
 | 360x800 | True | Offline | — | True | True | PASS |
 | 390x844 | True | Offline | — | True | True | PASS |
 | 412x915 | True | Offline | — | True | True | PASS |
 | 768x1024 | True | Offline | — | True | True | PASS |
-| 1280x800 | True | Offline | — | True | True | PASS |
-| 1920x1080 | True | Offline | — | True | True | PASS |
 
 ### Screenshot video normalization
 
 | Screen | Viewport | MP4 | Screenshot still | Still ready | Poster normalized |
 |---|---|---|---|---:|---:|
-| `home` | 360x800 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
-| `home` | 360x800 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
-| `home` | 360x800 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
-| `playhub` | 360x800 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
-| `home` | 390x844 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
-| `home` | 390x844 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
-| `home` | 390x844 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
-| `playhub` | 390x844 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
-| `home` | 412x915 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
-| `home` | 412x915 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
-| `home` | 412x915 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
-| `playhub` | 412x915 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
-| `home` | 768x1024 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
-| `home` | 768x1024 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
-| `home` | 768x1024 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
-| `playhub` | 768x1024 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
 | `home` | 1280x800 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
 | `home` | 1280x800 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
 | `home` | 1280x800 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
+| `home` | 1920x1080 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
+| `home` | 1920x1080 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
+| `home` | 1920x1080 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
+| `home` | 360x800 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
+| `home` | 360x800 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
+| `home` | 360x800 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
+| `home` | 390x844 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
+| `home` | 390x844 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
+| `home` | 390x844 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
+| `home` | 412x915 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
+| `home` | 412x915 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
+| `home` | 412x915 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
+| `home` | 768x1024 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
+| `home` | 768x1024 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
+| `home` | 768x1024 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
 | `playhub` | 1280x800 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
 | `playhub` | 1280x800 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
 | `playhub` | 1280x800 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
@@ -547,9 +534,6 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | `playhub` | 1280x800 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
 | `playhub` | 1280x800 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
 | `playhub` | 1280x800 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
-| `home` | 1920x1080 | `/assets/home/v/ban_rocket.mp4` | `/assets/home/v/ban_rocket.jpg` | True | True |
-| `home` | 1920x1080 | `/assets/home/v/ban_pvp.mp4` | `/assets/home/v/ban_pvp.jpg` | True | True |
-| `home` | 1920x1080 | `/assets/home/v/ban_playhub.mp4` | `/assets/home/v/ban_playhub.jpg` | True | True |
 | `playhub` | 1920x1080 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
 | `playhub` | 1920x1080 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
 | `playhub` | 1920x1080 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
@@ -557,6 +541,34 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | `playhub` | 1920x1080 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
 | `playhub` | 1920x1080 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
 | `playhub` | 1920x1080 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
+| `playhub` | 360x800 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
+| `playhub` | 390x844 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
+| `playhub` | 412x915 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/upgrade.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/mines.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/spins.mp4` | `/assets/playhub/v/spins.jpg` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/plinko.mp4` | `/assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/dice.mp4` | `/assets/playhub/v/dice.jpg` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/crafts.mp4` | `/assets/playhub/v/crafts.jpg` | True | True |
+| `playhub` | 768x1024 | `/assets/playhub/v/race.mp4` | `/assets/playhub/v/race.jpg` | True | True |
 
 | Screen | Local video | Ready | Duration | Advanced | Decode error |
 |---|---|---:|---:|---:|---:|
@@ -571,10 +583,27 @@ The archive contains a loading reference, but RIKI has no dedicated loading-scre
 | `playhub` | `/assets/playhub/v/crafts.mp4` | True | 4.8 | True | none |
 | `playhub` | `/assets/playhub/v/race.mp4` | True | 6 | True | none |
 
+### Isolated asset rendering checks
+
+| Screen | Viewport | Asset state | Result | Screenshot |
+|---|---|---|---|---|
+| `spins` | 360x800 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-360x800.png` |
+| `spins` | 390x844 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-390x844.png` |
+| `spins` | 412x915 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-412x915.png` |
+| `spins` | 768x1024 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-768x1024.png` |
+| `spins` | 1280x800 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-1280x800.png` |
+| `spins` | 1920x1080 | Spins multiplier crystal (local mock) | PASS | `visual-results/continuation-spins/mock-states/spins-crystal-1920x1080.png` |
+
+### Lottie/TGS animation validation
+
+| Source | FPS | Frames | Duration (s) | SVG rendered | Advanced | Looped | Result |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `/assets/imported/yuklanganlar/epicgift.app/assets/animation/pvp/UFC.tgs` | 60 | 180 | 3.00 | True | True | True | PASS |
+
 ## Asset inventory and integration
 
-The recursive source inventory contains 170 files (136 visual assets). Initial import status: 34 excluded, 101 integrated-and-present, 35 reused-identical-existing-asset. 50 visual-source rows are linked to active RIKI UI, and 86 visual-source rows remain unconnected; excluded non-visual/source files: 34. The listed screenshots and pixel diffs are generated under ignored `visual-results/` and are intentionally not embedded in this source-only commit.
-Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The TGS animation is not forced into the empty-player state: static source-bundle inspection shows `PvPPlaceholder` is used as a 136px carousel segment in the PvP winner animation, while RIKI has no matching placeholder segment in its winner carousel and the available reference frames do not show it. Its placement remains unsupported rather than being added decoratively.
+The recursive source inventory contains 170 files (136 visual assets). Import status: 34 excluded, 101 integrated-and-present, 35 reused-identical-existing-asset. Previously connected source rows: 50; newly connected in this continuation: 4 (including byte-identical aliases served by the canonical path); currently 54 visual-source rows are linked to active RIKI UI and 82 remain unconnected. Excluded files: 34. Screenshots and Pixelmatch diffs are generated under ignored `visual-results/`.
+Connected application use is identified from active HTML/CSS/JavaScript references and the per-file manifest. The source crystal1 symbol now renders in the Spins multiplier tokens. The TGS 'Fist Bump' animation remains unconnected: the available authorized PvP winner reference does not show that animation, so its placement cannot be matched without inventing a visual.
 Exact per-file connection/exclusion reasons are listed in `reference_files/yuklanganlar_manifest.json` and `reference_files/YUKLANGANLAR_INTEGRATION.md`.
 
 ### Connected reference assets
@@ -601,6 +630,7 @@ Exact per-file connection/exclusion reasons are listed in `reference_files/yukla
 - `epicgift.app/assets/images/pepe_v2.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/pepe_v2.png`
 - `epicgift.app/assets/images/rings.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/rings.png`
 - `epicgift.app/assets/images/space.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/space.png`
+- `epicgift.app/assets/images/spins/symbols/crystal1.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/spins/symbols/crystal1.png`
 - `epicgift.app/assets/images/telegram.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/telegram.png`
 - `epicgift.app/assets/images/vip/bronze.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/vip/bronze.png`
 - `epicgift.app/assets/images/vip/diamond.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/vip/diamond.png`
@@ -611,8 +641,11 @@ Exact per-file connection/exclusion reasons are listed in `reference_files/yukla
 - `epicgift.app/assets/images/vip/silver.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/vip/silver.png`
 - `epicgift.app/assets/images/winter2027.png` → `assets/imported/yuklanganlar/epicgift.app/assets/images/winter2027.png`
 - `epicgift.app/assets/play-hub/home-card-mines.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp`
+- `epicgift.app/assets/play-hub/home-card-mines~55167423.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-mines.webp`
 - `epicgift.app/assets/play-hub/home-card-plinko.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp`
+- `epicgift.app/assets/play-hub/home-card-plinko~d534a415.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-plinko.webp`
 - `epicgift.app/assets/play-hub/home-card-upgrade.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp`
+- `epicgift.app/assets/play-hub/home-card-upgrade~e000892f.webp` → `assets/imported/yuklanganlar/epicgift.app/assets/play-hub/home-card-upgrade.webp`
 - `epicgift.app/assets/race/candy-night.svg` → `assets/imported/yuklanganlar/epicgift.app/assets/race/candy-night.svg`
 - `epicgift.app/assets/race/coast.svg` → `assets/imported/yuklanganlar/epicgift.app/assets/race/coast.svg`
 - `epicgift.app/assets/race/day-city.svg` → `assets/imported/yuklanganlar/epicgift.app/assets/race/day-city.svg`
@@ -632,92 +665,88 @@ Exact per-file connection/exclusion reasons are listed in `reference_files/yukla
 
 ### Unconnected visual assets
 
-- `epicgift.app/assets/2d82b92e720462f8dd3b-Bh4Fahcw.svg` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/animation/pvp/UFC.tgs` — The source bundle uses this as a PvP winner-carousel segment; the matching animated segment/state is absent from the safe RIKI view.
-- `epicgift.app/assets/avatars/bots/ember.webp` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/avatars/bots/ice.webp` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/avatars/bots/pvp.webp` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/images/gram_symbol.svg` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/logo_clean_bg.svg` — Epic Gift logo is not substituted for RIKI branding.
-- `epicgift.app/assets/images/magic_v2.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/pepe_model.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/snoop.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/spins/symbols/crystal1.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/telegram_star.svg` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/images/vip.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/mines/bomb.png` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/mines/chevron-down.svg` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/mines/gem.png` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/mines/gift-tile-1.svg` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/mines/gift-tile-2.svg` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/mines/gift-tile-3.svg` — State-specific Mines art is not used in the empty-board comparison; no outcome is seeded.
-- `epicgift.app/assets/placeholders/grambalance01.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/grambalance02.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/grambalance20.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/jollychimp.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/nothing.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/plushpepe.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/placeholders/resistancedog.png` — Account- or outcome-specific placeholder artwork is not shown without authoritative live data.
-- `epicgift.app/assets/play-hub/crafts-decor.svg` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/crafts-decor~ecfdd415.svg` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/dice-arm.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/dice-brick.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/dice-calendar.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/dice-peach.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/dice-pepe.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/home-card-mines~55167423.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/home-card-plinko~d534a415.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/home-card-upgrade~e000892f.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/home-hub-bg.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-board.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-board~082b58aa.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-cap.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-diamonds.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-frog.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-crafts-ringbox.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-dice-board.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-dice-board~8f80c096.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-mines-board.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-mines-board~a629411b.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-mines-gem.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-mines-tnt.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-plinko-board.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-plinko-board~dcdedbb7.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-race-board.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-spins-chimp.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-spins-heart.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-spins-lolli.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-spins-pepe.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/hub-spins-rocket.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-bg.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-decor.svg` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-decor~6ed1b27f.svg` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-heart.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-helmet.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/play-hub/upgrade-ringbox.webp` — Promotional/card art has no verified matching slot in the active RIKI screen; the existing video posters remain.
-- `epicgift.app/assets/pvp/home-pvp-ava-f0.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-f1.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-f2.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-f3.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-i0.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-i1.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-i2.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-i3.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-l.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-ava-r.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-bg.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-bokeh.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-bolt.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-burst.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-champion.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-chip-big.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-chip-l.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-chip-r.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-halo.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-solo.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-team.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/pvp/home-pvp-vs.webp` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
-- `epicgift.app/assets/rocket-banner/rocket.png` — No matching authorized static UI placement was verified; the asset was not forced into an unrelated screen.
+- `epicgift.app/assets/2d82b92e720462f8dd3b-Bh4Fahcw.svg` — Filename is a content hash with no screen/component identity; no matching SVG placement appears in the supplied references.
+- `epicgift.app/assets/animation/pvp/UFC.tgs` — The self-contained 512x512, 60 FPS, 3-second 'Fist Bump' animation is tagged for PvP, but the supplied winner reference contains no fist-bump element or matching animation placement.
+- `epicgift.app/assets/avatars/bots/ember.webp` — Captured PvP bot avatar belongs to the source account/content set; RIKI keeps its existing app-owned bot/avatar treatment.
+- `epicgift.app/assets/avatars/bots/ice.webp` — Captured PvP bot avatar belongs to the source account/content set; RIKI keeps its existing app-owned bot/avatar treatment.
+- `epicgift.app/assets/avatars/bots/pvp.webp` — Captured PvP bot avatar belongs to the source account/content set; RIKI keeps its existing app-owned bot/avatar treatment.
+- `epicgift.app/assets/images/gram_symbol.svg` — This captured Gram symbol differs from RIKI's active currency icon; the existing RIKI currency mark is preserved.
+- `epicgift.app/assets/images/logo_clean_bg.svg` — Epic Gift logo artwork is not substituted for RIKI branding.
+- `epicgift.app/assets/images/magic_v2.png` — Gift/mascot artwork has no verified matching RIKI catalog item or screen slot in the supplied references; no item identity is guessed.
+- `epicgift.app/assets/images/pepe_model.png` — Gift/mascot artwork has no verified matching RIKI catalog item or screen slot in the supplied references; no item identity is guessed.
+- `epicgift.app/assets/images/snoop.png` — Gift/mascot artwork has no verified matching RIKI catalog item or screen slot in the supplied references; no item identity is guessed.
+- `epicgift.app/assets/images/telegram_star.svg` — Telegram Stars payment icon is not mapped to GRAM or a RIKI payment control; currency semantics are kept separate.
+- `epicgift.app/assets/images/vip.png` — Single source VIP mascot is not a tier badge; the Profile uses the seven tier-specific badges instead.
+- `epicgift.app/assets/mines/bomb.png` — Source TNT-device illustration is not the mine artwork shown in the supplied RIKI Mines states.
+- `epicgift.app/assets/mines/chevron-down.svg` — The source select-chevron is not required by RIKI's existing mine-count control, which uses its app-owned icon.
+- `epicgift.app/assets/mines/gem.png` — Source Mines effect artwork does not match the measured RIKI tile state; the existing Mines gem/reveal assets remain in use.
+- `epicgift.app/assets/mines/gift-tile-1.svg` — Source gift-tile variant has no matching tile in the supplied Mines references; RIKI's existing Mines cell assets are retained.
+- `epicgift.app/assets/mines/gift-tile-2.svg` — Source gift-tile variant has no matching tile in the supplied Mines references; RIKI's existing Mines cell assets are retained.
+- `epicgift.app/assets/mines/gift-tile-3.svg` — Source gift-tile variant has no matching tile in the supplied Mines references; RIKI's existing Mines cell assets are retained.
+- `epicgift.app/assets/placeholders/grambalance01.png` — Captured balance placeholder depicts a fixed balance value; RIKI does not replace live balance content with it.
+- `epicgift.app/assets/placeholders/grambalance02.png` — Captured balance placeholder depicts a fixed balance value; RIKI does not replace live balance content with it.
+- `epicgift.app/assets/placeholders/grambalance20.png` — Captured balance placeholder depicts a fixed balance value; RIKI does not replace live balance content with it.
+- `epicgift.app/assets/placeholders/jollychimp.png` — Captured runner/outcome placeholder is server-state artwork; it is not used without the corresponding authoritative result.
+- `epicgift.app/assets/placeholders/nothing.png` — Decorative 'nothing' outcome icon is not shown in an authorized RIKI empty-state reference.
+- `epicgift.app/assets/placeholders/plushpepe.png` — Captured runner/outcome placeholder is server-state artwork; it is not used without the corresponding authoritative result.
+- `epicgift.app/assets/placeholders/resistancedog.png` — Captured runner/outcome placeholder is server-state artwork; it is not used without the corresponding authoritative result.
+- `epicgift.app/assets/play-hub/crafts-decor.svg` — Source decorative SVG is not present in the RIKI Crafts reference composition; its game controls and assets remain app-owned.
+- `epicgift.app/assets/play-hub/crafts-decor~ecfdd415.svg` — Source decorative SVG is not present in the RIKI Crafts reference composition; its game controls and assets remain app-owned.
+- `epicgift.app/assets/play-hub/dice-arm.webp` — Dice prize illustration is source game content, not a RIKI catalog item; no matching prize is hard-coded.
+- `epicgift.app/assets/play-hub/dice-brick.webp` — Dice prize illustration is source game content, not a RIKI catalog item; no matching prize is hard-coded.
+- `epicgift.app/assets/play-hub/dice-calendar.webp` — Dice prize illustration is source game content, not a RIKI catalog item; no matching prize is hard-coded.
+- `epicgift.app/assets/play-hub/dice-peach.webp` — Dice prize illustration is source game content, not a RIKI catalog item; no matching prize is hard-coded.
+- `epicgift.app/assets/play-hub/dice-pepe.webp` — Dice prize illustration is source game content, not a RIKI catalog item; no matching prize is hard-coded.
+- `epicgift.app/assets/play-hub/home-hub-bg.webp` — Captured Play Hub background belongs to a different source card composition than RIKI's current video-backed layout.
+- `epicgift.app/assets/play-hub/hub-crafts-board.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-crafts-board~082b58aa.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-crafts-cap.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-crafts-diamonds.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-crafts-frog.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-crafts-ringbox.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-dice-board.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-dice-board~8f80c096.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-mines-board.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-mines-board~a629411b.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-mines-gem.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-mines-tnt.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-plinko-board.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-plinko-board~dcdedbb7.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-race-board.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-spins-chimp.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-spins-heart.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-spins-lolli.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-spins-pepe.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/hub-spins-rocket.webp` — Still gameplay-board art duplicates a source promotional/game view; RIKI's active screen uses its measured board and video.
+- `epicgift.app/assets/play-hub/upgrade-bg.webp` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/play-hub/upgrade-decor.svg` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/play-hub/upgrade-decor~6ed1b27f.svg` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/play-hub/upgrade-heart.webp` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/play-hub/upgrade-helmet.webp` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/play-hub/upgrade-ringbox.webp` — Upgrade promo/item art has no equivalent static slot in the active RIKI Upgrade screen; the live gift catalog remains dynamic.
+- `epicgift.app/assets/pvp/home-pvp-ava-f0.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-f1.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-f2.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-f3.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-i0.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-i1.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-i2.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-i3.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-l.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-ava-r.webp` — Captured player avatar is account/server content, not a reusable RIKI screen asset; runtime player avatars remain data-driven.
+- `epicgift.app/assets/pvp/home-pvp-bg.webp` — PvP background is not the measured empty-hub/card background; the existing RIKI card art matches the reference.
+- `epicgift.app/assets/pvp/home-pvp-bokeh.webp` — PvP glow/burst artwork is outcome or animation-specific and is not visible in the authorized empty-state reference.
+- `epicgift.app/assets/pvp/home-pvp-bolt.webp` — PvP lightning decoration has no matching placement in the authorized empty lobby or winner screenshot.
+- `epicgift.app/assets/pvp/home-pvp-burst.webp` — PvP glow/burst artwork is outcome or animation-specific and is not visible in the authorized empty-state reference.
+- `epicgift.app/assets/pvp/home-pvp-champion.webp` — Captured champion portrait depicts a specific winner/person; RIKI does not hard-code it into winner or rewards states.
+- `epicgift.app/assets/pvp/home-pvp-chip-big.webp` — PvP chip artwork is tied to populated wager/result states; the empty lobby reference contains no chips.
+- `epicgift.app/assets/pvp/home-pvp-chip-l.webp` — PvP chip artwork is tied to populated wager/result states; the empty lobby reference contains no chips.
+- `epicgift.app/assets/pvp/home-pvp-chip-r.webp` — PvP chip artwork is tied to populated wager/result states; the empty lobby reference contains no chips.
+- `epicgift.app/assets/pvp/home-pvp-halo.webp` — PvP glow/burst artwork is outcome or animation-specific and is not visible in the authorized empty-state reference.
+- `epicgift.app/assets/pvp/home-pvp-solo.webp` — Mode badge art has no corresponding mode-selection control in the current RIKI PvP Hub.
+- `epicgift.app/assets/pvp/home-pvp-team.webp` — Mode badge art has no corresponding mode-selection control in the current RIKI PvP Hub.
+- `epicgift.app/assets/pvp/home-pvp-vs.webp` — Mode badge art has no corresponding mode-selection control in the current RIKI PvP Hub.
+- `epicgift.app/assets/rocket-banner/rocket.png` — Rocket banner mascot is a static promotional image; the active Rocket screen uses its animated model and measured waiting state.
 
 ### Excluded files
 
@@ -758,8 +787,9 @@ Exact per-file connection/exclusion reasons are listed in `reference_files/yukla
 
 ## Errors and blocked traffic
 
-- Local HTTP errors: `404 /build.json`.
+- `/build.json` originated from the Settings About panel's optional build-SHA display; the app has no local metadata endpoint and the value was nonessential, so that obsolete request/display was removed. The fresh Settings capture reports no local HTTP errors.
+- Local HTTP errors: none.
 - Blocked external/API requests: `cdn.jsdelivr.net`, `fonts.googleapis.com`, `fragment.com`, `raw.githubusercontent.com`, `telegram.org`.
 - Uncaught browser exceptions: none.
-- Browser console errors (excluding failed resource-load messages): `Failed to load resource: the server responded with a status of 404 (File not found)`.
+- Browser console errors (excluding failed resource-load messages): none.
 - Failed resource-load messages recorded separately: 525; the audit intentionally aborts external/API requests for isolation.

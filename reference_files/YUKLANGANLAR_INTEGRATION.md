@@ -18,8 +18,8 @@ python tools\integrate_uploaded_assets.py "C:\Users\Flex 5\Downloads\yuklanganla
 | Vizual fayl | 136 (111 raster, 24 SVG, 1 TGS) |
 | Import qilingan yangi vizual fayl | 101 |
 | RIKI ichida SHA-256 bo'yicha aynan bir xil bo'lgani uchun qayta ishlatilgan | 35 |
-| Faol RIKI ekranlariga ulangan source vizual qatorlari | 50 |
-| Hozircha ulanmagan source vizual qatorlari | 86 |
+| Faol RIKI ekranlariga ulangan source vizual qatorlari | 54 |
+| Hozircha ulanmagan source vizual qatorlari | 82 |
 | Xavfsiz integratsiya uchun chiqarib tashlangan | 34 |
 | Manbada mahalliy shrift / audio / video | 0 / 0 / 0 |
 
@@ -38,6 +38,10 @@ Resistance Dog va Jolly Chimp WEBP rasmlari mavjud runner tasvirlari yuklanmasa
 fallback sifatida ishlatiladi; Race yordam oynasida esa `how-to/pepe.png`
 mos art sifatida ko'rsatiladi. API javobisiz timer va tikish tugmasi faol
 ko'rinmaydi: ulanish holati aniq ko'rsatiladi va tikish o'chiriladi.
+
+Spins multiplikator tokenlari manbadagi `crystal1.png` kristall ikonkasidan
+foydalanadi. Play Hub'dagi byte-identical uchta hashed home-card nusxasi ham
+faol canonical poster assetlari orqali xizmat ko'rsatadi.
 
 TGS fayli mahalliy asset sifatida saqlandi; u 512×512, 60 FPS, 3 soniya va
 10 qatlamli, tashqi rasm dependency'si yo'q. Unga mos, tasdiqlangan animatsion
