@@ -22,3 +22,41 @@
 .ref-stat-ic { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(124, 92, 255, .16); color: #b6a6ff; flex: none; }
 .ref-stat small { display: block; font-size: 11px; color: rgba(255, 255, 255, .55); }
 .ref-stat b { display: block; font-size: 15px; color: #fff; }
+
+/* RIKI shared navigation and collection UI — independent visual system. */
+:root {
+  --riki-focus: #c4b5fd;
+  --riki-shell: #191b24;
+  --riki-surface: #242734;
+  --riki-outline: #3b4052;
+  --riki-muted: #b3b8ca;
+}
+html { color-scheme: dark; }
+body { background-color: var(--riki-shell); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--riki-focus) !important;
+  outline-offset: 3px;
+}
+nav { border-top: 1px solid var(--riki-outline); background-color: var(--riki-shell); }
+nav .in > button { min-width: 0; min-height: 44px; border-radius: 10px; }
+nav .in > button.on { color: #ddd6fe; }
+nav .in > button:not(.on) { color: var(--riki-muted); }
+.app > :is(#backpack,#invite,#leader,#earn,#settings) {
+  padding-inline: clamp(12px, 4vw, 20px);
+  overflow-wrap: anywhere;
+}
+.app > :is(#backpack,#invite,#leader,#earn,#settings) h4 {
+  font-size: 19px; line-height: 1.35; letter-spacing: -.025em;
+}
+#backpack .bpc { border-radius: 14px; border-color: var(--riki-outline); }
+#backpack .bpc .im { border-radius: 12px; }
+:is(#backpack,#invite,#leader,#earn,#settings) input:not([type=checkbox]):not([type=radio]):not([type=range]) {
+  font-size: 16px; max-width: 100%;
+}
+@media (max-width: 360px) {
+  nav .in > button { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav button, #backpack .bpc, #backpack .rp-anim { transition: none !important; }
+  :is(#backpack,#invite,#leader,#earn,#settings).screen.on { animation: none !important; }
+}
