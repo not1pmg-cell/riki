@@ -59,6 +59,14 @@
   }
   function updateVirtual(el, record) {
     if (!el.isConnected || !isVirtualCollection(el)) { destroyVirtual(el, record); return; }
+    if (record.variant !== el.dataset.rlottie) {
+      if (record.anim) { try { record.anim.destroy(); } catch (_) {} }
+      record.anim = null;
+      record.mode = null;
+      record.variant = el.dataset.rlottie;
+      delete el.dataset.rlottiePlayed;
+      el.classList.remove('rl-on');
+    }
     if (!record.anim && record.visible && !document.hidden && window.lottie) {
       var data = variantData(el.dataset.rlottie);
       if (data) {
@@ -104,7 +112,7 @@
     }
     if (typeof MutationObserver === 'function') {
       collectionWatcher = new MutationObserver(refreshVirtual);
-      collectionWatcher.observe(virtualCollection, {childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+      collectionWatcher.observe(virtualCollection, {childList:true,subtree:true,attributes:true,attributeFilter:['class','data-rlottie']});
       preferenceWatcher = new MutationObserver(refreshVirtual);
       preferenceWatcher.observe(document.documentElement, {attributes:true,attributeFilter:['class']});
     }
@@ -114,7 +122,7 @@
   function mountVirtual(el) {
     installVirtualLifecycle();
     if (!virtualCollection || virtualRecords.has(el)) return;
-    var record = {anim:null,visible:!virtualObserver,manuallyPaused:false,mode:null};
+    var record = {anim:null,visible:!virtualObserver,manuallyPaused:false,mode:null,variant:el.dataset.rlottie};
     virtualRecords.set(el, record);
     if (virtualObserver) virtualObserver.observe(el);
     else updateVirtual(el, record);

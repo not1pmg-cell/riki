@@ -179,25 +179,35 @@ const RX = [   // o'zgaruvchan matnlar
 function tr(s) {
   if (lang !== 'uz' || !s) return s;
   const k = s.trim(); if (!k) return s;
-  let v = UZ[k];
+  let v = Object.prototype.hasOwnProperty.call(UZ, k) ? UZ[k] : undefined;
   if (v == null) for (const [re, f] of RX) { if (re.test(k)) { v = k.replace(re, f); break } }
   return v == null ? s : s.replace(k, v);
 }
 window.T = tr;
 window.LANG = () => lang;
-window.setLang = l => { lang = l === 'uz' ? 'uz' : 'en'; try { localStorage.setItem(KEY, lang) } catch (e) {} location.reload() };
+window.setLang = l => {
+  lang = l === 'uz' ? 'uz' : 'en';
+  try { localStorage.setItem(KEY, lang) } catch (e) {}
+  const next = new URL(location.href);
+  next.searchParams.set('lang', lang);
+  // Keep other query parameters and hash; the explicit language must match the selection.
+  if (next.href !== location.href) location.replace(next.href);
+  else location.reload();
+};
 
 // ekrandagi matnlarni avtomatik tarjima qilish
-const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, svg: 1 };
+const SKIP = new Set(['script', 'style', 'svg', 'code', 'pre']);
 function walk(root) {
   if (lang !== 'uz' || !root) return;
   if (root.nodeType === 3) { const t = tr(root.nodeValue); if (t !== root.nodeValue) root.nodeValue = t; return }
-  if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+  if (root.nodeType !== 1 || SKIP.has(root.nodeName.toLowerCase())) return;
+  if (root.isContentEditable) return;
   if (root.placeholder) { const t = tr(root.placeholder); if (t !== root.placeholder) root.placeholder = t }
+  if (root.nodeName === 'INPUT' || root.nodeName === 'TEXTAREA') return;
   for (let c = root.firstChild; c; c = c.nextSibling) walk(c);
 }
+document.documentElement.lang = lang;
 if (lang === 'uz') {
-  document.documentElement.lang = 'uz';
   const start = () => {
     walk(document.body);
     new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk) }))
