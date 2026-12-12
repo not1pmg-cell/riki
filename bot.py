@@ -685,6 +685,23 @@ def ok(data: dict | None = None) -> web.Response:
 
 
 # ================================================================ API handlerlar
+async def h_studio_session(request: web.Request) -> web.Response:
+    """Verify a Telegram launch without creating a wallet or account."""
+    init_data = request.headers.get("X-Init-Data", "")
+    headers = {"Cache-Control": "no-store"}
+    if not init_data or len(init_data) > 8192:
+        return web.json_response({"authenticated": False}, status=401, headers=headers)
+    try:
+        user = check_init_data(init_data)
+    except (ValueError, TypeError, OverflowError):
+        user = None
+    if not isinstance(user, dict) or type(user.get("id")) is not int or user["id"] <= 0:
+        return web.json_response({"authenticated": False}, status=401, headers=headers)
+    # Preserve ban and maintenance checks; never accept the DEV_NOAUTH fallback.
+    auth_user(request)
+    return web.json_response({"authenticated": True}, headers=headers)
+
+
 async def h_ping(request: web.Request) -> web.Response:
     user = auth_user(request)
     uid = str(user["id"])
@@ -2219,6 +2236,7 @@ def make_app() -> web.Application:
     app = web.Application(middlewares=[cors], client_max_size=256 * 1024)
     r = app.router
     r.add_get("/api/ping", h_ping)
+    r.add_get("/api/studio/session", h_studio_session)
     r.add_post("/api/stats", h_stats)
     r.add_get("/api/leaderboard", h_leaderboard)
     r.add_get("/api/feed", h_feed_get)
