@@ -376,11 +376,22 @@ const ENTER = {};
 let cur = 'home', stack = [];
 // Renderer only: js/router.js owns the history entry, back stack and guards.
 function renderScreen(id) {
-  if (!$('#' + id)) return;
+  const target = typeof id === 'string' ? document.getElementById(id) : null;
+  if (!target || !target.classList.contains('screen')) return;
   cur = id;
-  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  const NAVT = [...document.querySelectorAll('nav button')].map(b => b.dataset.go); // IMG_0290–0292: o'yin ekranlarida ham Home pill binafsha
-  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id || (b.dataset.go === 'home' && !NAVT.includes(id))));
+  $('.screen').forEach(s => {
+    const active = s === target;
+    s.classList.toggle('on', active);
+    s.setAttribute('aria-hidden', String(!active));
+  });
+  const navButtons = [...document.querySelectorAll('nav button[data-go]')];
+  const isTab = navButtons.some(b => b.dataset.go === id);
+  navButtons.forEach(b => {
+    const exact = b.dataset.go === id;
+    b.classList.toggle('on', exact || (b.dataset.go === 'home' && !isTab));
+    if (exact) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   const main = MAIN_HDR.includes(id);
   $('#hMain').style.display = main ? 'flex' : 'none';
   $('#hPill').style.display = main ? 'none' : 'flex';

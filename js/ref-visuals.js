@@ -16,7 +16,7 @@
     return table[variant] || table.gift || null;
   }
 
-  /* Virtual collection animations: bounded lifecycle, no external assets,
+  /* Collection presentation animations: bounded lifecycle, no external assets,
      no game, wallet, inventory or account mutations. */
   var virtualRecords = new Map();
   var virtualObserver = null;
@@ -26,8 +26,7 @@
   var virtualCollection = null;
 
   function isVirtualCollection(el) {
-    return typeof LOCAL_POINTS_PREVIEW !== 'undefined' && LOCAL_POINTS_PREVIEW &&
-      el && typeof el.closest === 'function' && !!el.closest('#backpack');
+    return !!(el && typeof el.closest === 'function' && el.closest('#backpack'));
   }
   function shouldReduceMotion() {
     return document.documentElement.classList.contains('riki-training-reduced') ||
@@ -36,7 +35,8 @@
   function synchronizeAnimation(record) {
     if (!record.anim) return;
     var reduced = shouldReduceMotion();
-    var play = record.visible && !document.hidden && !record.manuallyPaused && !reduced;
+    var screenVisible = !!(virtualCollection && virtualCollection.classList.contains('on'));
+    var play = screenVisible && record.visible && !document.hidden && !record.manuallyPaused && !reduced;
     if (reduced) {
       if (record.mode !== 'reduced') record.anim.goToAndStop(0, true);
       record.mode = 'reduced';
@@ -67,7 +67,7 @@
       delete el.dataset.rlottiePlayed;
       el.classList.remove('rl-on');
     }
-    if (!record.anim && record.visible && !document.hidden && window.lottie) {
+    if (!record.anim && virtualCollection && virtualCollection.classList.contains('on') && record.visible && !document.hidden && window.lottie) {
       var data = variantData(el.dataset.rlottie);
       if (data) {
         try {

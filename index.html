@@ -465,7 +465,7 @@
 <nav aria-label="RIKI main navigation"><div class="in">
   <button data-go="backpack"><i class="nvi"></i>Backpack</button>
   <button data-go="invite"><i class="nvi"></i>Invite</button>
-  <button data-go="home" class="on"><i class="nvi"></i>Home</button>
+  <button data-go="home" class="on" aria-current="page"><i class="nvi" aria-hidden="true"></i>Home</button>
   <button data-go="leader"><i class="nvi"></i>Leaderboard</button>
   <button data-go="earn"><i class="nvi"></i>Earn<span class="badge" id="earnBadge" style="display:none"></span></button>
 </div></nav>
@@ -513,9 +513,9 @@
 <script src="js/vendor/lottie.min.js"></script>
 <script type="module">import { ANIMATIONS, giftVariant } from './js/local-gift-lottie.js'; window.RIKI_ANIMATIONS = ANIMATIONS; window.RIKI_PICK_VARIANT = giftVariant; document.dispatchEvent(new Event('riki:animations-ready'));</script>
 <script src="js/avatars2.js?v=20261204x"></script>
-<script src="js/app.js?v=20261207-navigation"></script>
+<script src="js/app.js?v=20261212-screen-state"></script>
 <script src="js/boxdata.js?v=20261204x"></script>
-<script src="js/ref-visuals.js?v=20261212-collection-fix"></script>
+<script src="js/ref-visuals.js?v=20261212-collection-lifecycle"></script>
 <script src="js/screens.js?v=20261209-dec06-renderers"></script>
 <script src="js/epic-rocket.js?v=20261206-trailfix"></script>
 <script src="js/ios-video.js?v=20261204x"></script>
