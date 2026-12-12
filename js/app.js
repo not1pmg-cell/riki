@@ -379,7 +379,7 @@ function renderScreen(id) {
   const target = typeof id === 'string' ? document.getElementById(id) : null;
   if (!target || !target.classList.contains('screen')) return;
   cur = id;
-  $('.screen').forEach(s => {
+  document.querySelectorAll('.screen').forEach(s => {
     const active = s === target;
     s.classList.toggle('on', active);
     s.setAttribute('aria-hidden', String(!active));
