@@ -1,0 +1,8 @@
+#summary:empty{display:none}
+#results a, label{display:block;padding:11px;margin:8px 0;border-radius:9px;overflow-wrap:anywhere}
+#results a{color:white;background:#6852c5;text-decoration:none;font-weight:600}
+#results a:hover{background:#765cd7}
+label{cursor:pointer;background:#191920}
+input{accent-color:#77ebc5}
+details{margin-top:18px}
+summary{color:#c3b6ff}
