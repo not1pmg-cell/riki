@@ -3,8 +3,8 @@
 // and the animations keep working under the page's script/style restrictions.
 // Each item is bound to one variant by a stable hash of its name/model, so two
 // different gifts do not share the same animation.
-const PURPLE = [0.53, 0.45, 0.88, 1];
-const LIGHT = [0.65, 0.55, 1, 1];
+const PURPLE = [0.07, 0.72, 0.53, 1];
+const LIGHT = [0.18, 0.9, 0.65, 1];
 const GOLD = [1, 0.82, 0.4, 1];
 const SILVER = [0.82, 0.86, 0.95, 1];
 const ORANGE = [1, 0.55, 0.2, 1];

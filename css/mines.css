@@ -1,18 +1,18 @@
 /* MINES — 409.mp4 kadrlaridan (588 px → 390 css, K = 0.6633; sahifa yuqorisi = kadr y 122). Har qiymat yonida manba kadr. */
-#mines.on{display:block!important;padding:0 15.9px!important;min-height:calc(100vh - 65.7px - 90.1px);background:linear-gradient(#181818 0,#181818 260px,#131313 560px)!important}
+#mines.on{display:block!important;padding:0 15.9px!important;min-height:calc(100vh - 65.7px - 90.1px);background:linear-gradient(#0e1322 0,#0e1322 260px,#0b0f1b 560px)!important}
 #mines .mn3-hid{display:none!important}
 /* chiplar — y 273–316 (62.5), x 26 + 88.4·n, kenglik 76; oltin x 464–563 */
 #mines .mx-chips{position:relative;margin-top:33.8px;height:28.5px;display:flex;align-items:center}
 #mines .mx-chips .s{display:flex;gap:8.2px;overflow-x:auto;scrollbar-width:none;width:286px;padding-left:1.3px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%)}
 #mines .mx-chips .s::-webkit-scrollbar{display:none}
-#mines .mx-chips span{flex:none;width:50.4px;height:28.5px;box-sizing:border-box;border-radius:6.6px;background:#242424;border:1px solid transparent;display:grid;place-items:center;font-size:11.3px;font-weight:700;color:#bebebe;letter-spacing:-.1px}
-#mines .mx-chips span.past{color:#676767}
-#mines .mx-chips span.cur{background:#2d293f;border-color:#605685;color:#8975de}
-#mines .mx-chips .max{position:absolute;right:0;top:0;width:65.7px;background:#3a351f;border-color:#665825;color:#f5d456}
-/* karta — x 25–563, y 327–866 (356.9 × 357.5), r ≈20, fon #2e2e2e → #1e1e1e */
-#mines .mx-card{position:relative;margin-top:6.9px;margin-left:.7px;width:356.9px;height:357.5px;border-radius:20px;background:linear-gradient(#2e2e2e,#1e1e1e);transition:filter .15s linear}
+#mines .mx-chips span{flex:none;width:50.4px;height:28.5px;box-sizing:border-box;border-radius:6.6px;background:#151c33;border:1px solid transparent;display:grid;place-items:center;font-size:11.3px;font-weight:700;color:#b4b8c8;letter-spacing:-.1px}
+#mines .mx-chips span.past{color:#505b7e}
+#mines .mx-chips span.cur{background:#2d293f;border-color:#605685;color:#20c398}
+#mines .mx-chips .max{position:absolute;right:0;top:0;width:65.7px;background:#3a351f;border-color:#665825;color:#f4954d}
+/* karta — x 25–563, y 327–866 (356.9 × 357.5), r ≈20, fon #1b2441 → #11172b */
+#mines .mx-card{position:relative;margin-top:6.9px;margin-left:.7px;width:356.9px;height:357.5px;border-radius:20px;background:linear-gradient(#1b2441,#11172b);transition:filter .15s linear}
 #mines .mx-card.foc .mx-board{filter:brightness(.38)}                 /* 68.0: maydon fokusda — taxta 0.38 */
-#mines .mx-card.foc{background:linear-gradient(#121212,#0b0b0b)}
+#mines .mx-card.foc{background:linear-gradient(#0a0e1a,#060910)}
 #mines .mx-board{position:absolute;left:11.9px;top:12.6px;display:grid;grid-template-columns:repeat(5,61px);grid-auto-rows:61px;gap:6.9px}   /* plitka 92 px, qadam 102.4 */
 #mines .mx-t{position:relative;width:61px;height:61px;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
 #mines .mx-t img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -39,8 +39,8 @@
 #mines .mx-win small{margin-top:10px;font-size:11px;font-weight:700;color:#fff}
 #mines .mx-win em{margin-top:6px;height:25px;padding:0 8px;border-radius:7px;background:#2c7d4c;display:flex;align-items:center;gap:4px;font-style:normal;font-size:14px;font-weight:700;color:#fff}
 #mines .mx-win em img{width:13px}
-/* tugma — y 967–1041 (49.1), r 11.3, #292929, matn #808080 */
-#mines .mx-go{display:flex;align-items:center;justify-content:center;gap:6px;width:356.9px;margin:67.3px 0 0 .7px;height:49.1px;border-radius:11.3px;border:0;background:#292929;color:#808080;font-size:15.2px;font-weight:700;transition:transform .08s linear}
+/* tugma — y 967–1041 (49.1), r 11.3, #18203a, matn #6c7594 */
+#mines .mx-go{display:flex;align-items:center;justify-content:center;gap:6px;width:356.9px;margin:67.3px 0 0 .7px;height:49.1px;border-radius:11.3px;border:0;background:#18203a;color:#6c7594;font-size:15.2px;font-weight:700;transition:transform .08s linear}
 #mines .mx-go.grn{background:linear-gradient(90deg,#0fb87d,#20c35e);color:#fff}   /* 70.2 */
 #mines .mx-go.grn:active{transform:scale(.98)}
 #mines .mx-go .gi{width:21px;height:21px;display:inline-block}
@@ -48,19 +48,19 @@
 #mines .mx-go .g{width:13px;margin-left:1px}
 /* pastki qator — y 1053–1120 (44.4) */
 #mines .mx-row{display:flex;gap:8px;margin:8.4px 0 0 .7px;width:356.9px;height:44.4px;transition:opacity .15s linear}
-#mines .mx-row.dis{opacity:.55;pointer-events:none}                  /* 69.6: #292929 → #1e1e1e */
-#mines .mx-tog{flex:0 0 109.4px;height:44.4px;box-sizing:border-box;border-radius:22.2px;background:#292929;padding:3.6px 3.9px 3.6px 0;display:flex;gap:0}
+#mines .mx-row.dis{opacity:.55;pointer-events:none}                  /* 69.6: #18203a → #11172b */
+#mines .mx-tog{flex:0 0 109.4px;height:44.4px;box-sizing:border-box;border-radius:22.2px;background:#18203a;padding:3.6px 3.9px 3.6px 0;display:flex;gap:0}
 #mines .mx-tog button{flex:1;height:37.1px;border-radius:18.6px;display:grid;place-items:center;background:none;padding:0;box-shadow:none}
 #mines .mx-tog button[data-m="ton"]{flex:0 0 47.8px}
-#mines .mx-tog button.on{background:#a754f7}
+#mines .mx-tog button.on{background:#0ad49e}
 #mines .mx-tog [data-m="gift"] img{width:19.3px}
 #mines .mx-tog [data-m="ton"] img{width:17.3px}
-#mines .mx-amt{flex:0 0 146px;width:146px;max-width:146px;height:44.4px;box-sizing:border-box;border-radius:10px;background:#292929;display:flex;align-items:center;padding:0 10px 0 12px}
+#mines .mx-amt{flex:0 0 146px;width:146px;max-width:146px;height:44.4px;box-sizing:border-box;border-radius:10px;background:#18203a;display:flex;align-items:center;padding:0 10px 0 12px}
 #mines .mx-amt input{flex:1;min-width:0;width:0;background:none;border:0;outline:0;color:#fff;font-size:15.5px;font-weight:700;text-align:center;padding:0}
-#mines .mx-amt input::placeholder{color:#9da2af}
+#mines .mx-amt input::placeholder{color:#989eb4}
 #mines .mx-amt .g{width:15.3px;flex:none}
 #mines .mx-amt .bbg{display:none;flex:1}
-#mines .mx-sel{position:relative;flex:1 1 0;min-width:0;height:44.4px;box-sizing:border-box;border-radius:10px;background:#292929;display:flex;align-items:center;padding:0 9px 0 10.5px;gap:6.6px}
+#mines .mx-sel{position:relative;flex:1 1 0;min-width:0;height:44.4px;box-sizing:border-box;border-radius:10px;background:#18203a;display:flex;align-items:center;padding:0 9px 0 10.5px;gap:6.6px}
 #mines .mx-sel .b{width:18.6px}
 #mines .mx-sel b{font-size:15.5px;font-weight:800;color:#fff}
 #mines .mx-sel .v{width:10.6px;margin-left:auto}
@@ -70,7 +70,7 @@
 #mines.on>.mx-go{margin-top:auto!important}
 #mines.on>.mx-row{margin-top:13px!important}
 #mines.on{padding-bottom:23px!important}
-#mines .mx-dock{margin-top:auto;background:#1d1d1d;border-radius:16px;padding:14px 11px 7px;display:flex;flex-direction:column}
+#mines .mx-dock{margin-top:auto;background:#111729;border-radius:16px;padding:14px 11px 7px;display:flex;flex-direction:column}
 #mines .mx-dock>.mx-go{margin:0!important;width:100%!important}
 #mines .mx-dock>.mx-row{margin-top:13px!important}
 #mines .mx-chips{margin-top:62px!important}
@@ -80,7 +80,7 @@
 /* 210132.mp4: silliq ochilish */
 #mines .mx-t .gm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 66%);mask:radial-gradient(circle at 50% 50%,#000 52%,transparent 66%)}
 #mines .mx-t .gm.pop{animation:mxgem .42s cubic-bezier(.2,.9,.3,1) both}
-@keyframes mxgem{0%{transform:scale(.12);opacity:.9;filter:brightness(2.4) blur(2px)}16%{transform:scale(.86);opacity:1;filter:brightness(1.7)}32%{transform:scale(1.08);filter:brightness(1.45) drop-shadow(0 0 8px #b9a8ff)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes mxgem{0%{transform:scale(.12);opacity:.9;filter:brightness(2.4) blur(2px)}16%{transform:scale(.86);opacity:1;filter:brightness(1.7)}32%{transform:scale(1.08);filter:brightness(1.45) drop-shadow(0 0 8px #1affc2)}100%{transform:scale(1);filter:brightness(1)}}
 #mines .mx-t.gem .o{animation:mxbg .4s ease-out both}
 @keyframes mxbg{0%{filter:brightness(1.25)}100%{filter:brightness(1)}}
 #mines .mx-t.dim .gm{opacity:.45}
@@ -135,7 +135,7 @@
 
 /* Stable input/scroll states. Preserve the existing reveal artwork and timing. */
 #mines .mx-t {touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:center;}
-#mines .mx-t:focus-visible {outline:2px solid #9d86e6;outline-offset:1px;}
+#mines .mx-t:focus-visible {outline:2px solid #22d1a2;outline-offset:1px;}
 #mines .mx-t .c,#mines .mx-t .o,#mines .mx-t .gm {object-fit:contain;}
 #mines .mx-chips .s {overscroll-behavior-inline:contain;}
 #mines .mx-t:not(.rv) .c {transition:filter .13s ease;}

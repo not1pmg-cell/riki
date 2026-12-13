@@ -41,7 +41,7 @@ const IC = {
   bolt: svgI('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
   shuffle: svgI('<path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.5 0 2.7-1.4 3.8-3M14.2 10c1-1.6 2.3-3 3.8-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/>'),
   target: svgI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
-  rocket: '<svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 8 28H16C14 20 16 10 24 4z" fill="#7c6cf6"/><circle cx="24" cy="20" r="4" fill="#fff"/><path d="M16 26l-6 10 7-2zM32 26l6 10-7-2z" fill="#a78bfa"/><path d="M19 34h10l-5 10z" fill="#c4b5fd"/></svg>'
+  rocket: '<svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 8 28H16C14 20 16 10 24 4z" fill="#0edfa7"/><circle cx="24" cy="20" r="4" fill="#fff"/><path d="M16 26l-6 10 7-2zM32 26l6 10-7-2z" fill="#0ff5b7"/><path d="M19 34h10l-5 10z" fill="#27f9c1"/></svg>'
 };
 const gem = n => `${GEM}${fmt(n)}`;
 const tk = n => `<span class="tkic"></span>${n}`;
@@ -174,7 +174,7 @@ go = function (id, np) {
 // =====================================================================
 const RKV = { rkGift: byName('Stellar Rocket'), boomAt: 0, curve: [] };
 const stage = $id('rkStage');
-stage.insertAdjacentHTML('beforeend', `<canvas id="rkCv"></canvas><div id="rkImg"></div><div id="rkBoom"><svg viewBox="0 0 100 100"><defs><radialGradient id="bmg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fde047"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/></radialGradient></defs><path d="M50 2l9 26 22-16-10 25 27 3-25 12 20 18-27-5 3 27-16-22-16 22 3-27-27 5 20-18L8 40l27-3-10-25 22 16z" fill="url(#bmg)"/></svg></div><div id="rkBig"></div><div id="rkCount"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#2e2e2e" stroke-width="5" fill="#161616"/><circle id="rkArc" cx="50" cy="50" r="44" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="rkCnt">5</b></div><div class="rkload" id="rkLoad">${IC.rocket.replace('<svg', '<svg width="46" height="46"')}<div class="spin"></div></div>`);
+stage.insertAdjacentHTML('beforeend', `<canvas id="rkCv"></canvas><div id="rkImg"></div><div id="rkBoom"><svg viewBox="0 0 100 100"><defs><radialGradient id="bmg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fd903d"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/></radialGradient></defs><path d="M50 2l9 26 22-16-10 25 27 3-25 12 20 18-27-5 3 27-16-22-16 22 3-27-27 5 20-18L8 40l27-3-10-25 22 16z" fill="url(#bmg)"/></svg></div><div id="rkBig"></div><div id="rkCount"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#1b2441" stroke-width="5" fill="#0d111f"/><circle id="rkArc" cx="50" cy="50" r="44" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="rkCnt">5</b></div><div class="rkload" id="rkLoad">${IC.rocket.replace('<svg', '<svg width="46" height="46"')}<div class="spin"></div></div>`);
 const cv = $id('rkCv'), cx = cv.getContext('2d');
 function rkResize() { const r = stage.getBoundingClientRect(); const dpr = S.gfx === 'low' ? 1 : Math.min(2, window.devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px'; RKV.dpr = dpr; RKV.W = r.width; RKV.H = r.height }
 window.addEventListener('resize', rkResize);
@@ -194,7 +194,7 @@ function rkDraw(now) {
     img.classList.remove('on'); big.classList.remove('on', 'fly'); cnt.classList.add('on');
     const left = Math.max(0, (RK.waitEnd - now) / 1000), tot = 7;
     $id('rkCnt').textContent = Math.ceil(left) || '0';
-    const arc = $id('rkArc'); arc.style.strokeDashoffset = 276.5 * (1 - left / tot); arc.style.stroke = left > 3 ? '#22c55e' : '#fbbf24';
+    const arc = $id('rkArc'); arc.style.strokeDashoffset = 276.5 * (1 - left / tot); arc.style.stroke = left > 3 ? '#22c55e' : '#fb7c1c';
     return;
   }
   cnt.classList.remove('on');
@@ -203,11 +203,11 @@ function rkDraw(now) {
   // egri chiziq
   const x0 = -10, y0 = H * .92, c1x = rx * .55, c1y = H * .92;
   const crashed = RK.phase === 'crash';
-  const col = crashed ? '#ef4444' : '#7c6cf6';
+  const col = crashed ? '#ef4444' : '#0edfa7';
   cx.lineCap = 'round';
   if (S.gfx !== 'low') { cx.shadowColor = col; cx.shadowBlur = 16 }
   const gr = cx.createLinearGradient(x0, y0, rx, ry);
-  gr.addColorStop(0, crashed ? '#ef444433' : '#6d5cf633'); gr.addColorStop(.5, col); gr.addColorStop(1, crashed ? '#f87171' : '#a5b4fc');
+  gr.addColorStop(0, crashed ? '#ef444433' : '#0cd7a133'); gr.addColorStop(.5, col); gr.addColorStop(1, crashed ? '#f87171' : '#a5b4fc');
   cx.strokeStyle = gr; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(x0, y0); cx.quadraticCurveTo(c1x, c1y, rx, ry); cx.stroke(); cx.shadowBlur = 0;
   if (!crashed) { cx.fillStyle = '#fff'; cx.shadowColor = '#fff'; cx.shadowBlur = 12; cx.beginPath(); cx.arc(rx, ry, 5, 0, 7); cx.fill(); cx.shadowBlur = 0 }
   // raketa
@@ -222,11 +222,11 @@ function rkDraw(now) {
     img.classList.remove('on'); big.classList.remove('fly');
     const bm = $id('rkBoom'); bm.style.left = rx + 'px'; bm.style.top = ry + 'px';
     if (!bm.classList.contains('on') && now - RK.crashAt < 100) { bm.classList.remove('on'); void bm.offsetWidth; bm.classList.add('on') }
-    big.textContent = RK.crash.toFixed(2) + 'x'; big.style.color = RK.crash < 1.2 ? '#ef4444' : RK.crash < 2 ? '#7c6cf6' : RK.crash < 5 ? '#8b5cf6' : '#a855f7';
+    big.textContent = RK.crash.toFixed(2) + 'x'; big.style.color = RK.crash < 1.2 ? '#ef4444' : RK.crash < 2 ? '#0edfa7' : RK.crash < 5 ? '#0cd7a1' : '#0ad59f';
     if (now - RK.crashAt > 500) big.classList.add('on');
   }
 }
-function rkSpark(x, y) { const s = document.createElement('i'); s.className = 'frag'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = pick(['#e4e4e7', '#a1a1aa', '#fff']); s.style.setProperty('--dx', rnd(-60, -20) + 'px'); s.style.setProperty('--dy', rnd(0, 40) + 'px'); stage.appendChild(s); setTimeout(() => s.remove(), 900) }
+function rkSpark(x, y) { const s = document.createElement('i'); s.className = 'frag'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = pick(['#e4e4e7', '#979eb4', '#fff']); s.style.setProperty('--dx', rnd(-60, -20) + 'px'); s.style.setProperty('--dy', rnd(0, 40) + 'px'); stage.appendChild(s); setTimeout(() => s.remove(), 900) }
 const _rkNew = rkNew;
 rkNew = function () { _rkNew(); rkSetSkin(); $id('rkBoom').classList.remove('on') };
 // ro'yxat va chiplar
@@ -245,7 +245,7 @@ rkRender = function (force) {
     const lose = RK.phase === 'crash' && !b.out, m = b.out || (RK.phase === 'fly' ? RK.m : RK.phase === 'crash' ? RK.crash : 1);
     const val = b.out ? b.amt * b.out : lose ? b.amt : b.amt * m;
     return `<div class="prow ${b.out ? 'win' : ''} ${lose ? 'lose' : ''} ${b.me ? 'me' : ''}">${avHTML(b.name)}<div class="pi"><b>${esc(b.name)}${b.me ? ' (you)' : ''}${b.bot ? ' <span class="bt">BOT</span>' : ''}</b><span class="chipg">${GEM}${fmt(b.amt)} ×${m.toFixed(2)}</span></div><span class="pv">${gem(val)}</span>${b.nf ? `<span class="gsq">${GIM(b.nf.g, b.nf.ms)}</span>` : ''}</div>`;
-  }).join('') : `<div class="noply rk0"><img src="assets/rocket/noply.png" alt=""><b>No players yet</b><small>Wait for next round</small><em>• • •</em></div>`;
+  }).join('') : `<div class="noply rk0"><img src="assets/riki/rocket/noply.png" alt=""><b>No players yet</b><small>Wait for next round</small><em>• • •</em></div>`;
 };
 // tikish oynasi — video bo'yicha
 const _btGo = $id('btGo').onclick;
@@ -359,7 +359,7 @@ async function tvFair(h) {
   const nano = v => Math.round((+v || 0) * 1e9);
   let ok = false, rollHex = '—', pick = '';
   if (h.seed && h.hash) { const hx = await sha(h.seed); rollHex = hx.slice(0, 13); const r = parseInt(rollHex, 16) / 16 ** 13; pick = r < h.i / ((h.i + h.f) || 1) ? 'ice' : 'fire'; ok = hx === h.hash && pick === h.win }
-  const row = (lb, v, cls) => `<div class="tf-l">${lb}</div><div class="tf-v ${cls || ''}"><span>${esc(String(v))}</span><button data-cp="${esc(String(v))}"><img src="assets/ui/ic_copy.png" alt="" onerror="this.replaceWith('⧉')"></button></div>`;
+  const row = (lb, v, cls) => `<div class="tf-l">${lb}</div><div class="tf-v ${cls || ''}"><span>${esc(String(v))}</span><button data-cp="${esc(String(v))}"><img src="assets/riki/ui/ic_copy.png" alt="" onerror="this.replaceWith('⧉')"></button></div>`;
   $id('pfT').textContent = 'Provably fair';
   $id('pfB').innerHTML = `<div class="tfair">${row('Seed hash', h.hash || '—')}${row('Server seed', h.seed || '—', 'g')}
     <div class="tf-2"><div><div class="tf-l">Round</div><div class="tf-v sm"><span>#${h.id}</span></div></div><div><div class="tf-l">Pools (nanoTON)</div><div class="tf-v b"><span>${nano(h.i)} / ${nano(h.i + h.f)}</span><button data-cp="${nano(h.i)} / ${nano(h.i + h.f)}">⧉</button></div></div></div>
@@ -376,7 +376,7 @@ function tvHist(f) {
   $id('pfT').textContent = 'History';
   const res = h => { const me = (h.pl || []).filter(p => p.me); if (!me.length) return ''; const t = h.win === 'ice' ? h.i : h.f, o = h.win === 'ice' ? h.f : h.i; let v = 0; me.forEach(p => { v += p.team === h.win ? p.amt / (t || 1) * o : -p.amt }); return `<b class="mv ${v >= 0 ? 'p' : 'm'}">${v >= 0 ? '+' : ''}${fmt(v)}</b>` };
   $id('pfB').innerHTML = `<div class="seg2 ph2s" id="tvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div><div class="pvt-history-list">` +
-    (l.length ? l.map(h => `<div class="ph2r tvh2" data-id="${h.id}"><img class="ti" src="assets/tvt/hist_${h.win}.png" alt=""><div class="n"><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small><i class="pvt-history-dot" data-team="${h.win}" aria-hidden="true"></i>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${f === 'mine' ? res(h) : ''}<i class="sh" data-pf="${h.id}"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>`).join('') : '<div class="empty">No rounds yet</div>') + '</div>';
+    (l.length ? l.map(h => `<div class="ph2r tvh2" data-id="${h.id}"><img class="ti" src="assets/riki/tvt/hist_${h.win}.png" alt=""><div class="n"><b>${h.win === 'ice' ? 'Ice' : 'Fire'} wins <em>#${h.id}</em></b><small><i class="pvt-history-dot" data-team="${h.win}" aria-hidden="true"></i>Ice ${fmt(h.i)} ${CUR}, Fire ${fmt(h.f)} ${CUR}</small></div>${f === 'mine' ? res(h) : ''}<i class="sh" data-pf="${h.id}"><img src="assets/riki/ui/ic_shield_h.png" alt=""></i></div>`).join('') : '<div class="empty">No rounds yet</div>') + '</div>';
   $id('tvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) tvHist(b.dataset.f) };
   $$('#pfB .tvh2').forEach(r => r.onclick = e => { const h = all.find(x => String(x.id) === r.dataset.id); if (e.target.closest('.sh') && window.tvFair) return tvFair(h); tvRound(h) });
   openM('pfM');
@@ -428,7 +428,7 @@ window.PVS_ = 1; const PVS = { last: S.pvLast || null, top: (S.pvTop && S.pvTop.
 $('#pvp .pvarc').insertAdjacentHTML('beforebegin', `<div class="pvst" id="pvSt"></div>`);
 $id('pvPl').insertAdjacentHTML('afterend', `<div class="pvhash" id="pvHash"></div>`);
 function pvStats() {
-  const box = (x, lb) => x ? `<div><b>${esc(x.n)}${x.bot ? ' <span class="bt">BOT</span>' : ''}</b><em>+${+(+x.w).toFixed(2)}${GEM}</em><small><span>${lb}</span><span>${x.c.toFixed(1)}%</span></small></div>` : `<div><b style="color:#777">—</b><small><span>${lb}</span><span></span></small></div>`;
+  const box = (x, lb) => x ? `<div><b>${esc(x.n)}${x.bot ? ' <span class="bt">BOT</span>' : ''}</b><em>+${+(+x.w).toFixed(2)}${GEM}</em><small><span>${lb}</span><span>${x.c.toFixed(1)}%</span></small></div>` : `<div><b style="color:#646d8a">—</b><small><span>${lb}</span><span></span></small></div>`;
   $id('pvSt').innerHTML = box(PVS.last, 'Last Game') + box(PVS.top, 'Top of the Day');
   $id('pvHash').innerHTML = `Hash: ${PVS.hash.slice(0, 5)}...${PVS.hash.slice(-5)} <button data-cp>${IC.copy}</button>`;
 }
@@ -455,18 +455,18 @@ pegXY = function (r, c) { const g = plGeo(); const n = r + 3; return [g.W / 2 + 
 plDraw = function () {
   const c = $id('plCv'); if (!c.width) return; const x = c.getContext('2d'); const g = plGeo(), R = g.R;
   x.setTransform(PLS.dpr, 0, 0, PLS.dpr, 0, 0); x.clearRect(0, 0, g.W, g.H);
-  for (let r = 0; r < R; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#c4b5fd'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(2.5, g.gap * .185), 0, 7); x.fill() }
+  for (let r = 0; r < R; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#27f9c1'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(2.5, g.gap * .185), 0, 7); x.fill() }
   const M = PL_M[PLS.d], mid = R / 2, sy = g.top + (R - 1) * g.rowH + g.gap * .55, sw = g.gap * .92;
   M.forEach((m, i) => {
     const sx = g.W / 2 + (i - mid) * g.gap - sw / 2, t = Math.abs(i - mid) / mid;
     const hit = PLS.hit[i] && performance.now() - PLS.hit[i] < 300, y = sy + (hit ? 4 : 0);
-    x.fillStyle = `hsl(${262 - t * 8},${45 + t * 45}%,${hit ? 72 : 26 + t * 30}%)`;
+    x.fillStyle = `hsl(${164 - t * 140},${55 + t * 35}%,${hit ? 66 : 30 + t * 22}%)`;
     x.beginPath(); x.roundRect ? x.roundRect(sx, y, sw, g.gap * .85, 6) : x.rect(sx, y, sw, g.gap * .85); x.fill();
     x.strokeStyle = '#ffffff22'; x.lineWidth = 1; x.stroke();
     x.fillStyle = '#fff'; x.font = `800 ${Math.max(7, g.gap * (String(m).length > 3 ? .26 : .34))}px Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(m >= 1000 ? '1k' : m, sx + sw / 2, y + g.gap * .43);
   });
-  PLS.balls.forEach(b => { x.fillStyle = '#fbbf24'; x.shadowColor = '#fbbf24'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .26), 0, 7); x.fill(); x.shadowBlur = 0 });
+  PLS.balls.forEach(b => { x.fillStyle = '#fb7c1c'; x.shadowColor = '#fb7c1c'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .26), 0, 7); x.fill(); x.shadowBlur = 0 });
 };
 $id('plBtn').onclick = () => {
   const a = takeBet('pl', 0.05); if (!a) return;
@@ -550,7 +550,7 @@ function rocketSVG() {
     <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dbe7ff"/><stop offset="1" stop-color="#94a9d6"/></linearGradient>
     <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3d6e"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
     <radialGradient id="${id}w" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#bff3ff"/><stop offset="1" stop-color="#1d6fd8"/></radialGradient>
-    <linearGradient id="${id}x" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="${id}x" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa25b"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></linearGradient></defs>
     <g transform="rotate(-38 70 60)">
       <path d="M38 60c-14-8-30-6-36 0 6 6 22 8 36 0z" fill="url(#${id}x)" class="rflame"/>
       <path d="M50 45L34 34l-2 14zM50 75L34 86l-2-14z" fill="url(#${id}f)"/>
@@ -562,18 +562,18 @@ function rocketSVG() {
       <path d="M48 60h-10" stroke="#94a9d6" stroke-width="3" stroke-linecap="round"/></g></svg>`;
 }
 function freeSVG(kind) { // FREE24: soat + sovg'a; FREE: sovg'alar to'plami
-  if (kind === '24') return `<svg class="psvg" viewBox="0 0 120 110" aria-hidden="true">${caseSVG({ id: 'free', c: '#f5b301' }).replace(/^<svg[^>]*>|<\/svg>$/g, '')}<g transform="translate(76 8)"><circle cx="17" cy="17" r="16" fill="#1c1c22" stroke="#ffd34d" stroke-width="3"/><path d="M17 8v9l6 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
-  const a = caseSVG({ id: 'adult', c: '#ec4899' }).replace(/^<svg[^>]*>|<\/svg>$/g, ''), b = caseSVG({ id: 'magic', c: '#8b5cf6' }).replace(/^<svg[^>]*>|<\/svg>$/g, ''), d = caseSVG({ id: 'gem', c: '#22d3ee' }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  if (kind === '24') return `<svg class="psvg" viewBox="0 0 120 110" aria-hidden="true">${caseSVG({ id: 'free', c: '#ee6801' }).replace(/^<svg[^>]*>|<\/svg>$/g, '')}<g transform="translate(76 8)"><circle cx="17" cy="17" r="16" fill="#12182c" stroke="#ff9443" stroke-width="3"/><path d="M17 8v9l6 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
+  const a = caseSVG({ id: 'adult', c: '#ec4899' }).replace(/^<svg[^>]*>|<\/svg>$/g, ''), b = caseSVG({ id: 'magic', c: '#0cd7a1' }).replace(/^<svg[^>]*>|<\/svg>$/g, ''), d = caseSVG({ id: 'gem', c: '#22d3ee' }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
   return `<svg class="psvg" viewBox="0 0 120 110" aria-hidden="true"><g transform="translate(-14 30) scale(.62)">${b}</g><g transform="translate(58 30) scale(.62)">${d}</g><g transform="translate(18 4) scale(.8)">${a}</g></svg>`;
 }
 
 function gemSVG(c) { const id = 'gm' + (ARTN++); return `<svg viewBox="0 0 48 48" class="asvg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c, .55)}"/><stop offset="1" stop-color="${shade(c, -.35)}"/></linearGradient></defs><path d="M12 8h24l8 11-20 23L4 19z" fill="url(#${id})"/><path d="M4 19h40M18 8l6 11 6-11M24 19v23M12 8l6 11M36 8l-6 11" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><path d="M14 10h8l-4 7z" fill="#fff" opacity=".45"/></svg>` }
-function bombSVG() { return `<svg viewBox="0 0 48 48" class="asvg"><circle cx="21" cy="28" r="15" fill="#2b2b33"/><circle cx="16" cy="23" r="4" fill="#fff" opacity=".25"/><path d="M30 16l5-5" stroke="#a16207" stroke-width="4" stroke-linecap="round"/><path d="M37 5l1.4 3.4 3.4 1.4-3.4 1.4L37 15l-1.4-3.8L32 10l3.6-1.6z" fill="#fbbf24"/></svg>` }
-function symSVG(k) { const P = { gem: gemSVG('#38bdf8'), heart: `<svg viewBox="0 0 48 48" class="asvg"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="#ff4d8d"/><path d="M14 14a5 5 0 0 1 6 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>`, star: `<svg viewBox="0 0 48 48" class="asvg"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#ffd34d" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/></svg>`, seven: `<svg viewBox="0 0 48 48" class="asvg"><path d="M10 8h28l-14 34h-9l13-26H10z" fill="#ff3d6e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>` }; return P[k] || P.gem }
+function bombSVG() { return `<svg viewBox="0 0 48 48" class="asvg"><circle cx="21" cy="28" r="15" fill="#1b2443"/><circle cx="16" cy="23" r="4" fill="#fff" opacity=".25"/><path d="M30 16l5-5" stroke="#a16207" stroke-width="4" stroke-linecap="round"/><path d="M37 5l1.4 3.4 3.4 1.4-3.4 1.4L37 15l-1.4-3.8L32 10l3.6-1.6z" fill="#fb7c1c"/></svg>` }
+function symSVG(k) { const P = { gem: gemSVG('#38bdf8'), heart: `<svg viewBox="0 0 48 48" class="asvg"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="#ff4d8d"/><path d="M14 14a5 5 0 0 1 6 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>`, star: `<svg viewBox="0 0 48 48" class="asvg"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#ff9443" stroke="#ef6d0a" stroke-width="2" stroke-linejoin="round"/></svg>`, seven: `<svg viewBox="0 0 48 48" class="asvg"><path d="M10 8h28l-14 34h-9l13-26H10z" fill="#ff3d6e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>` }; return P[k] || P.gem }
 function dieSVG(n) { const pos = { 1: [[24, 24]], 2: [[15, 15], [33, 33]], 3: [[14, 14], [24, 24], [34, 34]], 4: [[15, 15], [33, 15], [15, 33], [33, 33]], 5: [[15, 15], [33, 15], [24, 24], [15, 33], [33, 33]], 6: [[15, 13], [33, 13], [15, 24], [33, 24], [15, 35], [33, 35]] }[n]; return `<svg viewBox="0 0 48 48" class="asvg"><rect x="3" y="3" width="42" height="42" rx="10" fill="#fff"/><rect x="3" y="33" width="42" height="12" rx="8" fill="#000" opacity=".08"/>${pos.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.4" fill="${n === 1 ? '#ef4444' : '#1f2937'}"/>`).join('')}</svg>` }
 { // Play Hub — Telegram stikerlari o'rniga original chizmalar
   const strip = sv => sv.replace(/^<svg[^>]*>|<\/svg>$/g, '');
-  const M = { 'Astral Shard': () => gemSVG('#22d3ee'), 'Hex Pot': bombSVG, 'Neko Helmet': () => caseSVG({ id: 'gem', c: '#38bdf8' }), 'Plush Pepe': () => caseSVG({ id: 'magic', c: '#a855f7' }), 'Hypno Lollipop': () => symSVG('heart'), 'Jolly Chimp': () => symSVG('star'), 'Stellar Rocket': () => symSVG('seven'), 'Precious Peach': () => dieSVG(5), 'Kissed Frog': () => dieSVG(3), 'Signet Ring': () => caseSVG({ id: 'ring', c: '#eab308' }) };
+  const M = { 'Astral Shard': () => gemSVG('#22d3ee'), 'Hex Pot': bombSVG, 'Neko Helmet': () => caseSVG({ id: 'gem', c: '#38bdf8' }), 'Plush Pepe': () => caseSVG({ id: 'magic', c: '#0ad59f' }), 'Hypno Lollipop': () => symSVG('heart'), 'Jolly Chimp': () => symSVG('star'), 'Stellar Rocket': () => symSVG('seven'), 'Precious Peach': () => dieSVG(5), 'Kissed Frog': () => dieSVG(3), 'Signet Ring': () => caseSVG({ id: 'ring', c: '#e36708' }) };
   [].forEach(e => { const f = M[e.dataset.g];   // v14: SVG o'rniga haqiqiy sovg'a rasmlari qoladi
  if (!f) return; let sv = f(); if (e.closest('.c-crf') && e.dataset.g === 'Kissed Frog') sv = caseSVG({ id: 'pepe', c: '#22c55e' }); if (e.closest('.c-crf') && e.dataset.g === 'Astral Shard') sv = caseSVG({ id: 'gem', c: '#22d3ee' }); if (e.closest('.c-dic') && e.dataset.g === 'Plush Pepe') sv = dieSVG(6); e.innerHTML = sv; e.removeAttribute('data-g'); e.dataset.f = 1; e.classList.add('oart') });
 }
@@ -582,25 +582,25 @@ const BOXES = [   // tartib va narxlar — 578/580.mp4 uy sahifasi (2026-12-04)
   { id: 'winter', n: 'Winter', p: 3.5, tag: 'lim', c: '#60a5fa', art: ['Mighty Arm', 'Precious Peach', 'Perfume Bottle'] },
   { id: 'heaven', n: 'Heaven', p: 10, tag: 'new', c: '#60a5fa', art: ['Faith Amulet', 'Eternal Candle', 'Jelly Bunny'] },
   { id: 'hell', n: 'Hell', p: 10, tag: 'new', c: '#ef4444', art: ['Evil Eye', 'Voodoo Doll', 'Electric Skull'] },
-  { id: 'movie', n: 'Movie', p: 4, c: '#eab308', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
+  { id: 'movie', n: 'Movie', p: 4, c: '#e36708', art: ['Mini Oscar', 'Vintage Cigar', 'Record Player'] },
   { id: 'telegram', n: 'Telegram', p: 5, c: '#3b82f6', art: ['Input Key', "Durov's Cap", 'Star Notepad'] },
-  { id: 'space', n: 'Space', p: 6, c: '#8b5cf6', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
+  { id: 'space', n: 'Space', p: 6, c: '#0cd7a1', art: ['Heart Locket', 'Stellar Rocket', 'Moon Pendant'] },
   { id: 'adult', n: '18+', p: 7, c: '#e11d48', art: ['Sharp Tongue', 'Sky Stilettos', 'Love Potion'] },
   { id: 'money', n: 'Money', p: 8, c: '#22c55e', art: ['Loot Bag', 'Money Pot', 'Swag Bag'] },
   { id: 'pepe', n: 'Pepe', p: 15, c: '#84cc16', art: ['Plush Pepe', 'Kissed Frog', 'Pet Snake'] },
-  { id: 'black', n: 'Black', p: 20, c: '#71717a', art: ["Durov's Cap", 'Electric Skull', 'Heroic Helmet'] },
-  { id: 'onyx', n: 'Onyx Black', p: 8, c: '#a1a1aa', art: ['Plush Pepe', 'Swiss Watch', 'Top Hat'] },
-  { id: 'arm', n: 'Arm', p: 2, c: '#6366f1', art: ['Mighty Arm', 'Jolly Chimp', 'Artisan Brick'] },
+  { id: 'black', n: 'Black', p: 20, c: '#636b88', art: ["Durov's Cap", 'Electric Skull', 'Heroic Helmet'] },
+  { id: 'onyx', n: 'Onyx Black', p: 8, c: '#979eb4', art: ['Plush Pepe', 'Swiss Watch', 'Top Hat'] },
+  { id: 'arm', n: 'Arm', p: 2, c: '#13d19e', art: ['Mighty Arm', 'Jolly Chimp', 'Artisan Brick'] },
   { id: 'heart', n: 'Heart', p: 2, c: '#ec4899', art: ['Heart Locket', 'Eternal Rose', 'Love Potion'] },
   { id: 'perfume', n: 'Perfume', p: 4, c: '#ec4899', art: ['Perfume Bottle', 'Love Potion', 'Neko Helmet'] },
-  { id: 'oscar', n: 'Oscar', p: 4, c: '#facc15', art: ['Mini Oscar', 'Crystal Ball', 'Kissed Frog'] },
-  { id: 'ring', n: 'Ring', p: 8, c: '#eab308', art: ['Signet Ring', 'Bonded Ring', 'Swiss Watch'] },
+  { id: 'oscar', n: 'Oscar', p: 4, c: '#fa740d', art: ['Mini Oscar', 'Crystal Ball', 'Kissed Frog'] },
+  { id: 'ring', n: 'Ring', p: 8, c: '#e36708', art: ['Signet Ring', 'Bonded Ring', 'Swiss Watch'] },
   { id: 'gem', n: 'Gem', p: 9, c: '#22d3ee', art: ['Astral Shard', 'Eternal Rose', 'Scared Cat'] },
-  { id: 'peach', n: 'Peach', p: 15, c: '#c084fc', art: ['Precious Peach', 'Mini Oscar', 'Genie Lamp'] },
+  { id: 'peach', n: 'Peach', p: 15, c: '#07f9b8', art: ['Precious Peach', 'Mini Oscar', 'Genie Lamp'] },
   { id: 'kitty', n: 'Kitty', p: 20, c: '#a3e635', art: ['Scared Cat', 'Mad Pumpkin', 'Top Hat'] },
   { id: 'cap', n: 'Cap', p: 25, c: '#64748b', art: ["Durov's Cap", 'Neko Helmet', 'Scared Cat'] },
-  { id: 'epic', n: 'Epic', p: 30, c: '#d946ef', art: ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"] },
-  { id: 'vip', n: 'VIP', p: 80, c: '#facc15', art: ['Plush Pepe', "Durov's Cap", 'Heart Locket'] },
+  { id: 'epic', n: 'Epic', p: 30, c: '#11bf91', art: ['Plush Pepe', 'Perfume Bottle', "Durov's Cap"] },
+  { id: 'vip', n: 'VIP', p: 80, c: '#fa740d', art: ['Plush Pepe', "Durov's Cap", 'Heart Locket'] },
   { id: 'elite', n: 'Elite', p: 125, c: '#38bdf8', art: ['Plush Pepe', 'Heart Locket', 'Precious Peach'] }
 ];
 // 578/580.mp4 dan olingan haqiqiy ro'yxatlar (js/boxdata.js): yangi sovg'alar (Resistance Dog, Myth Mask…) katalogga qo'shiladi
@@ -617,7 +617,7 @@ const BXI = k => `assets/box/i/${k}.webp`;
 const bdImg = o => o.img ? `<span class="gi-wrap"><img class="gim" src="${BXI(o.img)}" alt="${esc(o.g.n)}" draggable="false"></span>` : o.ms ? GIM(o.g, o.ms) : GI(o.g);
 // karta — 578/580.mp4: rasm (oltin ramka), narx belgisi, nom, belgi (model / ⚫Black / ⚫Onyx Black / Random / yo'q); foiz ko'rsatilmaydi
 function ocCard(o) {
-  if (o.none) return `<div class="ocx nn"><div class="im"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"><em>0.00${GEM}</em></div><b>Nothing</b></div>`;
+  if (o.none) return `<div class="ocx nn"><div class="im"><img src="assets/riki/ui/box_tile_nothing.png" alt="" draggable="false"><em>0.00${GEM}</em></div><b>Nothing</b></div>`;
   if (o.bal) return `<div class="ocx bl"><div class="im">${GEM.replace('class="gem"', 'class="gem" style="width:56%;height:56%"')}<em>${fmt(o.v)}${GEM}</em></div><b>${o.v} ${CUR} Balance</b><span class="md">Balance</span></div>`;
   const t = o.tag || '', bk = /^(Black|Onyx Black)$/.test(t);
   return `<div class="ocx"><div class="im">${bdImg(o)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b>${t ? `<span class="md ${bk ? 'bk' : ''}">${bk ? '<i></i>' : ''}${esc(t)}</span>` : ''}</div>`;
@@ -670,10 +670,10 @@ function rollOut(outs) { let r = Math.random(); for (const o of outs) { if (r < 
 // v14: qutilar va promo kartalarida Telegram sovg'alarining 3D rasmlari (o'z SVG chizmalarimiz o'rniga)
 function gStack(names, cls) { const g = names.map(n => gOk(n) || byName(n)).filter(Boolean); return `<div class="gstk ${cls || ''}">${g.map((x, i) => `<span class="gs${i}">${GI(x)}</span>`).join('')}</div>` }
 function boxArt(bx) {
-  return `<div class="art cover gart" style="--bc:${bx.c}"><img src="assets/box/${bx.id}.png" alt="${esc(bx.n)}" decoding="async" draggable="false"></div>`;
+  return `<div class="art cover gart" style="--bc:${bx.c}"><img src="assets/riki/box/${bx.id}.png" alt="${esc(bx.n)}" decoding="async" draggable="false"></div>`;
 }
 function boxCard(bx) {
-  const rib = bx.tag === 'lim' ? `<span class="rib lim"><img class="capture-leaf" src="assets/imported/capture/epic/images/leaf-icon.svg" alt="" draggable="false">LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
+  const rib = bx.tag === 'lim' ? `<span class="rib lim"><img class="capture-leaf" src="assets/riki/ui/leaf.svg" alt="" draggable="false">LIMITED</span>` : bx.tag === 'new' ? `<span class="rib new">${IC.bolt}NEW</span>` : '';
   return `<button class="bx ${bx.tag === 'farm' ? 'farm' : ''}" data-box="${bx.id}">
     ${bx.id === 'autumn' || bx.id === 'winter' ? '' : rib}${boxArt(bx)}
     <div class="ft"><b>${esc(bx.n)}</b><em>${fmt(bx.p).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')} ${GEM}</em></div>
@@ -683,8 +683,8 @@ function boxCard(bx) {
 // HOME: Rocket / PvP Hub / Play Hub bannerlari index.html da.
 // Ulardan keyin Epic kabi: Free24 + Free kartalari, so'ng barcha qutilar bitta 2 ustunli gridda.
 const homeRoot = $('#home');
-const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"><img src="assets/box/free24.png" alt="Free 24h" decoding="async" draggable="false"><div class="cdov" id="f24cd"><i>${IC.clock}</i><span></span></div></div><div class="ft"><b>Free<br>24h</b><em class="fy">${IC.cal}FREE</em></div></button>
-  <button class="bx fre" data-box="free"><div class="art cover"><img src="assets/box/free.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
+const freeCards = `<button class="bx f24" data-go="daily"><div class="art cover"><img src="assets/riki/box/free24.png" alt="Free 24h" decoding="async" draggable="false"><div class="cdov" id="f24cd"><i>${IC.clock}</i><span></span></div></div><div class="ft"><b>Free<br>24h</b><em class="fy">${IC.cal}FREE</em></div></button>
+  <button class="bx fre" data-box="free"><div class="art cover"><img src="assets/riki/box/free.png" alt="Free" decoding="async" draggable="false"></div><div class="ft"><b>Free</b><em>${IC.gift}FREE</em></div></button>`;
 if (homeRoot && !$id('boxGrid')) {
   const anchor = homeRoot.querySelector('.epic-home-banners') || homeRoot.lastElementChild;
   anchor.insertAdjacentHTML('afterend', `<div class="boxes" id="boxGrid">${freeCards}${BOXES.map(boxCard).join('')}</div>`);
@@ -697,14 +697,14 @@ document.addEventListener('click', e => {
   if (b && !e.target.closest('.modal')) openBox(b.dataset.box);
 });
 
-const FREEBOX = { id: 'free', n: 'Free', p: 0, c: '#8b5cf6', art: ['Hypno Lollipop', 'Neko Helmet', 'Desk Calendar'] };
+const FREEBOX = { id: 'free', n: 'Free', p: 0, c: '#0cd7a1', art: ['Hypno Lollipop', 'Neko Helmet', 'Desk Calendar'] };
 const BX = { cur: null, boost: 1, busy: false };
 // Free24: olingandan keyin Epic kabi xira rasm + soat + qolgan vaqt
 function f24Tick() { const o = $id('f24cd'); if (!o) return; const left = S.daily + 864e5 - Date.now(); o.classList.toggle('on', left > 0); if (left > 0) { const h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4); o.querySelector('span').textContent = `${h}h ${m}m` } }
 f24Tick(); setInterval(f24Tick, 20000);
 sec('boxp');
 function openBox(id) { BX.cur = id === 'free' ? FREEBOX : BOXES.find(b => b.id === id); BX.boost = 1; go('boxp') }
-function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`;    // 093753.mp4 (Heaven/Hell): narxi ≥ quti narxi — oltin (#f2c026); arzonroq — ko'k (#40a8ee→#5b6be9) yoki binafsha (#ca33ea→#8a4eee); Black/Onyx — qora; balans — yashil-moviy
+function reelTile(o) { if (o.none) return `<div class="tl none"><img src="assets/riki/ui/box_tile_nothing.png" alt="" draggable="false"></div>`; if (o.bal) return `<div class="tl bal">${GEM}</div>`;    // 093753.mp4 (Heaven/Hell): narxi ≥ quti narxi — oltin (#f27a1e); arzonroq — ko'k (#40a8ee→#5b6be9) yoki binafsha (#12af85→#13c293); Black/Onyx — qora; balans — yashil-moviy
   const bp = (BX.cur && BX.cur.p) || 0, h = [...(o.g.sh || '')].reduce((a, c) => a + c.charCodeAt(0), 0);
   const cls = /^(Black|Onyx Black)$/.test(o.tag || '') ? 'blk' : !bp || o.v >= bp || cur === 'daily' ? 'gf' : h % 2 ? 'cb' : 'cp';
   return `<div class="tl ${cls}">${o.g.img ? bdImg(o) : o.ms ? GIM(o.g, o.ms) : GI(o.g)}</div>` }
@@ -720,7 +720,7 @@ function boxRender() {
   <div class="reel2 ${bx.id === 'black' ? 'bk' : ''}"><div class="tr" id="bxTr">${Array.from({ length: 14 }, () => reelTile(dShow(outs))).join('')}</div><div class="dim"></div><div class="ln"></div></div>
   ${!canBoost ? '' : `<div class="boost"><small>BOOST</small><div class="row"><button id="bsM">−</button><div class="bar">${BST_TK.map(f => `<i style="left:${f * 100}%"></i>`).join('')}<b style="width:${BST_F[bi] * 100}%"></b></div><button id="bsP">+</button></div><div class="lb">${BOOSTS.map((b, j) => `<span class="${b === BX.boost ? 'on' : ''}" style="left:${BST_F[j] * 100}%">x${b}</span>`).join('')}</div><p>Higher boost — better drops</p></div>`}
   <div style="margin-top:12px">${free ? `<div class="pc3"><label class="pcin"><input id="pcIn" placeholder="Enter promo code to open the box" autocomplete="off" maxlength="32" value="${BX.promo && BX.promo !== 'server' ? esc(BX.promo) : ''}"><i>${IC.gift}</i></label></div><p class="pcn3">Check our community for new codes</p><button class="pcgo" id="pcGo">${IC.gift}Open Free Box</button>`: cost > S.bal ? `<button class="btn-o" id="bxTop">${IC.wallet}Top Up Balance</button>` : `<button class="bxopen ${canBoost ? 'g' : ''}" id="bxGo">Open for ${+cost.toFixed(2)} ${CUR} ${GEM}</button>`}</div>
-  <div class="boxsec">${canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
+  <div class="boxsec">${canBoost ? IC.box + 'Possible Outcomes' : '<img class="bsi" src="assets/riki/ui/ic_box_sec.png" alt="">Collections in this Box'}</div>
   <div class="oc">${bdOuts(free ? FREEBOX : bx) ? bdOuts(free ? FREEBOX : bx).map(ocCard).join('') : gifts.map(o => `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md">Random</span></div>`).join('')}</div>`);
   const m = $id('bsM'), p = $id('bsP');
   if (m) { m.onclick = () => { BX.boost = BOOSTS[Math.max(0, bi - 1)]; boxRender() }; p.onclick = () => { BX.boost = BOOSTS[Math.min(BOOSTS.length - 1, bi + 1)]; boxRender() } }
@@ -745,7 +745,7 @@ async function boxOpen(outs, cost, free) {
   BX.busy = true; const win = rollOut(outs);
   const items = Array.from({ length: 46 }, () => dShow(outs)); items[38] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const gbtn = $id('bxGo'); if (gbtn) { gbtn.className = 'btn-skip'; gbtn.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gbtn.onclick = () => { tr.style.transition = 'transform .25s ease-out' } }
+  const gbtn = $id('bxGo'); if (gbtn) { gbtn.className = 'btn-skip'; gbtn.innerHTML = `<img class="uic" src="assets/riki/ui/ic_bolt.png" alt="">Skip`; gbtn.onclick = () => { tr.style.transition = 'transform .25s ease-out' } }
   await sleep(40);
   const mid = tr.parentElement.clientWidth / 2; tr.style.transition = 'transform .76s cubic-bezier(.08,.72,.12,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
   hap('medium');
@@ -771,7 +771,7 @@ window.boxOdds = boxOdds; window.freeOdds = freeOdds; window.bdOuts = bdOuts; wi
 window.boxOpenLegacy = boxOpen;
 ENTER.boxp = boxRender;
 // "Not This Time" — 408.mp4 0:44 (frames2/05)
-document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 lsm" id="lsM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><h3>Not This Time</h3><p>Don't give up! Try again for a chance to hit the jackpot!</p><img class="shr" src="assets/riki/ui/lose_shrug.png" alt="" draggable="false"><b>Better Luck Next Time!</b><button class="ta" id="lsTry"></button><button class="ml" data-close>Maybe Later</button></div></div>`);
 function loseSheet(cost) { $id('lsTry').innerHTML = `Try Again for ${+cost.toFixed(2)} ${GEM}`; $id('lsTry').onclick = () => { closeM('lsM'); const b = $id('bxGo'); if (b) b.click() }; openM('lsM'); hapN('error') }
 
 // =====================================================================
@@ -804,7 +804,7 @@ sec('daily');
 function dailyRender() {
   const outs = dailyOdds(), left = Math.max(0, S.daily + 864e5 - Date.now());
   sec('daily', `<div class="dbx"><div class="dbh"><span class="ic2">${IC.cal}</span>Daily Box<small>Latest TOP drops <i></i><i></i></small></div>${topRow()}
-  <div class="reel2"><div class="tr" id="dbTr">${Array.from({ length: 14 }, () => reelTile(dShow(outs))).join('')}</div><div class="dim"></div><div class="ln" style="background:#a78bfa"></div></div>
+  <div class="reel2"><div class="tr" id="dbTr">${Array.from({ length: 14 }, () => reelTile(dShow(outs))).join('')}</div><div class="dim"></div><div class="ln" style="background:#0ff5b7"></div></div>
   ${left && !DB.busy ? `<div class="cbin">Come back in</div><div class="cdpill" id="dbCd">${IC.clock}${hms(left)}</div>` : `<button class="btn-y" id="dbGo" style="margin-top:12px">${IC.gift}Open Daily Box</button>`}</div>
   <div class="boxsec">${IC.box}Daily Rewards</div>
   <div class="oc">${(bdOuts({ id: 'daily' }) || outs.filter(o => !o.bal).sort((a, b) => b.v - a.v)).map(o => o.tag !== undefined || o.bal ? ocCard(o) : `<div class="ocx"><div class="im">${GI(o.g)}<em>${fmt(o.v)}${GEM}</em></div><b>${esc(o.g.n)}</b><span class="md">Random</span></div>`).join('')}</div>`);
@@ -814,7 +814,7 @@ async function dailyOpen(outs) {
   if (DB.busy || S.daily + 864e5 > Date.now()) return; DB.busy = true; S.daily = Date.now(); save();
   const win = rollOut(outs); const items = Array.from({ length: 46 }, () => dShow(outs)); items[38] = win;
   const tr = $id('dbTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const b = $id('dbGo'); let skip = false; b.className = 'btn-skip'; b.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; b.onclick = () => { skip = true; tr.style.transition = 'transform .25s ease-out' };
+  const b = $id('dbGo'); let skip = false; b.className = 'btn-skip'; b.innerHTML = `<img class="uic" src="assets/riki/ui/ic_bolt.png" alt="">Skip`; b.onclick = () => { skip = true; tr.style.transition = 'transform .25s ease-out' };
   await sleep(40); const mid = tr.parentElement.clientWidth / 2;
   tr.style.transition = 'transform .76s cubic-bezier(.08,.72,.12,1)'; const c38 = tr.children[38]; tr.style.transform = `translateX(${-(c38.offsetLeft + c38.offsetWidth / 2 - mid) + rnd(-c38.offsetWidth * .35, c38.offsetWidth * .35)}px)`;
   for (let t = 0; t < 47 && !skip; t++) await sleep(100); await sleep(300);
@@ -871,13 +871,13 @@ ENTER.backpack = bpRender;
 // =====================================================================
 ENTER.invite = () => {
   const pct = (NET.ref ? NET.ref.pct : 10).toString().replace(/\.0+$/, '');
-  $id('invite').innerHTML = `<div class="ivc"><img class="ivt" src="assets/inv/tile_users.png" alt=""><div><h3>${T('Earn up to')} <em>${pct}%</em><br>${T('by inviting friends')}</h3><small>${T('from their deposits')}</small></div><button class="q" id="ivQ"><img src="assets/inv/btn_help.png" alt=""></button></div>
-  <div class="ivb"><button class="btn-p" id="ivInv"><img src="assets/inv/ic_share.png" alt="">Invite Friends</button><button class="btn-d" id="ivCp"><img src="assets/inv/ic_copy.png" alt="">Copy Link</button></div>
+  $id('invite').innerHTML = `<div class="ivc"><img class="ivt" src="assets/riki/inv/tile_users.png" alt=""><div><h3>${T('Earn up to')} <em>${pct}%</em><br>${T('by inviting friends')}</h3><small>${T('from their deposits')}</small></div><button class="q" id="ivQ"><img src="assets/riki/inv/btn_help.png" alt=""></button></div>
+  <div class="ivb"><button class="btn-p" id="ivInv"><img src="assets/riki/inv/ic_share.png" alt="">Invite Friends</button><button class="btn-d" id="ivCp"><img src="assets/riki/inv/ic_copy.png" alt="">Copy Link</button></div>
   <div class="ivs"><div>Total earned<b>${fmt(S.invEarn)}${GEM}</b></div></div>
   <div class="ivm"><b>My Invites <em>${S.ref}</em></b><div class="ne">No invites yet</div></div>`;
   $id('ivInv').onclick = () => openLink(`https://t.me/share/url?url=${encodeURIComponent(refLink())}&text=${encodeURIComponent(BRAND + ' — NFT gifts! Join:')}`);
   // frames2/60: "How referral works" oynasi
-  $id('ivQ').onclick = () => { let m = $id('ivHow'); if (!m) { document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="ivHow"><div class="mbox"><button class="mx" data-close><img src="assets/hub2/ic_x.png" alt=""></button><div class="ivh"><img class="ivt" src="assets/inv/tile_users.png" alt=""><b>How referral works</b></div><ol class="ivl"><li><i>1</i><span>Share your referral link with friends.</span></li><li><i>2</i><span>They join ${BRAND} using your link and make deposits.</span></li><li><i>3</i><span>You earn up to <em>${pct}%</em> from their deposits, credited to your balance.</span></li></ol><button class="ivok" data-close>Got it</button></div></div>`); m = $id('ivHow'); m.onclick = e => { if (e.target === m || e.target.closest('[data-close]')) m.classList.remove('on') } } m.classList.add('on') };
+  $id('ivQ').onclick = () => { let m = $id('ivHow'); if (!m) { document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="ivHow"><div class="mbox"><button class="mx" data-close><img src="assets/riki/hub2/ic_x.png" alt=""></button><div class="ivh"><img class="ivt" src="assets/riki/inv/tile_users.png" alt=""><b>How referral works</b></div><ol class="ivl"><li><i>1</i><span>Share your referral link with friends.</span></li><li><i>2</i><span>They join ${BRAND} using your link and make deposits.</span></li><li><i>3</i><span>You earn up to <em>${pct}%</em> from their deposits, credited to your balance.</span></li></ol><button class="ivok" data-close>Got it</button></div></div>`); m = $id('ivHow'); m.onclick = e => { if (e.target === m || e.target.closest('[data-close]')) m.classList.remove('on') } } m.classList.add('on') };
   $id('ivCp').onclick = () => copyTxt(refLink());
 };
 
@@ -917,7 +917,7 @@ const TKI = {
   mines: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="14" r="7"/><path d="M15.5 8.5 18 6M18 3v1.5M21 6h-1.5M20.2 3.8l-1 1"/></svg>',
   dice: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="12" height="12" rx="2.5"/><path d="M15 13.5 19.6 9a2 2 0 0 0 0-2.8L15.8 2.4a2 2 0 0 0-2.8 0L9 6.4"/><circle cx="7" cy="17" r=".8" fill="currentColor"/><circle cx="11" cy="13" r=".8" fill="currentColor"/><circle cx="15.5" cy="5.5" r=".8" fill="currentColor"/></svg>',
   pvp: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg>',
-  upgrade: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 16.5v-8M8.5 11.5 12 8l3.5 3.5" stroke="#1f1f1f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  upgrade: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 16.5v-8M8.5 11.5 12 8l3.5 3.5" stroke="#12182c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   chat: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>'
 };
 const tkLang = () => ({ ru: 'ru', uz: 'uz' })[(S.lang || '').slice(0, 2)] || 'en';
@@ -1180,32 +1180,32 @@ function lbData(kind) {
   return { l, rank: NET.lbMe && NET.lbMe.rank ? NET.lbMe.rank : mi >= 0 ? mi + 1 : 0, mine: S.bal };
 }
 // yashirin nom bo'lsa — rasm berilgan bo'lsa ham anonim avatar (Telegram rasmi ko'rinmaydi)
-const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ? `<span class="av" style="background:#393939 url('${esc(photo)}') center/cover"></span>` : avHTML(name);
+const avP = (name, photo) => photo && !(window.anonAvatar && anonAvatar(name)) ? `<span class="av" style="background:#212c51 url('${esc(photo)}') center/cover"></span>` : avHTML(name);
 // boshqa o'yinchilarning ismi yashiriladi (Epic'dagidek: nn***z4); o'zingizniki to'liq
 const lbMask = (n, me) => { n = String(n || ''); if (me || n.length <= 5) return n; return n.slice(0, 2) + '***' + n.slice(-2) };
 function lbRows(d, max) {
-  return d.l.slice(0, max).map((r, i) => { const me = String(r.id) === String(TGU.id || 0); return `<div class="lr ${i < 3 ? 't' + (i + 1) : ''}${me ? ' me' : ''}"><span class="n">${i + 1}</span>${avP(r.name, r.photo)}<b>${esc(lbMask(r.name, me))}${me ? ' <span class="you">YOU</span>' : ''}</b><span class="pz">${i < LB_PRIZE.length ? GI(prizeFor(i)) : '<img class="px" src="assets/hub2/ic_x.png" alt="">'}</span><span class="lpt">${fmtK(r.s)}</span></div>` }).join('') || `<div class="empty">No players yet — play and be the first!</div>`;
+  return d.l.slice(0, max).map((r, i) => { const me = String(r.id) === String(TGU.id || 0); return `<div class="lr ${i < 3 ? 't' + (i + 1) : ''}${me ? ' me' : ''}"><span class="n">${i + 1}</span>${avP(r.name, r.photo)}<b>${esc(lbMask(r.name, me))}${me ? ' <span class="you">YOU</span>' : ''}</b><span class="pz">${i < LB_PRIZE.length ? GI(prizeFor(i)) : '<img class="px" src="assets/riki/hub2/ic_x.png" alt="">'}</span><span class="lpt">${fmtK(r.s)}</span></div>` }).join('') || `<div class="empty">No players yet — play and be the first!</div>`;
 }
 const LBEND = (() => { const W0 = (4 * 86400 + 14 * 3600) * 1000, W = 604800000; return W0 + (Math.floor((Date.now() - W0) / W) + 1) * W })(); // server bilan bir xil: dushanba 14:00 UTC
 ENTER.leader = async () => {
   const draw = () => {
     const d = lbData('points');
-    $id('leader').innerHTML = `<div class="lbc"><div class="t"><img class="lbti" src="assets/lb/tile_trophy.png" alt="">Leaderboard<button id="lbQ"><img src="assets/lb/btn_help.png" alt=""></button></div><div class="r"><div><small>Ends in</small><div class="ends" id="lbE"><img src="assets/lb/ic_clock.png" alt="">${dur((NET.lbEnd || LBEND) - Date.now())}</div></div><div class="pw"><small>Prizes &amp; Winners</small><b><img src="assets/lb/ic_users.png" alt="">${Math.max(d.l.length, 1)}</b></div></div><p>Compete with others and win amazing prizes!</p></div>
-    <div class="tph"><img class="tpi" src="assets/lb/ic_trophy_sm.png" alt="">Top Players <button class="rf" id="lbR"><img src="assets/lb/ic_refresh.png" alt=""></button><span><em style="font-style:normal">Prize</em><em style="font-style:normal">Points</em></span></div>
+    $id('leader').innerHTML = `<div class="lbc"><div class="t"><img class="lbti" src="assets/riki/lb/tile_trophy.png" alt="">Leaderboard<button id="lbQ"><img src="assets/riki/lb/btn_help.png" alt=""></button></div><div class="r"><div><small>Ends in</small><div class="ends" id="lbE"><img src="assets/riki/lb/ic_clock.png" alt="">${dur((NET.lbEnd || LBEND) - Date.now())}</div></div><div class="pw"><small>Prizes &amp; Winners</small><b><img src="assets/riki/lb/ic_users.png" alt="">${Math.max(d.l.length, 1)}</b></div></div><p>Compete with others and win amazing prizes!</p></div>
+    <div class="tph"><img class="tpi" src="assets/riki/lb/ic_trophy_sm.png" alt="">Top Players <button class="rf" id="lbR"><img src="assets/riki/lb/ic_refresh.png" alt=""></button><span><em style="font-style:normal">Prize</em><em style="font-style:normal">Points</em></span></div>
     <div id="lbRows">${NET.on && !NET.lbTs ? `<div class="lbload"><span class="spin"></span>Loading leaderboard...</div>` : NET.lbErr && !NET.lb.length ? `<div class="empty">Couldn't load the leaderboard. Pull to refresh.</div>` : lbRows(d, 250)}</div>
-    <div class="lbme"><span class="r9">${d.rank ? d.rank : '999+'}</span>${avP(pubName(), pubPhoto())}<span class="you">YOU</span><span class="x"><img src="assets/hub2/ic_x.png" alt=""></span><span class="lpt">${fmtK(d.mine || 0)}</span></div>`;
+    <div class="lbme"><span class="r9">${d.rank ? d.rank : '999+'}</span>${avP(pubName(), pubPhoto())}<span class="you">YOU</span><span class="x"><img src="assets/riki/hub2/ic_x.png" alt=""></span><span class="lpt">${fmtK(d.mine || 0)}</span></div>`;
     $id('lbR').onclick = async () => { await pullLb(true); draw(); toast('Updated') };
     $id('lbQ').onclick = () => howModal('Leaderboard', [['Real balances', `Players are ranked by their real ${CUR} balance stored on the server.`], ['Zero balance', 'Players with 0 balance are not shown. Top up or win to get back in.'], ['Get your prize', 'At the end of the week the top players receive the prizes shown next to their rank.']]);
   };
   draw(); await pullLb(); if (cur === 'leader') draw();
 };
-setInterval(() => { const e = $id('lbE'); if (e && cur === 'leader') e.innerHTML = `<img src="assets/lb/ic_clock.png" alt="">${dur(Math.max(0, (NET.lbEnd || LBEND) - Date.now()))}` }, 1000);
+setInterval(() => { const e = $id('lbE'); if (e && cur === 'leader') e.innerHTML = `<img src="assets/riki/lb/ic_clock.png" alt="">${dur(Math.max(0, (NET.lbEnd || LBEND) - Date.now()))}` }, 1000);
 // PvP hub leaderboard ham real
 const _pvHubEnter = ENTER.pvphub;
 ENTER.pvphub = async () => {
   _pvHubEnter && _pvHubEnter();
   // 408.mp4 6:04: sovrin plitkalari (sovg'a yo'q bo'lsa — ✕), qatorlar: o'rin · avatar · ism/You · sovg'a · ⚔ ball
-  const X = '<img class="x" src="assets/hub2/ic_x.png" alt="">', SW = '<img class="sw" src="assets/hub2/ic_sw_small.png" alt="">';
+  const X = '<img class="x" src="assets/riki/hub2/ic_x.png" alt="">', SW = '<img class="sw" src="assets/riki/hub2/ic_sw_small.png" alt="">';
   const tile = g => g ? GI(g) : X;
   const draw = () => { const d = lbData('pvp');
     $$('#pvphub [data-pz]').forEach(e => e.innerHTML = tile(prizeFor(+e.dataset.pz)));
@@ -1237,7 +1237,7 @@ const gaGift = x => GBS[x.sh] || byName(x.n);
 function gaCard(g) {
   const ended = g.endAt <= Date.now() || g.status === 'ended'; const my = NET.on ? (g.my || 0) : (S.ga[g.id] || 0); const pool = NET.on ? (g.pool || 0) : my;
   const adm = isAdmin() ? `<div class="gadm">${ended ? '' : `<button data-gend="${g.id}">End now</button>`}<button data-gdel="${g.id}">Delete</button></div>` : '';
-  return `<div class="gac"><div class="hd" data-gall="${g.id}">${(typeof refIcon === 'function' ? refIcon('gift', 15) : IC.gift).replace('class="ic"', 'class="ic" style="width:15px;height:15px"')}${esc(g.title || 'All Gifts')} <em>${g.gifts.length}</em>${g.vip ? `<span class="vp">${GEM}Bronze+</span>` : ''}</div><div class="gs">${g.gifts.slice(0, 3).map(x => { const gi = gaGift(x); return `<div><div class="im" style="background:radial-gradient(circle,${TIER_C[tierOf(x.p)]}55,#343434 70%)">${GI(gi)}</div><b>${esc(x.n)}</b><small>${g$(x.p)}</small></div>` }).join('')}</div><div class="st"><div><small>${typeof refIcon === 'function' ? refIcon('gift', 12) : IC.box}Ticket Pool</small><b>${pool.toLocaleString('ru-RU')}</b></div><div><small>${typeof refIcon === 'function' ? refIcon('timer', 12) : IC.clock}${ended ? 'Giveaway Ended' : 'Time Remaining'}</small><b class="${ended ? 'end' : ''}">${ended ? uzDate(g.endAt) : dur(g.endAt - Date.now()).replace(/ \d+s$/, '')}</b></div></div>${ended ? `<button class="btn-w win" data-win="${g.id}">${typeof refIcon === 'function' ? refIcon('trophy', 14) : IC.trophy}Winners</button>` : my ? `<button class="btn-w jn" data-join="${g.id}">✓ Joined · ${my} ticket(s) — add more</button>` : `<button class="btn-w ${g.vip ? 'vip' : ''}" data-join="${g.id}">${g.vip ? 'Join VIP Giveaway' : 'Join Giveaway'}</button>`}${adm}</div>`;
+  return `<div class="gac"><div class="hd" data-gall="${g.id}">${(typeof refIcon === 'function' ? refIcon('gift', 15) : IC.gift).replace('class="ic"', 'class="ic" style="width:15px;height:15px"')}${esc(g.title || 'All Gifts')} <em>${g.gifts.length}</em>${g.vip ? `<span class="vp">${GEM}Bronze+</span>` : ''}</div><div class="gs">${g.gifts.slice(0, 3).map(x => { const gi = gaGift(x); return `<div><div class="im" style="background:radial-gradient(circle,${TIER_C[tierOf(x.p)]}55,#1e284a 70%)">${GI(gi)}</div><b>${esc(x.n)}</b><small>${g$(x.p)}</small></div>` }).join('')}</div><div class="st"><div><small>${typeof refIcon === 'function' ? refIcon('gift', 12) : IC.box}Ticket Pool</small><b>${pool.toLocaleString('ru-RU')}</b></div><div><small>${typeof refIcon === 'function' ? refIcon('timer', 12) : IC.clock}${ended ? 'Giveaway Ended' : 'Time Remaining'}</small><b class="${ended ? 'end' : ''}">${ended ? uzDate(g.endAt) : dur(g.endAt - Date.now()).replace(/ \d+s$/, '')}</b></div></div>${ended ? `<button class="btn-w win" data-win="${g.id}">${typeof refIcon === 'function' ? refIcon('trophy', 14) : IC.trophy}Winners</button>` : my ? `<button class="btn-w jn" data-join="${g.id}">✓ Joined · ${my} ticket(s) — add more</button>` : `<button class="btn-w ${g.vip ? 'vip' : ''}" data-join="${g.id}">${g.vip ? 'Join VIP Giveaway' : 'Join Giveaway'}</button>`}${adm}</div>`;
 }
 function gaRender() {
   const all = gaList(); const act = all.filter(g => !(g.endAt <= Date.now() || g.status === 'ended')), fin = all.filter(g => g.endAt <= Date.now() || g.status === 'ended');
@@ -1265,10 +1265,10 @@ function gaDetail(g) {
   const q = Math.max(1, E5.qty || 1), can = !ended && S.tix >= q;
   const tic = '<span class="tkic"></span>';
   const cup = c => `<svg class="ic gd-cup" style="color:${c}" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>`;
-  const rk = i => i === 0 ? cup('#fbbf24') : i === 1 ? cup('#cbd5e1') : i === 2 ? cup('#d97706') : `<span>${i + 1}</span>`;
+  const rk = i => i === 0 ? cup('#fb7c1c') : i === 1 ? cup('#cbd5e1') : i === 2 ? cup('#d97706') : `<span>${i + 1}</span>`;
   const k = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + 'K' : n;
   return `<div class="gd-top"><button class="gd-back" id="gdBack"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>${esc(g.title || 'Giveaway')}</h2>${g.vip ? `<span class="vp">${GEM}Bronze+</span>` : ''}</div>
-  <div class="gd-stats"><div><i style="color:#34d399">${typeof refIcon === 'function' ? refIcon('users', 16) : (IC.users || IC.user || '👥')}</i><b>${parts.toLocaleString('ru-RU')}</b><small>PARTICIPANTS</small></div><div><i style="color:#a78bfa">${typeof refIcon === 'function' ? refIcon('gift', 16) : IC.gift}</i><b>${g.gifts.length}</b><small>GIFTS</small></div><div><i style="color:#fbbf24">${typeof refIcon === 'function' ? refIcon('timer', 16) : IC.clock}</i><b class="${ended ? '' : 'gd-time'}" id="gdTime">${ended ? 'Ended' : dur(g.endAt - Date.now()).replace(/ \d+s$/, '')}</b><small>${ended ? uzDate(g.endAt) : 'TIME REMAINING'}</small></div></div>
+  <div class="gd-stats"><div><i style="color:#34d399">${typeof refIcon === 'function' ? refIcon('users', 16) : (IC.users || IC.user || '👥')}</i><b>${parts.toLocaleString('ru-RU')}</b><small>PARTICIPANTS</small></div><div><i style="color:#0ff5b7">${typeof refIcon === 'function' ? refIcon('gift', 16) : IC.gift}</i><b>${g.gifts.length}</b><small>GIFTS</small></div><div><i style="color:#fb7c1c">${typeof refIcon === 'function' ? refIcon('timer', 16) : IC.clock}</i><b class="${ended ? '' : 'gd-time'}" id="gdTime">${ended ? 'Ended' : dur(g.endAt - Date.now()).replace(/ \d+s$/, '')}</b><small>${ended ? uzDate(g.endAt) : 'TIME REMAINING'}</small></div></div>
   <div class="gd-pool"><i>${tic}</i><div><b>${pool.toLocaleString('ru-RU')}</b><small>TOTAL POOL</small></div>${my ? `<div class="gd-my"><small>YOUR ENTRIES</small><b>${my}</b></div>` : ''}</div>
   ${ended ? (g.winners && g.winners.length ? `<button class="gd-join on" id="gdWin">${IC.trophy}Show winners</button>` : `<div class="gd-card gd-end">Giveaway ended — selecting winners…</div>`) : `<div class="gd-card"><div class="gd-bal"><span>Your tickets</span><b>${tic}${S.tix}</b></div>
     <div class="gd-step"><button id="gdMin" ${q <= 1 ? 'disabled' : ''}>−</button><input id="gdQ" inputmode="numeric" value="${q}"><button id="gdPl">+</button></div>
@@ -1448,7 +1448,7 @@ document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2" id="anM
 function anonDraw() { $id('anSt').textContent = S.anon ? 'On' : 'Off'; $id('anSt').className = S.anon ? 'on' : ''; $id('anNm').textContent = S.anon ? anonName() : 'Hidden until enabled'; $id('anCb').checked = !!S.anon }
 function anonOpen() { anonDraw(); openM('anM') }
 $id('anCb').onchange = () => { const live = (PV.pl || []).some(p => p.me) || (TV.ice || []).concat(TV.fire || []).some(p => p.me); if (live && PV.phase !== 'wait') { $id('anCb').checked = !!S.anon; toast("Can't change during a live round"); return } S.anon = $id('anCb').checked; save(); anonDraw(); fillStatic(); if (cur === 'profile') ENTER.profile(); if (typeof pushStats === 'function') pushStats(true) };
-const CHK = '<svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10" fill="#8b8b94"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="10" fill="#7e86a1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#161d36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // videodagi (176719, 0:22–0:34) ro'yxatlar — barcha 7 daraja kadrlardan tekshirilgan
 const VIP_PERKS = {
   Iron: ['One-time task: 1 000 Tickets', 'Bonus NFT Gift for reaching a level', 'Exclusive Promo Codes', 'Surprise Gift Drops'],
@@ -1465,8 +1465,8 @@ document.body.insertAdjacentHTML('beforeend', `<div class="modal" id="vipHM"><di
   <h4>Privileges</h4><p>Rewards grow with every level: bigger bonuses, exclusive giveaways, promo codes, and a personal VIP manager at the top tiers.</p>
   <h4>PLAYBONUS</h4><p>Part of your bets comes back to you as a bonus. See the PLAYBONUS section for details.</p>
   <div class="vhf">VIP levels are based on your total turnover and do not reset. Some bonuses may be granted individually depending on your activity.</div></div></div>`);
-const VIPS = [['Iron', 1000, '#9ca3af'], ['Bronze', 5000, '#d97706'], ['Silver', 10000, '#cbd5e1'], ['Gold', 25000, '#fbbf24'], ['Platinum', 50000, '#a5f3fc'], ['Diamond', 250000, '#c084fc'], ['Obsidian', 1000000, '#334155']];
-const dmd = c => { const v = VIPS.find(x => x[2] === c); return `<img class="dm" src="assets/epic2/vip_${v ? v[0].toLowerCase() : 'iron'}.png" alt="" draggable="false">` };   // Epic VIP olmoslari
+const VIPS = [['Iron', 1000, '#979eb4'], ['Bronze', 5000, '#d97706'], ['Silver', 10000, '#cbd5e1'], ['Gold', 25000, '#fb7c1c'], ['Platinum', 50000, '#a5f3fc'], ['Diamond', 250000, '#07f9b8'], ['Obsidian', 1000000, '#334155']];
+const dmd = c => { const v = VIPS.find(x => x[2] === c); return `<img class="dm" src="assets/riki/vip/vip_${v ? v[0].toLowerCase() : 'iron'}.png" alt="" draggable="false">` };   // Epic VIP olmoslari
 sec('profile');
 ENTER.profile = () => {
   const t = Math.max(S.wag, wOn() && NET.wallet ? NET.wallet.turnover || 0 : 0), lvl = VIPS.filter(v => t >= v[1]).pop(), nx = VIPS.find(v => t < v[1]) || VIPS[VIPS.length - 1];
@@ -1510,7 +1510,7 @@ function saveSettingsPrefs(p) { try { localStorage.setItem(SETTINGS_KEY, JSON.st
 ENTER.settings = () => {
   const p = settingsPrefs();
   const reduced = document.documentElement.classList.contains('riki-training-reduced');
-  const sw = (id, label, on, note) => `<label class="mrow" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${label}${note ? `<small style="display:block;color:#8b8b95;font-size:11px;font-weight:400">${note}</small>` : ''}</span><span class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><i></i></span></label>`;
+  const sw = (id, label, on, note) => `<label class="mrow" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${label}${note ? `<small style="display:block;color:#7e87a2;font-size:11px;font-weight:400">${note}</small>` : ''}</span><span class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><i></i></span></label>`;
   sec('settings', `<h4 style="margin-top:3px">Settings</h4>
     <div class="box"><b>Preferences</b>
       ${sw('stHap', 'Haptics', p.haptics !== false, 'Vibration feedback on actions')}
@@ -1518,14 +1518,14 @@ ENTER.settings = () => {
       ${sw('stReduced', 'Reduced motion', reduced, 'Turn off most animations')}
     </div>
     <div class="box"><b>Language</b><div class="seg" id="stLang"><button data-l="en" class="${LANG() === 'en' ? 'on' : ''}">English</button><button data-l="uz" class="${LANG() === 'uz' ? 'on' : ''}">O‘zbekcha</button></div></div>
-    <div class="box"><b>About</b><p>RIKI Training simulation. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#8b8b95">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
+    <div class="box"><b>About</b><p>RIKI Training simulation. GRAM is a virtual unit with no monetary value.</p><p style="font-size:11px;color:#7e87a2">Build <code id="stBuild">—</code></p><button class="btn-d" id="stRules" style="width:100%;margin-top:8px">Rules &amp; help</button></div>`);
   const setPref = (k, v) => { const q = settingsPrefs(); q[k] = v; saveSettingsPrefs(q) };
   $id('stHap').onchange = e => { setPref('haptics', e.target.checked); toast(e.target.checked ? 'Haptics on' : 'Haptics off') };
   $id('stSound').onchange = e => { setPref('sound', e.target.checked); toast(e.target.checked ? 'Sound on' : 'Sound off') };
   $id('stReduced').onchange = e => { setPref('reduced', e.target.checked); document.documentElement.classList.toggle('riki-training-reduced', e.target.checked); toast(e.target.checked ? 'Reduced motion on' : 'Reduced motion off') };
   $id('stLang').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; setLang(b.dataset.l); ENTER.settings() };
   $id('stRules').onclick = () => howModal('Rules & help', [['Virtual points', 'GRAM is a virtual unit with no monetary value.'], ['Practice only', 'All games are simulations. No real money is wagered or paid.'], ['Data', 'Your collection is stored on this device only.']]);
-  fetch('/build.json').then(r => r.ok ? r.json() : null).then(d => { const el = $id('stBuild'); if (el && d && d.sha) el.textContent = d.sha.slice(0, 12) }).catch(() => {});
+  fetch('build.json').then(r => r.ok ? r.json() : null).then(d => { const el = $id('stBuild'); if (el && d && (d.sha || d.build)) el.textContent = (d.sha || d.build).slice(0, 18) }).catch(() => {});
 };
 
 // A single delegated listener, rather than one on every Profile render.
@@ -1585,7 +1585,7 @@ setInterval(() => {
 //  v7 — PvP Hub (PvP / TvT / Roulette), Roulette o'yini, Increase oynasi,
 //  Backpack kartalari, Deposit (TON / Stars / Transfer / Send gift), P2P
 // =====================================================================
-const RL_COL = ['#3df2ff', '#ff2d95', '#2563eb', '#ff6b5a', '#22c55e', '#f59e0b', '#8b5cf6', '#06b6d4', '#ef4444', '#eab308', '#14b8a6'];
+const RL_COL = ['#3df2ff', '#ff2d95', '#2563eb', '#ff6b5a', '#22c55e', '#ef6d0a', '#0cd7a1', '#06b6d4', '#ef4444', '#e36708', '#14b8a6'];
 const sumV = arr => arr.reduce((s, x) => s + (+x || 0), 0);
 const r2 = v => Math.round(v * 100) / 100;
 
@@ -1625,7 +1625,7 @@ pvRender = function (force) {
   const mine = PV.pl.find(p => p.me), b = $id('pvJoin');
   if (mine && PV.phase === 'wait') { b.className = 'bigbtn y'; b.textContent = 'Increase Your Bet' }   // 409.mp4 9:42
   if (PV.phase !== 'wait') { b.className = 'bigbtn dis'; b.textContent = mine ? 'Increase Your Bet' : 'Join the Battle' }   // 409.mp4 10:04: aylanishda o'chirilgan, matn o'zgarmaydi
-  $$('#pvPl .vrow').forEach((r, i) => r.style.setProperty('--c', ([...PV.pl].sort((a, b) => b.amt - a.amt)[i] || {}).c || '#555'));
+  $$('#pvPl .vrow').forEach((r, i) => r.style.setProperty('--c', ([...PV.pl].sort((a, b) => b.amt - a.amt)[i] || {}).c || '#424b68'));
 };
 const _pvJoin7 = $id('pvJoin').onclick;
 $id('pvJoin').onclick = () => {
@@ -1640,11 +1640,11 @@ const _goRL = go; go = function (id, np) { _goRL(id, np); offSync(); blockSync()
 
 // ---------------------------------------------------------------- BACKPACK (skrinshotdagidek)
 bpRender = function () {
-  const head = `<div class="bph">Backpack</div><div class="sendc"><div><b>Send gifts to <a class="lnk2" href="https://t.me/${GBOT}">our gift bot</a></b><small>Use them in upgrades and games</small></div><button id="bpSendB"><img src="assets/bp/ic_send.png" alt="">Send</button></div>`;
+  const head = `<div class="bph">Backpack</div><div class="sendc"><div><b>Send gifts to <a class="lnk2" href="https://t.me/${GBOT}">our gift bot</a></b><small>Use them in upgrades and games</small></div><button id="bpSendB"><img src="assets/riki/bp/ic_send.png" alt="">Send</button></div>`;
   if (!S.inv.length) { $id('backpack').innerHTML = bpEmpty(); $id('bpSend').onclick = () => openLink(`https://t.me/${GBOT}`); $id('bpBuy').onclick = () => { go('home'); setTimeout(() => $id('boxGrid') && $id('boxGrid').scrollIntoView({ behavior: 'smooth' }), 120) } }
   else {
     const tot = sumV(S.inv.map(x => x.v));
-    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im ${typeof refRarityRing === 'function' ? refRarityRing(it.v) : ''}"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}<span class="rp-anim" data-rlottie="${(window.RIKI_PICK_VARIANT && window.RIKI_PICK_VARIANT(it)) || 'gift'}" aria-hidden="true"></span></div><span class="bd ${it.m ? 'm' : ''}">${it.m ? (typeof refGiftChip === 'function' ? refGiftChip(it.m, 'sm') : `<i></i>${esc(it.m)}`) : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
+    $id('backpack').innerHTML = head + `<div class="bpg">${S.inv.map(it => { const g = GIFTS[it.g]; return `<div class="bpc" data-id="${it.id}"><div class="im ${typeof refRarityRing === 'function' ? refRarityRing(it.v) : ''}"><em>${fmt(it.v)}<img src="assets/epic2/gram.svg" alt=""></em>${GII(it)}<span class="rp-anim" data-rlottie="${(window.RIKI_PICK_VARIANT && window.RIKI_PICK_VARIANT(it)) || 'gift'}" aria-hidden="true"></span></div><span class="bd ${it.m ? 'm' : ''}">${it.m ? (typeof refGiftChip === 'function' ? refGiftChip(it.m, 'sm') : `<i></i>${esc(it.m)}`) : 'Random'}</span><b>${esc(g.n)}</b><button class="wd" data-a="wd"><img src="assets/riki/bp/ic_withdraw.png" alt="">Withdraw</button><button class="sl" data-a="sell">Sell for <b>${fmt(it.v)}</b><img src="assets/epic2/gram.svg" alt=""></button><div class="two2"><button class="up" data-a="up"><img src="assets/riki/bp/ic_upgrade.png" alt="">Upgrade</button><button class="ph" data-a="ph"><img src="assets/riki/bp/ic_playhub.png" alt="">Play Hub</button></div></div>` }).join('')}</div><div class="bphelp"><img src="assets/riki/bp/ic_info.png" alt="">Need help? <a class="lnk2" href="https://t.me/${GBOT}">support</a></div>`;
     window.refMountLottie && window.refMountLottie($id('backpack'));
     const sa = $id('bpSellAll'); if (sa) sa.onclick = () => { const v = r2(sumV(S.inv.map(x => x.v))); if (!confirm(`Sell all for ${fmt(v)} ${CUR}?`)) return; invDel(S.inv.map(x => x.id)); setBal(v); bpRender(); toastG(`+${fmt(v)} ${CUR}`) };
   }
@@ -1987,9 +1987,9 @@ window.loseSheet = loseSheet; window.RIKI = { BOXES, openBox, sha256, minesFrom,
 //  v10 — qayta ishlangan o'yinlar: Mines, Dice, Upgrade, Crafts,
 //  Spins (Buy Feature oynasi), quti ochish animatsiyasi, sovg'a tanlash
 // =====================================================================
-const RAR = ['#5eead4', '#4ade80', '#60a5fa', '#a78bfa', '#fbbf24'];
+const RAR = ['#5eead4', '#4ade80', '#60a5fa', '#0ff5b7', '#fb7c1c'];
 const rarC = v => RAR[tierOf(v)];
-const BOMB = '<svg viewBox="0 0 64 64" class="bombi"><circle cx="28" cy="38" r="20" fill="#1f1f24"/><circle cx="21" cy="31" r="6" fill="#ffffff22"/><rect x="34" y="12" width="10" height="10" rx="3" transform="rotate(35 39 17)" fill="#3a3a44"/><path d="M44 10c4-6 10-4 12 0" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="57" cy="10" r="4" fill="#fde047"/><circle cx="57" cy="10" r="2" fill="#fff"/></svg>';
+const BOMB = '<svg viewBox="0 0 64 64" class="bombi"><circle cx="28" cy="38" r="20" fill="#131a30"/><circle cx="21" cy="31" r="6" fill="#ffffff22"/><rect x="34" y="12" width="10" height="10" rx="3" transform="rotate(35 39 17)" fill="#253159"/><path d="M44 10c4-6 10-4 12 0" stroke="#ef6d0a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="57" cy="10" r="4" fill="#fd903d"/><circle cx="57" cy="10" r="2" fill="#fff"/></svg>';
 const GEMBIG = liftDefs('<svg viewBox="0 0 64 64" class="gemi"><defs><linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><path d="M18 10h28l12 16-26 30L6 26z" fill="url(#gg1)"/><path d="M6 26h52M18 10l8 16 6-16 6 16 8-16M26 26l6 30 6-30" stroke="#ffffff66" stroke-width="1.5" fill="none"/></svg>');
 function burst(el, col, n) { const r = el.getBoundingClientRect(); for (let i = 0; i < (n || 14); i++) { const p = document.createElement('i'); p.className = 'pfx'; p.style.left = r.left + r.width / 2 + 'px'; p.style.top = r.top + r.height / 2 + 'px'; p.style.background = Array.isArray(col) ? pick(col) : col; const a = Math.random() * 6.28, d = rnd(30, 90); p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); document.body.appendChild(p); setTimeout(() => p.remove(), 800) } }
 
@@ -2057,7 +2057,7 @@ const RTP = g => ((CFG.RTP || {})[g] || { mines: 97.5, dice: 98, upgrade: 95, ca
 const m2Mul = k => { let m = 1; for (let i = 0; i < k; i++) m *= (25 - i) / (25 - M2.n - i); return Math.floor(m * RTP('mines') * 100 + 1e-9) / 100 };   // floor(fair·0.975) — frames/52,55 qiymatlari bilan tekshirilgan
 // video uslubidagi tikish paneli: [sovg'a | TON] + miqdor (+ qo'shimcha)
 function betBar3(key, extra, ph) {
-  return `<div class="bb2 bb3" id="bb_${key}"><div class="bbm"><button data-m="gift"><img class="tgi" src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img class="tgg" src="assets/epic2/gram.svg" alt=""></button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="${ph || 'Amount'}" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/epic2/gram.svg" alt=""></span></div>${extra || ''}</div>`;
+  return `<div class="bb2 bb3" id="bb_${key}"><div class="bbm"><button data-m="gift"><img class="tgi" src="assets/riki/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img class="tgg" src="assets/epic2/gram.svg" alt=""></button></div><div class="bbi"><input id="bbA_${key}" type="number" inputmode="decimal" placeholder="${ph || 'Amount'}" step="0.01"><div class="bbg" id="bbG_${key}"></div><span class="gm"><img class="tgs" src="assets/epic2/gram.svg" alt=""></span></div>${extra || ''}</div>`;
 }
 const GBOX = '<svg viewBox="0 0 24 24" class="gbx"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const BOMBI = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="14" r="7" fill="#3f6212"/><circle cx="8" cy="12" r="2" fill="#a3e63566"/><path d="M14 8l3-3" stroke="#a16207" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.5" cy="4" r="1.6" fill="#f97316"/></svg>';
@@ -2065,19 +2065,19 @@ const BOMBI = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10" c
 // 76.27–77.4 (mina: qizil), 81.0 (minalar soni — tizim ro'yxati), 84.5 (History), 88.8 (How it works); yutuq: frames/55 (desktop)
 sec('mines', `<div class="mn3-hid"><b id="m2Next"></b><b id="m2Prof"></b><b id="m2Left"></b><button id="m2Rand"></button><div id="m2N"></div></div>
   <div class="mx-chips" id="m2Chips"></div>
-  <div class="mx-card" id="m2Card"><img class="mx-glow r" src="assets/mines2/glow_red.png" alt=""><img class="mx-glow g" src="assets/mines2/glow_green.png" alt="">
-    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/mines2/tile_closed.png" alt="" draggable="false"><img class="o" src="assets/mines2/tile_closed.png" alt="" draggable="false"></button>`).join('')}</div>
+  <div class="mx-card" id="m2Card"><img class="mx-glow r" src="assets/riki/mines2/glow_red.png" alt=""><img class="mx-glow g" src="assets/riki/mines2/glow_green.png" alt="">
+    <div class="mx-board" id="m2Board">${Array.from({ length: 25 }, (_, i) => `<button class="mx-t" data-i="${i}"><img class="c" src="assets/riki/mines2/tile_closed.png" alt="" draggable="false"><img class="o" src="assets/riki/mines2/tile_closed.png" alt="" draggable="false"></button>`).join('')}</div>
     <div class="mx-win" id="m2Win"></div></div>
   <button class="mx-go" id="m2Go">Enter a bet amount</button>
-  <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/epic2/gram.svg" alt=""></button></div>
+  <div class="mx-row" id="bb_mn"><div class="bbm mx-tog"><button data-m="gift"><img src="assets/riki/ui/ic_gift_tog.png" alt=""></button><button data-m="ton" class="on"><img src="assets/epic2/gram.svg" alt=""></button></div>
     <div class="mx-amt"><input id="bbA_mn" type="number" inputmode="decimal" placeholder="Amount" step="0.01"><div class="bbg" id="bbG_mn"></div><img class="g" src="assets/epic2/gram.svg" alt=""></div>
-    <label class="mx-sel" id="m2Dd"><img class="b" src="assets/mines/ic_mine.png" alt=""><b id="m2DdN">3</b><img class="v" src="assets/ui/ic_chev.png" alt=""><select id="m2Sel">${Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>`);
+    <label class="mx-sel" id="m2Dd"><img class="b" src="assets/riki/mines/ic_mine.png" alt=""><b id="m2DdN">3</b><img class="v" src="assets/riki/ui/ic_chev.png" alt=""><select id="m2Sel">${Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>`);
 function m2Render() {
   const k = M2.open.size, safe = 25 - M2.n;
   $id('m2Next').textContent = M2.on && k < safe ? m2Mul(k + 1).toFixed(2) + 'x' : m2Mul(1).toFixed(2) + 'x';
   $id('m2Prof').innerHTML = `${GEM}${fmt(M2.on && k ? M2.bet * m2Mul(k) - M2.bet : 0)}`;
   $id('m2Left').textContent = M2.on ? safe - k : safe;
-  // chiplar (62.5/72.0): o'tganlar #676767, joriy — binafsha ramka, keyingilar #bebebe; o'ngda oltin chip
+  // chiplar (62.5/72.0): o'tganlar #505b7e, joriy — binafsha ramka, keyingilar #b4b8c8; o'ngda oltin chip
   // oltin chip = 1000x dan oshmaydigan eng katta koeffitsient (n=3: k22 = 2231x > 1000 → k21 = 560.62x; n=1: k24 = 24.37x) — ikkala kuzatuv bilan mos
   let top = safe; while (top > 1 && m2Mul(top) > 1000) top--;
   let c = '<div class="s">'; for (let i = 1; i < top; i++) c += `<span class="${(M2.on || M2.done) && i === k ? 'cur' : (M2.on || M2.done) && i < k ? 'past' : ''}">${m2Mul(i).toFixed(2)}x</span>`; c += `</div><span class="max">${m2Mul(top).toFixed(2)}x</span>`;
@@ -2106,13 +2106,13 @@ function m2Flip(i, kind, dim) {
   const t = $(`#m2Board .mx-t[data-i="${i}"]`); if (!t || t.classList.contains('rv')) return;
   // 210132.mp4 8.5–9.6 s (30 fps): fon darhol binafsha; tosh markazdagi nuqtadan kattalashib (+33 ms 85%, +66 ms 108%) yorqin nur bilan chiqadi, ~0.4 s da joyiga o'tiradi
   if (kind === 'gem') {
-    t.querySelector('.o').src = 'assets/mines2/tile_gem_bg.png';
+    t.querySelector('.o').src = 'assets/riki/mines2/tile_gem_bg.png';
     let g = t.querySelector('.gm'); if (!g) { g = document.createElement('img'); g.className = 'gm'; g.alt = ''; g.draggable = false; t.appendChild(g) }
-    g.src = 'assets/mines2/tile_gem.png'; if (!dim) g.classList.add('pop');
-  } else t.querySelector('.o').src = 'assets/mines2/tile_mine.png';
+    g.src = 'assets/riki/mines2/tile_gem.png'; if (!dim) g.classList.add('pop');
+  } else t.querySelector('.o').src = 'assets/riki/mines2/tile_mine.png';
   t.classList.add('rv', kind); if (dim) t.classList.add('dim');
 }
-function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').src = 'assets/mines2/tile_closed.png'; const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
+function m2Reset() { $$('#m2Board .mx-t').forEach(t => { t.className = 'mx-t'; t.querySelector('.o').src = 'assets/riki/mines2/tile_closed.png'; const g = t.querySelector('.gm'); g && g.remove() }); $id('m2Win').className = 'mx-win'; $id('m2Card').className = 'mx-card'; M2.boom = false }
 function m2End(pay, mult) {
   M2.on = false; M2.done = true; M2.endAt = Date.now();
   if (pay > 0) { for (const j of M2.mines) m2Flip(j, 'bomb'); M2.boom = true; setTimeout(() => { M2.boom = false; m2Render() }, 920) }   // frames/55: faqat minalar ochiladi, tugma bo'sh (UNCLEAR: davomiyligi — mina holatidagi 0.92 s olindi)
@@ -2124,7 +2124,7 @@ function m2End(pay, mult) {
 function m2Boom(i) {
   M2.boom = true; const t = $(`#m2Board .mx-t[data-i="${i}"]`);
   // 210132.mp4 4.4–4.8 s: urilgan mina — oq qatlam (~75%) bilan darhol ochiladi va ~0.35 s da silliq so'nadi
-  t.querySelector('.o').src = 'assets/mines2/tile_hit.png'; t.classList.add('rv', 'hit', 'flash');
+  t.querySelector('.o').src = 'assets/riki/mines2/tile_hit.png'; t.classList.add('rv', 'hit', 'flash');
   for (const j of M2.mines) if (j !== i) m2Flip(j, 'bomb');
   hapN('error'); m2Render();
   const card = $id('m2Card'); card.classList.remove('lose'); void card.offsetWidth; card.classList.add('lose');
@@ -2229,10 +2229,10 @@ ENTER.dice = () => d2Sync();
 // =====================================================================
 //  UPGRADE
 // =====================================================================
-sec('upgrade', `<div class="up2-wheel eu-dial" id="u2Wheel"><img class="eu-base" src="assets/up/dial_base.png" alt="" draggable="false"><svg class="eu-arc" viewBox="0 0 390 332.7"><circle id="u2Arc" cx="195" cy="166" r="117.3"/><circle id="u2Arc2" cx="195" cy="166" r="147.3"/></svg>
+sec('upgrade', `<div class="up2-wheel eu-dial" id="u2Wheel"><img class="eu-base" src="assets/riki/up/dial_base.png" alt="" draggable="false"><svg class="eu-arc" viewBox="0 0 390 332.7"><circle id="u2Arc" cx="195" cy="166" r="117.3"/><circle id="u2Arc2" cx="195" cy="166" r="147.3"/></svg>
     <b class="eu-l l100">100</b><b class="eu-l l50a">50</b><b class="eu-l l50b">50</b><b class="eu-l l0">0</b>
-    <div class="up2-nd eu-nd" id="u2Nd"><img src="assets/up/needle.png" alt="" draggable="false"></div><div class="up2-cen eu-cen"><b id="u2Ch"></b><small id="u2Lv"></small></div></div>
-  <div class="eu-cards"><button class="up2-c eu-c" id="u2From"></button><img class="eu-arr" src="assets/up/btn_arrow.png" alt="" draggable="false"><button class="up2-c eu-c tgt" id="u2To"></button></div>
+    <div class="up2-nd eu-nd" id="u2Nd"><img src="assets/riki/up/needle.png" alt="" draggable="false"></div><div class="up2-cen eu-cen"><b id="u2Ch"></b><small id="u2Lv"></small></div></div>
+  <div class="eu-cards"><button class="up2-c eu-c" id="u2From"></button><img class="eu-arr" src="assets/riki/up/btn_arrow.png" alt="" draggable="false"><button class="up2-c eu-c tgt" id="u2To"></button></div>
   <div class="up2-tog" style="display:none"><button data-m="gift" class="on">${IC.gift} Gift</button><button data-m="ton">${GEM} ${CUR}</button></div>
   <div class="inp up2-ton" id="u2TonW" style="display:none"><input id="u2Ton" type="number" inputmode="decimal" placeholder="${CUR} amount" step="0.01"><span class="gm">${GEM}</span></div>
   <div class="up2-q eu-q" id="u2Q">${[2, 4, 8].map(x => `<button data-x="${x}">X${x}</button>`).join('')}${[35, 55, 75].map(p => `<button data-pct="${p}" class="p${p}">${p}%</button>`).join('')}</div>
@@ -2253,19 +2253,19 @@ const upTgP = () => upT() ? upT().v : 0;
 const u2Chance = () => { const f = u2From(); return f && UP.to != null ? clamp(f / upTgP() * RTP('upgrade') * 100, .5, 90) : 0 };
 function u2Render() {
   const its = UP.mode === 'gift' ? (UP.spinning && U2.lockIts ? U2.lockIts : upIds().map(invGet)) : [], it = its.length === 1 ? its[0] : null, fv = UP.spinning && U2.lockIts ? sumV(U2.lockIts.map(x => x.v)) : u2From();
-  $id('u2From').innerHTML = its.length > 1 ? `<div class="eu-many n${Math.min(its.length, 5)}">${its.slice(0, 5).map(x => `<span>${GII(x)}</span>`).join('')}</div><b>${its.length} Gifts</b><em class="blu">${GEM}${fmt(fv)}</em>` : it ? `<span class="rb" style="--rc:${rarC(it.v)}"></span>${GII(it)}<b>${esc(GIFTS[it.g].n)}</b><em>${GEM}${fmt(it.v)}</em>` : UP.mode === 'ton' && fv ? `<span class="rb" style="--rc:#38bdf8"></span><span class="bigg">${GEM}</span><b>${CUR}</b><em>${GEM}${fmt(fv)}</em>` : `<img class="eu-pl" src="assets/up/plus_green.png" alt=""><b>Select Gifts</b><small>From your backpack</small>`;
+  $id('u2From').innerHTML = its.length > 1 ? `<div class="eu-many n${Math.min(its.length, 5)}">${its.slice(0, 5).map(x => `<span>${GII(x)}</span>`).join('')}</div><b>${its.length} Gifts</b><em class="blu">${GEM}${fmt(fv)}</em>` : it ? `<span class="rb" style="--rc:${rarC(it.v)}"></span>${GII(it)}<b>${esc(GIFTS[it.g].n)}</b><em>${GEM}${fmt(it.v)}</em>` : UP.mode === 'ton' && fv ? `<span class="rb" style="--rc:#38bdf8"></span><span class="bigg">${GEM}</span><b>${CUR}</b><em>${GEM}${fmt(fv)}</em>` : `<img class="eu-pl" src="assets/riki/up/plus_green.png" alt=""><b>Select Gifts</b><small>From your backpack</small>`;
   const tg_ = UP.to != null ? GIFTS[UP.to] : null;
   const T_ = upT();
-  $id('u2To').innerHTML = tg_ ? `<span class="rb" style="--rc:${rarC(T_.v)}"></span>${T_.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${T_.img}.webp" alt=""></span>` : GI(tg_)}<b>${esc(tg_.n)}</b><em>${GEM}${fmt(T_.v)}</em>` : `<img class="eu-pl" src="assets/up/plus_${fv ? 'green' : 'grey'}.png" alt=""><b>Choose Target</b><small>Or use a preset below</small>`;
+  $id('u2To').innerHTML = tg_ ? `<span class="rb" style="--rc:${rarC(T_.v)}"></span>${T_.img ? `<span class="gi-wrap"><img class="gim" src="assets/box/i/${T_.img}.webp" alt=""></span>` : GI(tg_)}<b>${esc(tg_.n)}</b><em>${GEM}${fmt(T_.v)}</em>` : `<img class="eu-pl" src="assets/riki/up/plus_${fv ? 'green' : 'grey'}.png" alt=""><b>Choose Target</b><small>Or use a preset below</small>`;
   const ch = UP.spinning && U2.lock ? U2.lock : u2Chance(), shown = ch || 100;
   euArc(ch ? shown : 50, !!ch); $id('upgrade').classList.toggle('has-from', !!fv); $id('u2To').classList.toggle('on', !!fv);
   const toEl = $id('u2To'); if (toEl) { if (typeof refRarityRing === 'function') { toEl.classList.remove('rr-emerald', 'rr-blue', 'rr-violet', 'rr-gold'); if (tg_) toEl.classList.add(...refRarityRing(T_ ? T_.v : 0).split(' ')); } }
-  $id('u2Ch').innerHTML = ch ? `${shown.toFixed(1).replace(/\.(\d)$/, '.<small>$1%</small>')}` : `<img src="assets/up/gift_green.png" alt="">`;   // frames/45,47,49
+  $id('u2Ch').innerHTML = ch ? `${shown.toFixed(1).replace(/\.(\d)$/, '.<small>$1%</small>')}` : `<img src="assets/riki/up/gift_green.png" alt="">`;   // frames/45,47,49
   $id('u2Lv').textContent = ch ? upLvl(shown) : fv ? 'SELECT TARGET TO UPGRADE' : 'SELECT GIFTS TO UPGRADE';
   $id('u2Wheel').classList.toggle('e-idle', !ch);
 
   $$('.up2-tog button').forEach(b => b.classList.toggle('on', b.dataset.m === UP.mode)); $id('u2TonW').style.display = UP.mode === 'ton' ? '' : 'none';
-  const g = $id('u2Go'); g.className = 'go3 up3-go eu-go' + (ch && !UP.spinning ? ' grn' : ''); g.innerHTML = UP.spinning ? `<img class="eu-ui" src="assets/up/ic_upgrade.png" alt="">Upgrading...` : ch ? `<img class="eu-ui" src="assets/up/ic_upgrade.png" alt="">Upgrade` : fv ? 'Select target to upgrade' : 'Select gifts to upgrade';
+  const g = $id('u2Go'); g.className = 'go3 up3-go eu-go' + (ch && !UP.spinning ? ' grn' : ''); g.innerHTML = UP.spinning ? `<img class="eu-ui" src="assets/riki/up/ic_upgrade.png" alt="">Upgrading...` : ch ? `<img class="eu-ui" src="assets/riki/up/ic_upgrade.png" alt="">Upgrade` : fv ? 'Select target to upgrade' : 'Select gifts to upgrade';
 }
 $id('u2From').onclick = () => { if (UP.spinning || UP.mode !== 'gift') return; pickGifts({ multi: true, max: 10, sel: upIds(), title: 'Select Your Gifts', done: ids => { UP.from = ids; if (UP.to != null && upTgP() <= u2From()) UP.to = null; u2Render() } }) };
 $id('u2To').onclick = () => { if (UP.spinning) return; const fv = u2From(); if (!fv) { toast('Select your gift first'); return } pickGifts({ source: 'cat', up: fv, title: 'Select Target Gift', filter: g => g.p > fv * 1.05 && g.p <= fv * 200, done: (gi, v, m, img) => { UP.to = gi; UP.tgt = m ? { gi, v, m, img } : null; u2Render() } }) };
@@ -2304,7 +2304,7 @@ $id('u2Go').onclick = async () => {
   const nd = $id('u2Nd'); nd.style.transition = 'transform 4.6s cubic-bezier(.12,.75,.1,1)'; nd.style.transform = `rotate(${U2.rot}deg)`;
   hap('medium'); await sleep(4700);
   UP.spinning = false; U2.lock = 0; U2.lockIts = null; W.className = 'up2-wheel eu-dial ' + (win ? 'win' : 'lose');
-  if (win) { const T_ = upT(), it = addItem(tg_, T_.v, null, T_.m || null); burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); setTimeout(() => rwSheet('upgrade', it && it.g != null ? it : { g: GIFTS.indexOf(tg_), v: upTgP() }, 0), 500) }
+  if (win) { const T_ = upT(), it = addItem(tg_, T_.v, null, T_.m || null); burst(W, ['#34d399', '#fd903d', '#0ff5b7'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); setTimeout(() => rwSheet('upgrade', it && it.g != null ? it : { g: GIFTS.indexOf(tg_), v: upTgP() }, 0), 500) }
   else { logGame('Upgrade', fv, 0, tg_.n); hapN('error'); setTimeout(() => showRes(false, tg_, 'Upgrade failed', `${ch.toFixed(1)}% chance`), 500) }
   UP.from = null; if (UP.mode === 'ton') $id('u2Ton').value = ''; setTimeout(() => { W.className = 'up2-wheel eu-dial'; u2Render() }, 1600); u2Render();
 };
@@ -2345,7 +2345,7 @@ $id('c2Go').onclick = async () => {
   await cfFly(F, G);
   invDel(ids); CR.slots = [];
   const win = Math.random() < m.ch * Math.min(1, tot * m.x / t.p);
-  F.classList.remove('go'); F.classList.add(win ? 'win' : 'lose'); burst(G, win ? ['#fde047', '#a78bfa', '#34d399'] : ['#ef4444', '#555'], 26);
+  F.classList.remove('go'); F.classList.add(win ? 'win' : 'lose'); burst(G, win ? ['#fd903d', '#0ff5b7', '#34d399'] : ['#ef4444', '#424b68'], 26);
   if (win) { addItem(t, t.p); logGame('Crafts', tot, t.p, t.n) } else logGame('Crafts', tot, 0, t.n);
   await sleep(450); if (win) window.RIKI_RW('craft', S.inv[S.inv.length - 1], 0); else showRes(false, t, 'Craft failed', `${ids.length} gifts lost`);
   F.classList.remove('win', 'lose'); CR.busy = false; c2Render();
@@ -2376,7 +2376,7 @@ $id('bfGo').onclick = () => {
 //  QUTI OCHISH — rarity, sekinlashuv, "tik" va g'olib kartochka
 // =====================================================================
 reelTile = function (o) {
-  if (o.none) return `<div class="tl none"><img src="assets/ui/box_tile_nothing.png" alt="" draggable="false"></div>`;
+  if (o.none) return `<div class="tl none"><img src="assets/riki/ui/box_tile_nothing.png" alt="" draggable="false"></div>`;
   if (o.bal) return `<div class="tl bal" style="--rc:#38bdf8">${GEM}<em>${fmt(o.v)}</em></div>`;
   return `<div class="tl" style="--rc:${rarC(o.v)}">${GI(o.g)}<em>${fmt(o.v)}</em></div>`;
 };
@@ -2415,10 +2415,10 @@ boxOpen = async function (outs, cost, free) {
   if (BX.busy) return; const bx = BX.cur;
   if (free) { if (!BX.promo) return; BX.promo = null } else { if (cost > S.bal) { go('topup'); return } setBal(-cost) }
   BX.busy = true; const win = rollOut(outs);
-  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null } await sleep(500);   // 093753.mp4: ≈0.5 s
+  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/riki/ui/spin_arc.png" alt="">`; pb.onclick = null } await sleep(500);   // 093753.mp4: ≈0.5 s
   const items = Array.from({ length: 100 }, () => dShow(outs)); items[92] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
+  const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/riki/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
   await sleep(40); hap('medium'); await reelRunLong(tr, 92, skip);
   boxPay(win, (free ? 'Free' : bx.n) + ' Box', cost); BX.busy = false; boxRender(); save();
 };
@@ -2493,9 +2493,9 @@ $id('gp2Ok').onclick = () => { if (!GP.sel.length) return; closeM('gp2M'); GP.o.
 //  v11 ROCKET — video bo'yicha: markazda sovg'a-raketa, chapda iz, sanoq halqasi
 // =====================================================================
 
-const trailCol = m => m < 2 ? '#22c55e' : m < 5 ? '#3b82f6' : m < 10 ? '#a855f7' : '#facc15';
-const bigCol = m => m < 1.2 ? '#ef4444' : m < 2 ? '#22c55e' : m < 5 ? '#3b82f6' : m < 10 ? '#a855f7' : '#facc15';   // tarix chiplari bilan bir xil
-const cntCol = n => n >= 4 ? '#3b82f6' : n === 3 ? '#facc15' : n === 2 ? '#f97316' : '#ef4444';
+const trailCol = m => m < 2 ? '#22c55e' : m < 5 ? '#3b82f6' : m < 10 ? '#0ad59f' : '#fa740d';
+const bigCol = m => m < 1.2 ? '#ef4444' : m < 2 ? '#22c55e' : m < 5 ? '#3b82f6' : m < 10 ? '#0ad59f' : '#fa740d';   // tarix chiplari bilan bir xil
+const cntCol = n => n >= 4 ? '#3b82f6' : n === 3 ? '#fa740d' : n === 2 ? '#f97316' : '#ef4444';
 rkDraw = function (now) {
   if (!RKV.W) rkResize();
   const W = RKV.W, H = RKV.H, dpr = RKV.dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
@@ -2558,7 +2558,7 @@ function winSheet(from, ton, items, game) {
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('')}</div>`;
   openM('pvWM'); hapN('success');
   const box = $id('pvWM').querySelector('.mbox'); box.classList.remove('wfx'); void box.offsetWidth; box.classList.add('wfx');
-  setTimeout(() => burst($id('pvWB').querySelector('.pwin'), ['#fde047', '#a78bfa', '#34d399', '#38bdf8', '#f472b6'], 40), 250);
+  setTimeout(() => burst($id('pvWB').querySelector('.pwin'), ['#fd903d', '#0ff5b7', '#34d399', '#38bdf8', '#f472b6'], 40), 250);
 }
 function pvWinner(w, pl, game) {
   if (!w) return;
@@ -2661,8 +2661,8 @@ function pvHistory(f) {
   $id('pfT').textContent = 'History';
   $id('pfB').innerHTML = `<div class="seg2 ph2s" id="pvhSeg"><button data-f="all" class="${f === 'all' ? 'on' : ''}">All</button><button data-f="mine" class="${f === 'mine' ? 'on' : ''}">Mine</button></div><div class="pvt-history-list">` +
     (l.length ? l.map(h => { const i = all.indexOf(h), ng = (h.pl || []).reduce((a, p) => a + ((p.gifts || []).length), 0);
-      const r = f !== 'none' ? `${ng ? `<span class="ng"><img src="assets/ui/ic_gift_tog.png" alt="">${ng}</span>` : ''}${f === 'mine' ? `<b class="mv ${h.won ? 'p' : 'm'}">${fmt(h.won ? h.tot : h.my)}</b>` : ''}` : '';
-      return `<div class="ph2r" data-i="${i}">${avP(h.n, h.photo)}<div class="n"><b>${esc(h.n || '')}${(h.pl || []).some(p => p.bot && p.name === h.n) ? ' <span class="bt">BOT</span>' : ''} <em>#${h.id}</em></b><small><img class="pi" src="assets/ui/ic_players.png" alt="">${(h.pl || []).length} · ${fmt(h.tot)}${GEM} · ${(+h.ch).toFixed(1)}% chance</small></div>${r}<i class="sh"><img src="assets/ui/ic_shield_h.png" alt=""></i></div>` }).join('') : '<div class="empty">No games yet</div>') + '</div>';
+      const r = f !== 'none' ? `${ng ? `<span class="ng"><img src="assets/riki/ui/ic_gift_tog.png" alt="">${ng}</span>` : ''}${f === 'mine' ? `<b class="mv ${h.won ? 'p' : 'm'}">${fmt(h.won ? h.tot : h.my)}</b>` : ''}` : '';
+      return `<div class="ph2r" data-i="${i}">${avP(h.n, h.photo)}<div class="n"><b>${esc(h.n || '')}${(h.pl || []).some(p => p.bot && p.name === h.n) ? ' <span class="bt">BOT</span>' : ''} <em>#${h.id}</em></b><small><img class="pi" src="assets/riki/ui/ic_players.png" alt="">${(h.pl || []).length} · ${fmt(h.tot)}${GEM} · ${(+h.ch).toFixed(1)}% chance</small></div>${r}<i class="sh"><img src="assets/riki/ui/ic_shield_h.png" alt=""></i></div>` }).join('') : '<div class="empty">No games yet</div>') + '</div>';
   $id('pvhSeg').onclick = e => { const b = e.target.closest('[data-f]'); if (b) pvHistory(b.dataset.f) };
   $$('#pfB .ph2r').forEach(r => r.onclick = () => { const h = all[+r.dataset.i]; window.pvGameSheet ? pvGameSheet(h, 'Game details') : roundSheet('pvp', h) });
   openM('pfM');
@@ -2686,7 +2686,7 @@ function roundSheet(game, h) {
   const rows = pl.map(p => { const win = p.uid === h.wuid; return `<div class="rdr ${win ? 'w' : ''} ${isMe(p.uid) ? 'me' : ''}">${avP(p.name, p.photo)}<div class="n"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${isMe(p.uid) ? ' <span class="bt you">YOU</span>' : ''}</b><small>${(p.amt / tot * 100).toFixed(1)}% chance</small></div><span class="gs">${(p.gifts || []).slice(0, 3).map(x => { const it = giftIt(x); return it ? GII(it) : '' }).join('')}</span><span class="bt2">${GEM}${fmt(p.amt)}</span><span class="rs ${win ? 'g' : 'r'}">${win ? '+' + fmt(tot - p.amt) : '−' + fmt(p.amt)}</span></div>` }).join('');
   $id('rdB').innerHTML = `<div class="pwin ${isMe(w.uid) ? 'me' : ''}">${avP(w.name, w.photo)}<div class="n"><b>${esc(w.name)}</b><small>Winner 🏆</small></div><div class="r"><b>${GEM}${fmt(tot)}</b><small>${h.ch}% chance</small></div></div>
     <div class="pwl">Rewards</div><div class="pwg">${cards.join('') || '<div class="empty">—</div>'}</div>
-    <div class="pwl">Players <small style="color:#8b8b95;font-weight:600">${pl.length}</small></div>${rows || '<div class="empty">No player data</div>'}`;
+    <div class="pwl">Players <small style="color:#7e87a2;font-weight:600">${pl.length}</small></div>${rows || '<div class="empty">No player data</div>'}`;
   openM('rdM');
 }
 
@@ -2987,7 +2987,7 @@ $id('u2Go').onclick = async () => {
   hap('medium'); await sleep(4700);
   UP.spinning = false; U2.lock = 0; U2.lockIts = null; W.className = 'up2-wheel eu-dial ' + (r.win ? 'win' : 'lose');
   const uIts = gFinish(r, 'Upgrade', true);
-  if (r.win) { burst(W, ['#34d399', '#fde047', '#a78bfa'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); winFx('Upgrade', 0, uIts) }
+  if (r.win) { burst(W, ['#34d399', '#fd903d', '#0ff5b7'], 26); logGame('Upgrade', fv, upTgP(), tg_.n); winFx('Upgrade', 0, uIts) }
   else { logGame('Upgrade', fv, 0, tg_.n); hapN('error'); setTimeout(() => showRes(false, tg_, 'Upgrade failed', `${r.ch.toFixed(1)}% chance`), 500) }
   UP.from = null; if (UP.mode === 'ton') $id('u2Ton').value = ''; setTimeout(() => { W.className = 'up2-wheel eu-dial'; u2Render() }, 1600); u2Render();
 };
@@ -3002,7 +3002,7 @@ $id('c2Go').onclick = async () => {
   const t = GBS[r.to] || c2Target(), F = $id('c2Forge'), G = $id('c2Slots'), gr = G.getBoundingClientRect(), cx0 = gr.left + gr.width / 2, cy0 = gr.top + gr.height / 2;
   await cfFly(F, G);
   gStake(r); CR.slots = [];
-  F.classList.remove('go'); F.classList.add(r.win ? 'win' : 'lose'); burst(G, r.win ? ['#fde047', '#a78bfa', '#34d399'] : ['#ef4444', '#555'], 26);
+  F.classList.remove('go'); F.classList.add(r.win ? 'win' : 'lose'); burst(G, r.win ? ['#fd903d', '#0ff5b7', '#34d399'] : ['#ef4444', '#424b68'], 26);
   const cIts = gFinish(r, 'Crafts', true); logGame('Crafts', tot, r.win ? t.p : 0, t.n);
   await sleep(450); if (r.win) winFx('Crafts', 0, cIts); else showRes(false, t, 'Craft failed', `${ids.length} gifts lost`);
   F.classList.remove('win', 'lose'); CR.busy = false; c2Render();
@@ -3015,12 +3015,12 @@ boxOpen = async function (outs, cost, free) {
   if (!wOn()) return _boxOpen(outs, cost, free); if (BX.busy) return; const bx = BX.cur;
   if (free && !BX.promo) return; if (!free && cost > S.bal) { go('topup'); return }
   BX.busy = true;
-  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/ui/spin_arc.png" alt="">`; pb.onclick = null }   // 408.mp4 4:20.4–4:20.6: server javobini kutish
+  const pb = $id('bxGo'); if (pb) { pb.className = 'btn-proc'; pb.innerHTML = `Processing...<img class="spn" src="assets/riki/ui/spin_arc.png" alt="">`; pb.onclick = null }   // 408.mp4 4:20.4–4:20.6: server javobini kutish
   const r = await gPlay('box', { id: free ? 'free' : bx.id, boost: BX.boost || 1 }); if (!r) { BX.busy = false; boxRender(); return }
   if (free) BX.promo = null; gStake(r);
   const win = srvOut(r.o), items = Array.from({ length: 100 }, () => dShow(outs)); items[92] = win;
   const tr = $id('bxTr'); tr.innerHTML = items.map(reelTile).join(''); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)';
-  const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
+  const skip = { skip: false }, gb = $id('bxGo'); if (gb) { gb.className = 'btn-skip'; gb.innerHTML = `<img class="uic" src="assets/riki/ui/ic_bolt.png" alt="">Skip`; gb.onclick = () => skip.skip = true }
   await sleep(40); hap('medium'); await reelRunLong(tr, 92, skip);   // 093753.mp4: ≈4.4 s aylanish + 0.4 s
   const its = gFinish(r, 'Box', true);
   if (win.none) loseSheet(cost); else if (win.bal) balModal(win.v); else winFx((free ? 'Free' : bx.n) + ' Box', 0, its);
@@ -3054,7 +3054,7 @@ pfHistory = async function () {
   const f = st.fair || {}, prev = f.prev || null, t = d => new Date(d).toTimeString().slice(0, 8);
   NET.pfRows = h.map(r => ({ ...r, seed: prev && prev.hash === r.hash ? prev.seed : null }));
   const rows = NET.pfRows.map((r, i) => `<div class="hr2" data-i="${i}"><div class="top"><span class="xb ${r.pay > 0 ? 'w' : 'l'}">×${(r.mult || 0).toFixed(2)}</span><div class="tx"><b>${(r.d.open || []).length - (r.pay > 0 ? 0 : 1)} of ${25 - (r.d.n || 0)} <em>· Mines: ${r.d.n}</em></b><small>${fmt(r.bet)} ${CUR}</small><small>${t(r.t)} · Payout: ${fmt(r.pay)} ${CUR}</small></div><span class="ch">${IC.down}</span></div><div class="bd"></div></div>`).join('');
-  $id('pfB').innerHTML = `<div class="nh">${IC.shield}<div>Current server seed hash (committed before your bets)<b>${esc(f.hash || '')}</b><small style="display:block;margin-top:4px;color:#9a9aa3">Client seed <b style="display:inline">${esc(f.client || '')}</b> · nonce ${f.nonce || 0}</small></div></div>
+  $id('pfB').innerHTML = `<div class="nh">${IC.shield}<div>Current server seed hash (committed before your bets)<b>${esc(f.hash || '')}</b><small style="display:block;margin-top:4px;color:#8f96ae">Client seed <b style="display:inline">${esc(f.client || '')}</b> · nonce ${f.nonce || 0}</small></div></div>
     <button class="btn-g" id="pfRot" style="margin:8px 0 10px">${IC.refresh}Reveal seed &amp; start a new one</button>${rows || '<div class="empty">No games yet</div>'}`;
   $id('pfRot').onclick = async () => { try { await api('/api/fair/rotate', { method: 'POST', body: {} }); toastG('Seed revealed — your previous rounds can now be verified'); pfHistory() } catch (e) { toast(esc(e.message)) } };
 };
@@ -3122,7 +3122,7 @@ window.pvWinSheet = pvWinSheet;
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 rwm" id="rwM"><div class="mbox"><span class="grab"></span><button class="mx" data-close>✕</button><div id="rwB"></div></div></div>`);
 function rwConf() {
   const box = $id('rwM'); box.querySelectorAll('i.cf').forEach(e => e.remove());
-  const cols = ['#f472b6', '#facc15', '#34d399', '#60a5fa', '#a78bfa', '#fb923c', '#22d3ee'];
+  const cols = ['#f472b6', '#fa740d', '#34d399', '#60a5fa', '#0ff5b7', '#fb923c', '#22d3ee'];
   for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.left = Math.random() * 100 + '%'; c.style.background = cols[i % cols.length];
     c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
     c.style.animationDelay = (Math.random() * .5) + 's'; c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's'; if (i % 3 === 0) c.style.borderRadius = '50%'; box.appendChild(c) }
@@ -3154,9 +3154,9 @@ function rwSheet(kind, it, ton) {
     const pv = isG ? sell : v;
     head = isG ? `<h3>Congratulations!</h3><p>You've received a special gift</p>` : `<h3>Balance Increased!</h3><p>Your balance has been updated</p>`;
     body = isG ? `<div class="rwt bx">${tile}</div><b class="rwn">${name}</b>${/^(Black|Onyx Black)$/.test(it.m || '') ? `<span class="rwmd bk"><i></i>${esc(it.m)}</span>` : `<span class="rwmd">${it.m ? esc(it.m) : 'Random'}</span>`}<div class="rwv">${GEM}${fmt(pv)}</div>`
-      : `<div class="rwt bxb"><img src="assets/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} ${CUR} Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
-    btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/ui/rw_playhub.png" alt="">Play Hub</button></div>
-      <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
+      : `<div class="rwt bxb"><img src="assets/riki/ui/rw_gem.png" alt=""></div><b class="rwn">${(+v).toFixed(1)} ${CUR} Balance</b><span class="rwbl">Balance</span><div class="rwv">${GEM}${fmt(v)}</div>`;
+    btns = isG ? `<button class="rwb green" data-a="sell">Sell for ${fmt(pv)} ${GEM}</button><div class="rw2"><button class="rwb orange" data-a="upgrade"><img src="assets/riki/ui/rw_upgrade.png" alt="">Upgrade</button><button class="rwb purple" data-a="playhub"><img src="assets/riki/ui/rw_playhub.png" alt="">Play Hub</button></div>
+      <div class="rw2"><button class="rwb blue" data-a="rocket"><img src="assets/riki/ui/rw_rocket.png" alt="">Rocket</button><button class="rwb dark" data-a="keep">Keep Gift</button></div>`
       : `<button class="rwb green" data-a="keep">Continue</button>`;
     $id('rwM').classList.add('bxw');
   }
@@ -3278,9 +3278,9 @@ document.addEventListener('click', e => { const a = e.target.closest('#backpack 
 // =====================================================================
 //  TOP UP BALANCE — 409.mp4 6:16–6:52 (frames2/62–68) asosida 1:1.
 //  Tablar: TON · Stars (HOT) · Transfer · Send gift. Sarlavha tabga qarab: "Top Up Balance" / "Transfer" / "Send gifts".
-//  Ikonkalar — kadrdan qirqilgan PNG (assets/ui/). Yuborishdan oldin tasdiqlash (foydalanuvchi talabi) — dtM "Confirm".
+//  Ikonkalar — kadrdan qirqilgan PNG (assets/riki/ui/). Yuborishdan oldin tasdiqlash (foydalanuvchi talabi) — dtM "Confirm".
 // =====================================================================
-const UI = n => `<img class="uic" src="assets/ui/${n}.png" alt="" draggable="false">`;
+const UI = n => `<img class="uic" src="assets/riki/ui/${n}.png" alt="" draggable="false">`;
 const TU2 = { to: null, look: 0 };
 function tuBlackToast(title, sub) { const e = $id('sentT'); e.innerHTML = `<b>✓ ${esc(title)}</b><span>${esc(sub)}</span>`; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600) }
 function tuRcp() { return `<div class="t2l">Recipient ID</div><div class="t2i" id="t2RcpB"><input id="t2Rcp" placeholder="123456789 / @username" autocomplete="off"></div><div class="t2who" id="t2Who"></div>` }
@@ -3294,7 +3294,7 @@ async function tuLook() {
 function tuSync() {
   const t = TU.t, b = $id('t2Go'); if (!b) return;
   if (t === 'transfer') { const v = numIn('t2A'); const ok = TU2.to && v >= .1; b.classList.toggle('on', !!ok); b.textContent = v >= .1 ? `Send ${fmt2(v)} ${CUR}` : 'Send' }
-  else if (t === 'stars') { const v = numIn('t2A'); b.innerHTML = `Top Up ${v || 0} <img class="uic st" src="assets/ui/ic_star_gold.png" alt="">`; b.classList.toggle('on', v >= 15 && v <= 1000); const r = $id('t2Rate'); if (r) r.textContent = `≈ ${fmt(v * starRate())} ${CUR}` }
+  else if (t === 'stars') { const v = numIn('t2A'); b.innerHTML = `Top Up ${v || 0} <img class="uic st" src="assets/riki/ui/ic_star_gold.png" alt="">`; b.classList.toggle('on', v >= 15 && v <= 1000); const r = $id('t2Rate'); if (r) r.textContent = `≈ ${fmt(v * starRate())} ${CUR}` }
   else if (t === 'gift') { const v = sumV(TU.sel.map(id => (invGet(id) || {}).v || 0)); $id('t2SelN').textContent = `${TU.sel.length} selected`; $id('t2SelV').innerHTML = `${fmt2(v)} ${GEM}`; b.classList.toggle('on', !!(TU.sel.length && TU2.to)) }
 }
 const fmt2 = v => (Math.round(v * 100) / 100).toFixed(2);
@@ -3310,7 +3310,7 @@ tuRender = function () {
   else if (t === 'transfer') body = `<div class="t2bal"><small>Your balance</small><b><span class="balv"></span> ${GEM}</b>${UI('ic_swap')}</div>${tuRcp()}<div class="t2l">Amount (minimum 0.10 TON)</div><div class="t2i"><input id="t2A" type="number" inputmode="decimal" placeholder="Enter amount">${GEM}</div><div class="t2q">${[1, 5, 10, 50].map(a => `<button data-a="${a}">+${a}</button>`).join('')}</div><button class="t2b" id="t2Go">Send</button><div class="t2f">Instant • no fees • minimum 0.10 TON</div>`;
   else { TU.sel = TU.sel.filter(id => invGet(id));
     body = `<p class="t2p">Pick gifts from your backpack and send them to a friend — they arrive instantly.</p>${tuRcp()}<div class="t2sel"><div class="r"><span id="t2SelN"></span><b id="t2SelV"></b></div><button class="t2b g" id="t2Go">${UI('ic_send')}Send</button></div><div class="t2g">${S.inv.map(it => `<button data-id="${it.id}" class="${TU.sel.includes(it.id) ? 'on' : ''}"><em>${fmt(it.v)} ${GEM}</em>${GII(it)}</button>`).join('')}</div>` }
-  sec('topup', `<div class="t2h"><button id="t2Bk">${UI('ic_back_arrow')}</button><b>${title}</b></div><div class="t2t">${tabs.map(x => `<button data-t="${x[0]}" class="${x[0] === t ? 'on' : ''}">${x[3] ? `<img class="hot" src="assets/ui/badge_hot.png" alt="HOT">` : ''}${UI(x[1])}<span>${x[2]}</span></button>`).join('')}</div>${body}`);
+  sec('topup', `<div class="t2h"><button id="t2Bk">${UI('ic_back_arrow')}</button><b>${title}</b></div><div class="t2t">${tabs.map(x => `<button data-t="${x[0]}" class="${x[0] === t ? 'on' : ''}">${x[3] ? `<img class="hot" src="assets/riki/ui/badge_hot.png" alt="HOT">` : ''}${UI(x[1])}<span>${x[2]}</span></button>`).join('')}</div>${body}`);
   renderBal();
   $id('t2Bk').onclick = back;
   $$('#topup .t2t button').forEach(b => b.onclick = () => { TU.t = b.dataset.t; TU2.to = null; tuRender() });
@@ -3359,7 +3359,7 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
   const $id = id => document.getElementById(id), GBOT = 'buyernewss';
   const gbox = $id('btGift');
   gbox.innerHTML = `<div class="rg-hero" id="rgHero"></div><div class="rg-lbl">Choose a different gift:</div><div class="rg-grid" id="btGifts"></div><button class="mbtn hide" id="btGoG"></button>`;
-  const head = $('#betM .mhead'); if (head) head.innerHTML = `Place bet<button class="mx rg-x" data-close><img src="assets/rocket/close.png" alt=""></button>`;
+  const head = $('#betM .mhead'); if (head) head.innerHTML = `Place bet<button class="mx rg-x" data-close><img src="assets/riki/rocket/close.png" alt=""></button>`;
   const card = it => { const g = GIFTS[it.g]; return `<div class="rg-c ${BS.bt.gifts[0] === it.id ? 'sel' : ''}" data-id="${it.id}"><span class="rg-im">${GII(it)}</span><span class="rg-p">${fmt(it.v)}${GEM}</span><b>${esc(g.n)}</b>${it.m ? `<em><i></i>${esc(it.m)}</em>` : ''}</div>` };
   const drawG = () => {
     const grid = $id('btGifts'), hero = $id('rgHero');
@@ -3370,7 +3370,7 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
     if (!it) { hero.style.display = 'none'; grid.innerHTML = S.inv.map(card).join(''); return }
     const g = GIFTS[it.g];
     const on = $id('btAutoOn').checked;
-    hero.innerHTML = `<div class="rg-top"><span class="rg-tile">${GII(it)}</span><div class="rg-inf"><b>${esc(g.n)}</b>${it.m ? `<em><i></i>${esc(it.m)}</em>` : ''}<span><img src="assets/rocket/ton.png" alt="">${fmt(it.v)}</span></div></div>
+    hero.innerHTML = `<div class="rg-top"><span class="rg-tile">${GII(it)}</span><div class="rg-inf"><b>${esc(g.n)}</b>${it.m ? `<em><i></i>${esc(it.m)}</em>` : ''}<span><img src="assets/riki/rocket/ton.png" alt="">${fmt(it.v)}</span></div></div>
       <div class="rg-auto"><span>Auto cashout</span><label class="sw rg-sw"><input type="checkbox" id="rgAuto" ${on ? 'checked' : ''}><i></i></label></div>
       <div class="acrow" id="rgAutoW" style="${on ? '' : 'display:none'}"><button id="rgM">−</button><div class="inp"><input id="rgAutoV" type="number" value="${$id('btAuto').value}" step="0.1"><span>x</span></div><button id="rgP">+</button></div>
       <button class="rg-go" id="rgGo">Place bet in rocket</button>`;
@@ -3437,11 +3437,11 @@ document.addEventListener('click', e => { const p = e.target.closest('#hPill .pl
       const p = document.createElement('i'); p.className = 'sp-pt'; const a = Math.random() * 6.28, d = 18 + Math.random() * 34;
       p.style.left = (r.left - g.left + r.width / 2) + 'px'; p.style.top = (r.top - g.top + r.height / 2) + 'px';
       p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
-      p.style.background = ['#7cf7c4', '#69b7ff', '#ffe27a', '#c58cff', '#fff'][i % 5];
+      p.style.background = ['#7cf7c4', '#69b7ff', '#ffad6f', '#08ffbd', '#fff'][i % 5];
       grid.appendChild(p); setTimeout(() => p.remove(), 700);
     }
   }
-  const gemTok = v => `<div class="tok mg" data-k="-1"><img src="assets/mines2/tile_gem.png" alt=""><b>${v}x</b></div>`;
+  const gemTok = v => `<div class="tok mg" data-k="-1"><img src="assets/riki/mines2/tile_gem.png" alt=""><b>${v}x</b></div>`;
   const scTok = () => `<div class="tok sc" data-k="-2">${GI(byName('Plush Pepe'))}</div>`;
   function deco(ex) {   // ko'paytiruvchi toshlar va Pepe (scatter) — yutuq belgilarini almashtirmaydi
     if (!ex) return; const ch = grid.children;
@@ -3588,7 +3588,7 @@ const $id = i => document.getElementById(i), sumV = a => a.reduce((s, x) => s + 
 document.body.insertAdjacentHTML('beforeend', `<div class="modal sheet2 tvgm" id="tvGiftM"><div class="mbox"><div class="tvgh"><b>Bet gifts</b><button class="mx" data-close>✕</button></div>
   <div class="tvgg" id="tvgG"></div>
   <div class="tvgf"><div class="tvgs"><span id="tvgN">0 gifts selected</span><b id="tvgV"></b></div>
-  <div class="tvgb"><button class="ji" data-tvg="ice"><img src="assets/hub2/ic_snow.png" alt="">Join Ice</button><button class="jf" data-tvg="fire"><img src="assets/hub2/ic_flame.png" alt="">Join Fire</button></div></div></div></div>`);
+  <div class="tvgb"><button class="ji" data-tvg="ice"><img src="assets/riki/hub2/ic_snow.png" alt="">Join Ice</button><button class="jf" data-tvg="fire"><img src="assets/riki/hub2/ic_flame.png" alt="">Join Fire</button></div></div></div></div>`);
 const TVG = { sel: [], o: null };
 function tvgDraw() {
   const l = [...S.inv].sort((a, b) => b.v - a.v);

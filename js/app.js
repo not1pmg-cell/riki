@@ -76,11 +76,11 @@ window.refGiftChip = (name, size) => {
   const hue = hash % 360;
   const border = 'hsl(' + hue + ' 45% 42%)'; const color = 'hsl(' + hue + ' 70% 80%)'; const dot = 'hsl(' + hue + ' 65% 55%)';
   const pad = small ? '2px 8px' : '4px 8px'; const fs = small ? 10 : 12; const fw = small ? 600 : 500; const d = small ? 14 : 16;
-  return '<span class="rt-gift-chip" data-testid="gift-backdrop-chip" style="display:inline-flex;align-items:center;gap:6px;padding:' + pad + ';font-size:' + fs + 'px;font-weight:' + fw + ';border-radius:8px;border:1px solid ' + border + ';background:#2C2C2C;color:' + color + ';max-width:100%;min-width:0"><span aria-hidden="true" style="width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:' + dot + ';flex:none"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + text + '</span></span>';
+  return '<span class="rt-gift-chip" data-testid="gift-backdrop-chip" style="display:inline-flex;align-items:center;gap:6px;padding:' + pad + ';font-size:' + fs + 'px;font-weight:' + fw + ';border-radius:8px;border:1px solid ' + border + ';background:#1a223e;color:' + color + ';max-width:100%;min-width:0"><span aria-hidden="true" style="width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:' + dot + ';flex:none"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + text + '</span></span>';
 };
 window.refLeaguePill = (league, label) => {
-  const tone = { bronze: '#c08457', silver: '#c9ccd3', vip: '#d4b24a' }[league] || '#c08457';
-  return '<span class="rt-league-pill" data-league="' + (league || 'bronze') + '" style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999;background:#232323;border:1px solid ' + tone + ';color:' + tone + ';font-size:11px;font-weight:700;text-transform:capitalize">' + window.refIcon('trophy', 12) + ' ' + (label || league || 'bronze') + '</span>';
+  const tone = { bronze: '#c08457', silver: '#c9ccd3', vip: '#d28143' }[league] || '#c08457';
+  return '<span class="rt-league-pill" data-league="' + (league || 'bronze') + '" style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999;background:#141b32;border:1px solid ' + tone + ';color:' + tone + ';font-size:11px;font-weight:700;text-transform:capitalize">' + window.refIcon('trophy', 12) + ' ' + (label || league || 'bronze') + '</span>';
 };
 })();
 
@@ -116,7 +116,7 @@ if (LOCAL_POINTS_PREVIEW) {
   Object.assign(CFG, { CUR: 'GRAM', START_BALANCE: 100, STORAGE_KEY: 'riki_local_points_v5', API_URL: '', ADMIN_IDS: [], BOT_USERNAME: '', GIFT_BOT: '' });
 }
 const tg = !LOCAL_POINTS_PREVIEW && window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#2a2a2d'); tg.setBackgroundColor('#1e1e20'); tg.disableVerticalSwipes && tg.disableVerticalSwipes() } catch (e) {} }
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#19223e'); tg.setBackgroundColor('#12182c'); tg.disableVerticalSwipes && tg.disableVerticalSwipes() } catch (e) {} }
 const TGU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: 'Guest' };
 const ME = TGU.username || TGU.first_name || 'Siz';
 const START_PARAM = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
@@ -196,7 +196,7 @@ const GBS = {}; GIFTS.forEach(g => GBS[g.sh] = g);
 const byName = n => (n && (GBN[n] || GBN[String(n).replace(/'/g, '’')])) || BYPRICE[0];
 const tierOf = p => p >= 300 ? 4 : p >= 40 ? 3 : p >= 10 ? 2 : p >= 4 ? 1 : 0;
 const TIER_N = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
-const TIER_C = ['#22d3ee', '#4ade80', '#60a5fa', '#a78bfa', '#fbbf24'];
+const TIER_C = ['#22d3ee', '#4ade80', '#60a5fa', '#0ff5b7', '#fb7c1c'];
 let BYPRICE = [...GIFTS].sort((a, b) => a.p - b.p);
 
 // Barcha NFT variantlari (kolleksiya floor + har bir model narxi) — yutuqni aniq hisoblash uchun
@@ -331,20 +331,20 @@ function showRes(win, g, title, sub) {
   hapN(win ? 'success' : 'error');
 }
 
-const PAL = ['#c085fd', '#159881', '#44c6f8', '#8949ef', '#a37df5', '#7a30b6', '#e0631a',   // 2026-12-03 yozuvi (90 s): 6 o'yinchi rangi qo'shilish tartibida
-  '#83ca12', '#4f42e2',   // 409.mp4 9:42
-  '#f97316', '#ec4899', '#a855f7', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ef4444', '#8b5cf6', '#14b8a6'];
-const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fde68a,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#c4b5fd,#7c3aed)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
+const PAL = ['#06fbba', '#159881', '#44c6f8', '#11c192', '#12e5ad', '#168769', '#e0631a',   // 2026-12-03 yozuvi (90 s): 6 o'yinchi rangi qo'shilish tartibida
+  '#83ca12', '#1aab84',   // 409.mp4 9:42
+  '#f97316', '#ec4899', '#0ad59f', '#3b82f6', '#22c55e', '#e36708', '#06b6d4', '#ef4444', '#0cd7a1', '#14b8a6'];
+const AVG = ['linear-gradient(160deg,#6cd0ff,#2f86f6)', 'linear-gradient(160deg,#f9a8d4,#db2777)', 'linear-gradient(160deg,#fdb57e,#d97706)', 'linear-gradient(160deg,#86efac,#16a34a)', 'linear-gradient(160deg,#27f9c1,#11b68a)', 'linear-gradient(160deg,#fca5a5,#dc2626)', 'linear-gradient(160deg,#67e8f9,#0891b2)'];
 const BOTN = ['degenov', 'ivoryelena', 'RO2k3', 'Golden Ape', 'xavier', 'mfdgsgsa', 'axmedov', 'nikipopus', 'thenune', 'sedist', 'rtpking', 'Sunny Viking', 'marivana', 'Germanyadagi', 'movsar_012', 'lucky_tom', 'pepe_hodler', 'tonwhale', 'asal_07', 'jasur.uz', 'kotik', 'crash_god', 'sardor', 'm1rzo', 'ilyos', 'diyor', 'neo', 'zarina', 'boss_tg', 'ton_kid'];
 const avHTML = (name, cls = '') => {
   if (window.AVHOOK) { const r = window.AVHOOK(name, cls); if (r) return r }
   if (typeof BOTAV !== 'undefined' && BOTAV[name]) return `<span class="av bot ${cls}">${BOTAV[name]}<i class="bb">BOT</i></span>`;
-  if (name === ME && TGU.photo_url) return `<span class="av ${cls}" style="background:#393939 url('${TGU.photo_url}') center/cover"></span>`;
+  if (name === ME && TGU.photo_url) return `<span class="av ${cls}" style="background:#212c51 url('${TGU.photo_url}') center/cover"></span>`;
   const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0); return `<span class="av ${cls}" style="background:${AVG[h % AVG.length]}">${esc(name[0] || '?')}</span>` };
 const bot = () => ({ name: pick(BOTN), bot: true });
 // Bot tikishi: ko'pincha kichik, ba'zan katta — eng ko'pi 1000
 function botAmt(cap) { const r = Math.random(); const v = r < .55 ? rnd(.1, 3) : r < .85 ? rnd(3, 60) : r < .97 ? rnd(60, 300) : rnd(300, 1000); return Math.round(Math.min(cap || 1000, v) * 100) / 100 }
-const BOTAV = { PvP: '<img src="assets/bots/pvp.png" alt="">', Ice: '<img src="assets/imported/capture/epic/avatars/bots/ice.webp" alt="">', Fire: '<img src="assets/imported/capture/epic/avatars/bots/ember.webp" alt="">' };   // Epic skrinshotlaridan kesilgan robotlar
+const BOTAV = { PvP: '<img src="assets/riki/bots/pvp.png" alt="">', Ice: '<img src="assets/riki/bots/ice.png" alt="">', Fire: '<img src="assets/riki/bots/fire.png" alt="">' };   // Epic skrinshotlaridan kesilgan robotlar
 
 function fillStatic() {
   $$('.gm').forEach(e => e.innerHTML = GEM);
@@ -353,15 +353,15 @@ function fillStatic() {
   $$('[data-hero]').forEach(e => e.innerHTML = HERO[e.dataset.hero] || '');
   // yashirin rejimda — header/profilda ham anonim avatar
   const anonSv = S.anon && window.pubName && window.anonAvatar ? anonAvatar(window.pubName()) : '';
-  $$('.myav').forEach(e => { if (anonSv) { e.style.background = 'none'; e.innerHTML = anonSv } else if (TGU.photo_url) { e.textContent = ''; e.style.background = `#333 url('${TGU.photo_url}') center/cover` } else e.textContent = (ME[0] || 'R').toUpperCase() });
+  $$('.myav').forEach(e => { if (anonSv) { e.style.background = 'none'; e.innerHTML = anonSv } else if (TGU.photo_url) { e.textContent = ''; e.style.background = `#1e2848 url('${TGU.photo_url}') center/cover` } else e.textContent = (ME[0] || 'R').toUpperCase() });
 }
 
 // ---------- chizilgan qahramon rasmlar (o'zimizniki) ----------
 const HERO = {
-  rocket: `<svg class="hero" viewBox="0 0 150 170"><defs><linearGradient id="hrB" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7d2fe"/></linearGradient><linearGradient id="hrF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient></defs><g transform="rotate(35 75 85)"><path class="hfl" d="M62 128 Q75 175 88 128Z" fill="url(#hrF)"/><path d="M75 12 C100 35 104 80 96 122 H54 C46 80 50 35 75 12Z" fill="url(#hrB)"/><path d="M75 12 C88 24 95 40 97 55 H53 C55 40 62 24 75 12Z" fill="#ef4444"/><circle cx="75" cy="76" r="13" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/><circle cx="71" cy="72" r="4" fill="#fff" opacity=".7"/><path d="M54 98 L32 126 L56 120Z M96 98 L118 126 L94 120Z" fill="#ef4444"/><rect x="60" y="118" width="30" height="10" rx="3" fill="#64748b"/></g></svg>`,
-  ship: `<svg viewBox="0 0 230 150"><defs><linearGradient id="rsB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient><linearGradient id="rsF" x1="1" x2="0"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient></defs><path class="flame" d="M58 62 Q0 75 58 88Z" fill="url(#rsF)"/><path d="M60 50 H150 C185 52 205 66 212 75 C205 84 185 98 150 100 H60 Z" fill="url(#rsB)"/><path d="M168 54 C192 60 205 68 212 75 C205 82 192 90 168 96Z" fill="#ef4444"/><circle cx="135" cy="75" r="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/><circle cx="105" cy="75" r="9" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/><path d="M70 50 L52 22 L96 50Z M70 100 L52 128 L96 100Z" fill="#ef4444"/><rect x="54" y="58" width="10" height="34" rx="3" fill="#64748b"/></svg>`,
-  pyramid: (() => { let s = '<svg class="hero" viewBox="0 0 130 130">'; for (let r = 0; r < 5; r++) for (let c = 0; c <= r + 1; c++) s += `<circle cx="${65 - (r + 1) * 11 + c * 22}" cy="${18 + r * 20}" r="5.5" fill="#efe4ff"/>`; for (let c = 0; c < 6; c++) s += `<rect x="${4 + c * 21}" y="112" width="18" height="12" rx="4" fill="${['#f472b6', '#a78bfa', '#818cf8', '#818cf8', '#a78bfa', '#f472b6'][c]}"/>`; return s + '<circle cx="65" cy="62" r="7" fill="#fbbf24"/></svg>' })(),
-  dice: `<svg class="hero" viewBox="0 0 140 140"><defs><linearGradient id="dcT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></linearGradient></defs><path d="M70 12 L124 40 L124 100 L70 128 L16 100 L16 40Z" fill="url(#dcT)" stroke="#6b7280" stroke-width="2"/><path d="M70 12 L124 40 L70 68 L16 40Z" fill="#374151"/><path d="M70 68 V128" stroke="#000" stroke-opacity=".4"/><circle cx="70" cy="40" r="7" fill="#fbbf24"/><circle cx="40" cy="74" r="6" fill="#fff"/><circle cx="52" cy="98" r="6" fill="#fff"/><circle cx="92" cy="74" r="6" fill="#fff"/><circle cx="104" cy="90" r="6" fill="#fff"/><circle cx="88" cy="104" r="6" fill="#fff"/></svg>`,
+  rocket: `<svg class="hero" viewBox="0 0 150 170"><defs><linearGradient id="hrB" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7d2fe"/></linearGradient><linearGradient id="hrF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdb57e"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient></defs><g transform="rotate(35 75 85)"><path class="hfl" d="M62 128 Q75 175 88 128Z" fill="url(#hrF)"/><path d="M75 12 C100 35 104 80 96 122 H54 C46 80 50 35 75 12Z" fill="url(#hrB)"/><path d="M75 12 C88 24 95 40 97 55 H53 C55 40 62 24 75 12Z" fill="#ef4444"/><circle cx="75" cy="76" r="13" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/><circle cx="71" cy="72" r="4" fill="#fff" opacity=".7"/><path d="M54 98 L32 126 L56 120Z M96 98 L118 126 L94 120Z" fill="#ef4444"/><rect x="60" y="118" width="30" height="10" rx="3" fill="#64748b"/></g></svg>`,
+  ship: `<svg viewBox="0 0 230 150"><defs><linearGradient id="rsB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient><linearGradient id="rsF" x1="1" x2="0"><stop offset="0" stop-color="#feb67e"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient></defs><path class="flame" d="M58 62 Q0 75 58 88Z" fill="url(#rsF)"/><path d="M60 50 H150 C185 52 205 66 212 75 C205 84 185 98 150 100 H60 Z" fill="url(#rsB)"/><path d="M168 54 C192 60 205 68 212 75 C205 82 192 90 168 96Z" fill="#ef4444"/><circle cx="135" cy="75" r="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/><circle cx="105" cy="75" r="9" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/><path d="M70 50 L52 22 L96 50Z M70 100 L52 128 L96 100Z" fill="#ef4444"/><rect x="54" y="58" width="10" height="34" rx="3" fill="#64748b"/></svg>`,
+  pyramid: (() => { let s = '<svg class="hero" viewBox="0 0 130 130">'; for (let r = 0; r < 5; r++) for (let c = 0; c <= r + 1; c++) s += `<circle cx="${65 - (r + 1) * 11 + c * 22}" cy="${18 + r * 20}" r="5.5" fill="#3dffcb"/>`; for (let c = 0; c < 6; c++) s += `<rect x="${4 + c * 21}" y="112" width="18" height="12" rx="4" fill="${['#f472b6', '#0ff5b7', '#818cf8', '#818cf8', '#0ff5b7', '#f472b6'][c]}"/>`; return s + '<circle cx="65" cy="62" r="7" fill="#fb7c1c"/></svg>' })(),
+  dice: `<svg class="hero" viewBox="0 0 140 140"><defs><linearGradient id="dcT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#444d6a"/><stop offset="1" stop-color="#111827"/></linearGradient></defs><path d="M70 12 L124 40 L124 100 L70 128 L16 100 L16 40Z" fill="url(#dcT)" stroke="#636b88" stroke-width="2"/><path d="M70 12 L124 40 L70 68 L16 40Z" fill="#374151"/><path d="M70 68 V128" stroke="#000" stroke-opacity=".4"/><circle cx="70" cy="40" r="7" fill="#fb7c1c"/><circle cx="40" cy="74" r="6" fill="#fff"/><circle cx="52" cy="98" r="6" fill="#fff"/><circle cx="92" cy="74" r="6" fill="#fff"/><circle cx="104" cy="90" r="6" fill="#fff"/><circle cx="88" cy="104" r="6" fill="#fff"/></svg>`,
   ring: `<svg class="hero" viewBox="0 0 84 84"><circle cx="42" cy="42" r="32" fill="none" stroke="#ffffff40" stroke-width="10"/><circle cx="42" cy="42" r="32" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="48 200" transform="rotate(-90 42 42)" stroke-linecap="round"/><text x="42" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">24%</text></svg>`,
   ring2: `<svg viewBox="0 0 156 156" style="width:100%;height:100%"><circle cx="78" cy="78" r="64" fill="none" stroke="#ffffff38" stroke-width="18"/><circle cx="78" cy="78" r="64" fill="none" stroke="#fff" stroke-width="18" stroke-dasharray="96 400" transform="rotate(-90 78 78)" stroke-linecap="round"/><circle cx="78" cy="78" r="46" fill="#3fc93a"/></svg>`
 };
@@ -576,7 +576,7 @@ function rkCash(b, m) {
 function showResNFT(it, sub) {
   const g = GIFTS[it.g], o = $('#resOv');
   o.className = 'res-ov on';
-  o.innerHTML = `<div class="big tiers${tierOf(it.v)}">${GII(it).replace(/loading="lazy"/g, '')}</div><b>${esc(g.n)}</b>${it.m ? `<span style="color:#cfcfd6;font-size:12px">Model: ${esc(it.m)}</span>` : ''}<span style="font-size:12px;line-height:1.5;display:block;color:#e5e5ea">${sub}</span><span style="font-size:10px;color:#8b8b94">Price: ${PRICE_LIVE ? 'live floor' : 'snapshot'} · ${priceDate()}</span><button>In Backpack ✓</button>`;
+  o.innerHTML = `<div class="big tiers${tierOf(it.v)}">${GII(it).replace(/loading="lazy"/g, '')}</div><b>${esc(g.n)}</b>${it.m ? `<span style="color:#cfcfd6;font-size:12px">Model: ${esc(it.m)}</span>` : ''}<span style="font-size:12px;line-height:1.5;display:block;color:#e5e5ea">${sub}</span><span style="font-size:10px;color:#7e86a1">Price: ${PRICE_LIVE ? 'live floor' : 'snapshot'} · ${priceDate()}</span><button>In Backpack ✓</button>`;
   o.querySelector('button').onclick = () => o.classList.remove('on');
 }
 let rkLastList = 0;
@@ -605,8 +605,8 @@ function rkRender(force) {
   }
 }
 function rkSmoke() { const st = $('#rkStage'); const s = document.createElement('i'); s.className = 'smk'; s.style.left = (st.clientWidth / 2 - 85) + 'px'; s.style.top = (st.clientHeight * .48 + rnd(-6, 6)) + 'px'; s.style.setProperty('--dy', rnd(-30, 30) + 'px'); st.appendChild(s); setTimeout(() => s.remove(), 800) }
-function rkFrags() { if (cur !== 'rocket') return; const st = $('#rkStage'); for (let i = 0; i < 18; i++) { const f = document.createElement('i'); f.className = 'frag'; f.style.left = '50%'; f.style.top = '48%'; f.style.background = pick(['#fff', '#ef4444', '#f97316', '#fde68a', '#94a3b8']); f.style.setProperty('--dx', rnd(-160, 160) + 'px'); f.style.setProperty('--dy', rnd(-140, 140) + 'px'); st.appendChild(f); setTimeout(() => f.remove(), 900) } }
-function rkStars() { const s = $('#stars'); let h = ''; for (let i = 0; i < 28; i++) h += `<i class="pt2" style="left:${ri(110)}%;top:${ri(100)}%;width:${rnd(2, 6)}px;height:${rnd(2, 6)}px;background:${pick(['#e4e4e7', '#c9c9cf', '#a1a1aa', '#d6cfc8', '#b9b6c8'])};opacity:${rnd(.45, .85).toFixed(2)};animation-duration:${rnd(4, 12)}s;animation-delay:-${rnd(0, 10)}s"></i>`; s.innerHTML = h }
+function rkFrags() { if (cur !== 'rocket') return; const st = $('#rkStage'); for (let i = 0; i < 18; i++) { const f = document.createElement('i'); f.className = 'frag'; f.style.left = '50%'; f.style.top = '48%'; f.style.background = pick(['#fff', '#ef4444', '#f97316', '#fdb57e', '#94a3b8']); f.style.setProperty('--dx', rnd(-160, 160) + 'px'); f.style.setProperty('--dy', rnd(-140, 140) + 'px'); st.appendChild(f); setTimeout(() => f.remove(), 900) } }
+function rkStars() { const s = $('#stars'); let h = ''; for (let i = 0; i < 28; i++) h += `<i class="pt2" style="left:${ri(110)}%;top:${ri(100)}%;width:${rnd(2, 6)}px;height:${rnd(2, 6)}px;background:${pick(['#e4e4e7', '#c9c9cf', '#979eb4', '#d6cfc8', '#b9b6c8'])};opacity:${rnd(.45, .85).toFixed(2)};animation-duration:${rnd(4, 12)}s;animation-delay:-${rnd(0, 10)}s"></i>`; s.innerHTML = h }
 $('#rkBtn').onclick = () => {
   if (RK.phase === 'fly' && RK.my && !RK.my.out) { rkCash(RK.my, RK.m); rkRender(true); return }
   if (RK.phase === 'wait' && RK.my) { // bekor qilish
@@ -698,7 +698,7 @@ function pvSpin(forced) {
   setTimeout(() => { const c = tr.querySelector('.wcard'); c && c.classList.add('w') }, PV_GOLD_MS);
 }
 let pvLast = 0;
-const pvAv = p => (p.bot && BOTAV[p.name]) ? avHTML(p.name) : p.photo ? `<span class="av" style="background:#393939 url('${esc(p.photo)}') center/cover"></span>` : avHTML(p.name);
+const pvAv = p => (p.bot && BOTAV[p.name]) ? avHTML(p.name) : p.photo ? `<span class="av" style="background:#212c51 url('${esc(p.photo)}') center/cover"></span>` : avHTML(p.name);
 // o'yinchilar yoyning TEPA-O'RTASIDAN boshlab joylashadi (8,7,9,6,…) — chetdagilar ekrandan chiqib ketadi
 const PV_SLOT = [5, 4, 6, 3, 7, 2, 8, 1, 9, 0, 10];   // 11 ta katak: tepa-o'rtadan boshlab
 function pvRender(force) {
@@ -717,7 +717,7 @@ function pvRender(force) {
     const a = -90 + (i - (N - 1) / 2) * (360 / N) - 180 / N; const p = PV.pl[PV_SLOT.indexOf(i)];   // frames2/18: tepada oraliq (±16.1°)
     const tr = `transform:rotate(${a + 90}deg) translateY(-${R}px)`;
     const gf = p && p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
-    h += p ? `<div class="atile f" style="${tr};--c:${p.c}"><img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b></div>` : `<div class="atile e" style="${tr}"><img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span></div>`;
+    h += p ? `<div class="atile f" style="${tr};--c:${p.c}"><img class="tbg" src="assets/riki/pvp/tile_empty.png" alt="">${gf ? GI(gf) : GEM}<b>${fmt(p.amt)}</b></div>` : `<div class="atile e" style="${tr}"><img class="tbg" src="assets/riki/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span></div>`;
   }
   ring.innerHTML = h; ring.classList.toggle('idle', PV.phase === 'wait'); }
   if (PV.phase === 'wait') {
@@ -733,8 +733,8 @@ function pvHub() {
   if (window.__rikiPvphubReact) return;
   const tot = pvTotal();
   $('#phPot').textContent = fmt(tot);
-  $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : '<i class="ld"></i>Live';   // 408.mp4 6:04
-  const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? (!TV.ice.length && !TV.fire.length ? 'Waiting for players' : !TV.ice.length ? 'Waiting for Ice' : 'Waiting for Fire') : 'Live';
+  $('#phStarts').innerHTML = PV.end && PV.phase === 'wait' ? `<img src="assets/riki/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((PV.end - Date.now()) / 1000))}s` : PV.phase === 'wait' ? (PV.pl.length ? `${Math.max(1, 2 - PV.pl.length)} more to start` : 'Waiting for players') : '<i class="ld"></i>Live';   // 408.mp4 6:04
+  const lp = $('.e-tv .livep'); if (lp) lp.innerHTML = TV.end && TV.phase === 'wait' ? `<img src="assets/riki/hub2/ic_timer.png" alt="">Starts in ${Math.max(0, Math.ceil((TV.end - Date.now()) / 1000))}s` : TV.phase === 'wait' ? (!TV.ice.length && !TV.fire.length ? 'Waiting for players' : !TV.ice.length ? 'Waiting for Ice' : 'Waiting for Fire') : 'Live';
   { const c = $('.e-tv'); if (c) { c.classList.toggle('noice', !TV.ice.length && !!TV.fire.length); c.classList.toggle('nofire', !TV.fire.length && !!TV.ice.length);
     // bannerdagi Ice/Fire chegarasi — o'yin ichidagidek pul ulushiga qarab (9b71873b: Ice 45070 / Fire 60 → olov faqat o'ng chetda)
     const si = TV.ice.reduce((a, p) => a + p.amt, 0), sf = TV.fire.reduce((a, p) => a + p.amt, 0), sh = si + sf ? si / (si + sf) : .5;
@@ -884,7 +884,7 @@ function tvRender(force) {
     const ts = tvSum(t) || 1;
     const chips = p.gifts && p.gifts.length ? `<div class="gch">${p.gifts.slice(0, 3).map(gi => `<span>${GI(GIFTS[gi])}</span>`).join('')}</div>` : `<div class="gch"><span><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
     const pc = (p.amt / ts * 100), pcs = (Math.round(pc * 10) / 10).toFixed(1).replace(/\.0$/, '');
-    return `<div class="trow ${p.me ? 'me' : ''}"><div class="avw">${pvAv(p)}<span class="tb t${t[0]}"><img src="assets/hub2/ic_${t === 'ice' ? 'snow' : 'flame'}.png" alt=""></span></div><div class="tn"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="yb">YOU</span>' : ''}</b>${p.bot || p.me ? '' : `<small class="s${t[0]}">${pcs}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small>`}</div>${chips}<span class="r"><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
+    return `<div class="trow ${p.me ? 'me' : ''}"><div class="avw">${pvAv(p)}<span class="tb t${t[0]}"><img src="assets/riki/hub2/ic_${t === 'ice' ? 'snow' : 'flame'}.png" alt=""></span></div><div class="tn"><b>${esc(p.name)}${p.bot ? ' <span class="bt">BOT</span>' : ''}${p.me ? ' <span class="yb">YOU</span>' : ''}</b>${p.bot || p.me ? '' : `<small class="s${t[0]}">${pcs}% of ${t === 'ice' ? 'Ice' : 'Fire'}</small>`}</div>${chips}<span class="r"><img src="assets/epic2/gram.svg" alt="">${fmt(p.amt)}</span></div>`;
   }).join('') || '<div class="empty">No players yet</div>';
 }
 $$('#tvTabs button').forEach(b => b.onclick = () => { TV.filter = b.dataset.f; $$('#tvTabs button').forEach(x => x.classList.toggle('on', x === b)); tvRender(true) });
@@ -917,7 +917,7 @@ function upRender() {
   const ch = upChance();
   $('#upCh').textContent = (ch || 100).toFixed(1) + '%';
   $('#upLv').textContent = !ch ? 'VERY HIGH' : ch >= 70 ? 'VERY HIGH' : ch >= 45 ? 'HIGH' : ch >= 25 ? 'MEDIUM' : ch >= 10 ? 'LOW' : 'VERY LOW';
-  $('#upCh').style.color = !ch || ch >= 45 ? '#34d399' : ch >= 20 ? '#fbbf24' : '#f87171';
+  $('#upCh').style.color = !ch || ch >= 45 ? '#34d399' : ch >= 20 ? '#fb7c1c' : '#f87171';
   const deg = (ch || 100) * 3.6;
   $('#uwi').style.background = `conic-gradient(#10b981 0 ${deg}deg, #1b2433 ${deg}deg 360deg)`;
   const btn = $('#upBtn'); const ok = ch > 0 && !UP.spinning;
@@ -1065,7 +1065,7 @@ function pegXY(r, c) { const g = plGeo(); const n = r + 3; return [g.W / 2 + (c 
 function plDraw() {
   const c = $('#plCv'); if (!c.width) return; const x = c.getContext('2d'); const g = plGeo();
   x.setTransform(PLS.dpr, 0, 0, PLS.dpr, 0, 0); x.clearRect(0, 0, g.W, g.H);
-  for (let r = 0; r < PL_ROWS; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#c4b5fd'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(3, g.gap * .14), 0, 7); x.fill() }
+  for (let r = 0; r < PL_ROWS; r++) for (let k = 0; k < r + 3; k++) { const [px, py] = pegXY(r, k); const gr = x.createRadialGradient(px - 1, py - 1, 0, px, py, 5); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#27f9c1'); x.fillStyle = gr; x.beginPath(); x.arc(px, py, Math.max(3, g.gap * .14), 0, 7); x.fill() }
   const M = PL_M[PLS.d], sy = g.top + (PL_ROWS - 1) * g.rowH + g.gap * .55, sw = g.gap * .9;
   M.forEach((m, i) => {
     const sx = g.W / 2 + (i - 6) * g.gap - sw / 2; const t = Math.abs(i - 6) / 6;
@@ -1075,7 +1075,7 @@ function plDraw() {
     x.fillStyle = '#fff'; x.font = `800 ${Math.max(8, g.gap * .34)}px Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(m >= 100 ? m : m, sx + sw / 2, y + g.gap * .4);
   });
-  PLS.balls.forEach(b => { x.fillStyle = '#fbbf24'; x.shadowColor = '#fbbf24'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .2), 0, 7); x.fill(); x.shadowBlur = 0 });
+  PLS.balls.forEach(b => { x.fillStyle = '#fb7c1c'; x.shadowColor = '#fb7c1c'; x.shadowBlur = 10; x.beginPath(); x.arc(b.x, b.y, Math.max(4, g.gap * .2), 0, 7); x.fill(); x.shadowBlur = 0 });
 }
 function plStep(now) {
   const g = plGeo();
@@ -1178,7 +1178,7 @@ $('#howT').onclick = () => { const b = $('#howB'); const h = b.style.display ===
 
 function nftModal(o) {
   const g = o.g, t = tierOf(g.p);
-  $('#nftHero').style.background = `radial-gradient(circle at 50% 40%, ${TIER_C[t]}66, #212121 70%)`;
+  $('#nftHero').style.background = `radial-gradient(circle at 50% 40%, ${TIER_C[t]}66, #131a2f 70%)`;
   $('#nftArt').innerHTML = (o.ms ? GIM(g, o.ms) : o.item ? GI(g) : GIN(g, o.n)).replace(/loading="lazy"/g, '');
   $('#nftName').textContent = g.n; $('#nftSn').textContent = o.m ? 'Model: ' + o.m : o.market ? '#' + o.n : 'Collection floor';
   $('#nftTab').innerHTML = `<div class="nr"><span>Collection</span><b>${GI(g)}${esc(g.n)}</b></div><div class="nr"><span>Rarity</span><b><i class="sw2" style="background:${TIER_C[t]}"></i>${TIER_N[t]}</b></div>${o.m ? `<div class="nr"><span>Model</span><b>${GIM(g, o.ms)}${esc(o.m)}</b></div>` : ''}<div class="nr"><span>Floor</span><b>${g$(g.p)}</b><em>${PRICE_LIVE ? 'live' : 'snapshot'} · ${priceDate()}</em></div><div class="nr"><span>Price</span><b>${g$(o.v)}</b></div>${o.market ? `<div class="nr"><span>Seller</span><b>${esc(o.market.seller)}</b></div>` : ''}`;
@@ -1228,7 +1228,7 @@ function lbRender() {
   const f = lbFake(); const myS = LB.t === 'pvp' ? S.pvpScore : LB.t === 'rich' ? S.bal : S.inv.reduce((s, x) => s + x.v, 0);
   const mult = LB.t === 'pvp' ? 1 : LB.t === 'rich' ? .02 : .05;
   const rows = f.map((r, i) => `<div class="lrow ${i < 3 ? 't' + (i + 1) : ''}"><span class="rk">${i + 1}</span>${avHTML(r.n)}<b>${esc(r.n)}</b><span class="gi">${GI(r.g)}</span><span class="sc">${LB.t === 'pvp' ? ICO.swords : GEM}${fmtK(r.s * mult)}</span></div>`).join('');
-  return `<div class="lrow me"><span class="rk">–</span>${avHTML(ME)}<div><b>${esc(ME)}</b><span class="you">You</span><br><small style="color:#fbbf24">Unranked</small></div><span class="sc" style="margin-left:auto">${GEM}${fmtK(myS)}</span></div>` + rows;
+  return `<div class="lrow me"><span class="rk">–</span>${avHTML(ME)}<div><b>${esc(ME)}</b><span class="you">You</span><br><small style="color:#fb7c1c">Unranked</small></div><span class="sc" style="margin-left:auto">${GEM}${fmtK(myS)}</span></div>` + rows;
 }
 // The leaderboard screen moved to js/features/leaderboard.js (React + query
 // client); screens.js and the training host register the active renderer.

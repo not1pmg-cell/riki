@@ -1,0 +1,13 @@
+/* RIKI brand layer: own wordmark, typography and bot labelling.
+   Loaded last so it wins over the inherited layout styles. */
+:root{--riki-ink:#0B1020;--riki-mint:#12B886;--riki-mint2:#2EE6A6;--riki-coral:#FF8E53;--riki-sky:#4CC3FF}
+.riki-brand{display:flex;align-items:center;gap:7px;padding:8px 14px 2px}
+.riki-brand img{width:22px;height:22px;flex:none}
+.riki-brand b{font-weight:800;font-size:16px;letter-spacing:.08em;background:linear-gradient(90deg,var(--riki-mint2),var(--riki-sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.riki-brand span{font-size:11px;font-weight:600;color:#8C97B8;text-transform:uppercase;letter-spacing:.06em}
+/* Bot players are always labelled openly */
+.bt,.bt2{display:inline-block!important;visibility:visible!important;opacity:1!important;background:#2A3556!important;color:#CFE8FF!important;border:1px solid #4CC3FF66!important;font-size:9px!important;font-weight:800!important;letter-spacing:.06em;padding:1px 5px!important;border-radius:5px!important;margin-left:4px;vertical-align:middle;line-height:1.3!important}
+/* Practice-mode sample drops: lay them out in the live row like real drops */
+.simfeed{display:flex;align-items:center;gap:3.3px;position:relative;min-width:0;flex:1}
+.simfeed .fi{flex:none}
+.simfeed .simtag{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:800;letter-spacing:.06em;color:#CFE8FF;background:#2A3556;border:1px solid #4CC3FF66;border-radius:5px;padding:1px 5px}

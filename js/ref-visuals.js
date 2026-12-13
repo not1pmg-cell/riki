@@ -190,8 +190,8 @@
   /* ---------------- epic-leaderboard-BZj2EGgj.js ----------------
      Top three rows get a metallic rank medal instead of a plain number. */
   var MEDAL = {
-    1: 'linear-gradient(135deg,#fde047,#b45309)',
-    2: 'linear-gradient(135deg,#e5e7eb,#6b7280)',
+    1: 'linear-gradient(135deg,#fd903d,#b45309)',
+    2: 'linear-gradient(135deg,#e5e7eb,#636b88)',
     3: 'linear-gradient(135deg,#fdba74,#92400e)'
   };
   window.refRankMedal = function (rank) {

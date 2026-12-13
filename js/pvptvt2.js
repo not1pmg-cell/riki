@@ -172,7 +172,7 @@
       const box = $id('pvPl');
       if (box && (box.dataset.k2 !== key || !box.querySelector('.vrow2,.vwait'))) {
         box.dataset.k2 = key;
-        box.innerHTML = pl.map(p => `<div class="vrow2 ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#8b5cf6'}">
+        box.innerHTML = pl.map(p => `<div class="vrow2 ${PV.winner === p && PV.phase === 'done' ? 'w' : ''}" style="--c:${p.c || '#0cd7a1'}">
           ${pvAv(p)}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${p.me ? '<span class="bt2 you">YOU</span>' : ''}</b>
           <div class="vch">${stakeChips(p, p.gifts)}</div></div>
           <div class="vr"><b>${(p.amt / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`).join('')
@@ -262,7 +262,7 @@
       const win = p.uid === h.wuid, its = (p.gifts || []).map(item).filter(Boolean);
       let ch = its.slice(0, 3).map(it => `<span class="nt2">${GII(it)}</span>`).join('') + (its.length > 3 ? `<span class="nt2 more">+${its.length - 3}</span>` : '');
       if ((+p.ton || 0) > 0 || !its.length) ch += `<span class="tc2">${g$(+p.ton || p.amt)}</span>`;
-      return `<div class="vrow2 ${win ? 'win' : ''}" style="--c:${win ? '#f5b819' : '#f5b819'}">${pvAv({ name: p.name, photo: p.photo })}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${win ? '<span class="wn2">🏆 WINNER</span>' : ''}${isMe(p.uid) ? '<span class="bt2 you">YOU</span>' : ''}</b><div class="vch">${ch}</div></div>
+      return `<div class="vrow2 ${win ? 'win' : ''}" style="--c:${win ? '#f57411' : '#f57411'}">${pvAv({ name: p.name, photo: p.photo })}<div class="vi"><b>${esc(p.name)}${p.bot ? '<span class="bt2">BOT</span>' : ''}${win ? '<span class="wn2">🏆 WINNER</span>' : ''}${isMe(p.uid) ? '<span class="bt2 you">YOU</span>' : ''}</b><div class="vch">${ch}</div></div>
         <div class="vr"><b>${((+p.amt || 0) / tot * 100).toFixed(1)}%</b><small>${fmt(p.amt)}${GEM}</small></div></div>`;
     }).join('');
     const fair = h.seed ? `<div class="gd2-acc" id="gdPF"><button class="gd2-ah"><span class="gd2-ai g">${SHD}</span>Provably Fair Verification<span class="gd2-vf" id="gdVf">Verified ✓</span><i>${CHV}</i></button>
@@ -359,9 +359,9 @@
   const ring = document.getElementById('pvRing'); if (!ring) return;
   const els = new Map();
   const tileHTML = p => {
-    if (!p) return `<img class="tbg" src="assets/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span>`;
+    if (!p) return `<img class="tbg" src="assets/riki/pvp/tile_empty.png" alt=""><span class="ph">${esc((CFG.BRAND || 'RIKI').toUpperCase())}<br>GIFT</span>`;
     const gf = p.gifts && p.gifts.length ? [...p.gifts].sort((x, y) => (y.p || y.v || 0) - (x.p || x.v || 0))[0] : null;
-    return `<img class="tbg" src="assets/pvp/tile_empty.png" alt="">${gf ? GI(gf) : '<img class="gem pvt-gram-original" src="assets/epic2/gram.png" alt="" draggable="false">' }<b>${fmt(p.amt)}</b>`;
+    return `<img class="tbg" src="assets/riki/pvp/tile_empty.png" alt="">${gf ? GI(gf) : '<img class="gem pvt-gram-original" src="assets/epic2/gram.png" alt="" draggable="false">' }<b>${fmt(p.amt)}</b>`;
   };
   window.pvRingData = function () { dirty = true };   // app.js har chizishda ma'lumot yangilanganini bildiradi
   function frame(now) {
@@ -398,7 +398,7 @@
 // =====================================================================
 //  PvP Hub kartasi: LIVE da o'yinchi plitkalari chapga oqadi — 2026-12-03 yozuvi 19.8–31.6 s:
 //  tezlik 335 kadr px/s = 265 css px/s, oxirgi ≈1.6 s da sekinlashib g'olib markazda to'xtaydi;
-//  32.6 s: qolganlar xiralashadi (≈0.3), yuqori o'ngda "🏆 <g'olib> won" (#1b1034).
+//  32.6 s: qolganlar xiralashadi (≈0.3), yuqori o'ngda "🏆 <g'olib> won" (#082e24).
 // =====================================================================
 (function () {
   const V = 265, DEC = 1600;
@@ -429,7 +429,7 @@
         })(run.t0);
       }
       if (sb.firstChild !== run.tr) { sb.innerHTML = ''; sb.appendChild(run.tr); sb.classList.add('mq'); sb.dataset.k = 'mq' }
-      if (st) st.innerHTML = sb.classList.contains('done') ? `<img src="assets/hub2/ic_trophy.png" alt="">${esc(PV.winner.name)} won` : '<i class="ld"></i>Live';
+      if (st) st.innerHTML = sb.classList.contains('done') ? `<img src="assets/riki/hub2/ic_trophy.png" alt="">${esc(PV.winner.name)} won` : '<i class="ld"></i>Live';
       st && st.classList.toggle('won', sb.classList.contains('done'));
     } catch (e) { console.warn('hub mq', e) }
     return r;

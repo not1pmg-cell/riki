@@ -30,9 +30,9 @@ ${o.top}
   };
   // Bot avatarlari — Epic skrinshotlaridan kesilgan robotlar (PvP binafsha, Ice ko'k, Fire olovrang)
   const BANAV = {
-    gift: '<img class="rbt" src="assets/bots/pvp.png" alt="">',
-    ice: '<img class="rbt" src="assets/bots/ice.png" alt="">',
-    fire: '<img class="rbt" src="assets/bots/fire.png" alt="">'
+    gift: '<img class="rbt" src="assets/riki/bots/pvp.png" alt="">',
+    ice: '<img class="rbt" src="assets/riki/bots/ice.png" alt="">',
+    fire: '<img class="rbt" src="assets/riki/bots/fire.png" alt="">'
   };
   const brand = () => (window.CFG && CFG.BRAND) || 'RIKI';
   function botKind(name) {
