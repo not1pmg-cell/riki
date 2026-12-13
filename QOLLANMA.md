@@ -4,10 +4,10 @@ Loyiha **2 qismdan** iborat, ular **2 xil joyga** yuklanadi:
 
 | Qism | Fayllar | Qayerga | Nima qiladi |
 |---|---|---|---|
-| 🌐 Mini App (sayt) | `index.html`, `css/`, `js/` (ichida `vendor/`), `icon.png`, `tonconnect-manifest.json` | **GitHub Pages** (bepul) | Telegram ichida ochiladigan o'yin oynasi |
-| 🤖 Bot + server | `bot.py`, `requirements.txt`, `.env`, `deploy/` | **VPS** (tavsiya) yoki o'z kompyuteringiz | Bot, admin panel, live o'yinlar, depozit, kanal postlari |
+| 🌐 Mini App (sayt) | `index.html`, `assets/`, `js/`, `vendor/`, `boxes.json`, `catalog.json`, `icon.png`, `tonconnect-manifest.json` | **GitHub Pages** (bepul) | Telegram ichida ochiladigan o'yin oynasi |
+| 🤖 Bot + server | `*.py`, `boxes.json`, `catalog.json`, `requirements.txt`, `.env`, `deploy/` | **VPS** (tavsiya) yoki o'z kompyuteringiz | Bot, admin panel, live o'yinlar, depozit, kanal postlari |
 
-> ⚠️ `bot.py`, `.env`, `riki_data.json` ni **hech qachon GitHub'ga yuklamang** — ichida token va o'yinchilar ma'lumoti bor.
+> ⚠️ `.env`, `riki.db`, `riki_data.json` ni **hech qachon GitHub'ga yuklamang** — ichida token va o'yinchilar ma'lumoti bor.
 
 ---
 
@@ -22,8 +22,8 @@ Loyiha **2 qismdan** iborat, ular **2 xil joyga** yuklanadi:
 1. https://github.com → **New repository** → nomi `riki` → **Public** → Create.
 2. Ochilgan sahifada **uploading an existing file** (yoki **Add file → Upload files**).
 3. `riki` papkasidan **faqat shularni** sudrab tashlang:
-   `index.html`, `css`, `js`, `icon.png`, `tonconnect-manifest.json`
-   (papkalarni butunligicha sudrang — `js/vendor/lottie.min.js` ham borishi shart).
+   `index.html`, `assets`, `js`, `vendor`, `boxes.json`, `catalog.json`, `icon.png`, `tonconnect-manifest.json`
+   Papkalarni ichidagi barcha fayllari bilan yuklang.
 4. Pastda **Commit changes**.
 5. **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `/(root)` → Save.**
 6. 1–2 daqiqadan keyin manzil chiqadi: `https://USERNAME.github.io/riki/` — brauzerda ochib tekshiring.
@@ -82,7 +82,7 @@ Logda `API manzili topildi: https://....trycloudflare.com` chiqsa — hammasi ul
 | `DEPOSIT_ADDRESS` | Tonkeeper hamyon manzili | TON depozit uchun |
 | `TONCENTER_KEY` | @tonapibot dan kalit | tavsiya |
 | `TON_RATE`, `STARS_RATE` | kurslar (admin paneldan ham o'zgaradi) | ixtiyoriy |
-| `PUBLIC_API_URL` | doimiy domen bo'lsa: `https://api.domen.uz` | ixtiyoriy |
+| `PUBLIC_API_URL` | Doimiy HTTPS domenini `index.html` ichidagi `riki-api` meta tegida ham belgilang | ixtiyoriy |
 
 ---
 
@@ -97,15 +97,15 @@ Logda `API manzili topildi: https://....trycloudflare.com` chiqsa — hammasi ul
 
 ## 4-qadam. Tekshirish ro'yxati ✅
 - [ ] Brauzerda `https://USERNAME.github.io/riki/` ochiladi
-- [ ] Botda RIKI tugmasi → o'yin ochiladi, yuqorida yashil Wi-Fi belgisi (server ulangan)
-- [ ] Rocket / PvP / TvT / Roulette'da "Server is not connected" **chiqmaydi**
+- [ ] Botda RIKI tugmasi → o'yin ochiladi, balans serverdan yuklanadi
+- [ ] Rocket / PvP / TvT / Race’da "Server is not connected" **chiqmaydi**
 - [ ] Ikki xil telefondan kirilsa, ikkalasi bitta raundni ko'radi
 - [ ] `/admin` ishlaydi, `📣 Channel & posts → Preview` sizga post yuboradi
 
 ---
 
 ## Yangilash (yangi versiya chiqqanda)
-**Sayt (GitHub):** repo → **Add file → Upload files** → yangi `index.html`, `css`, `js`, `icon.png`, `tonconnect-manifest.json` ni sudrang → **Commit changes**. Bir xil nomlilar o'zi almashadi. 1–2 daqiqa kuting, Telegram'ni to'liq yopib qayta oching.
+**Sayt (GitHub):** repo → **Add file → Upload files** → yangi `index.html`, `assets`, `js`, `vendor`, `boxes.json`, `catalog.json`, `icon.png`, `tonconnect-manifest.json` ni sudrang → **Commit changes**. Bir xil nomlilar o'zi almashadi. 1–2 daqiqa kuting, Telegram'ni to'liq yopib qayta oching.
 
 **Bot (VPS):** yangi `riki` papkasini yana `/root/` ga yuklang va:
 ```
@@ -113,7 +113,7 @@ sudo bash /root/riki/deploy/update.sh
 ```
 `.env` va `riki_data.json` (o'yinchilar, balanslar) saqlanadi, eski versiya `/opt/riki/backup/` ga zaxiralanadi.
 
-**Bot (Windows):** CMD'da `Ctrl+C` → yangi `bot.py` ni ustiga ko'chiring → `python bot.py`.
+**Bot (Windows):** CMD'da `Ctrl+C` → barcha Python modullari, `catalog.json` va `boxes.json` ni yangilang → `python bot.py`.
 
 ---
 

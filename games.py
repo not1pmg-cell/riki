@@ -22,7 +22,7 @@ from wallet import U, Wallet, WalletError, to_t, to_u
 # ------------------------------------------------------------------ o'yin jadvallari (ilovadagi bilan bir xil)
 RTP_DEF = {"mines": 97, "dice": 98, "upgrade": 95, "cases": 92, "plinko": 100, "spins": 100, "crafts": 100}
 PL_M = {
-    "easy": [10, 3, 1.6, 1.4, 1.1, 1, .5, 1, 1.1, 1.4, 1.6, 3, 10],
+    "easy": [5.6, 2.1, 1.1, 1, .5, 1, 1.1, 2.1, 5.6],
     "med": [33, 11, 4, 2, 1.1, .6, .3, .6, 1.1, 2, 4, 11, 33],
     "hard": [1000, 130, 26, 9, 4, 2, .2, .2, .2, .2, .2, 2, 4, 9, 26, 130, 1000],
 }
@@ -30,22 +30,10 @@ SP_SYM = ['Hypno Lollipop', 'B-Day Candle', 'Jolly Chimp', 'Stellar Rocket', 'Ar
 SP_W = [22, 20, 17, 14, 11, 7, 5, 3, 1.2]
 SP_PT = [[1.6, 3.5, 9], [2, 4.5, 11], [3, 6.5, 18], [4.4, 9, 26], [6.6, 13, 44], [11, 22, 88], [18, 44, 175], [35, 88, 440], [120, 280, 2500]]
 CR_M = {"safe": {"x": 2, "ch": .47, "min": 2}, "normal": {"x": 8, "ch": .115, "min": 4}, "risky": {"x": 100, "ch": .0093, "min": 10}}
-BOXES = {
-    "farm": (0.1, ['Plush Pepe', 'Astral Shard', 'Ion Gem']), "autumn": (3.5, ["Durov's Cap", 'Mad Pumpkin', 'Spy Agaric']),
-    "movie": (4, ['Mini Oscar', 'Vintage Cigar', 'Record Player']), "space": (6, ['Heart Locket', 'Stellar Rocket', 'Moon Pendant']),
-    "telegram": (5, ['Input Key', "Durov's Cap", 'Star Notepad']), "adult": (7, ['Sharp Tongue', 'Sky Stilettos', 'Love Potion']),
-    "money": (8, ['Loot Bag', 'Money Pot', 'Swag Bag']), "pepe": (15, ['Plush Pepe', 'Kissed Frog', 'Pet Snake']),
-    "black": (20, ["Durov's Cap", 'Electric Skull', 'Scared Cat']), "onyx": (8, ['Plush Pepe', 'Swiss Watch', 'Top Hat']),
-    "perfume": (2.5, ['Perfume Bottle', 'Eternal Rose', 'Love Candle']), "oscar": (2.5, ['Mini Oscar', 'Genie Lamp', 'Crystal Ball']),
-    "magic": (5, ['Astral Shard', 'Magic Potion', 'Hex Pot']), "kitty": (5, ['Scared Cat', 'Witch Hat', 'Mad Pumpkin']),
-    "gem": (8, ['Ion Gem', 'Gem Signet', 'Astral Shard']), "cap": (15, ["Durov's Cap", 'Top Hat', 'Jester Hat']),
-    "ring": (15, ['Nail Bracelet', 'Signet Ring', 'Bonded Ring']), "epic": (40, ['Plush Pepe', 'Heart Locket', 'Precious Peach']),
-    "elite": (100, ['Heart Locket', 'Plush Pepe', "Durov's Cap"]),
-    "free": (0, ['Hypno Lollipop', 'Neko Helmet', 'Desk Calendar']),
-}
-TOPC = ['Plush Pepe', 'Heart Locket', "Durov's Cap", 'Scared Cat', 'Precious Peach', 'Heroic Helmet', 'Loot Bag', 'Astral Shard']
-BOOSTS = [1, 3, 10, 20, 50, 100]
-DAILY_R = ['Nail Bracelet', 'Bonded Ring', 'Signet Ring', 'Diamond Ring', 'Swiss Watch', 'Toy Bear', 'Jolly Chimp', 'Lush Bouquet', 'Chill Flame', 'Hypno Lollipop']
+# Shared with the Mini App. Only RIKI computes odds and settles a round.
+with open(os.path.join(os.path.dirname(__file__), "boxes.json"), encoding="utf-8") as f:
+    BOXES = {b["key"]: b for b in json.load(f) if b["status"] == "active"}
+BOOSTS = [1, 2, 3, 5, 10, 20, 50, 100]
 CASES = {"free": (0, 'Hypno Lollipop', 2, 12), "start": (2, 'Desk Calendar', .4, 25), "rare": (8, 'Toy Bear', 2, 90),
          "epic": (30, 'Magic Potion', 5, 400), "leg": (120, "Durov's Cap", 20, 1600), "pepe": (600, 'Plush Pepe', 60, 9000)}
 DAY = 24 * 3600
@@ -64,7 +52,8 @@ def rnd2(x: float) -> float:
 class Catalog:
     def __init__(self, path: str):
         self.path = path
-        d = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as source:
+            d = json.load(source)
         self.ts = d.get("ts", 0)
         self.gifts = [self._mk(i, r) for i, r in enumerate(d["gifts"])]
         self._index()
@@ -292,9 +281,9 @@ class Games:
             stake, used = self._stake(uid, amount, items, "dice")
             bal_after = self.W._user(uid)["bal"]
             seed, client, nonce, h = self._next(uid)
-            ch = round(100 - t if over else t, 2)
+            ch = round(99.99 - t if over else t, 2)
             m = self.rtp("dice") * 100 / ch
-            r = math.floor(next(pf_floats(seed, client, nonce)) * 10001) / 100
+            r = math.floor(next(pf_floats(seed, client, nonce)) * 10000) / 100
             win = r > t if over else r < t
             pay = int(stake * m) if win else 0
             got, cash = self._pay(uid, pay, "dice")
@@ -329,9 +318,10 @@ class Games:
         def fn():
             if self._mstate(uid):
                 raise WalletError("busy", "Finish the current round first")
+            original = [x for x in self.W.items(uid) if x["id"] in (items or [])]
             stake, used = self._stake(uid, amount, items, "mines")
             seed, client, nonce, h = self._next(uid)
-            st = {"bet": stake, "n": n, "mines": mines_from(seed, client, nonce, n), "open": [], "seed": seed, "client": client, "nonce": nonce, "hash": h}
+            st = {"original": original, "bet": stake, "n": n, "mines": mines_from(seed, client, nonce, n), "open": [], "seed": seed, "client": client, "nonce": nonce, "hash": h}
             self.W.db.execute("INSERT INTO gstate(uid, game, state, ts) VALUES (?,?,?,?)", (uid, "mines", json.dumps(st), int(time.time())))
             return {"on": True, "n": n, "bet": to_t(stake), "used": used, "hash": h, "nonce": nonce, "next": self.mines_mul(n, 1)}
         return self._run(uid, fn)
@@ -357,6 +347,19 @@ class Games:
             return {"gem": True, "open": st["open"], "mult": self.mines_mul(st["n"], k), "next": self.mines_mul(st["n"], k + 1)}
         return self._run(uid, fn)
 
+    def mines_cancel(self, uid: int) -> dict:
+        def fn():
+            st = self._mstate(uid)
+            if not st or st["open"] or "original" not in st:
+                raise WalletError("bad", "Round cannot be cancelled")
+            restored = [self.W._ins_item(uid, it, "refund") for it in st["original"]]
+            self.W._apply(uid, 0 if restored else st["bet"], "refund", "Mines cancelled", "mines", "game",
+                          items=[{**it, "in": 1} for it in restored])
+            self.W.db.execute("UPDATE users SET turnover=MAX(0,turnover-?) WHERE id=?", (st["bet"], uid))
+            self.W.db.execute("DELETE FROM gstate WHERE uid=? AND game='mines'", (uid,))
+            return {"cancelled": True, "end": True, "items": restored, "pay": 0}
+        return self._run(uid, fn)
+
     def mines_cashout(self, uid: int) -> dict:
         uid = int(uid)
 
@@ -380,7 +383,7 @@ class Games:
                 "items": got, "cash": to_t(cash), "seed": None}
 
     # ================================================================ PLINKO
-    def plinko(self, uid: int, amount: float, d: str) -> dict:
+    def plinko(self, uid: int, amount: float, d: str, items: list | None = None) -> dict:
         self._check_on("plinko")
         if d not in PL_M:
             raise WalletError("bad", "Bad difficulty")
@@ -388,7 +391,7 @@ class Games:
         M = PL_M[d]
 
         def fn():
-            stake, _ = self._stake(uid, amount, [], "plinko", min_bet=0.05)
+            stake, used = self._stake(uid, amount, items or [], "plinko", min_bet=0.05)
             bal_after = self.W._user(uid)["bal"]
             seed, client, nonce, h = self._next(uid)
             g = pf_floats(seed, client, nonce)
@@ -398,7 +401,7 @@ class Games:
             pay = int(stake * m * self.rtp("plinko"))
             got, cash = self._pay(uid, pay, "plinko")
             self._log(uid, "plinko", stake, pay, m, {"d": d, "bits": bits, "slot": slot}, h, client, nonce)
-            return {"bits": bits, "slot": slot, "m": m, "pay": to_t(pay), "items": got, "cash": to_t(cash), "bal0": to_t(bal_after)}
+            return {"bits": bits, "used": used, "slot": slot, "m": m, "pay": to_t(pay), "items": got, "cash": to_t(cash), "bal0": to_t(bal_after)}
         return self._run(uid, fn)
 
     # ================================================================ SPINS (free spins holati serverda)
@@ -478,8 +481,8 @@ class Games:
         tg = self.C.by_sh.get(target_sh)
         if not tg:
             raise WalletError("bad", "Unknown target gift")
-        if len(items or []) > 1:
-            raise WalletError("bad", "Upgrade one gift at a time")
+        if len(items or []) > 10:
+            raise WalletError("bad", "Select up to 10 gifts")
 
         def fn():
             stake, used = self._stake(uid, amount, items, "upgrade")
@@ -533,24 +536,34 @@ class Games:
         return self._run(uid, fn)
 
     # ================================================================ QUTILAR / DAILY BOX / KASELAR
-    def box_pool(self, art: list, cost: float) -> list:
-        seen = {}
-        for n in list(art) + TOPC:
-            g = self.C.name(n)
-            if g:
-                seen[g["n"]] = g
-        for g in [g for g in self.C.byprice if g["p"] <= max(6, cost * 3)][:10]:
-            seen[g["n"]] = g
-        return list(seen.values())
+    def box_pool(self, box_id: str) -> list:
+        pool = []
+        for entry in BOXES[box_id]["collections"]:
+            if entry["type"] == "balance":
+                continue
+            gift = self.C.name(entry["name"].replace("’", "'"))
+            if not gift:
+                continue
+            outcome = {"sh": gift["sh"], "v": gift["p"]}
+            attrs = entry.get("attributes") or {}
+            if attrs.get("model"):
+                outcome["model"] = attrs["model"]
+            if attrs.get("backdrop"):
+                outcome["backdrop"] = attrs["backdrop"]
+            pool.append(outcome)
+        return pool
 
     def box_odds(self, box_id: str, boost: int = 1) -> list:
-        if box_id not in BOXES:
+        if box_id not in BOXES or box_id == "daily":
             raise WalletError("bad", "Unknown box")
-        p, art = BOXES[box_id]
-        if boost not in BOOSTS or (boost > 1 and p > 0.1):
-            raise WalletError("bad", "Boost is only available for the 0.1 box")
-        cost = p * boost
-        outs = [{"sh": g["sh"], "v": g["p"]} for g in self.box_pool(art, p)]
+        box = BOXES[box_id]
+        if boost not in BOOSTS or (boost != 1 and box["type"] != "farm"):
+            raise WalletError("bad", "Boost is only available for Farm")
+        cost = box["price"] * boost
+        outs = self.box_pool(box_id)
+        if box_id == "free":
+            # Promo codes keep the original low-value reward distribution.
+            return self.daily_odds("free")
         for k in (.15, .35, .6, .9, 1.4, 2.5):
             outs.append({"bal": True, "v": max(.01, round(cost * k, 2))})
         target = cost * self.rtp("cases")
@@ -568,14 +581,13 @@ class Games:
             o["w"] = w[j] / s
         return outs
 
-    def daily_odds(self) -> list:
-        outs = []
-        for n in DAILY_R:
-            g = self.C.name(n)
-            if g:
-                outs.append({"sh": g["sh"], "v": g["p"], "w": .00025 * min(4, 20 / g["p"])})
-        for v, w in ((.01, .5), (.02, .25), (.05, .12), (.1, .06), (.25, .03), (1, .005)):
-            outs.append({"bal": True, "v": v, "w": w})
+    def daily_odds(self, key: str = "daily") -> list:
+        outs = self.box_pool(key)
+        for out in outs:
+            out["w"] = .00025 * min(4, 20 / out["v"])
+        for entry in BOXES["daily"]["collections"]:
+            if entry["type"] == "balance":
+                outs.append({"bal": True, "v": entry["floorPriceTon"], "w": entry["dropChance"]})
         s = sum(o["w"] for o in outs)
         for o in outs:
             o["w"] /= s
@@ -588,6 +600,8 @@ class Games:
         g = self.C.by_sh[o["sh"]]
         mods = [m for m in g["mods"] if m[2] <= g["p"] * 1.6]
         md = mods[int(f * 10007) % len(mods)] if mods and (f * 7919) % 1 < .7 else None
+        if o.get("model"):
+            md = [o["model"], o["model"].lower().replace(" ", "_")]
         it = self._give(uid, g, g["p"], md[0] if md else None, md[1] if md else None)
         self.W._apply(uid, 0, "win", f"{game} win", game, "game", items=[{**it, "in": 1}])
         return [it], 0.0
@@ -597,7 +611,7 @@ class Games:
         uid = int(uid)
         boost = int(boost or 1)
         outs = self.box_odds(box_id, boost)
-        p = BOXES[box_id][0]
+        p = BOXES[box_id]["price"]
 
         def fn():
             if box_id == "free":

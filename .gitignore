@@ -1,0 +1,13 @@
+.env
+*.sqlite*
+*.db*
+riki_data*.json*
+__pycache__/
+.venv/
+venv/
+node_modules/
+backups/
+backup/
+*.pyc
+.env.*
+!.env.example
