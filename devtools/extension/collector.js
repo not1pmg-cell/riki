@@ -58,9 +58,12 @@ export function decodeAsset(name, content, encoding, used, count) {
   if (used + data.length > maxBytes) throw Error()
   if (!encoding || /\.(?:[cm]?[jt]sx?|css|svg|html?|json|map|xml|webmanifest)$/i.test(name)) {
     const text = encoding ? new TextDecoder().decode(data) : content
+    // The supplied JS bundle clears URL credentials with a literal, already masked value.
+    // Exempt only this assignment. Other password values in the same file must still be filtered.
+    const scanned = /\.[cm]?js$/i.test(name) ? text.replaceAll('.password="%filtered%"', '') : text
     if (
       /tgWebAppData=[A-Za-z0-9_%.-]{18,}|(?:access_token|refresh_token|initData|authToken|sessionId|password|csrf_token|api_key)["']?\s*[:=]\s*["'][^"']+["']|Bearer\s+[a-z0-9_.-]{16,}|<input[^>]+type=["']?(?:hidden|password)/i.test(
-        text,
+        scanned,
       )
     )
       return

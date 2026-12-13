@@ -132,6 +132,20 @@ async function prepare() {
     }
   }
   if (batch.size) save(batch)
+  const count = (re) => entries.filter(({ name }) => re.test(name)).length
+  const types = document.createElement('p')
+  types.textContent =
+    count(/\.[cm]?js$/i) +
+    ' JS · ' +
+    count(/\.css$/i) +
+    ' CSS · ' +
+    count(/\.png$/i) +
+    ' PNG · ' +
+    count(/\.webp$/i) +
+    ' WebP · ' +
+    count(/\.json$/i) +
+    ' JSON'
+  $('results').prepend(types)
   $('summary').textContent =
     entries.length +
     ' fayl tayyor. ' +

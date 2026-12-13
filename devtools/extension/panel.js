@@ -20,10 +20,38 @@ let running = false,
   refresh = 0,
   scans = 0
 
+function gameFile(path) {
+  return /^(?:[\w-]+\.)*(?:epicgift\.app|13\.140\.222\.50\.sslip\.io)\//i.test(path)
+}
+
 function paint() {
   refresh = 0
   output.textContent = files.size + ' fayl · ' + (bytes / 1048576).toFixed(1) + ' MB'
+  const gameFiles = [...files.keys()].filter(gameFile)
+  const count = (re) => gameFiles.filter((x) => re.test(x)).length
+  const gameBytes = gameFiles.reduce((sum, path) => sum + files.get(path).length, 0)
+  element('game-summary').textContent =
+    'Epic · ' +
+    gameFiles.length +
+    ' fayl · ' +
+    (gameBytes / 1048576).toFixed(1) +
+    ' MB · ' +
+    count(/\.[cm]?js$/i) +
+    ' JS · ' +
+    count(/\.html?$/i) +
+    ' HTML · ' +
+    count(/\.css$/i) +
+    ' CSS · ' +
+    count(/\.(?:png|webp|jpe?g|svg|avif|gif)$/i) +
+    ' rasm'
   const pending = active.size + scans
+  element('game').disabled = !gameFiles.length || pending > 0
+  element('note').textContent =
+    gameBytes > 29 * 1000000
+      ? 'Katta fayl uchun «ZIPni saqlash»ni bosing va arxivni ZIP tayyorlash sahifasida siqing.'
+      : gameFiles.length && !count(/\.[cm]?js$/i)
+        ? 'JS topilmadi. Yig‘ishni to‘xtatmay, o‘yinni qayta oching.'
+        : ''
   element('state').textContent = running ? 'Yig‘ilmoqda' : 'To‘xtatilgan'
   start.textContent = running ? 'To‘xtatish' : files.size ? 'Davom etish' : 'Yig‘ishni boshlash'
   save.disabled = !files.size || pending > 0
@@ -41,7 +69,7 @@ function read(resource, name) {
   if (!running || !name || files.has(name) || active.has(name)) return
   const session = version
   active.add(name)
-  save.disabled = true
+  save.disabled = element('game').disabled = true
   schedule()
   let finished = false
   const timeout = setTimeout(() => done(null), 15000)
@@ -123,6 +151,10 @@ element('clear').onclick = () => {
   paint()
 }
 save.onclick = () => saveZip(files, 'RIKI-Sources.zip')
+element('game').onclick = () => {
+  const selected = new Map([...files].filter(([path]) => gameFile(path)))
+  if (selected.size) saveZip(selected, 'RIKI-Epic.zip')
+}
 inspectedWindow.onResourceAdded.addListener((r) => {
   if (running) resource(r)
 })
