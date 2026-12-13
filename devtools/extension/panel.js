@@ -3,16 +3,19 @@ import { pathOf, decodeAsset } from './collector.js'
 
 // Only read resources the inspected tab already loaded. There are no new page
 // requests, host permissions, content scripts, uploads, or persistent storage.
-const { network, inspectedWindow } = chrome.devtools
+const { inspectedWindow } = chrome.devtools
 const element = (id) => document.getElementById(id)
 const output = element('count'),
   start = element('start'),
   save = element('save')
+const urls = new Map(),
+  names = new Set()
 const files = new Map(),
   active = new Set()
 let running = false,
   version = 0,
   bytes = 0,
+  skipped = 0,
   failed = 0,
   refresh = 0,
   scans = 0
@@ -26,6 +29,7 @@ function paint() {
   save.disabled = !files.size || pending > 0
   const info = []
   if (pending) info.push('O‘qilmoqda — ' + pending)
+  if (skipped) info.push('Filtrlangan — ' + skipped)
   if (failed)
     info.push('Olinmagan fayllar — ' + failed + '. Sahifani yangilang yoki ZIPni alohida qismlarda saqlang.')
   element('info').textContent = info.join(' · ')
@@ -47,7 +51,10 @@ function read(resource, name) {
     clearTimeout(timeout)
     try {
       const data = decodeAsset(name, content, encoding, bytes, files.size)
-      if (!data) return
+      if (!data) {
+        skipped++
+        return
+      }
       files.set(name, data)
       bytes += data.length
       const row = document.createElement('li')
@@ -66,30 +73,34 @@ function read(resource, name) {
     done(null)
   }
 }
-function response(entry) {
-  if (
-    entry.request.method !== 'GET' ||
-    !(entry.response.status === 304 || (entry.response.status >= 200 && entry.response.status < 300))
-  )
-    return
-  if (entry.response.status === 206) return
-  read(entry, pathOf(entry.request.url))
-}
 function resource(r) {
-  if (['script', 'stylesheet', 'image', 'font', 'media', 'other'].includes(r.type)) read(r, pathOf(r.url))
+  if (!running || !r?.url) return
+  const path = pathOf(r.url, r.type)
+  if (!path) {
+    skipped++
+    schedule()
+    return
+  }
+  let name = urls.get(r.url)
+  if (!name) {
+    name = path
+    let i = 1
+    while (names.has(name.toLowerCase())) {
+      const dot = path.lastIndexOf('.')
+      const cut = dot > path.lastIndexOf('/') ? dot : path.length
+      name = path.slice(0, cut) + '~' + ++i + path.slice(cut)
+    }
+    urls.set(r.url, name)
+    names.add(name.toLowerCase())
+  }
+  read(r, name)
 }
 function collect() {
   const session = version
-  scans += 2
+  scans++
   inspectedWindow.getResources((items) => {
     if (session !== version) return
-    for (const r of items) resource(r)
-    scans--
-    schedule()
-  })
-  network.getHAR((log) => {
-    if (session !== version) return
-    for (const r of log.entries) response(r)
+    for (const r of items || []) resource(r)
     scans--
     schedule()
   })
@@ -104,14 +115,14 @@ element('clear').onclick = () => {
   version++
   active.clear()
   files.clear()
+  urls.clear()
+  names.clear()
+  skipped = 0
   bytes = failed = scans = 0
   element('files').replaceChildren()
   paint()
 }
-save.onclick = () => saveZip(files, 'RIKI-assets.zip')
-network.onRequestFinished.addListener((entry) => {
-  if (running) response(entry)
-})
+save.onclick = () => saveZip(files, 'RIKI-Sources.zip')
 inspectedWindow.onResourceAdded.addListener((r) => {
   if (running) resource(r)
 })

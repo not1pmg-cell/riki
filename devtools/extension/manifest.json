@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "RIKI Assets",
-  "version": "1.0.0",
+  "name": "RIKI Sources",
+  "version": "2.0.0",
   "description": "DevTools’da brauzer yuklagan statik fayllarni kompyuterga ZIP qilib saqlaydi.",
   "devtools_page": "devtools.html"
 }
