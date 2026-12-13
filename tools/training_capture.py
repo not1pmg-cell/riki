@@ -77,6 +77,13 @@ def show(page, screen, check):
     if screen == "earn":
         page.get_by_role("button", name="Giveaways", exact=True).first.click()
         page.get_by_role("button", name="Earn", exact=True).first.click()
+        for title in ("Open 3 Farm Boxes with a x50 boost", "Open the app", "Complete 25 limited tasks"):
+            page.get_by_text(title, exact=True).first.wait_for(timeout=4500)
+        page.get_by_role("button", name="Go", exact=True).first.click(timeout=3500)
+        page.get_by_text("Farm Box", exact=True).first.wait_for(timeout=4500)
+        page.evaluate('location.hash = "#/giveaway"')
+        page.get_by_text("Open the app", exact=True).first.wait_for(timeout=4500)
+
     if screen in ("playhub", "pvphub", "home"):
         label = {"playhub": "Dice", "pvphub": "PvP", "home": "PLAY HUB"}[screen]
         dest = {"playhub": "Chance Of Winning", "pvphub": "Join the Battle", "home": "Choose a dream gift"}[screen]

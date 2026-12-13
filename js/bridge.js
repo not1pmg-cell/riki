@@ -213,7 +213,7 @@ async function request(path, body, params) {
     case '/contract/available-gifts':
       return { gifts: await availableGifts() }
     case '/tickets/balance':
-      return { balance: wallet.tix }
+      return { ticketBalance: wallet.tix, balance: wallet.tix }
     case '/gift/top-live-unboxed':
     case '/giftbox/daily-latest-hits':
       return getFeed()
@@ -507,10 +507,30 @@ const localGifts = new Set([
   'witchhat',
   'xmasstocking',
 ])
+// Use the supplied Epic PNGs for static gift cards, including the balance variants.
+const epicPng = new Set([
+  'bondedring',
+  'hoarsehorse',
+  'icecream',
+  'lushbouquet',
+  'nekohelmet',
+  'spicedwine',
+  'westsidesign',
+  'grambalance01',
+  'grambalance02',
+  'grambalance03',
+  'grambalance05',
+  'grambalance10',
+  'grambalance20',
+  'grambalance50',
+])
 export function rikiImage(item) {
   const name = slug(item.collectionName || item.slug)
+  const key = slug(item.slug)
+  const image = epicPng.has(key) ? key : name
+  if (epicPng.has(image)) return './assets/placeholders/' + image + '.png'
   if (localGifts.has(name)) return './assets/gifts/' + name + '.webp'
-  if (['mythmask', 'finepen', 'hoarsehorse', 'luckylocket', 'miragelamp'].includes(name))
+  if (['mythmask', 'finepen', 'luckylocket', 'miragelamp'].includes(name))
     return './assets/gifts/' + name + '.png'
   if (name.startsWith('grambalance')) return './assets/placeholders/grambalance01.png'
   if (name === 'resistancedog') return './assets/placeholders/resistancedog.png'
@@ -601,6 +621,12 @@ async function openBox(box, body) {
         ? [0.002, 0.005, 0.01, 0.05][Math.floor(Math.random() * 4)]
         : money(budget * [0.15, 0.35, 0.6, 0.9, 1.4][Math.floor(Math.random() * 5)])
       credit(value)
+    }
+    if (box.type === 'farm') {
+      const progress = practiceProgress()
+      for (const [id, threshold] of farmGoals) {
+        if (boost >= threshold) progress.counts[id] = (progress.counts[id] || 0) + 1
+      }
     }
     wallet.myFeed = [
       { t: Date.now(), v: value, n: prize?.nm, sh: prize?.sh, game: 'box', cost: budget },
@@ -1511,10 +1537,68 @@ export const rocketClient = {
   },
 }
 
+// Mirror tasks.py for browser practice. Live progress and rewards always come from RIKI.
+const farmGoals = [
+  ['lf50', 50, 3, 400],
+  ['lf10', 10, 5, 150],
+  ['lf2', 2, 25, 100],
+  ['lf100', 1, 100, 200],
+]
+function practiceProgress() {
+  const now = Date.now() / 1000
+  const end = (Math.floor((now - 57600) / 86400) + 1) * 86400 + 57600
+  const day = Math.floor((now + 18000) / 86400)
+  const progress = (wallet.practiceTasks ??= { claimed: {}, days: 0, limited: 0 })
+  if (progress.end !== end) {
+    progress.end = end
+    progress.counts = {}
+  }
+  progress.day = day
+  return progress
+}
+function practiceTasks(claim) {
+  const p = practiceProgress()
+  function row(id, n, r, need, progress, period, extra) {
+    const prog = Math.min(need, progress)
+    const st = p.claimed[id] === period ? 'done' : prog >= need ? 'claim' : 'go'
+    return { id, n, r, need, prog, st, period, ...extra }
+  }
+  const lim = farmGoals.map(([id, boost, count, tickets]) =>
+    row(
+      id,
+      'Open ' + count + ' Farm Boxes' + (boost > 1 ? ' with a x' + boost + ' boost' : ''),
+      tickets,
+      count,
+      p.counts[id] || 0,
+      p.end,
+      { go: 'farm', end: p.end },
+    ),
+  )
+  const daily = [row('open', 'Open the app', 1, 1, 1, p.day)]
+  const once = [
+    row('lim25', 'Complete 25 limited tasks', 100, 25, p.limited, 'once'),
+    row('day100', 'Complete 100 daily tasks', 250, 100, p.days, 'once'),
+  ]
+  let got = 0
+  if (claim) {
+    const item = [...lim, ...daily, ...once].find((t) => t.id === claim)
+    if (item?.st !== 'claim') throw Error('Task unavailable')
+    p.claimed[item.id] = item.period
+    if (lim.includes(item)) p.limited++
+    if (daily.includes(item)) p.days++
+    got = item.r
+    wallet.tix += got
+    save()
+  }
+  return { lim, daily, once, got, tix: wallet.tix, dep: { owed: 0, rate: 0 } }
+}
+
 async function tasks(path) {
   const [, , id, action] = path.split('/')
   if (action === 'claim') {
-    const result = await api('tasks/claim', { id: id === 'cashback' ? 'deposit' : id })
+    const result = online
+      ? await api('tasks/claim', { id: id === 'cashback' ? 'deposit' : id })
+      : practiceTasks(id)
     wallet.tix = result.tix
     return {
       ok: true,
@@ -1525,10 +1609,13 @@ async function tasks(path) {
     }
   }
   const lang = localStorage.getItem('riki_locale') || query.get('lang') || 'en'
-  const state = online
-    ? await api('tasks?lang=' + encodeURIComponent(lang))
-    : { daily: [], once: [], tix: wallet.tix, dep: { owed: 0, rate: 0 } }
+  const state = online ? await api('tasks?lang=' + encodeURIComponent(lang)) : practiceTasks()
   const kind = {
+    ref3: 'invite',
+    open: 'daily_login',
+    story: 'share_story',
+    lim25: 'complete_limited',
+    day100: 'complete_recurring',
     rk3: 'crash_bet',
     rkwin: 'crash_win',
     pl10: 'plinko_bet',
@@ -1542,22 +1629,29 @@ async function tasks(path) {
     chan: 'join_channel',
     invite: 'invite',
   }
-  const tasks = [...state.daily, ...state.once].map((t) => ({
+  const limited = state.lim || []
+  const farm = limited.length ? (await catalog).find((b) => b.type === 'farm') : null
+  const tasks = [...limited, ...state.daily, ...state.once].map((t) => ({
     id: t.id,
     title: t.n,
-    type: state.daily.includes(t) ? 'daily' : 'once',
-    category: kind[t.id] || (t.act === 'vip' ? 'vip_level' : t.act === 'dep' ? 'deposit' : 'checkin'),
+    type: limited.includes(t) ? 'limited' : state.daily.includes(t) ? 'daily' : 'one_time',
+    timeLimitUntil: t.end ? new Date(t.end * 1000).toISOString() : undefined,
+    category:
+      t.go === 'farm'
+        ? 'open_box'
+        : kind[t.id] || (t.act === 'vip' ? 'vip_level' : t.act === 'dep' ? 'deposit' : 'checkin'),
     rewardType: 'ticket',
     rewardAmount: t.r,
     claimed: t.st === 'done',
     claimable: t.st === 'claim',
-    payload: { url: t.url },
+    payload: { url: t.url, boxId: t.go === 'farm' ? farm?.id : undefined },
     progressValue: t.prog || 0,
     targetCount: t.need || 1,
     remaining: Math.max(0, (t.need || 1) - (t.prog || 0)),
   }))
   wallet.tix = state.tix
-  if (action?.startsWith('verify')) return { joined: tasks.find((t) => t.id === id)?.claimable || false }
+  if (action?.startsWith('verify'))
+    return { ok: true, joined: tasks.find((t) => t.id === id)?.claimable || false, ticketBalance: wallet.tix }
   if (id === 'feed-status') {
     const count = tasks.filter((t) => t.claimable).length
     return { newCount: count, newTasksCount: count }
@@ -1630,16 +1724,26 @@ async function rankings(path) {
   if (!online) return self ? { rank: null, points: 0 } : { message: 'no_active_leaderboard' }
   const r = await api('leaderboard')
   const pvp = path.includes('/pvp')
+  const prizes = (r.prizes || []).map((name) => ({
+    type: 'gift',
+    name,
+    slug: slug(name),
+    imageUrl: rikiImage({ collectionName: name }) || './assets/placeholders/nothing.png',
+  }))
   const leaderboard = (pvp ? r.pvpList : r.list).map((p, i) => ({
     userId: String(p.id),
     rank: i + 1,
     firstName: p.name || 'Player',
     photoUrl: p.photo,
     points: pvp ? p.pvp : p.bal,
-    prizes: [],
+    prize: prizes[i] || null,
   }))
-  if (self) return leaderboard.find((x) => x.userId === String(account.id)) || { rank: null, points: 0 }
-  return { leaderboard, cycle: { id: r.week, endsAt: new Date(r.endsAt).toISOString(), prizes: [] } }
+  if (self) {
+    const me = leaderboard.find((x) => x.userId === String(account.id))
+    if (me) return me
+    return !pvp && r.me ? { rank: r.me.rank || null, points: r.me.bal } : { rank: null, points: 0 }
+  }
+  return { leaderboard, cycle: { id: r.week, endsAt: new Date(r.endsAt).toISOString(), prizes } }
 }
 async function playBonus() {
   const { pendingTon: delta } = vip().playBonus

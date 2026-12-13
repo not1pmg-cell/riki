@@ -794,7 +794,7 @@ async def h_leaderboard(request: web.Request) -> web.Response:
         if users.get(str(row["id"]), {}).get("anonymous"):
             row.update(name="Anonymous", photo="./assets/avatars/bots/pvp.webp")
     return ok({"list": bal, "pvpList": [x for x in lst if x["pvp"] > 0][:500], "total": len(bal), "online": online, "week": wk,
-               "endsAt": int((WEEK0 + (wk + 1) * 604800) * 1000), "prizes": LB_PRIZES, "last": store.d.get("lb_last", {}),
+               "endsAt": int((WEEK0 + (wk + 1) * 604800) * 1000), "prizes": [lb_prize(i) for i in range(len(LB_PRIZES))], "last": store.d.get("lb_last", {}),
                "me": {"rank": W.rank(int(me["id"])), "bal": W.balance(int(me["id"]))}})
 
 
