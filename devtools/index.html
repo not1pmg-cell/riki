@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>RIKI ZIP · Chrome DevTools</title>
+<link rel="stylesheet" href="./extension/theme.css">
+<main>
+<header><b>RIKI ZIP</b><span>Chrome DevTools</span></header>
+<h1>Sayt fayllarini bitta ZIPga yig‘ing</h1>
+<p>RIKI ZIP ochilgan sahifalar yuklagan JS, CSS, rasmlar, shriftlar, audio, video va Lottie animatsiyalarini sayt nomi va papkalari bilan kompyuteringizga saqlaydi.</p>
+<section>
+<h2>Kengaytmasiz ishlatish</h2>
+<p>DevTools → <strong>Network</strong> ichida <strong>All</strong>ni tanlang. Filtrni bo‘shating. <strong>Keep log</strong> va <strong>Disable cache</strong>ni yoqing. Saytni yangilab, barcha kerakli bo‘limlarni oching.</p>
+<p>Yuqoridagi <strong>↓ Export HAR (sanitized)</strong> tugmasi bilan yozuvni saqlang. Pastdan shu faylni tanlang. Bir necha yozuvni birdan tanlash mumkin.</p>
+<input id="har" type="file" accept=".har,application/json" multiple hidden>
+<div class="bar"><button id="choose">HAR faylini tanlash</button><button id="assets" disabled>ZIPni saqlash</button></div>
+<output id="summary" role="status"></output>
+<details id="list" hidden><summary>Arxiv tarkibi</summary><ol id="files"></ol></details>
+<p class="privacy">HAR brauzeringizda o‘qiladi. Faylni tanlaganingizda sayt internetga so‘rov yubormaydi. HAR ichida maxfiy ma’lumot bo‘lishi mumkin. Uni hech kimga yubormang.</p>
+</section>
+<h2>DevTools’da avtomatik yig‘ish</h2>
+<div class="bar"><button id="save">Kengaytmani yuklab olish</button></div>
+<p id="status" role="status"></p>
+<ol>
+<li>Yuklangan <strong>RIKI-DevTools.zip</strong> arxivini alohida papkaga oching.</li>
+<li>Chrome manzil qatoriga <code>chrome://extensions</code> deb yozing. <strong>Developer mode</strong>ni yoqing va <strong>Load unpacked</strong> orqali <code>manifest.json</code> turgan papkani tanlang.</li>
+<li>Kerakli saytga qayting. DevTools’ni yopib qayta oching (<strong>F12</strong>). Yuqoridagi <strong>RIKI ZIP</strong> panelini tanlang. Panel ko‘rinmasa <strong>»</strong> menyusiga qarang.</li>
+<li><strong>Yig‘ishni boshlash</strong>ni bosing. Ilova ichida Rocket, PvP, TvT, Profil va Invite bo‘limlarini oching. Animatsiyalar yuklanishini kuting.</li>
+<li><strong>To‘xtatish</strong>ni, so‘ng <strong>ZIPni saqlash</strong>ni bosing. <strong>RIKI-assets.zip</strong> tayyor bo‘ladi.</li>
+</ol>
+<footer>Faqat olishga ruxsatingiz bor fayllar uchun ishlating. Kengaytma brauzer yuklagan statik resurslarni o‘qiydi. Serverning yopiq papkalari va backend kodi brauzerga kelmaydi. Cookie, so‘rov sarlavhalari va HAR yozuvlari arxivlanmaydi. Ulashishdan avval ZIP tarkibidagi fayllarni tekshiring.</footer>
+</main>
+<script type="module" src="download.js"></script>
+<script type="module" src="offline.js"></script>
+</html>

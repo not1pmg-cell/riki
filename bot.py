@@ -700,11 +700,31 @@ async def h_ping(request: web.Request) -> web.Response:
         store.save()
     miss = await sub_missing(uid, fresh=request.query.get("sub") == "1")
     return ok({"ok": True, "admin": is_admin(user), "id": user.get("id"), "subs": subs_public(miss), "wallet": wallet_out(uid),
+               "anonymous": bool(u.get("anonymous")), "name": u["name"], "photo": u.get("photo", ""),
                "legacyInv": not (W.user(int(uid)) or {}).get("legacy"),
                "ref": {"pct": float(cfg("ref_pct")), "tix": float(cfg("ref_tix")), "day": float(cfg("ref_tix_day")),
                        "today": TK.tix_today(int(uid), "ref:"),
                        "total": W.db.execute("SELECT COALESCE(SUM(delta),0) FROM tlog WHERE uid=? AND reason LIKE 'ref:%' AND delta>0", (int(uid),)).fetchone()[0],
                        "earn": store.d["users"].get(uid, {}).get("ref_earn", 0)}, **client_state(uid)})
+
+
+async def h_anonymous(request: web.Request) -> web.Response:
+    uid = int(auth_user(request)["id"])
+    body = await request.json()
+    if not isinstance(body, dict) or type(body.get("enabled")) is not bool:
+        return web.json_response({"error": "Invalid setting"}, status=400)
+    async with live_lock:
+        for key, sides in (("pvp", ("players",)), ("tvt", ("ice", "fire"))):
+            room = LIVE.get(key, {})
+            if room.get("phase") != "done" and any(
+                p["uid"] == uid for side in sides for p in room.get(side, [])
+            ):
+                return web.json_response({"error": "ACTIVE_ROUND"}, status=409)
+        async with store.lock:
+            u = store.d["users"].setdefault(str(uid), {"points": 0, "pvp": 0})
+            u["anonymous"] = body["enabled"]
+            store.save()
+    return ok({"anonymous": body["enabled"]})
 
 
 async def h_stats(request: web.Request) -> web.Response:
@@ -770,6 +790,9 @@ async def h_leaderboard(request: web.Request) -> web.Response:
     # asosiy reyting — serverdagi HAQIQIY balans bo'yicha (0 balanslilar kirmaydi)
     bal = [{"id": r["id"], "name": r["name"], "photo": r["photo"] or users.get(str(r["id"]), {}).get("photo", ""), "bal": r["bal"]}
            for r in W.leaderboard(500)]
+    for row in bal + lst:
+        if users.get(str(row["id"]), {}).get("anonymous"):
+            row.update(name="Anonymous", photo="./assets/avatars/bots/pvp.webp")
     return ok({"list": bal, "pvpList": [x for x in lst if x["pvp"] > 0][:500], "total": len(bal), "online": online, "week": wk,
                "endsAt": int((WEEK0 + (wk + 1) * 604800) * 1000), "prizes": LB_PRIZES, "last": store.d.get("lb_last", {}),
                "me": {"rank": W.rank(int(me["id"])), "bal": W.balance(int(me["id"]))}})
@@ -966,8 +989,16 @@ def mask_name(n: str) -> str:
 def ga_top(entries: dict, uid: str, k: int = 100) -> list:
     users = store.d["users"]
     top = sorted(entries.items(), key=lambda x: -x[1])[:k]
-    return [{"name": (users.get(u, {}).get("name", "Player") if u == uid else mask_name(users.get(u, {}).get("name", "Player"))),
-             "photo": users.get(u, {}).get("photo", ""), "n": n, "me": u == uid} for u, n in top]
+    rows = []
+    for u, n in top:
+        person = users.get(u, {})
+        name, photo = person.get("name", "Player"), person.get("photo", "")
+        if person.get("anonymous"):
+            name, photo = "Anonymous", "./assets/avatars/bots/pvp.webp"
+        elif u != uid:
+            name = mask_name(name)
+        rows.append({"name": name, "photo": photo, "n": n, "me": u == uid})
+    return rows
 
 
 async def h_ga_list(request: web.Request) -> web.Response:
@@ -1401,7 +1432,8 @@ async def finalize_giveaways() -> None:
                 uid = random.choices(list(pool.keys()), weights=list(pool.values()))[0]
                 pool.pop(uid, None)
                 u = store.d["users"].get(uid, {})
-                winners.append({"uid": int(uid), "name": u.get("name", "Player"), "photo": u.get("photo", ""), **gift})
+                winners.append({"uid": int(uid), "name": "Anonymous" if u.get("anonymous") else u.get("name", "Player"),
+                                "photo": "./assets/avatars/bots/pvp.webp" if u.get("anonymous") else u.get("photo", ""), **gift})
                 push_reward(uid, {"kind": "gift", "ga": g["id"], "from": "Giveaway", **gift})
                 notify.append((int(uid), gift["n"]))
             g["winners"] = winners
@@ -1736,6 +1768,8 @@ def rk_mult(t: float) -> float:
 
 def pinfo(user: dict, body: dict) -> dict:
     u = store.d["users"].get(str(user["id"]), {})
+    if u.get("anonymous") or body.get("anonymous") is True:
+        return {"uid": int(user["id"]), "name": "Anonymous", "photo": "./assets/avatars/bots/pvp.webp"}
     return {"uid": int(user["id"]), "name": clean_name(user, str(body.get("name", "") or u.get("name", ""))), "photo": str(body.get("photo", "") or u.get("photo", ""))[:300]}
 
 
@@ -1849,7 +1883,7 @@ def rk_pay(R: dict, b: dict) -> float | None:
                 rest = round(w - nf["p"], 6)
                 if rest > 0:
                     W.credit(b["uid"], rest, "win", f"Rocket x{b['out']:.2f} (rest)", "rocket", idem=idem + ":r")
-                b["prize"] = {"sh": nf["g"]["sh"], "v": nf["p"], "m": nf["m"], "ms": nf["ms"], "rest": max(0, rest), "kind": "nft"}
+                b["prize"] = {"sh": nf["g"]["sh"], "id": got[0]["id"] if got else None, "v": nf["p"], "m": nf["m"], "ms": nf["ms"], "rest": max(0, rest), "kind": "nft"}
             else:
                 W.credit(b["uid"], w, "win", f"Rocket x{b['out']:.2f}", "rocket", idem=idem)
                 b["prize"] = {"kind": "ton", "v": w}
@@ -2097,6 +2131,7 @@ def live_public(g: str) -> dict:
         out["top"] = pot_top(g, t)
         out.update({"endAt": R["endAt"], "players": pub_players(R["players"]), "spinAt": R["spinAt"],
                     "winner": R["winner"] if R["phase"] != "wait" else None,
+                    "roll": pot_roll(R["players"], R["seed"]) if R["phase"] != "wait" else None,
                     "seed": R["seed"] if R["phase"] != "wait" else None, "hash": R.get("hash", "")})   # "Hash:: eaa4a…e2255" (commit)
     return out
 
@@ -2109,7 +2144,12 @@ async def h_live(request: web.Request) -> web.Response:
     u = store.d["users"].get(str(user["id"]))
     if u is not None:
         u["seen"] = int(time.time())
-    return ok(live_public(g))
+    data = live_public(g)
+    if g == "rocket":
+        mine = next((b for b in LIVE[g]["bets"] if b["uid"] == int(user["id"])), None)
+        if mine and mine.get("prize"):
+            data["myPrize"] = mine["prize"]
+    return ok(data)
 
 
 async def h_live_bet(request: web.Request) -> web.Response:
@@ -2261,6 +2301,7 @@ def make_app() -> web.Application:
     r = app.router
     r.add_get("/api/ping", h_ping)
     r.add_post("/api/stats", h_stats)
+    r.add_post("/api/profile/anonymous", h_anonymous)
     r.add_get("/api/leaderboard", h_leaderboard)
     r.add_get("/api/referrals", h_referrals)
     r.add_get("/api/feed", h_feed_get)
@@ -2305,7 +2346,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261213-epic"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261213-rocket"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

@@ -1,3 +1,4 @@
+import { practiceRound, potRoll } from './battle-practice.js'
 // Only this module talks to the RIKI bot. The UI's HTTP and event clients
 // both use it, including when the Mini App is opened on GitHub Pages.
 const query = new URLSearchParams(location.search)
@@ -43,9 +44,50 @@ async function api(path, body) {
   })
   const data = await response.json()
   if (!response.ok)
-    throw Object.assign(new Error(data.error || 'RIKI API error'), { status: response.status, code: data.code })
+    throw Object.assign(new Error(data.error || 'RIKI API error'), {
+      status: response.status,
+      code: data.code,
+    })
   return data
 }
+// A live round may carry an empty photo or an older "bot:" token.
+export function playerPhoto(player, team = 'pvp') {
+  if (player.bot || Number(player.uid) < 0) {
+    if (player.photo && !/^(bot:|\.?\/?icon\.png)/.test(player.photo)) return player.photo
+    if (team === 'pvp' && [-21, -22].includes(player.uid)) team = player.uid === -21 ? 'ice' : 'ember'
+    if (team === 'rocket') {
+      const key = ['l', 'i0', 'f0', 'i1', 'f1', 'i2', 'f2', 'r'][Math.abs(Number(player.uid) || 0) % 8]
+      return './assets/pvp/home-pvp-ava-' + key + '.webp'
+    }
+    return './assets/avatars/bots/' + team + '.webp'
+  }
+  return player.photo || ''
+}
+
+function preferenceKey() {
+  return 'riki_anon_' + rikiBot + '_' + (account.id || profile.id || 0)
+}
+
+function privacy() {
+  const anonymousMode = account.anonymous ?? localStorage.getItem(preferenceKey()) === '1'
+  return {
+    anonymousMode,
+    anonIdentity: anonymousMode
+      ? {
+          nickname: 'Anonymous',
+          avatarUrl: './assets/avatars/bots/pvp.webp',
+          playerId: String(account.id || profile.id || 0),
+        }
+      : null,
+  }
+}
+
+function playerDetails() {
+  if (privacy().anonymousMode)
+    return { name: 'Anonymous', photo: './assets/avatars/bots/pvp.webp', anonymous: true }
+  return { name: profile.first_name, photo: profile.photo_url }
+}
+
 let boot
 async function user(refresh) {
   if (apiOrigin) {
@@ -66,10 +108,10 @@ async function user(refresh) {
   return {
     id,
     dbId: id,
-    firstName: profile.first_name || 'Guest',
+    firstName: profile.first_name || account.name || 'Guest',
     lastName: profile.last_name || '',
     username: profile.username || '',
-    photoUrl: profile.photo_url || './icon.png',
+    photoUrl: profile.photo_url || account.photo || './icon.png',
     languageCode: profile.language_code || 'en',
     locale: localStorage.getItem('riki_locale') || 'en',
     isPremium: !!profile.is_premium,
@@ -77,12 +119,13 @@ async function user(refresh) {
     isInf: false,
     vipLevel: Math.max(0, vip().level),
     withdrawEnabled: false,
-    pvpEnabled: online && !account.off?.includes('pvp'),
-    tvtEnabled: online && !account.off?.includes('tvt'),
-    anonymousMode: localStorage.getItem('riki_anon') === '1',
+    pvpEnabled: !account.off?.includes('pvp'),
+    tvtEnabled: !account.off?.includes('tvt'),
+    ...privacy(),
     balance: wallet.bal,
     memo: 'dep_' + id,
-    ref: 'ref_' + id,
+    ref: id !== '0' ? 'ref_' + id : '',
+    referralPercent: account.ref?.pct ?? 10,
   }
 }
 const games = Object.fromEntries(
@@ -135,13 +178,25 @@ async function request(path, body, params) {
       localStorage.setItem('riki_locale', body.locale)
       return { user: await user() }
     case '/user/anonymous-mode':
-      localStorage.setItem('riki_anon', body.enabled ? '1' : '0')
-      return { user: await user() }
-    case '/user/referrals':
-      return online
-        ? api('referrals?page=' + (Number(params.page) || 1))
-        : { referrals: [], total: 0, offset: 0, limit: 20 }
+      if (online && typeof account.anonymous === 'boolean') {
+        const result = await api('profile/anonymous', { enabled: !!body.enabled })
+        account.anonymous = result.anonymous
+      }
+      localStorage.setItem(preferenceKey(), body.enabled ? '1' : '0')
+      return privacy()
+    case '/user/referrals': {
+      if (!online) return { referrals: [], total: 0, offset: 0, limit: 20 }
+      const data = await api('referrals?page=' + (Number(params.page) || 1))
+      return {
+        ...data,
+        referrals: data.referrals.map((item, i) => ({ ...item, id: item.id ?? data.offset + i })),
+      }
+    }
     case '/user/referrals-total':
+      if (online) {
+        const latest = await api('ping')
+        account.ref = latest.ref
+      }
       return {
         totalReferralEarnings: account.ref?.earn || 0,
         referralTicketsDailyCap: account.ref?.day || 0,
@@ -236,7 +291,8 @@ function publish(event, data) {
 }
 async function eventRequest(event, data) {
   if (event === 'balance:get') return { ok: true, balance: (await user(true)).balance }
-  if (event === 'subscribe' || event === 'unsubscribe' || event === 'campaign:check_reward') return { ok: true }
+  if (event === 'subscribe' || event === 'unsubscribe' || event === 'campaign:check_reward')
+    return { ok: true }
   if (event.endsWith(':get_user_gifts') || event === 'race:get_gifts' || event.endsWith(':gifts'))
     return { ok: true, gifts: gifts() }
   if (event.endsWith(':sell_gift')) return { ok: true, ...(await sellGift(data.giftId)) }
@@ -514,7 +570,8 @@ async function openBox(box, body) {
   const daily = box.type === 'daily'
   let prize, value
   if (online) {
-    if (box.type === 'free' && !(await api('game/state')).freebox) await api('promo', { code: body.promoCode })
+    if (box.type === 'free' && !(await api('game/state')).freebox)
+      await api('promo', { code: body.promoCode })
     const r = await game(daily ? 'daily' : 'box', { id: box.key, boost })
     prize = r.items?.[0]
     value = r.o.v
@@ -618,7 +675,8 @@ async function play(event, data) {
     }
   } else {
     const { rows, multipliers } = rikiSocket.plinko.difficulties[data.difficulty]
-    if (online) r = await game('plinko', { ...bet, d: data.difficulty === 'medium' ? 'med' : data.difficulty })
+    if (online)
+      r = await game('plinko', { ...bet, d: data.difficulty === 'medium' ? 'med' : data.difficulty })
     else demoStake(bet)
     const bits = r?.bits || Array.from({ length: rows }, () => (Math.random() < 0.5 ? 1 : 0))
     const binIndex = bits.reduce((s, n) => s + n, 0)
@@ -675,7 +733,14 @@ function mineView(r = {}) {
 }
 async function mines(action, b) {
   if (action === 'config')
-    return { enabled: true, minMines: 1, maxMines: 24, minBetTon: 0.1, maxBetTon: 100, multiplierTables: tables }
+    return {
+      enabled: true,
+      minMines: 1,
+      maxMines: 24,
+      minBetTon: 0.1,
+      maxBetTon: 100,
+      multiplierTables: tables,
+    }
   if (action === 'gifts') return { gifts: gifts() }
   if (action === 'history') return { rows: await rounds('mines') }
   if (action === 'active') {
@@ -837,7 +902,9 @@ async function spins(action, b) {
       board,
       payoutTon: pay,
       steps:
-        pay && symbol ? [{ board, symbol, amountTon: pay, count: board.filter((v) => v === symbol).length }] : [],
+        pay && symbol
+          ? [{ board, symbol, amountTon: pay, count: board.filter((v) => v === symbol).length }]
+          : [],
     })
   }
   previousSpin = {
@@ -874,7 +941,9 @@ async function availableGifts() {
   return giftIndex
 }
 function selectedItems(body) {
-  return body.items.map((v) => wallet.inv.find((it) => String(it.id) === String(v.giftId ?? v.id))).filter(Boolean)
+  return body.items
+    .map((v) => wallet.inv.find((it) => String(it.id) === String(v.giftId ?? v.id)))
+    .filter(Boolean)
 }
 async function upgradeTargets(body) {
   const stakeTon = selectedItems(body).reduce((n, item) => n + item.v, 0)
@@ -945,7 +1014,7 @@ function pvpView(r) {
     return {
       playerId: String(p.uid),
       username: p.name,
-      photoUrl: p.photo,
+      photoUrl: playerPhoto(p),
       isBot: p.bot,
       bet: {
         ton: p.ton,
@@ -978,7 +1047,7 @@ function pvpView(r) {
     },
     countdownEndsAt: r.endAt || null,
     secondsRemaining: r.endAt ? Math.max(0, Math.ceil((r.endAt - r.now) / 1000)) : undefined,
-    animationTimeLeft: r.spinAt ? Math.max(0, r.spinAt + 13000 - r.now) : 0,
+    animationTimeLeft: r.spinAt ? Math.max(0, r.spinAt + 19100 - r.now) : 0,
     provablyFair: {
       serverSeedHash: r.hash,
       serverSeed: r.seed,
@@ -1021,7 +1090,7 @@ function tvtView(r) {
         team,
         playerId: String(p.uid),
         username: p.name,
-        photoUrl: p.photo,
+        photoUrl: playerPhoto(p, team),
         isBot: p.bot,
         stakeTon: p.amt,
         tonAmount: p.ton,
@@ -1038,6 +1107,13 @@ function tvtView(r) {
     players,
     pools,
     poolsNano: { ice: String(Math.round(pools.ice * 1e9)), ember: String(Math.round(pools.ember * 1e9)) },
+    playersCountByTeam: { ice: r.ice.length, ember: r.fire.length },
+    poolGifts: { ice: r.ice.flatMap((p) => p.gifts).length, ember: r.fire.flatMap((p) => p.gifts).length },
+    poolTopGifts: {
+      ice: teamGifts(r.ice.flatMap((p) => p.gifts)).slice(0, 3),
+      ember: teamGifts(r.fire.flatMap((p) => p.gifts)).slice(0, 3),
+    },
+    opposedAt: r.endAt ? r.endAt - (online ? 20000 : 12000) : null,
     lockAt: r.endAt || null,
     lockedAt: r.playAt || null,
     settledAt: r.doneAt || null,
@@ -1055,7 +1131,9 @@ function fillTeamResult(round, record, selected) {
     const won = p.team === round.winnerTeam
     const giftsWon = teamGifts(item.received)
     const amount = item.tonPayout || 0
-    const payoutTon = won ? money(amount + [...p.gifts, ...giftsWon].reduce((v, gift) => v + gift.price, 0)) : 0
+    const payoutTon = won
+      ? money(amount + [...p.gifts, ...giftsWon].reduce((v, gift) => v + gift.price, 0))
+      : 0
     return {
       ...p,
       won,
@@ -1076,6 +1154,8 @@ function fillTeamResult(round, record, selected) {
   const my = payouts.find((x) => x.playerId === String(account.id || profile.id || 0))
   round.my = my
   round.result = {
+    roundId: round.roundId,
+    nextRoundAt: round.nextRoundAt,
     winnerTeam: round.winnerTeam,
     pools: round.pools,
     payouts,
@@ -1099,8 +1179,35 @@ function teamRecord(record, selected) {
   })
   return fillTeamResult(round, record, selected)
 }
+function practiceBattle(key, stake) {
+  return practiceRound(
+    key,
+    {
+      id: account.id || profile.id || 0,
+      details: { ...playerDetails(), name: playerDetails().name || 'You' },
+      balance: () => wallet.bal,
+      take(ton, items) {
+        if (ton) debit(ton)
+        wallet.inv = wallet.inv.filter((item) => !items.some((g) => g.iid === item.id))
+        save()
+      },
+      pay(ton, items) {
+        wallet.inv.push(...items.map(({ iid, n, p, ...item }) => ({ ...item, id: iid, nm: n, v: p })))
+        credit(ton)
+        publish('balance:update', { newBalance: wallet.bal })
+      },
+    },
+    stake,
+  )
+}
+
 async function liveRead(key) {
-  return online ? api('live?g=' + key) : { id: 1, phase: 'wait', now: Date.now(), players: [], ice: [], fire: [] }
+  const r = online ? await api('live?g=' + key) : await practiceBattle(key)
+  // Earlier RIKI servers sent the seeds and winner without the number needed to start the carousel.
+  if (key === 'pvp' && r.phase !== 'wait' && r.seed && !Number.isFinite(r.roll)) {
+    r.roll = await potRoll(r.players, r.seed)
+  }
+  return r
 }
 async function hub() {
   const [solo, team] = await Promise.all([liveRead('pvp'), liveRead('tvt')])
@@ -1124,7 +1231,8 @@ async function live(event, data) {
     if (event === 'tvt:get_history') {
       const rounds = records
         .filter(
-          (x) => (!data.beforeId || x.id < data.beforeId) && (!data.mine || x.uids?.includes(Number(account.id))),
+          (x) =>
+            (!data.beforeId || x.id < data.beforeId) && (!data.mine || x.uids?.includes(Number(account.id))),
         )
         .slice(0, data.limit || 20)
         .map((x) => teamRecord(x))
@@ -1144,13 +1252,15 @@ async function live(event, data) {
     const ids = (stake.gifts || []).map((x) => String(x.giftId ?? x.id))
     const items = wallet.inv.filter((it) => ids.includes(String(it.id)))
     if (items.length !== ids.length) throw new Error('Gift unavailable')
-    r = await api('live/bet', {
+    const command = {
+      ...playerDetails(),
       g,
       roundId: data.gameId ?? data.roundId ?? currentRounds[g],
       team: stake.team === 'ember' ? 'fire' : 'ice',
       ton: stake.tonAmount ?? stake.amountTon ?? 0,
       gifts: items.map((it) => ({ ...it, iid: it.id, n: it.nm, p: it.v })),
-    })
+    }
+    r = online ? await api('live/bet', command) : await practiceBattle(g, command)
     wallet.bal = r.bal
     wallet.inv = wallet.inv.filter((it) => !items.includes(it))
   } else return { ok: false, error: 'UNAVAILABLE' }
@@ -1159,19 +1269,26 @@ async function live(event, data) {
     ? { ok: true, balance: wallet.bal, config: tvtConfig, round: tvtView(r), serverNow: r.now }
     : { ok: true, balance: wallet.bal, gameId: String(r.id), game: pvpView(r) }
 }
-let refreshing = false,
+let settledRound,
+  refreshing = false,
   lastLiveRound
 async function pollLive() {
   if (refreshing || document.hidden || !location.hash.includes('/pvp')) return
   refreshing = true
   try {
-    const team = location.hash.endsWith('/tvt')
-    if (!team && !location.hash.endsWith('/classic')) {
+    const path = location.hash.split('?')[0]
+    const team = path.endsWith('/tvt')
+    if (!team && !path.endsWith('/classic')) {
       publish('pvp:hub_state', await hub())
       return
     }
     const state = await live(team ? 'tvt:get_state' : 'pvp:get_state')
     publish(team ? 'tvt:round' : 'pvp:game_state', state)
+    if (team && state.round.result && settledRound !== state.round.roundId) {
+      const { round, serverNow } = state
+      publish('tvt:round_settled', { ...round.result, serverNow, stateVersion: round.stateVersion + 0.5 })
+      settledRound = round.roundId
+    }
     const round = state.gameId || state.round?.roundId
     if (lastLiveRound && round !== lastLiveRound) {
       const fresh = await user(true)
@@ -1179,12 +1296,14 @@ async function pollLive() {
       publish('balance:refresh', {})
     }
     lastLiveRound = round
-  } catch {
+  } catch (err) {
+    console.warn('Round update failed', err.message)
   } finally {
     refreshing = false
   }
 }
-if (online) setInterval(pollLive, 1300)
+setInterval(pollLive, online ? 900 : 450)
+document.addEventListener('visibilitychange', pollLive)
 
 const racers = ['pepe', 'dog', 'cat', 'frog', 'chimp', 'snoop']
 const raceConfig = {
@@ -1259,7 +1378,9 @@ async function race(event, data = {}) {
     }
   }
   const roundId = data?.roundId
-  const state = online ? await api('race' + (roundId ? '?round=' + encodeURIComponent(roundId) : '')) : raceState()
+  const state = online
+    ? await api('race' + (roundId ? '?round=' + encodeURIComponent(roundId) : ''))
+    : raceState()
   if (event === 'race:verify') return { ok: true, ...state.current }
   if (event === 'race:get_history')
     return {
@@ -1293,7 +1414,10 @@ async function race(event, data = {}) {
     if (items.some((it) => !it) || new Set(items).size !== items.length)
       return { ok: false, error: 'GIFT_UNAVAILABLE' }
     const bets = data.bets
-      .map((b) => ({ ...b, amount: b.gift ? items.find((g) => String(g.id) === String(b.gift.id)).v : b.amount }))
+      .map((b) => ({
+        ...b,
+        amount: b.gift ? items.find((g) => String(g.id) === String(b.gift.id)).v : b.amount,
+      }))
       .map((b) => ({
         id: uid(),
         roundId: data.roundId,
@@ -1335,6 +1459,15 @@ setInterval(async () => {
   }
 }, 1000)
 export const rocketClient = {
+  async giftTiers() {
+    const pool = await availableGifts()
+    return pool
+      .map((g) => ({ slug: g.slug, name: g.name, priceTon: g.floorPriceTon, imageUrl: rikiImage(g) }))
+      .filter((g) => g.imageUrl && g.priceTon > 0)
+      .sort((a, b) => a.priceTon - b.priceTon)
+  },
+  sellGift,
+  playerDetails,
   online,
   api,
   debit,
@@ -1351,7 +1484,14 @@ export const rocketClient = {
     if (picked.some((g) => !g)) throw new Error('Gift unavailable')
     if (online) {
       const items = picked.map((it) => ({ id: it.id, sh: it.sh, n: it.nm, p: it.v, m: it.m, ms: it.ms }))
-      const result = await api('live/bet', { g: 'rocket', roundId, ton, auto, gifts: items })
+      const result = await api('live/bet', {
+        ...playerDetails(),
+        g: 'rocket',
+        roundId,
+        ton,
+        auto,
+        gifts: items,
+      })
       wallet.inv = wallet.inv.filter((it) => !picked.includes(it))
       return result
     }
@@ -1520,7 +1660,8 @@ async function tonTransfer({ amountTon }) {
   const info = await api('deposit/info')
   if (!info.ton || !info.address || info.comment !== 'dep_' + account.id)
     throw new Error('TON deposits are disabled')
-  if (!Number.isFinite(amountTon) || amountTon < info.min) throw new Error('Minimum deposit: ' + info.min + ' TON')
+  if (!Number.isFinite(amountTon) || amountTon < info.min)
+    throw new Error('Minimum deposit: ' + info.min + ' TON')
   const data = [0, 0, 0, 0, ...new TextEncoder().encode(info.comment)]
   const boc = [0xb5, 0xee, 0x9c, 0x72, 1, 1, 1, 1, 0, data.length + 2, 0, 0, data.length * 2, ...data]
   return { receiverWallet: info.address, reference: btoa(String.fromCharCode(...boc)) }
@@ -1594,6 +1735,50 @@ async function rounds(name) {
           multipliers: rikiSocket.plinko.difficulties[difficulty].multipliers,
         }
       }
-      return { ...result, roundId: r.id, betTon: r.bet, costTon: r.bet, configVersion: 1, bonusTriggered: d.free }
+      return {
+        ...result,
+        roundId: r.id,
+        betTon: r.bet,
+        costTon: r.bet,
+        configVersion: 1,
+        bonusTriggered: d.free,
+      }
     })
+}
+
+// In a browser without a Telegram identity, share the bot without assigning a referral.
+export function inviteURL(ref) {
+  const link = new URL('https://t.me/' + rikiBot)
+  if (/^ref_[1-9][0-9]*$/.test(ref)) link.searchParams.set('start', ref)
+  return link.href
+}
+
+export async function copyInvite(text, fallback) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return fallback(text)
+  }
+}
+
+export async function shareInvite(url, text) {
+  const share = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text)
+  if (telegram?.initData && telegram.openTelegramLink) {
+    telegram.openTelegramLink(share)
+    return true
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Invite', url, text })
+      return true
+    } catch (err) {
+      if (err.name === 'AbortError') return true
+    }
+  }
+  const tab = window.open('about:blank', '_blank')
+  if (!tab) return false
+  tab.opener = null
+  tab.location.replace(share)
+  return true
 }

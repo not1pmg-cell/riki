@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIKI ZIP</title>
+<link rel="stylesheet" href="theme.css">
+<main>
+  <header><b>RIKI ZIP</b><span id="state">Tayyor</span></header>
+  <h1>Sayt fayllarini yig‘ish</h1>
+  <p>Faqat ruxsatingiz bor sahifada ishlating. Yig‘ishni boshlang, so‘ng sayt bo‘limlarini oching. Oldin yuklangan fayllar yetishmasa, sahifani yangilang.</p>
+  <div class="bar">
+    <button id="start">Yig‘ishni boshlash</button>
+    <button id="save" disabled>ZIPni saqlash</button>
+    <button id="clear" class="quiet">Tozalash</button>
+  </div>
+  <output id="count" aria-live="polite">0 fayl</output>
+  <p id="info"></p>
+  <details><summary>Fayllarni ko‘rish</summary><ol id="files"></ol></details>
+  <footer>Fayllar DevTools xotirasida turadi. Faqat shu sahifada yuklangan statik resurslar olinadi. Tashqi serverga hech narsa yuborilmaydi. DevTools’ni yopishdan oldin ZIPni saqlang va ulashishdan avval tarkibini tekshiring.</footer>
+</main>
+<script type="module" src="panel.js"></script>
+</html>

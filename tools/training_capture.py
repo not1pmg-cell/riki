@@ -27,7 +27,7 @@ VIEWPORTS = ((360, 800), (390, 844), (430, 932), (1280, 800))
 # Use the same hash router and controls as the deployed client.
 SCENES = {
     "home": ("", "PLAY HUB"), "playhub": ("play-hub", "Choose a dream gift"),
-    "race": ("race", "Gift Race"), "rocket": ("crash", "Rocket"),
+    "race": ("race", "Gift Race"), "rocket": ("crash", "Place bet"),
     "pvphub": ("pvp", "Winner takes all"), "pvp": ("pvp/classic", "Join the Battle"),
     "tvt": ("pvp/tvt", "Join Ice"), "upgrade": ("upgrade", "Choose Target"),
     "mines": ("mines", "Enter a bet amount"), "spins": ("spins", "Buy Features"),
@@ -59,7 +59,14 @@ def show(page, screen, check):
         page.get_by_role("button", name="Continue").first.wait_for(timeout=6500)
     if not check:
         return
-    if screen in ("pvp", "tvt", "rocket"):
+    if screen == "rocket":
+        page.get_by_test_id("button-place-bet").click(timeout=4000)
+        page.get_by_test_id("tab-bet-ton").click(timeout=3000)
+        page.get_by_test_id("input-bet-amount-dialog").wait_for(timeout=2000)
+        page.get_by_test_id("tab-bet-gifts").click()
+        page.get_by_test_id("button-close-bet-drawer").click()
+        page.locator("[data-rkt-card] img").first.wait_for(timeout=2000)
+    if screen in ("pvp", "tvt"):
         button = page.get_by_role("button", name="Gifts", exact=True).first
         if not button.is_enabled():
             raise RuntimeError("Gift selection unavailable")
@@ -108,8 +115,8 @@ def run(output, viewports, shots_only, screens=None, reference_states=False):
                                 return route.abort()
                             if screen in ("game-details", "winner") and url.endswith("/js/bridge.js"):
                                 response = route.fetch()
-                                body = response.text().replace("players: [], ice: [], fire: []",
-                                                               "players: [], ice: [], fire: [], hist: window.historyFixture")
+                                body = response.text().replace("const records = (await liveRead('pvp')).hist || []",
+                                                               "const records = window.historyFixture")
                                 return route.fulfill(response=response, body=body)
                             return route.continue_()
                         context.route("**/*", isolated)
