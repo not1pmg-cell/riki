@@ -1,0 +1,199 @@
+.rk {
+  padding: max(16px, var(--tg-content-safe-area-inset-top, 0px)) 16px 112px;
+  max-width: 500px;
+  margin: auto;
+  font: 15px/1.3 system-ui;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.rk header,
+.rk-row,
+.rk-field,
+.rk-history {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rk header {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.rk header a {
+  font-size: 32px;
+  color: white;
+  line-height: 32px;
+  padding-right: 16px;
+}
+.rk header span,
+.rk-field button,
+.rk-history span {
+  border-radius: 22px;
+  background: #29292d;
+  font-size: 14px;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+.rk-history {
+  height: 35px;
+  overflow: hidden;
+  justify-content: flex-start;
+  color: #a09daa;
+  font-size: 13px;
+}
+.rk-stage {
+  margin: 12px 0 18px;
+  min-height: 244px;
+  height: 37vh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top right, #6134af, transparent 72%), linear-gradient(160deg, #141432, #341853);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+}
+.rk-stage::before {
+  content: '';
+  position: absolute;
+  inset: -80px;
+  z-index: -1;
+  background-image: radial-gradient(#fff8 1px, transparent 1.8px), radial-gradient(#fff6 1px, transparent 1px);
+  background-size:
+    73px 73px,
+    37px 37px;
+  background-position:
+    0 0,
+    12px 12px;
+}
+.rk-stage.fly::before {
+  animation: rk-stars 1s linear infinite;
+}
+.rk-stage img {
+  position: absolute;
+  width: min(17vh, 145px);
+  bottom: 44%;
+  animation: rk-float 2s ease-in-out alternate infinite;
+}
+.rk-stage.fly img {
+  animation: rk-launch 1.25s ease-out both;
+}
+.rk-stage.crash img {
+  transform: translate(220%, -200%);
+  transition: transform 0.35s;
+}
+.rk-stage b {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+.rk-stage small {
+  color: #dbd0ff;
+  font-size: 15px;
+}
+.rk-stage.crash b,
+.rk p {
+  color: #ff7286;
+}
+.rk-stage progress {
+  height: 6px;
+  accent-color: #b489ff;
+}
+.rk form {
+  margin-bottom: 26px;
+}
+.rk-field {
+  border-radius: 16px;
+  background: #1e1e21;
+  padding: 10px 12px;
+  color: #aaa;
+}
+.rk-field input {
+  min-width: 0;
+  width: 100%;
+  color: white;
+  font-size: 18px;
+  background: transparent;
+  outline: none;
+}
+.rk-field button {
+  color: white;
+  background: #343439;
+}
+.rk-bet {
+  border-radius: 16px;
+  background: #8960ff;
+  width: 100%;
+  height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.rk button:disabled {
+  opacity: 0.52;
+}
+.rk-row {
+  height: 46px;
+  border-bottom: 1px solid #ffffff12;
+}
+.rk-row span:first-child {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes rk-stars {
+  to {
+    transform: translate(-73px, 73px);
+  }
+}
+@keyframes rk-float {
+  to {
+    transform: translateY(10px);
+  }
+}
+@keyframes rk-launch {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translate(36%, -9%) rotate(-10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk *,
+  .rk-stage::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.rk-avatar {
+  background: #464154;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  display: inline-grid;
+  place-items: center;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rk-stage.fly b {
+    animation: multiplierPulse 1.6s ease-in-out infinite;
+  }
+  .rk-stage.crash::after {
+    content: '';
+    position: absolute;
+    width: 8rem;
+    height: 8rem;
+    top: 10%;
+    border-radius: 100%;
+    background: radial-gradient(#ffcc77, #ff604567, transparent 68%);
+    animation: crashExplosion 0.6s ease-out forwards;
+  }
+}

@@ -10,81 +10,12 @@ const KEY = 'riki_lang';
 const q = new URLSearchParams(location.search);
 let lang = (q.get('lang') || '').toLowerCase();
 try { if (lang === 'uz' || lang === 'en') localStorage.setItem(KEY, lang); else lang = localStorage.getItem(KEY) || '' } catch (e) {}
-if (lang !== 'uz' && lang !== 'en') lang = 'en';   // standart — ingliz (original kabi); o'zbekcha faqat tanlanganda
+if (lang !== 'uz' && lang !== 'en') {
+  const tl = (((window.Telegram || {}).WebApp || {}).initDataUnsafe || {}).user;
+  lang = tl && /^uz/.test(tl.language_code || '') ? 'uz' : 'en';
+}
 
 const UZ = {
-  "Betting Open": "Tikish ochiq",
-  "Starting": "Boshlanmoqda",
-  "Final stretch": "So'nggi masofa",
-  "Photo finish": "Foto-finish",
-  "Finished": "Tugadi",
-  "bet": "tikdi",
-  "on": "→",
-  "players": "o'yinchi",
-  "Pot": "Fond",
-  "All bets": "Barcha tikishlar",
-  "Leader": "Yetakchi",
-  "winners": "g'olib",
-  "winner": "g'olib",
-  "next in": "keyingisi",
-  "Select a racer above": "Yuqoridan poygachini tanlang",
-  "Race in progress": "Poyga davom etmoqda",
-  "Bets open in": "Tikishlar ochiladi:",
-  "Bet on": "Tikish:",
-  "WINNER": "G'OLIB",
-  "ROUND": "RAUND",
-  "chance": "imkoniyat",
-  "Winners": "G'oliblar",
-  "Paid out": "To'landi",
-  "No winners this round": "Bu raundda g'olib yo'q",
-  "No bets yet": "Hali tikish yo'q",
-  "Send gifts or open boxes to get some": "Sovg'a yuboring yoki quti oching",
-  "Race history": "Poygalar tarixi",
-  "All races": "Barcha poygalar",
-  "My races": "Mening poygalarim",
-  "Winners of the last 100 races": "Oxirgi 100 poyga g'oliblari",
-  "No completed races yet": "Hali tugagan poyga yo'q",
-  "Finish order": "Marra tartibi",
-  "Lost": "Yutqazdi",
-  "Staked": "Tikilgan",
-  "Fairness": "Adolatlilik",
-  "Server seed is revealed after the race": "Server seed poygadan keyin ochiladi",
-  "Verified: the commitment and finishing order match.": "Tasdiqlandi: majburiyat va marra tartibi mos.",
-  "Verification failed": "Tekshiruv muvaffaqiyatsiz",
-  "Round": "Raund",
-  "Server seed": "Server seed",
-  "Config hash": "Config hash",
-  "Config": "Config",
-  "SHA-256 commits the seed and configuration before betting. HMAC-SHA256 with the round ID, config hash and an incrementing counter draws the finishing order using rejection sampling and the published weights. Verification runs on this device.": "SHA-256 seed va sozlamalarni tikishdan oldin qayd etadi. HMAC-SHA256 raund ID, config hash va o'suvchi hisoblagich bilan e'lon qilingan og'irliklar asosida (rejection sampling) marra tartibini chiqaradi. Tekshiruv shu qurilmada bajariladi.",
-  "How Race works": "Race qanday ishlaydi",
-  "Pick, bet, watch": "Tanlang, tiking, tomosha qiling",
-  "Pick a racer": "Poygachini tanlang",
-  "Higher multiplier means a lower chance to win": "Koeffitsiyent qancha yuqori bo'lsa, yutish imkoniyati shuncha past",
-  "Place your bet": "Tikishni qiling",
-  "Bet TON or gifts before the countdown ends": "Sanoq tugashidan oldin TON yoki sovg'a tiking",
-  "Watch the race": "Poygani tomosha qiling",
-  "The winner is decided by the published, verifiable weights": "G'olib e'lon qilingan, tekshirsa bo'ladigan og'irliklar bilan aniqlanadi",
-  "Multipliers & chances": "Koeffitsiyentlar va imkoniyatlar",
-  "Not enough balance": "Balans yetarli emas",
-  "Min bet is": "Minimal tikish",
-  "Max bet is": "Maksimal tikish",
-  "Round in progress": "Raund boshlangan",
-  'Add to Ice': "Ice'ga qo'shish",
-  'Add to Fire': "Fire'ga qo'shish",
-  'How referral works': "Taklif qanday ishlaydi",
-  'Got it': "Tushunarli",
-  'Share your referral link with friends.': "Taklif havolangizni do'stlaringizga yuboring.",
-  'Sell for': "Sotish",
-  'Waiting for players..': "O'yinchilar kutilmoqda..",
-  'WAITING': "KUTILMOQDA",
-  'Send gifts to': "Sovg'alarni yuboring:",
-  'our gift bot': "sovg'a botimizga",
-  'Use them in upgrades and games': "Ularni upgrade va o'yinlarda ishlating",
-  'TON amount': "TON miqdori",
-  'SELECT GIFTS TO UPGRADE': "UPGRADE UCHUN SOVG'A TANLANG",
-  'Waiting for Ice': "Ice kutilmoqda",
-  'Waiting for Fire': "Fire kutilmoqda",
-  'All': "Hammasi",
   // pastki menyu va sarlavha
   'Backpack': 'Ryukzak', 'Invite': 'Taklif', 'Home': 'Asosiy', 'Leaderboard': 'Reyting', 'Earn': 'Ishlash',
   'Your balance': 'Balansingiz', 'Deposit': 'Depozit', 'Live': 'Jonli',
@@ -105,7 +36,7 @@ const UZ = {
   'Promo codes are posted in our channel and giveaways.': "Promo-kodlar kanalimiz va giveaway'larda e'lon qilinadi.",
   // rocket
   'Place bet': 'Tikish', 'Place Bet': 'Tikish', 'Waiting': 'Kutilmoqda', 'Cash Out': 'Pulni olish', 'Cash out': 'Pulni olish',
-  'Cancel Bet': 'Tikishni bekor qilish', 'No players yet': "Hali o'yinchi yo'q", 'Wait for next round': 'Keyingi raundni kuting', 'No Players Yet': "Hali o'yinchi yo'q", 'Waiting for next round...': 'Keyingi raund kutilmoqda...',
+  'Cancel Bet': 'Tikishni bekor qilish', 'No Players Yet': "Hali o'yinchi yo'q", 'Waiting for next round...': 'Keyingi raund kutilmoqda...',
   'Available Balance': 'Mavjud balans', 'Bet Amount': 'Tikish summasi', 'Auto cashout': 'Avto olish', 'Rocket Reward!': 'Rocket yutug\'i!',
   'Place bet in rocket': "Rocket'da tikish", 'Sell': 'Sotish', 'Keep': 'Saqlash',
   // PvP / TvT
@@ -155,7 +86,6 @@ const UZ = {
   // depozit
   'Top Up': "To'ldirish", 'Connect Wallet': 'Hamyonni ulash', 'Other Crypto': 'Boshqa kripto',
   'No drops yet — be the first!': "Hali yutuq yo'q — birinchi bo'ling!", 'Loading live drops...': 'Jonli yutuqlar yuklanmoqda...', 'To': 'Keyingi:',
-  'Recipient': 'Qabul qiluvchi', 'Username or ID': 'Username yoki ID', 'Transfer': "O'tkazma", 'User not found': 'Foydalanuvchi topilmadi', 'Insufficient balance': 'Balans yetarli emas', 'Withdraw request sent': "Yechib olish so'rovi yuborildi",
   'Server is not connected': 'Server ulanmagan', 'Connecting to server…': 'Serverga ulanmoqda…', 'Retry': 'Qayta urinish'
 };
 const RX = [   // o'zgaruvchan matnlar
@@ -169,8 +99,6 @@ const RX = [   // o'zgaruvchan matnlar
   [/^To (.*) Level$/, (m, x) => `${x} darajasigacha`],
   [/^(.*) left$/, (m, x) => `${x} qoldi`],
   [/^Win up to (\d+)x$/, (m, n) => `${n}x gacha yuting`],
-  [/^Send ([\d.,]+) (\w+)$/, (m, v, c) => `${v} ${c} yuborish`],
-  [/^Send \((\d+)\) - (.*)$/, (m, n, v) => `Yuborish (${n}) - ${v}`],
   [/^(\S+) Box$/, (m, x) => `${x} qutisi`],
   [/^(\S+) Turnover$/, (m, x) => `${x} aylanma`],
   [/^(\w+) Level$/, (m, x) => `${x} darajasi`]

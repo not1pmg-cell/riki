@@ -10,8 +10,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = {"assets", "css", "js"}
-EXT = {".js", ".css", ".json", ".png", ".webp", ".svg", ".jpg", ".jpeg", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".tgs", ".mp4", ".webm", ".mp3", ".ogg", ".wav"}
+PUBLIC = {"assets", "vendor", "js"}
+EXT = {".mjs", ".js", ".css", ".json", ".png", ".webp", ".svg", ".jpg", ".jpeg", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".tgs", ".mp4", ".webm", ".mp3", ".ogg", ".wav"}
 CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'"
 
 
@@ -20,7 +20,7 @@ def public_file(root, path):
     if "\\" in raw or "\x00" in raw or any(part.startswith(".") for part in raw.split("/") if part):
         return None
     relative = Path(raw.lstrip("/") or "index.html")
-    if relative.as_posix() not in {"index.html", "catalog.json", "icon.png"}:
+    if relative.as_posix() not in {"index.html", "catalog.json", "boxes.json", "icon.png"}:
         if len(relative.parts) < 2 or relative.parts[0] not in PUBLIC or relative.suffix.lower() not in EXT:
             return None
     candidate = root / relative

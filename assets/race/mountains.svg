@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="420" height="65" viewBox="0 0 420 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Scene &#226;&#128;&#148; Mountains" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M420 0H0V65H420V0Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_2" opacity="0.45" d="M330 44C341.046 44 350 35.0457 350 24C350 12.9543 341.046 4 330 4C318.954 4 310 12.9543 310 24C310 35.0457 318.954 44 330 44Z" fill="#FFF0C8"/>
+<path id="Vector_4" d="M0 65V40L40 18L70 40L110 24L150 50L190 28L240 56L280 34L330 52L380 30L420 48V65H0Z" fill="#8493D4"/>
+<path id="Vector_5" d="M0 65V50L60 26L100 46L140 30L200 58L250 36L310 60L360 32L420 56V65H0Z" fill="#5C6DB6"/>
+<path id="Vector_6" opacity="0.95" d="M60 26L52 34L58 32L62 36L68 32L60 26Z" fill="white"/>
+<path id="Vector_7" opacity="0.95" d="M140 30L132 38L138 36L144 40L148 36L140 30Z" fill="white"/>
+<path id="Vector_8" opacity="0.95" d="M250 36L243 43L249 41L254 45L258 41L250 36Z" fill="white"/>
+<path id="Vector_9" opacity="0.95" d="M360 32L352 40L358 38L364 42L368 38L360 32Z" fill="white"/>
+<path id="Vector_10" d="M0 65V58L50 46L120 60L190 48L270 62L340 50L420 60V65H0Z" fill="#3A4A92"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="0" y1="0" x2="0" y2="65" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6684E6"/>
+<stop offset="1" stop-color="#F8CFE0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.42"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_4">
+<rect width="420" height="65" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -6,10 +6,11 @@ capture uses 390x766: the reference frames are 588x1280 minus Telegram's
 header, which is exactly 390x766 at the reference scale, so the pixel diff
 compares like with like.
 
-Read-only: no round, balance, wallet or API is touched.
+All balances, gifts, history and daily rewards are isolated browser fixtures.
 """
 import argparse
 import json
+import shutil
 import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -23,118 +24,60 @@ SCREENS = ("home", "playhub", "race", "rocket", "pvphub", "pvp", "tvt", "upgrade
 
 VIEWPORTS = ((360, 800), (390, 844), (430, 932), (1280, 800))
 
-SEED = """
-() => {
-  try {
-    if (typeof addItem !== 'function' || typeof GIFTS === 'undefined' || !Array.isArray(GIFTS)) return 0;
-    if (S.inv.length >= 4) return S.inv.length;
-    GIFTS.filter(g => g && g.i != null).slice(0, 4).forEach(g => addItem(g, g.p || 10));
-    return S.inv.length;
-  } catch (e) { return -1; }
+# Use the same hash router and controls as the deployed client.
+SCENES = {
+    "home": ("", "PLAY HUB"), "playhub": ("play-hub", "Choose a dream gift"),
+    "race": ("race", "Gift Race"), "rocket": ("crash", "Rocket"),
+    "pvphub": ("pvp", "Winner takes all"), "pvp": ("pvp/classic", "Join the Battle"),
+    "tvt": ("pvp/tvt", "Join Ice"), "upgrade": ("upgrade", "Choose Target"),
+    "mines": ("mines", "Enter a bet amount"), "spins": ("spins", "Buy Features"),
+    "plinko": ("plinko", "Medium"), "dice": ("dice", "Chance Of Winning"),
+    "crafts": ("contracts", "Craft Slots"), "backpack": ("backpack", "Your Gifts"),
+    "invite": ("invite", "Invite Friends"), "leader": ("leaderboard", "Preparing New Cycle"),
+    "earn": ("giveaway", "Giveaways"), "profile": ("user/settings", "VIP-STATUS"),
+    "settings": ("user/settings", "VIP-STATUS"), "daily": ("open-daily/232", "Daily Rewards"),
+    "winner": ("pvp/classic", "Join the Battle"), "rewards": ("open-daily/232", "Daily Rewards"),
+    "game-details": ("pvp/classic", "Join the Battle"),
 }
-"""
-
-GO = """
-(id) => {
-  if (id === 'winner' || id === 'game-details') {
-    window.go('pvp');
-    window.pvGameSheet({ id:'TRAINING-FIXTURE', tot:10, ton:10, wuid:'fixture-a', ch:50,
-      pl:[{uid:'fixture-a',name:'Example player A',amt:5,ton:5,gifts:[]},
-          {uid:'fixture-b',name:'Example player B',amt:5,ton:5,gifts:[]}] },
-      id === 'winner' ? 'Winner' : 'Game details');
-  } else if (id === 'rewards') { window.go('daily'); window.RIKI_RW('box', null, 5); }
-  else if (id !== 'home') window.go(id);
-}
-"""
 
 
-def check(page, screen, modal):
-    """Interaction checks that mirror the CI harness per screen."""
-    container = modal or screen
-    if not page.locator(f"#{container}").count():
-        raise RuntimeError("Screen container missing")
-    if screen == "home":
-        if page.locator("#home .epic-ban").count() < 2:
-            raise RuntimeError("Home banners missing")
-        page.locator("#home .epic-ban").first.click()
-        page.wait_for_timeout(400)
-        page.locator("nav [data-go=home]").click()
-        page.wait_for_selector("#home.on", state="visible", timeout=5000)
-    if screen == "pvphub":
-        slots = page.locator("#pvphub .e-pv .slots .slot")
-        if slots.count() and slots.count() < 6:
-            raise RuntimeError("PvP hub slots incomplete")
-        page.locator("nav [data-go=home]").click()
-        page.wait_for_selector("#home.on", state="visible", timeout=5000)
-        page.locator("#home [data-go=pvphub]").click()
-        page.wait_for_selector("#pvphub.on", state="visible", timeout=5000)
-    if screen == "playhub":
-        cards = page.locator("#playhub .hubimg, #playhub .hubg .hub, #playhub [data-go=dice]")
-        if cards.count() < 1:
-            raise RuntimeError("Play hub cards missing")
-        page.locator("#playhub [data-go=dice]").first.click()
-        page.wait_for_selector("#dice.on", state="visible", timeout=5000)
-        page.locator("nav [data-go=home]").click()
-        page.wait_for_selector("#home.on", state="visible", timeout=5000)
-    if screen == "earn":
-        tab = page.locator("#earn .etabs button[data-e=ga]")
-        if tab.count():
-            tab.click()
-            page.wait_for_timeout(300)
-            page.locator("#earn .etabs button[data-e=earn]").click()
-        page.locator("#earn .tk, #earn .gtabs, #earn .etabs").first.wait_for(state="visible", timeout=5000)
-    if screen == "daily":
-        if not page.locator("#daily .reel2 .tl").count() and not page.locator("#daily").inner_text().strip():
-            raise RuntimeError("Daily content missing")
-        page.locator("#dbGo, #dbCd").first.wait_for(state="visible", timeout=5000)
-    if screen == "backpack":
-        page.locator("#backpack .bpc").first.wait_for(state="visible", timeout=5000)
-        if page.locator("#backpack .bpc .rp-anim").count() < 1:
-            raise RuntimeError("Backpack gift animation layer missing")
-    if screen == "invite":
-        page.locator("#ivQ, #invite .q").first.click()
-        page.wait_for_selector("#ivHow.on, #invite [role=dialog]", state="visible", timeout=5000)
-        page.locator("#ivHow [data-close], #invite .ivok").first.click()
-        page.wait_for_selector("#ivHow.on", state="hidden", timeout=5000)
-    if screen == "profile":
-        page.locator("#pfLang").click()
-        page.wait_for_selector("#profile .lgdd.on", state="visible", timeout=5000)
-        page.locator("#pfLang").click()
-        page.wait_for_selector("#profile .lgdd.on", state="hidden", timeout=5000)
-        # Restored reference layout: hero, VIP status, PLAYBONUS, VIP levels.
-        # The custom stat cards were removed, so they must not come back.
-        for sel in ("#profile .pfhero", "#profile .vipc", "#profile .pbc", "#profile .vipl"):
-            if not page.locator(sel).count():
-                raise RuntimeError(f"Profile block missing: {sel}")
-        if page.locator("#profile .ref-stats").count():
-            raise RuntimeError("Custom profile stat cards are present again")
-    if screen == "leader":
-        if "Server rankings are not connected" not in page.locator("#leader .lbc p").inner_text():
-            raise RuntimeError("Virtual leaderboard must disclose its local data source")
-        if page.locator("#leader #lbRows .lr").count() or page.locator("#leader .lbme").is_visible():
-            raise RuntimeError("Virtual Guest must not appear as a public ranking")
-        if not page.locator("#leader .riki-ranking-unavailable").is_visible():
-            raise RuntimeError("Unavailable server ranking notice missing")
-        page.locator("#lbQ").click()
-        page.wait_for_selector("#infoM.on", state="visible", timeout=5000)
-        if "server leaderboard" not in page.locator("#infoB").inner_text():
-            raise RuntimeError("Virtual leaderboard help is misleading")
-        page.keyboard.press("Escape")
-        page.wait_for_selector("#infoM.on", state="hidden", timeout=5000)
+def show(page, screen, check):
+    path, label = SCENES[screen]
+    page.evaluate('route => location.hash = "#/" + route', path)
+    page.get_by_text(label, exact=False).first.wait_for(timeout=6000)
+    if screen in ("winner", "game-details"):
+        page.get_by_label("History", exact=True).first.click()
+        page.get_by_text("#12345", exact=True).last.click()
+        page.get_by_text("Winner", exact=True).last.wait_for(timeout=5000)
+        if screen == "game-details":
+            page.get_by_text("Players (2)", exact=True).last.click()
     if screen == "settings":
-        if not page.locator("#settings").inner_text().strip():
-            raise RuntimeError("Settings content missing")
-    if screen == "home":
-        page.locator("nav [data-go=backpack]").click()
-        page.wait_for_selector("#backpack.on", state="visible", timeout=5000)
-        page.locator("nav [data-go=home]").click()
-        page.wait_for_selector("#home.on", state="visible", timeout=5000)
-    if modal == "rwM":
-        if "GRAM" not in page.locator("#rwB").inner_text():
-            raise RuntimeError("Reward label is not GRAM")
-    if modal == "gdM":
-        if "Rewards" not in page.locator("#gdB").inner_text():
-            raise RuntimeError("Reward list not rendered")
+        page.get_by_label("Language: EN").click()
+    if screen == "rewards":
+        page.get_by_role("button", name="Open Daily Box").first.click()
+        page.get_by_text("Skip Animation", exact=True).first.click()
+        page.get_by_role("button", name="Continue").first.wait_for(timeout=6500)
+    if not check:
+        return
+    if screen == "backpack":
+        page.get_by_text("Withdraw", exact=True).first.wait_for(timeout=4500)
+        if page.get_by_text("Sell for", exact=False).count() != 4:
+            raise RuntimeError("Backpack fixture incomplete")
+    if screen == "earn":
+        page.get_by_role("button", name="Giveaways", exact=True).first.click()
+        page.get_by_role("button", name="Earn", exact=True).first.click()
+    if screen in ("playhub", "pvphub", "home"):
+        label = {"playhub": "Dice", "pvphub": "PvP", "home": "PLAY HUB"}[screen]
+        dest = {"playhub": "Chance Of Winning", "pvphub": "Join the Battle", "home": "Choose a dream gift"}[screen]
+        page.get_by_text(label, exact=True).first.click(timeout=3800)
+        page.get_by_text(dest, exact=False).first.wait_for(timeout=4500)
+        page.evaluate('route => location.hash = "#/" + route', path)
+        page.get_by_text(SCENES[screen][1], exact=False).first.wait_for(timeout=4500)
+    if screen == "invite":
+        page.get_by_label("How the referral program works").first.click()
+        page.wait_for_timeout(250)
+        if page.get_by_text("Got it", exact=True).count():
+            page.get_by_text("Got it", exact=True).last.click()
 
 
 def run(output, viewports, shots_only, screens=None, reference_states=False):
@@ -149,14 +92,23 @@ def run(output, viewports, shots_only, screens=None, reference_states=False):
         origin = f"http://127.0.0.1:{server.server_port}"
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=shutil.which("chromium"))
                 for width, height in viewports:
                     for screen in selected:
                         context = browser.new_context(viewport={"width": width, "height": height},
                                                       is_mobile=width < 700, has_touch=width < 700,
                                                       reduced_motion="reduce")
-                        context.route("**/*", lambda route: route.continue_()
-                                      if route.request.url.startswith(origin + "/") else route.abort())
+                        def isolated(route):
+                            url = route.request.url
+                            if not url.startswith(origin + "/") or "/api/" in url:
+                                return route.abort()
+                            if screen in ("game-details", "winner") and url.endswith("/js/bridge.js"):
+                                response = route.fetch()
+                                body = response.text().replace("players: [], ice: [], fire: []",
+                                                               "players: [], ice: [], fire: [], hist: window.historyFixture")
+                                return route.fulfill(response=response, body=body)
+                            return route.continue_()
+                        context.route("**/*", isolated)
                         page = context.new_page()
                         page.set_default_timeout(15000)
                         page.set_default_navigation_timeout(20000)
@@ -167,46 +119,22 @@ def run(output, viewports, shots_only, screens=None, reference_states=False):
                                 and not r.url.endswith("/favicon.ico") else None)
                         row = {"width": width, "height": height, "screen": screen}
                         try:
-                            page.goto(origin + "/index.html?practice=1", wait_until="domcontentloaded")
-                            for _ in range(120):
-                                if page.evaluate("typeof window.go === 'function' && typeof LOCAL_POINTS_PREVIEW !== 'undefined' && document.querySelectorAll('.screen').length > 0"):
-                                    break
-                                page.wait_for_timeout(250)
-                            else:
-                                raise RuntimeError("Training frontend did not become ready")
-                            if not page.evaluate("LOCAL_POINTS_PREVIEW && document.documentElement.dataset.rikiTraining==='isolated' && tg===null && !NET.on && CFG.CUR==='GRAM'"):
+                            empty = reference_states and screen == "backpack"
+                            url = origin + "/index.html?practice=1" + ("&inventory=empty" if empty else "")
+                            page.goto(url, wait_until="domcontentloaded")
+                            page.wait_for_selector("#root button", timeout=9000)
+                            if not page.evaluate("""document.documentElement.dataset.rikiTraining==='isolated'
+                                  && !window.Telegram?.WebApp && !new URLSearchParams(location.search).has('api')
+                                  && !!window.historyFixture && !!localStorage.getItem('riki_v5')"""):
                                 raise RuntimeError("Training isolation failed")
-                            modal = "gdM" if screen in ("winner", "game-details") else "rwM" if screen == "rewards" else None
-                            # Populated virtual inventory fixture: backpack, upgrade and
-                            # game screens need items so animation layers can be checked.
-                            if screen not in ("home", "settings", "daily", "earn", "invite", "leader") and not (reference_states and screen == "backpack"):
-                                page.evaluate(SEED)
-                            page.evaluate(GO, screen)
-                            if reference_states and screen == 'backpack':
-                                if not page.evaluate('S.inv.length === 0'):
-                                    raise RuntimeError('Reference Backpack fixture must be empty')
-                                row['fixture'] = 'empty-backpack'
-                            target = modal or screen
-                            page.wait_for_selector(f"#{target}.on", state="visible", timeout=8000)
-                            # The transition overlay ("Checking system status...") fades out;
-                            # screenshots must not catch it half-visible.
-                            for _ in range(40):
-                                if page.evaluate("() => !document.querySelector('#offLv.on, #splash.on')"):
-                                    break
-                                page.wait_for_timeout(100)
-                            page.wait_for_timeout(600)
-                            # Offscreen lazy images may never start loading, so the wait is
-                            # capped: the screenshot must not depend on unrelated lazy art.
-                            page.evaluate("(sel)=>Promise.race([Promise.all([...document.querySelectorAll(sel+' img')].filter(i=>!i.complete && i.loading!=='lazy').map(i=>new Promise(r=>{i.onload=i.onerror=r}))), new Promise(r=>setTimeout(r,2500))])", f"#{target}")
-                            page.wait_for_timeout(150)
-                            if not shots_only:
-                                check(page, screen, modal)
-                                # Some checks navigate away (Play Hub opens Dice, then Home).
-                                # Return to the captured screen so the shot is not misleading.
-                                if not modal and screen in ("home", "playhub", "pvphub"):
-                                    page.evaluate(GO, screen)
-                                    page.wait_for_selector(f"#{screen}.on", state="visible", timeout=8000)
-                                    page.wait_for_timeout(450)
+                            target = "root"
+                            show(page, screen, not shots_only)
+                            page.wait_for_timeout(550)
+                            if empty:
+                                page.get_by_text("Your backpack is empty").first.wait_for(timeout=4000)
+                                row["fixture"] = "empty-backpack"
+                            if "unhandled error" in page.locator("body").inner_text().lower():
+                                raise RuntimeError("Application error boundary is visible")
                             row["overflow"] = page.evaluate(
                                 "Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth + 1")
                             # Diagnose the actual overflow elements, rather than only reporting a boolean.

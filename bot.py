@@ -80,7 +80,7 @@ def load_env(path: str = ".env") -> None:
 load_env()
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://USERNAME.github.io/riki/")
-BOT_VERSION = "2026.11.06-b"   # loglarda ko'rinadi — serverda qaysi versiya ishlayotganini tekshirish uchun
+BOT_VERSION = "2026.12.13"   # loglarda ko'rinadi — serverda qaysi versiya ishlayotganini tekshirish uchun
 BRAND = os.getenv("BRAND", "")
 MENU_TEXT = os.getenv("MENU_TEXT", "off")   # pastdagi "Play" tugmasi o'chiq (foydalanuvchi so'rovi)
 CHANNEL_URL = os.getenv("CHANNEL_URL", "")
@@ -280,10 +280,12 @@ from admin_i18n import LANG, t, ty, loc   # noqa: E402
 from wallet import Wallet, WalletError, to_t   # noqa: E402
 
 W = Wallet(DB_FILE)   # balans va sovg'alar — faqat serverda
+from race import Race
 from games import Games, Catalog   # noqa: E402
 
 CATALOG = Catalog(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json"))
 G = Games(W, CATALOG, rtp_fn=lambda: cfg("rtp"), off_fn=lambda: cfg("off"))
+RACE = Race(G)
 from tasks import Tasks   # noqa: E402
 TK = Tasks(W, cfg)   # Earn vazifalari va ticketlar — faqat serverda   # o'yin natijalari — faqat serverda
 
@@ -700,6 +702,8 @@ async def h_ping(request: web.Request) -> web.Response:
     return ok({"ok": True, "admin": is_admin(user), "id": user.get("id"), "subs": subs_public(miss), "wallet": wallet_out(uid),
                "legacyInv": not (W.user(int(uid)) or {}).get("legacy"),
                "ref": {"pct": float(cfg("ref_pct")), "tix": float(cfg("ref_tix")), "day": float(cfg("ref_tix_day")),
+                       "today": TK.tix_today(int(uid), "ref:"),
+                       "total": W.db.execute("SELECT COALESCE(SUM(delta),0) FROM tlog WHERE uid=? AND reason LIKE 'ref:%' AND delta>0", (int(uid),)).fetchone()[0],
                        "earn": store.d["users"].get(uid, {}).get("ref_earn", 0)}, **client_state(uid)})
 
 
@@ -741,6 +745,14 @@ async def h_stats(request: web.Request) -> web.Response:
         u["bal"] = st["bal"]; u["inv"] = len(st["inv"]); u["invv"] = round(sum(x["v"] for x in st["inv"]), 2)
         store.save()
     return ok({**client_state(uid), "wallet": wallet_out(uid, full=False)})
+
+
+async def h_referrals(request: web.Request) -> web.Response:
+    uid = int(auth_user(request)["id"])
+    offset = max(0, int(request.query.get("page", "1")) - 1) * 20
+    rows = [{"firstName": u.get("name") or "Player", "photoUrl": u.get("photo", ""),
+             "earned": u.get("ref_paid", 0)} for u in store.d["users"].values() if u.get("ref_by") == uid]
+    return ok({"referrals": rows[offset:offset+20], "total": len(rows), "offset": offset, "limit": 20})
 
 
 async def h_leaderboard(request: web.Request) -> web.Response:
@@ -833,11 +845,13 @@ def _ids(b): return [str(x) for x in (b.get("items") or [])][:20]
 
 
 GAME_API = {
+    "race": RACE.bet,
+    "mines/cancel": lambda uid, b: G.mines_cancel(uid),
     "dice": lambda uid, b: G.dice(uid, _amt(b), _ids(b), bool(b.get("over", True)), float(b.get("t", 50))),
     "mines/start": lambda uid, b: G.mines_start(uid, _amt(b), _ids(b), int(b.get("n", 3))),
     "mines/pick": lambda uid, b: G.mines_pick(uid, int(b.get("i", -1))),
     "mines/cashout": lambda uid, b: G.mines_cashout(uid),
-    "plinko": lambda uid, b: G.plinko(uid, _amt(b), str(b.get("d", "med"))),
+    "plinko": lambda uid, b: G.plinko(uid, _amt(b), str(b.get("d", "med")), _ids(b)),
     "spins": lambda uid, b: G.spins(uid, float(b.get("bet", 0.2)), bool(b.get("dc")), bool(b.get("buy"))),
     "upgrade": lambda uid, b: G.upgrade(uid, _amt(b), _ids(b), str(b.get("to", "")), str(b.get("m", "") or ""), b.get("v")),
     "crafts": lambda uid, b: G.crafts(uid, _ids(b), str(b.get("mode", "normal"))),
@@ -851,7 +865,15 @@ async def h_game(request: web.Request) -> web.Response:
     fn = GAME_API.get(g)
     if not fn:
         return web.json_response({"error": "unknown game"}, status=404)
-    return await _game_call(request, fn, bet=g not in ("mines/pick", "mines/cashout", "daily"))
+    return await _game_call(request, fn, bet=g not in ("mines/pick", "mines/cashout", "mines/cancel", "daily"))
+
+
+async def h_race(request: web.Request) -> web.Response:
+    user = auth_user(request)
+    try:
+        return ok(RACE.snapshot(int(user["id"]), request.query.get("round")))
+    except (WalletError, ValueError, OverflowError):
+        return web.json_response({"error": "Unknown race"}, status=404)
 
 
 async def h_game_state(request: web.Request) -> web.Response:
@@ -1138,6 +1160,7 @@ async def credit_deposit(uid: str, amount: float, src: str, note: str = "") -> N
         if bonus > 0:
             push_reward(str(ref), {"kind": "gram", "p": bonus, "from": f"Referral {fg(pct)}%", "src": "ref"})
             r = store.d["users"].setdefault(str(ref), {"points": 0, "pvp": 0})
+            u["ref_paid"] = round(u.get("ref_paid", 0) + bonus, 2)
             r["ref_earn"] = round(r.get("ref_earn", 0) + bonus, 2)
         store.save()
     log.info("DEPOZIT %s: +%s TON (%s %s)", uid, amount, src, note)
@@ -1488,7 +1511,7 @@ def bots_join(lst: list, want: int, chance: float) -> None:
         if b["amt"] < cfg("bot_max"):
             add_stake(lst, b, bot_amt(cfg("bot_max") - b["amt"]), [], True)
 # ---- Epic uslubidagi asosiy botlar: PvP'da 1 ta NFT, TvT'da Ice va Fire 3–4 tadan NFT (jamoalar teng-ma-teng)
-# avatar ilovada chiziladi (robotlar, js/pvptvt2.js BOTAV) — shuning uchun photo bo'sh
+# avatar ilovada chiziladi — shuning uchun photo bo'sh
 PVP_BOT_NFT_MAX = 20.0   # PvP uy botining NFT narxi chegarasi (TON)
 HOUSE_PVP = {"uid": -30, "name": "PvP", "photo": ""}   # videodagidek: "PvP" + BOT
 HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": ""}
@@ -1931,6 +1954,7 @@ def settle_tvt(R: dict) -> None:
 async def live_loop() -> None:
     while True:
         try:
+            RACE.settle()
             async with live_lock:
                 t = now_ms()
                 for g in ("roulette", "pvp"):
@@ -2097,6 +2121,8 @@ async def h_live_bet(request: web.Request) -> web.Response:
     wallet_user(user, str(user["id"]))
     async with live_lock:
         R = LIVE[g]
+        if g == "rocket" and b.get("roundId", R["id"]) != R["id"]:
+            return web.json_response({"error": "Round closed"}, status=409)
         if R["phase"] != "wait" or (g != "rocket" and R.get("endAt") and now_ms() > R["endAt"] - 500):
             return web.json_response({"error": "Round in progress"}, status=409)
         if g == "rocket" and any(x["uid"] == who["uid"] for x in R["bets"]):
@@ -2137,7 +2163,7 @@ async def h_live_bet(request: web.Request) -> web.Response:
         if g == "rocket":
             amt = round(ton + sum(x["p"] for x in gifts), 2)
             auto = float(b.get("auto", 0) or 0)
-            R["bets"].append({**who, "amt": amt, "auto": round(auto, 2) if auto >= 1.01 else 0, "out": 0, "gift": bool(gifts)})
+            R["bets"].append({**who, "amt": amt, "key": key, "auto": round(auto, 2) if auto >= 1.01 else 0, "out": 0, "gift": bool(gifts)})
         elif g == "tvt":
             add_stake(R[b.get("team")], who, ton, gifts)
         elif g == "race":
@@ -2163,20 +2189,26 @@ async def h_race_round(request: web.Request) -> web.Response:
 
 async def h_live_cancel(request: web.Request) -> web.Response:
     user = auth_user(request)
+    body = await request.json() if request.can_read_body else {}
     async with live_lock:
         R = LIVE["rocket"]
+        if body.get("roundId", R["id"]) != R["id"]:
+            return web.json_response({"error": "Round closed"}, status=409)
         b = next((x for x in R["bets"] if x["uid"] == int(user["id"])), None)
         if not b or R["phase"] != "wait" or b["gift"]:
             return web.json_response({"error": "Can't cancel"}, status=409)
         R["bets"].remove(b)
-        r = W.credit(int(user["id"]), b["amt"], "refund", "Rocket bet cancelled", "rocket", idem=f"rkc:{R['id']}:{user['id']}")
+        r = W.credit(int(user["id"]), b["amt"], "refund", "Rocket bet cancelled", "rocket", idem="rkc:" + b["key"])
         return ok({"ok": True, "amt": b["amt"], "bal": r["bal"]})
 
 
 async def h_live_cashout(request: web.Request) -> web.Response:
     user = auth_user(request)
+    body = await request.json() if request.can_read_body else {}
     async with live_lock:
         R = LIVE["rocket"]
+        if body.get("roundId", R["id"]) != R["id"]:
+            return web.json_response({"error": "Round closed"}, status=409)
         b = next((x for x in R["bets"] if x["uid"] == int(user["id"])), None)
         if not b:
             return web.json_response({"error": "No bet"}, status=404)
@@ -2221,6 +2253,7 @@ def make_app() -> web.Application:
     r.add_get("/api/ping", h_ping)
     r.add_post("/api/stats", h_stats)
     r.add_get("/api/leaderboard", h_leaderboard)
+    r.add_get("/api/referrals", h_referrals)
     r.add_get("/api/feed", h_feed_get)
     r.add_post("/api/feed", h_feed_post)
     r.add_get("/api/giveaways", h_ga_list)
@@ -2247,6 +2280,7 @@ def make_app() -> web.Application:
     r.add_post("/api/wallet/op", h_wallet_op)
     r.add_post("/api/wallet/legacy", h_wallet_legacy)
     r.add_get("/api/catalog", h_catalog)
+    r.add_get("/api/race", h_race)
     r.add_get("/api/game/state", h_game_state)
     r.add_get("/api/game/odds", h_game_odds)
     r.add_get("/api/game/history", h_game_hist)
@@ -2262,7 +2296,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261207-reference-nav"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261213-epic"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:
@@ -3680,7 +3714,7 @@ async def on_startup(bot: Bot) -> None:
 
 # ================================================================ ADMIN PANEL v2 — foydalanuvchilar, balans, tranzaksiyalar, reyting, o'yinlar, e'lonlar, audit, rollar
 START_TS = time.time()
-GAME_NAMES = ["dice", "mines", "plinko", "spins", "upgrade", "crafts", "cases", "daily", "rocket", "pvp", "tvt", "roulette"]
+GAME_NAMES = ["race", "dice", "mines", "plinko", "spins", "upgrade", "crafts", "cases", "daily", "rocket", "pvp", "tvt", "roulette"]
 PER_MS = {"day": 86400_000, "week": 7 * 86400_000, "month": 30 * 86400_000, "all": 0}
 TX_TYPES = ["all", "deposit", "withdraw", "bet", "win", "admin", "bonus", "sell", "transfer_in", "transfer_out", "refund"]
 

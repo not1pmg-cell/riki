@@ -1,9 +1,7 @@
-# Reference ZIP integration status
+# EpicGift integration
 
-- 52 reference assets are already in `reference_files/assets/` and match the supplied readable-text ZIP byte for byte (Git blob SHA-1 verification).
-- Static inspection finds 58 distinct direct relative JS references absent from the ZIP. All 58 already exist as nonempty files in the repository's `assets/` directory. All 52 reference copies also have identical Git blob SHAs in `assets/`. The direct references are present; transitive dependency closure and runtime integration remain unverified.
-- Reference code remains separate from the active application. No production bundle is executed or substituted for RIKI's HTML/JS, and no account, wallet or payment isolation is changed.
-- The canvas renderer experiment caused a regression: workflow run 48348076573 captured and passed 88/92 checks; the four populated Backpack screens timed out. Restore the previously passing SVG renderer and retain local-only isolation. The new result requires a fresh browser run.
-- Run `python3 tools/audit_reference_imports.py` for a repeatable, read-only dependency and byte-equality check.
-- Previous pixel audit compared 19/20 reference pairs; screen states were not verified as identical. The audit must not be treated as a parity certification.
-- Full visual parity and runtime integration have not been established.
+The active entry point is `assets/riki.js`. It uses the supplied EpicGift web client, RIKI's bot and a local browser demo. The second archive supplies gift animations, avatar and icon components and responsive styles. The two entry points use different dependencies and services. Loading the second application as well would start a second set of account and wallet clients.
+
+All 52 files from the second archive are preserved byte for byte in `reference_files/assets` and `assets`. Run `python3 tools/audit_reference_imports.py` to check those copies and their 58 direct dependencies. The secondary bundle references a nested chunk called `engine-BbJ1_0HW.js` absent from both archives. The active client does not import that chunk.
+
+Run `python3 tools/training_capture.py --viewports 360x800,390x844,430x932,1280x800` with Playwright and Chromium installed to exercise the application in an isolated local browser. Inventory and game history fixtures exist only on the test server. Screenshots include time-dependent animation and user-specific content, so a successful run does not certify pixel equality.

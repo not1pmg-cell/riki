@@ -15,7 +15,7 @@ mkdir -p "$APP/backup"
 [ -f "$APP/riki_data.json" ] && cp "$APP/riki_data.json" "$APP/backup/riki_data-$STAMP.json"
 cp "$APP/bot.py" "$APP/backup/bot-$STAMP.py" 2>/dev/null || true
 # faqat kod fayllari — .env va riki_data.json ga tegilmaydi
-cp "$SRC/bot.py" "$SRC/requirements.txt" "$SRC/.env.example" "$APP/"
+cp "$SRC"/{bot.py,games.py,wallet.py,race.py,tasks.py,admin_i18n.py,boxes.json,catalog.json,upgrade-models.json,requirements.txt,.env.example} "$APP/"
 cp -r "$SRC/deploy" "$APP/"
 "$APP/venv/bin/pip" install -q -r "$APP/requirements.txt"
 chown -R riki:riki "$APP"

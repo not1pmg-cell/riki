@@ -3,3 +3,14 @@ __pycache__/
 visual-audit*/
 visual-results*/
 dist-sim/
+.env
+*.sqlite*
+*.db*
+riki_data*.json*
+venv/
+node_modules/
+backups/
+backup/
+*.pyc
+.env.*
+!.env.example

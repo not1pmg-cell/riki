@@ -1,0 +1,82 @@
+[
+  {
+    "n": "Surge Board",
+    "sh": "surgeboard",
+    "v": 11.37,
+    "cost": 9.18,
+    "game": "crash",
+    "t": 0
+  },
+  {
+    "n": "Snoop Dogg",
+    "sh": "snoopdogg",
+    "v": 10.09,
+    "cost": 8.94,
+    "game": "crash",
+    "t": 1
+  },
+  {
+    "n": "Candy Cane",
+    "sh": "candycane-model-demonius",
+    "v": 8.52,
+    "cost": 10,
+    "game": null,
+    "t": 2
+  },
+  {
+    "n": "Nail Bracelet",
+    "sh": "nailbracelet",
+    "v": 167.42,
+    "cost": 153.77,
+    "game": "crash",
+    "t": 3
+  },
+  {
+    "n": "Sakura Flower",
+    "sh": "sakuraflower",
+    "v": 15.77,
+    "cost": 0,
+    "game": null,
+    "t": 4
+  },
+  {
+    "n": null,
+    "sh": null,
+    "v": 0.2,
+    "cost": 5,
+    "game": null,
+    "t": 5
+  },
+  {
+    "n": "Light Sword",
+    "sh": "lightsword",
+    "v": 10.98,
+    "cost": 0,
+    "game": null,
+    "t": 6
+  },
+  {
+    "n": null,
+    "sh": null,
+    "v": 0.1,
+    "cost": 3.5,
+    "game": null,
+    "t": 7
+  },
+  {
+    "n": "Rare Bird",
+    "sh": "rarebird",
+    "v": 39.96,
+    "cost": 80,
+    "game": null,
+    "t": 8
+  },
+  {
+    "n": null,
+    "sh": null,
+    "v": 0.2,
+    "cost": 5,
+    "game": null,
+    "t": 9
+  }
+]

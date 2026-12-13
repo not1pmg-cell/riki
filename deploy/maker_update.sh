@@ -24,7 +24,7 @@ for pid in $(pgrep -f "bot\.py" || true); do
   echo "🔄 $d  (pid $pid)"
   mkdir -p "$d/backup"
   tar -C "$d" --exclude=./backup --exclude=./venv -czf "$d/backup/code-$STAMP.tgz" \
-      bot.py games.py wallet.py index.html js css 2>/dev/null || true
+      bot.py games.py wallet.py index.html js assets vendor boxes.json catalog.json 2>/dev/null || true
   tar -C "$SRC" --exclude=./.env --exclude='./riki_data*.json' --exclude=./tonconnect-manifest.json \
       --exclude='./frames*' --exclude=./compare --exclude=./measurements --exclude=./tools \
       -cf - . | tar -C "$d" -xf -
