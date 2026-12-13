@@ -59,6 +59,10 @@ def show(page, screen, check):
         page.get_by_role("button", name="Continue").first.wait_for(timeout=6500)
     if not check:
         return
+    if screen in ("pvp", "tvt", "rocket"):
+        button = page.get_by_role("button", name="Gifts", exact=True).first
+        if not button.is_enabled():
+            raise RuntimeError("Gift selection unavailable")
     if screen == "backpack":
         page.get_by_text("Withdraw", exact=True).first.wait_for(timeout=4500)
         if page.get_by_text("Sell for", exact=False).count() != 4:

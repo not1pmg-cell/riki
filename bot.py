@@ -281,7 +281,7 @@ from wallet import Wallet, WalletError, to_t   # noqa: E402
 
 W = Wallet(DB_FILE)   # balans va sovg'alar — faqat serverda
 from race import Race
-from games import Games, Catalog   # noqa: E402
+from games import Games, Catalog, tvt_result   # noqa: E402
 
 CATALOG = Catalog(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json"))
 G = Games(W, CATALOG, rtp_fn=lambda: cfg("rtp"), off_fn=lambda: cfg("off"))
@@ -1890,9 +1890,10 @@ def settle_tvt(R: dict) -> None:
     """TvT: yutqazgan jamoaning NFT'lari NFT holida g'oliblarga beriladi.
     NFT qiymati TON yutug'iga qo'shilmaydi; faqat TON tikishlari TON sifatida taqsimlanadi.
     """
-    it = sum(p["amt"] for p in R["ice"]); ft = sum(p["amt"] for p in R["fire"]); tot = it + ft
-    r = int(hashlib.sha256(R["seed"].encode()).hexdigest()[:13], 16) / float(16 ** 13)
-    win = "ice" if r < it / (tot or 1) else "fire"
+    it = sum(p["amt"] for p in R["ice"])
+    ft = sum(p["amt"] for p in R["fire"])
+    R["rollHex"], win = tvt_result(R["seed"], R["id"], it, ft)
+    r = int(R["rollHex"], 16) / float(16 ** 13)
     lose = "fire" if win == "ice" else "ice"
     R["win"] = win
 
@@ -1937,17 +1938,24 @@ def settle_tvt(R: dict) -> None:
             losing_ton * float(p.get("amt", 0) or 0) / human_weight, 2
         ) if human_weight > 0 else 0.0
         cash_reward = round(own_ton + share_losing_ton, 2)
+        p["tonPayout"] = cash_reward
+        p["wonGifts"] = won_gifts
         if cash_reward > 0:
             reward(uid, {"kind": "win", "p": cash_reward, "from": "TvT",
                          "tot": cash_reward, "game": R["id"]}, 8)
             if share_losing_ton > 0:
                 feed_add(uid, p["name"], "TvT", share_losing_ton, delay=8)
 
-    LIVE_HIST["tvt"].insert(0, {"id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
+    def public_gifts(items):
+        return [{k: x.get(k) for k in ("n", "sh", "p", "m", "ms")} for x in items]
+
+    LIVE_HIST["tvt"].insert(0, {"rollHex": R["rollHex"], "id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
                                 "hash": R["hash"], "seed": R["seed"], "roll": round(r, 8),
                                 "uids": [p["uid"] for p in R["ice"] + R["fire"]],
                                 "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "team": tm,
-                                        "amt": round(p["amt"], 2)} for tm in ("ice", "fire") for p in R[tm]]})
+                                        "amt": round(p["amt"], 2), "ton": p["ton"],
+                                        "gifts": public_gifts(p["gifts"]), "received": public_gifts(p.get("wonGifts", [])),
+                                        "tonPayout": p.get("tonPayout", 0)} for tm in ("ice", "fire") for p in R[tm]]})
     del LIVE_HIST["tvt"][60:]
 
 
@@ -2083,6 +2091,7 @@ def live_public(g: str) -> dict:
                     "hist": [{k: h[k] for k in ("id", "win", "coef", "pot", "winners", "players", "t", "uids")} for h in LIVE_HIST["race"] if h.get("t", 0) <= t][:100]})
     elif g == "tvt":
         out.update({"endAt": R["endAt"], "ice": pub_players(R["ice"]), "fire": pub_players(R["fire"]),
+                    "rollHex": R.get("rollHex"), "seed": R["seed"] if R["phase"] == "done" else None,
                     "win": R["win"] if R["phase"] != "wait" else None, "playAt": R["playAt"], "doneAt": R.get("doneAt", 0)})
     else:
         out["top"] = pot_top(g, t)
@@ -2121,7 +2130,7 @@ async def h_live_bet(request: web.Request) -> web.Response:
     wallet_user(user, str(user["id"]))
     async with live_lock:
         R = LIVE[g]
-        if g == "rocket" and b.get("roundId", R["id"]) != R["id"]:
+        if g in ("rocket", "pvp", "tvt") and str(b.get("roundId", R["id"])) != str(R["id"]):
             return web.json_response({"error": "Round closed"}, status=409)
         if R["phase"] != "wait" or (g != "rocket" and R.get("endAt") and now_ms() > R["endAt"] - 500):
             return web.json_response({"error": "Round in progress"}, status=409)

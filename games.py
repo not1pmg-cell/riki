@@ -130,6 +130,15 @@ class Catalog:
 
 
 # ------------------------------------------------------------------ provably fair
+def tvt_result(seed: str, round_id: int, ice: float, fire: float) -> tuple[str, str]:
+    """Match the Mini App's computeTvtRoll and rollHexToWinner."""
+    ice_nano, fire_nano = round(ice * 10**9), round(fire * 10**9)
+    message = f"{seed}:{round_id}:{ice_nano}:{fire_nano}"
+    roll_hex = hashlib.sha256(message.encode()).hexdigest()[:13]
+    won = int(roll_hex, 16) * (ice_nano + fire_nano) < ice_nano * 16**13
+    return roll_hex, "ice" if won else "fire"
+
+
 def pf_floats(seed: str, client: str, nonce: int):
     """ilovadagi minesFrom generatori: sha256(seed:client:nonce:cursor) dan 8 hex'lik bo'laklar."""
     cur, buf = 0, ""

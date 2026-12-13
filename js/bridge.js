@@ -166,10 +166,14 @@ async function request(path, body, params) {
       return { enabled: false, pointsPerTicket: 0, ticketBalance: wallet.tix }
     case '/pvp/highlights': {
       const round = await liveRead('pvp')
-      const highlight = (r) => r && ({
-        winner: r.n, isBot: !!r.bot, participants: r.pl?.length,
-        amountTon: r.tot, chance: r.ch / 100,
-      })
+      const highlight = (r) =>
+        r && {
+          winner: r.n,
+          isBot: !!r.bot,
+          participants: r.pl?.length,
+          amountTon: r.tot,
+          chance: r.ch / 100,
+        }
       return { last: highlight(round.hist?.[0]), biggest: highlight(round.top) }
     }
     case '/pvp/hub':
@@ -201,7 +205,7 @@ async function request(path, body, params) {
     case '/leaderboard/pvp/me':
       return rankings(path)
     case '/tvt/config':
-      return { commissionBps: 500, enabled: true }
+      return tvtConfig
   }
   if (path.endsWith('/daily-availability')) {
     const next = apiOrigin ? (await api('game/state')).dailyNext : (wallet.daily || 0) + 86400000
@@ -243,7 +247,16 @@ async function eventRequest(event, data) {
     const games = records
       .filter((r) => r.pl && (!data.userId || r.uids?.includes(Number(data.userId))))
       .map((r) => {
-        const record = pvpView({ id: r.id, players: r.pl, phase: 'done', winner: r.wuid, now: r.t, hash: r.hash, seed: r.seed, roll: r.roll })
+        const record = pvpView({
+          id: r.id,
+          players: r.pl,
+          phase: 'done',
+          winner: r.wuid,
+          now: r.t,
+          hash: r.hash,
+          seed: r.seed,
+          roll: r.roll,
+        })
         return { ...record, state: 'FINISHED', finishedAt: r.t, createdAt: r.t, completedAt: r.t }
       })
     if (event === 'pvp:get_game_details') {
@@ -908,12 +921,14 @@ async function craft(path, body) {
 
 const tvtConfig = {
   enabled: true,
-  commissionBps: 500,
+  commissionBps: 0,
+  giftsEnabled: true,
+  maxGiftsPerStake: 10,
   minStakeTon: 0.1,
   minBetTon: 0.1,
   maxBetTon: 1000,
-  countdownMs: 15000,
-  revealMs: 5000,
+  countdownMs: 20000,
+  revealMs: 8700,
 }
 function pvpView(r) {
   const totalValue = r.players.reduce((total, p) => total + p.amt, 0)
@@ -972,8 +987,26 @@ function pvpView(r) {
       result: r.roll,
       calculationFormula: 'SHA-256(serverSeed + ":" + clientSeeds.join(",")), first 52 bits × 100 / 2^52',
     },
-    winner: winner && { ...winner, winChance: winner.bet.winChance, actualPrize: { ton, gifts: potGifts, totalValue } },
+    winner: winner && {
+      ...winner,
+      winChance: winner.bet.winChance,
+      actualPrize: { ton, gifts: potGifts, totalValue },
+    },
   }
+}
+function teamGifts(items = []) {
+  return items.map((g, i) => ({
+    id: g.iid || i,
+    key: g.sh || slug(g.n),
+    title: g.n,
+    name: g.n,
+    collectionName: g.n,
+    slug: slug(g.n),
+    price: g.p,
+    priceTon: g.p,
+    giftType: 'portals',
+    attributes: { model: g.m },
+  }))
 }
 function tvtView(r) {
   const players = [],
@@ -993,20 +1026,78 @@ function tvtView(r) {
         stakeTon: p.amt,
         tonAmount: p.ton,
         giftsCount: p.gifts.length,
+        gifts: teamGifts(p.gifts),
       })
     }
   }
-  return {
+  const round = {
     roundId: String(r.id),
-    provablyFair: { serverSeedHash: r.hash || '' },
+    provablyFair: { serverSeedHash: r.hash || '', serverSeed: r.seed, rollHex: r.rollHex },
     stateVersion: r.now,
-    state: r.phase === 'wait' ? 'open' : 'settled',
+    state: r.phase === 'wait' ? 'open' : r.phase === 'play' ? 'locked' : 'settled',
     players,
     pools,
+    poolsNano: { ice: String(Math.round(pools.ice * 1e9)), ember: String(Math.round(pools.ember * 1e9)) },
     lockAt: r.endAt || null,
+    lockedAt: r.playAt || null,
+    settledAt: r.doneAt || null,
+    nextRoundAt: r.doneAt ? r.doneAt + 9000 : null,
     winnerTeam: r.win === 'fire' ? 'ember' : r.win,
     playersCount: players.length,
   }
+  const result = r.phase === 'done' && r.hist?.find((h) => h.id === r.id)
+  if (result) fillTeamResult(round, result)
+  return round
+}
+function fillTeamResult(round, record, selected) {
+  const payouts = round.players.map((p) => {
+    const item = record.pl.find((x) => String(x.uid) === p.playerId)
+    const won = p.team === round.winnerTeam
+    const giftsWon = teamGifts(item.received)
+    const amount = item.tonPayout || 0
+    const payoutTon = won ? money(amount + [...p.gifts, ...giftsWon].reduce((v, gift) => v + gift.price, 0)) : 0
+    return {
+      ...p,
+      won,
+      stakeTonAmount: p.tonAmount,
+      stakeGifts: p.gifts,
+      stakeGiftsCount: p.giftsCount,
+      sharePct: (p.stakeTon * 100) / (round.pools[p.team] || 1),
+      payoutTon,
+      tonPayout: amount,
+      giftsWon,
+      giftsWonCount: giftsWon.length,
+      giftsLost: won ? [] : p.gifts,
+      giftsLostCount: won ? 0 : p.giftsCount,
+      changeGifts: [],
+      changeGiftsCount: 0,
+    }
+  })
+  const my = payouts.find((x) => x.playerId === String(account.id || profile.id || 0))
+  round.my = my
+  round.result = {
+    winnerTeam: round.winnerTeam,
+    pools: round.pools,
+    payouts,
+    my,
+    player: payouts.find((x) => x.playerId === String(selected)),
+    winnersCount: payouts.filter((x) => x.won).length,
+    losersCount: payouts.filter((x) => !x.won).length,
+  }
+  return round
+}
+function teamRecord(record, selected) {
+  const roster = (side) =>
+    record.pl.filter((p) => p.team === side).map((p) => ({ ...p, gifts: p.gifts || [], ton: p.ton ?? p.amt }))
+  const round = tvtView({
+    ...record,
+    phase: 'done',
+    now: record.t,
+    doneAt: record.t,
+    ice: roster('ice'),
+    fire: roster('fire'),
+  })
+  return fillTeamResult(round, record, selected)
 }
 async function liveRead(key) {
   return online ? api('live?g=' + key) : { id: 1, phase: 'wait', now: Date.now(), players: [], ice: [], fire: [] }
@@ -1021,17 +1112,41 @@ async function hub() {
     tvt: tvtView(team),
   }
 }
+const currentRounds = {}
 async function live(event, data) {
   const team = event.startsWith('tvt:')
   const g = team ? 'tvt' : 'pvp'
   const stake = data?.bet || data?.additionalBet || data
   let r
+  if (team && ['tvt:get_history', 'tvt:get_player', 'tvt:get_round'].includes(event)) {
+    const snapshot = await liveRead(g)
+    const records = (snapshot.hist || []).filter((x) => x.pl)
+    if (event === 'tvt:get_history') {
+      const rounds = records
+        .filter(
+          (x) => (!data.beforeId || x.id < data.beforeId) && (!data.mine || x.uids?.includes(Number(account.id))),
+        )
+        .slice(0, data.limit || 20)
+        .map((x) => teamRecord(x))
+      return { ok: true, rounds }
+    }
+    const record = records.find((x) => String(x.id) === String(data.roundId))
+    const round = record
+      ? teamRecord(record, data.playerId)
+      : String(snapshot.id) === String(data.roundId)
+        ? tvtView(snapshot)
+        : null
+    const player = round?.players.find((x) => x.playerId === String(data.playerId))
+    return { ok: !!round, round, gifts: player?.gifts || [] }
+  }
   if (event.endsWith(':get_state')) r = await liveRead(g)
   else if (['tvt:stake', 'pvp:place_bet', 'pvp:increase_bet'].includes(event)) {
     const ids = (stake.gifts || []).map((x) => String(x.giftId ?? x.id))
     const items = wallet.inv.filter((it) => ids.includes(String(it.id)))
+    if (items.length !== ids.length) throw new Error('Gift unavailable')
     r = await api('live/bet', {
       g,
+      roundId: data.gameId ?? data.roundId ?? currentRounds[g],
       team: stake.team === 'ember' ? 'fire' : 'ice',
       ton: stake.tonAmount ?? stake.amountTon ?? 0,
       gifts: items.map((it) => ({ ...it, iid: it.id, n: it.nm, p: it.v })),
@@ -1039,6 +1154,7 @@ async function live(event, data) {
     wallet.bal = r.bal
     wallet.inv = wallet.inv.filter((it) => !items.includes(it))
   } else return { ok: false, error: 'UNAVAILABLE' }
+  currentRounds[g] = r.id
   return team
     ? { ok: true, balance: wallet.bal, config: tvtConfig, round: tvtView(r), serverNow: r.now }
     : { ok: true, balance: wallet.bal, gameId: String(r.id), game: pvpView(r) }
@@ -1057,7 +1173,11 @@ async function pollLive() {
     const state = await live(team ? 'tvt:get_state' : 'pvp:get_state')
     publish(team ? 'tvt:round' : 'pvp:game_state', state)
     const round = state.gameId || state.round?.roundId
-    if (lastLiveRound && round !== lastLiveRound) publish('balance:refresh', {})
+    if (lastLiveRound && round !== lastLiveRound) {
+      const fresh = await user(true)
+      publish('balance:update', { newBalance: fresh.balance })
+      publish('balance:refresh', {})
+    }
     lastLiveRound = round
   } catch {
   } finally {
@@ -1219,6 +1339,27 @@ export const rocketClient = {
   api,
   debit,
   credit,
+  get gifts() {
+    return gifts()
+  },
+  async refresh() {
+    await user(true)
+    return wallet.bal
+  },
+  async join(roundId, ton, auto, selection) {
+    const picked = selection.map((g) => wallet.inv.find((it) => String(it.id) === String(g.id)))
+    if (picked.some((g) => !g)) throw new Error('Gift unavailable')
+    if (online) {
+      const items = picked.map((it) => ({ id: it.id, sh: it.sh, n: it.nm, p: it.v, m: it.m, ms: it.ms }))
+      const result = await api('live/bet', { g: 'rocket', roundId, ton, auto, gifts: items })
+      wallet.inv = wallet.inv.filter((it) => !picked.includes(it))
+      return result
+    }
+    if (picked.length) {
+      wallet.inv = wallet.inv.filter((it) => !picked.includes(it))
+      save()
+    } else debit(ton)
+  },
   get balance() {
     return wallet.bal
   },

@@ -46,4 +46,11 @@ Arxivlar tayyor mijoz kodini o‘z ichiga oladi. EpicGift ichki serveri, jonli f
 python3 -m unittest discover -s tests
 ```
 
-Sinovlar vaqtinchalik SQLite bazasida ishlaydi. Ular quti narxlari va rasmlari, kunlik cheklov, promo, Mines qaytarimi, Plinko taxtasi hamda Race natijalarining takror hisoblanmasligini tekshiradi.
+Sinovlar vaqtinchalik SQLite bazasida ishlaydi. Ular quti narxlari va rasmlari, kunlik cheklov, promo, Mines qaytarimi, Plinko taxtasi, TvT tekshiruvi hamda Race natijalarining takror hisoblanmasligini tekshiradi.
+
+
+### Interfeysni tekshirish
+
+`python3 tools/training_capture.py --viewports 360x800,390x844,430x932,1280x800` buyrug‘i 23 ta ekranni to‘rt o‘lchamda tekshiradi. Playwright va Chromium kerak. Sinovda faqat vaqtinchalik brauzer balansi ishlatiladi.
+
+`python3 tools/audit_reference_imports.py` ikkinchi arxivni ham tekshiradi. Arxivdagi barcha 52 ta fayl va ular bevosita chaqiradigan 58 ta modul mavjud. Alohida Rooms o‘yini chaqiradigan `engine-BbJ1_0HW.js` ZIP’da yo‘q. Shu fayl qo‘shilguncha arxiv tekshiruvi xato qaytaradi. Asosiy EpicGift interfeysi bu modulni yuklamaydi.

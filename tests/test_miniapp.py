@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 import uuid
 
-from games import BOXES, BOOSTS, Catalog, Games
+from games import BOXES, BOOSTS, Catalog, Games, tvt_result
 from race import Race, RACERS
 from wallet import Wallet, WalletError
 
@@ -113,3 +113,17 @@ class MiniAppTests(unittest.TestCase):
             race.bet(1, {"clientCommandId": str(uuid.uuid4()), "configVersion": 1, "roundId": "30000",
                          "bets": [{"racerId": "pepe", "amount": 2}, {"racerId": "dog", "amount": -1}]})
         self.assertEqual(old, self.wallet.state(1))
+
+    def test_tvt_locked_pools_match_client(self):
+        self.assertEqual(tvt_result("fixture", 41, 1.25, 2.5), ("65d3a0ceebc57", "fire"))
+        self.assertNotEqual(tvt_result("fixture", 42, 1.25, 2.5)[0], "65d3a0ceebc57")
+        self.assertNotEqual(tvt_result("fixture", 41, 1.25, 2.51)[0], "65d3a0ceebc57")
+
+    def test_promo_prize_is_paid_once(self):
+        before = self.wallet.balance(1)
+        self.games.grant_freebox(1, 2.75)
+        reward = self.games.box(1, "free")
+        self.assertEqual(reward["cash"], 2.75)
+        with self.assertRaises(WalletError):
+            self.games.box(1, "free")
+        self.assertEqual(self.wallet.balance(1), before + 2.75)
