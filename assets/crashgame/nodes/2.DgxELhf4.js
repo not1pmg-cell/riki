@@ -2492,6 +2492,7 @@ const or = [
     "neonfuel.json",
     "normandy.json",
     "nostromo.json",
+    "original.json",
     "pencil.json",
     "planetexpress.json",
     "popsicle.json",
@@ -2510,8 +2511,12 @@ const or = [
   ],
   yn = Hr(() => import("../chunks/Bvwbhvaz.js").then((r) => r.l), [], import.meta.url),
   mr = new Map();
+function pickRocket() {
+  if (new URLSearchParams(location.search).get("rocket") === "original") return "original.json";
+  return or[Math.floor(Math.random() * or.length)];
+}
 function wn() {
-  const r = or[Math.floor(Math.random() * or.length)],
+  const r = pickRocket(),
     t = at(`/assets/rockets/${r}`);
   return (
     mr.has(t) ||
@@ -2536,7 +2541,7 @@ function Sn(r, t) {
     x = We(t, "centered", 3, !1),
     v = Ve(void 0),
     n = null;
-  const M = t.src ?? at(`/assets/rockets/${or[Math.floor(Math.random() * or.length)]}`);
+  const M = t.src ?? at(`/assets/rockets/${pickRocket()}`);
   ar(() => {
     const I = mr.get(M) ?? fetch(M).then((q) => q.text());
     Promise.all([yn, I])

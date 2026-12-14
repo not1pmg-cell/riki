@@ -39,7 +39,7 @@ Standart avtomatik ulanish Cloudflare Quick Tunnel bilan ishlaydi. Doimiy HTTPS 
 | `catalog.json` | Sovg‘alarning boshlang‘ich narxlari. Server yangilangan narxlarni yuklaydi |
 | `bot.py`, `wallet.py`, `games.py`, `race.py`, `tasks.py` | Telegram bot, hisob-kitoblar, raundlar va vazifalar |
 
-Arxivlar tayyor mijoz kodini o‘z ichiga oladi. Raundlar, balans va sovg‘alarni RIKI boshqaradi. EpicGift serveri arxivda yo‘q. Rocket uchun `original.json` va `crash.lottie` berilmagan. Ularning o‘rnida `assets/rockets/` ichidagi raketalar va `explosion.json` ishlatiladi. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
+Arxivlar tayyor mijoz kodini o‘z ichiga oladi. Raundlar, balans va sovg‘alarni RIKI boshqaradi. EpicGift serveri arxivda yo‘q. Rocket har raundda 41 ta animatsiyadan birini tasodifiy tanlaydi. [Shu havola](https://not1pmg-cell.github.io/riki/?rocket=original#/crash) orqali ochilganda har safar `original.json` ko‘rinadi. Portlash uchun `crash.lottie` berilmagani sababli `explosion.json` ishlatiladi. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
 
 ## Sinov
 
