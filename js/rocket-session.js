@@ -1,4 +1,3 @@
-import { r as React } from '../assets/vendor-react-CveKqH3L.js'
 import { playerPhoto } from './bridge.js'
 let demo
 // Keep the displayed multiplier in sync with bot.py rk_mult.
@@ -32,7 +31,7 @@ function multiplier(elapsed) {
 }
 
 // Practice rounds do not contact the bot. Only a local player's bet can affect the practice wallet.
-function practice(client, flight) {
+function practice(client) {
   const now = Date.now()
   if (!demo || (demo.phase === 'crash' && now >= demo.crashAt + 3800)) {
     demo = {
@@ -52,7 +51,7 @@ function practice(client, flight) {
       })),
     }
   }
-  const value = Math.floor(flight((now - demo.t0) / 1000) * 100) / 100
+  const value = multiplier(now - demo.t0)
   if (now >= demo.t0 && demo.phase !== 'crash') {
     demo.phase = 'fly'
     for (const bet of demo.bets) {
@@ -70,256 +69,277 @@ function practice(client, flight) {
   return { ...demo, now, value, bets: demo.bets.map((b) => ({ ...b })) }
 }
 
-const empty = { phase: 'wait', bets: [], hist: [], offset: 0 }
-const noop = () => {}
 let shownReward
-export function useRocket(client, setBalance, rikiImage, flight) {
-  const [round, setRound] = React.useState(empty)
-  const [connected, connect] = React.useState(false)
-  const [notice, message] = React.useState('')
-  const [busy, working] = React.useState(false)
-  const [betResponse, respond] = React.useState(null)
-  const [wonCash, showCash] = React.useState(null)
-  const [wonRocketGift, showGift] = React.useState(null)
-  const [revision, update] = React.useReducer((x) => x + 1, 0)
-  const currentMultiplierRef = React.useRef(1),
-    currentMultiplierTimeRef = React.useRef(0)
-  const liveCrashAtRef = React.useRef(null),
-    lastCrashPointRef = React.useRef(1)
-  const confirmedCashedOutRef = React.useRef(new Set())
-  const lock = React.useRef(false),
-    generation = React.useRef(0),
-    timer = React.useRef(null)
-  const notify = React.useCallback(({ title, description }) => {
-    message([title, description].filter(Boolean).join(' · '))
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => message(''), 3200)
-  }, [])
-  const report = (err) => notify({ title: err.message })
-  const refresh = React.useCallback(async () => {
-    try {
-      if (lock.current) return
-      if (client.online) await client.refresh()
-      setBalance(client.balance)
-      update()
-    } catch (err) {
-      notify({ title: err.message })
-    }
-  }, [client, setBalance, notify])
-  const gifts = React.useMemo(
-    () =>
-      client.gifts.map((g) => ({
-        ...g,
-        priceTON: String(g.price),
-        imageData: rikiImage(g),
-        modelName: g.attributes?.model || g.name,
-        giftName: g.name,
-      })),
-    [client, rikiImage, revision],
-  )
-  const own = (b) => String(b.uid) === String(client.id)
-  const mine = round.bets.find(own)
-  const snapshot = () => (client.online ? client.api('live?g=rocket') : practice(client, flight))
-  function accept(s) {
-    const offset = s.now - Date.now()
-    currentMultiplierRef.current =
-      s.phase === 'fly' ? (s.value ?? multiplier(s.now - s.t0)) : s.phase === 'crash' ? s.crash : 1
-    currentMultiplierTimeRef.current = performance.now()
-    liveCrashAtRef.current = s.phase === 'crash' ? s.crashAt - offset : null
-    if (s.phase === 'crash') lastCrashPointRef.current = s.crash
-    confirmedCashedOutRef.current = new Set(s.bets.filter((b) => b.out).map((b) => String(b.uid)))
-    setRound({ ...s, offset })
-    connect(true)
+export function createRocketSession(client, setBalance, host, toast) {
+  let round, queue, staked, onReward, interval, tick, timeout, displayedBalance
+  let active = false,
+    busy = false,
+    polling = false,
+    version = 0
+  const own = (bet) => String(bet.uid) === String(client.id)
+  const snapshot = () => (client.online ? client.api('live?g=rocket') : practice(client))
+  const details = client.playerDetails()
+  const identity = { firstName: details.name || 'You', photoUrl: details.photo || './icon.png' }
+  function notify(message) {
+    if (!active) return
+    toast.textContent = message
+    clearTimeout(timeout)
+    timeout = setTimeout(() => (toast.textContent = ''), 3600)
   }
-  async function settle(s, prize = s.myPrize) {
-    const bet = s.bets.find(own)
-    if (!bet?.out || shownReward === s.id) return
-    const before = new Set(client.gifts.map((g) => g.id))
-    if (client.online) await client.refresh()
-    if (shownReward === s.id) return
-    shownReward = s.id
-    update()
+  function balance() {
+    if (!active || displayedBalance === client.balance) return
+    displayedBalance = client.balance
+    driver.publish({ balance: client.balance, loaded: true })
     setBalance(client.balance)
-    const item = client.gifts.find((g) =>
-      prize?.id
-        ? g.id === prize.id
-        : !before.has(g.id) && (!prize?.sh || g.slug === prize.sh.replaceAll('_', '')),
-    )
-    if (item || prize?.sh) {
-      const name = item?.name || prize.sh.replaceAll('_', ' ')
-      showGift({
-        giftName: name,
-        userGiftId: item?.id,
-        giftPriceTon: item?.price || prize.v,
-        giftImageUrl: rikiImage(item || { collectionName: name }),
-        winAmountTon: bet.amt * bet.out,
-      })
-    } else showCash({ amountTON: String(bet.amt * bet.out), wonAtMultiplier: bet.out })
   }
-  React.useEffect(() => {
-    let active = true,
-      polling = false
-    async function poll() {
-      if (document.hidden || polling || lock.current) return
-      polling = true
-      const version = generation.current
-      try {
-        const s = await snapshot()
-        if (active && version === generation.current) {
-          accept(s)
-          await settle(s)
-        }
-      } catch (err) {
-        if (active && version === generation.current) connect(false)
-      } finally {
-        polling = false
-      }
+  function current() {
+    return round.phase === 'fly'
+      ? multiplier(Date.now() + round.offset - round.t0)
+      : round.phase === 'crash'
+        ? round.crash
+        : 1
+  }
+  function player(b) {
+    const won = !!b.out
+    const mine = own(b)
+    const prize = won && mine ? round.myPrize : undefined
+    const item = prize?.id != null ? client.gifts.find((g) => String(g.id) === String(prize.id)) : undefined
+    const id = round.id + '-' + b.uid
+    return {
+      id,
+      betId: id,
+      firstName: b.name || (mine ? identity.firstName : 'Player'),
+      photoUrl: playerPhoto(b, 'rocket') || (mine ? identity.photoUrl : ''),
+      status: won ? 'cashed_out' : round.phase === 'crash' ? 'crashed' : mine ? 'active' : 'betting',
+      type: b.gift ? 'gift' : 'ton',
+      betType: b.gift ? 'gift_portals' : 'ton_balance',
+      betAmountTon: b.amt,
+      stakedGift: mine && b.gift ? staked : undefined,
+      rewardGift: item ? { ...item, priceTon: item.price } : undefined,
+      isBalanceOnlyPayout: won && (!client.online || prize?.kind === 'ton'),
+      cashoutMultiplier: b.out || undefined,
+      autoCashoutMultiplier: b.auto || undefined,
+      payoutAmountTon: won ? b.amt * b.out : undefined,
     }
-    poll()
-    const interval = setInterval(poll, client.online ? 650 : 125)
-    document.addEventListener('visibilitychange', poll)
-    return () => {
-      active = false
-      clearInterval(interval)
-      clearTimeout(timer.current)
-      document.removeEventListener('visibilitychange', poll)
-    }
-  }, [client])
-  async function run(action, options = {}) {
-    if (lock.current) return
-    lock.current = true
-    generation.current++
-    working(action)
-    let success = false
+  }
+  function accept(data) {
+    if (!active) return
+    if (round?.id !== data.id) staked = undefined
+    round = { ...data, offset: data.now - Date.now() }
+    const mine = round.bets.find(own)
+    const crashed = round.phase === 'crash'
+    const history = round.hist.map((point, i) => ({
+      roundId: String(round.id - i - (crashed ? 0 : 1)),
+      crashPoint: Number(point),
+    }))
+    driver.publish({
+      quality: 'good',
+      round: String(round.id),
+      open: round.startAt - round.offset - 5000,
+      live: (round.t0 || round.startAt) - round.offset,
+      point: crashed ? round.crash : undefined,
+      multiplier: current(),
+      history,
+      players: round.bets.filter((b) => !own(b)).map(player),
+      bet: mine ? player(mine) : undefined,
+      phase: { wait: 'OPEN', fly: 'LIVE', crash: 'CRASH' }[round.phase],
+    })
+    balance()
+    if (mine?.out && shownReward !== round.id) return reward(mine, round)
+  }
+  async function reward(b, state) {
+    const key = state.id
+    if (client.online) await client.refresh()
+    if (!active || shownReward === key || round?.id !== key) return
+    shownReward = key
+    balance()
+    const prize = state.myPrize
+    const item = prize && client.gifts.find((g) => String(g.id) === String(prize.id))
+    const amount =
+      client.online && prize
+        ? Math.round((prize.v + (prize.rest || 0)) * 100) / 100
+        : Math.round(b.amt * b.out * 1e6) / 1e6
+    onReward?.({
+      hasGiftReward: !!item,
+      winAmount: amount,
+      payoutAmountTon: amount,
+      reward: item ? { ...item, priceTon: item.price } : undefined,
+    })
+  }
+  async function poll() {
+    if (!active || busy || polling || document.hidden) return
+    const token = version
+    polling = true
     try {
-      const { auto, stake, selection } = options
-      if (action === 'sell') {
-        await client.sellGift(wonRocketGift.userGiftId)
-        showGift(null)
-        setBalance(client.balance)
-        update()
-        return
+      const data = await snapshot()
+      if (!active || token !== version) return
+      await accept(data)
+      if (active && token === version && queue && round.id !== queue.previous) {
+        if (round.id !== queue.previous + 1 || round.phase !== 'wait') {
+          queue = null
+          driver.publish({ queued: undefined })
+          notify('Round closed')
+          return
+        }
+        const pending = queue
+        queue = null
+        driver.publish({ queued: undefined })
+        if (!round.bets.some(own)) await place(pending).catch(() => {})
       }
-      const s = client.online ? round : practice(client, flight)
-      const bet = s.bets.find(own)
-      if (
-        !s.id ||
-        s.id !== round.id ||
-        (action === 'cashout'
-          ? s.phase !== 'fly'
-          : s.phase !== 'wait' || s.startAt <= Date.now() + (s.offset || 0))
-      )
-        throw new Error('Wait for the next countdown')
-      if (action === 'bet') {
-        if (bet) throw new Error('Bet already placed')
-        if (!Number.isFinite(stake) || stake < 0.1) throw new Error('Minimum bet 0.10')
-        if (auto !== undefined && !(auto >= 1.01 && auto <= 1000000)) throw new Error('Invalid auto cash out')
-      } else if (!bet || bet.out || (action === 'cancel' && bet.gift)) throw new Error('Bet unavailable')
-      let result
-      if (action === 'bet') {
-        result = await client.join(s.id, selection.length ? 0 : stake, auto || 0, selection)
-        if (!client.online)
-          demo.bets.push({
-            uid: client.id,
-            ...client.playerDetails(),
-            name: client.playerDetails().name || 'You',
-            amt: stake,
-            out: 0,
-            auto,
-            gift: !!selection.length,
-          })
-      } else if (client.online) {
-        result = await client.api('live/' + action, { roundId: s.id })
-      } else if (action === 'cancel') {
-        client.credit(bet.amt)
-        demo.bets = demo.bets.filter((b) => !own(b))
-      } else {
-        demo.bets.find(own).out = s.value
-        client.credit(bet.amt * s.value)
-      }
-      success = true
-      if (Number.isFinite(result?.bal)) client.balance = result.bal
-      setBalance(client.balance)
-      update()
-      const next = result?.bets ? result : await snapshot()
-      accept(next)
-      await settle(next, result?.prize)
     } catch (err) {
-      report(err)
+      if (active && token === version) driver.publish({ quality: 'connecting' })
     } finally {
-      if (action === 'bet') respond({ success })
-      working(false)
-      lock.current = false
+      polling = false
     }
   }
-  const activePlayers = React.useMemo(
-    () =>
-      round.bets.map((b) => ({
-        chatId: String(b.uid),
-        name: b.bot ? b.name + ' · BOT' : b.name,
-        photoUrl: playerPhoto(b, 'rocket'),
-        betType: 'ton',
-        betAmount: Math.round(b.amt * 1e9),
-        cashedOut: !!b.out,
-        cashOutMultiplier: b.out,
-        winAmount: b.out ? b.amt * b.out : undefined,
-        autoCashOut: b.auto,
-        isPending: false,
-        isWaiting: false,
-      })),
-    [round],
-  )
-  return {
-    gameState: {
-      phase: { wait: 'countdown', fly: 'flying', crash: 'crashed' }[round.phase],
-      countdown: Math.max(0, ((round.startAt || 0) - (round.now || 0)) / 1000),
-      liftoffAtMs: round.startAt,
-      startTime: round.phase === 'wait' ? null : round.t0,
-      crashPoint: round.phase === 'crash' ? round.crash : null,
-      crashHistory: round.hist,
-      activePlayers,
-      playersTotal: activePlayers.length,
-      botsCount: round.bets.filter((b) => b.bot).length,
-      multiplier: currentMultiplierRef.current,
-    },
-    serverClockOffset: round.offset,
-    connected,
-    onlineCount: activePlayers.length,
-    balance: client.balance,
-    liveValue(start, offset, confirmed, last, now) {
-      return start && now - last <= 900 ? multiplier(Date.now() + offset - start) : confirmed
-    },
-    notice,
-    notify,
-    refresh,
-    gifts,
-    busy,
-    selling: busy === 'sell',
-    sellReward: () => run('sell'),
-    placeBet: (_id, _name, nano, _type, giftId, auto) => {
-      const item = giftId != null ? gifts.find((g) => g.id === giftId) : null
-      if (giftId != null && !item) {
-        notify({ title: 'Gift unavailable' })
-        respond({ success: false })
+  async function transact(action) {
+    if (!active || busy || !round) throw Error('Round not ready')
+    busy = true
+    version++
+    try {
+      const result = await action()
+      if (Number.isFinite(result?.bal)) client.balance = result.bal
+      balance()
+      if (active) {
+        // A successful write must not turn into a second order when the next read fails.
+        try {
+          await accept(result?.bets ? result : await snapshot())
+        } catch {
+          if (active) driver.publish({ quality: 'connecting' })
+        }
+      }
+      return result
+    } catch (err) {
+      notify(err.message)
+      throw err
+    } finally {
+      busy = false
+    }
+  }
+  function place(order) {
+    return transact(async () => {
+      const { stake, auto, gift } = order
+      if (!Number.isFinite(stake) || stake <= 0 || (!gift && stake < 0.1)) throw Error('Minimum bet 0.10')
+      if (auto !== undefined && !(auto >= 1.01 && auto <= 1000000)) throw Error('Invalid auto cash out')
+      if (gift && !client.gifts.some((item) => item.id === gift.id)) throw Error('Gift unavailable')
+      if (!gift && stake > client.balance) throw Error('Insufficient balance')
+      if (round.phase !== 'wait') {
+        if (queue) throw Error('Bet already queued')
+        queue = { ...order, previous: round.id }
+        driver.publish({
+          queued: { status: 'queued', betAmountTon: stake, autoCashoutMultiplier: auto, stakedGift: gift },
+        })
         return
       }
-      run('bet', { auto, stake: item?.price ?? Number(nano) / 1e9, selection: item ? [item] : [] })
-    },
-    cashOut: () => run('cashout'),
-    cancelBet: () => run('cancel'),
-    canCancel: round.phase === 'wait' && !!mine && !mine.gift,
-    clearPendingBet: noop,
-    clearBlackGiftMilestones: noop,
-    betResponse,
-    clearBetResponse: React.useCallback(() => respond(null), []),
-    wonCash,
-    wonRocketGift,
-    clearWonCash: React.useCallback(() => showCash(null), []),
-    clearWonRocketGift: React.useCallback(() => showGift(null), []),
-    currentMultiplierRef,
-    currentMultiplierTimeRef,
-    liveCrashAtRef,
-    lastCrashPointRef,
-    confirmedCashedOutRef,
+      if (round.bets.some(own)) throw Error('Bet already placed')
+      const id = round.id
+      if (!client.online && (demo.id !== id || Date.now() >= demo.startAt)) throw Error('Round closed')
+      const result = await client.join(id, gift ? 0 : stake, auto || 0, gift ? [gift] : [])
+      staked = gift
+      if (!client.online)
+        demo.bets.push({
+          uid: client.id,
+          ...details,
+          name: identity.firstName,
+          amt: stake,
+          out: 0,
+          auto,
+          gift: !!gift,
+        })
+      return result
+    })
   }
+  // API expected by the supplied Svelte stores. A queued order belongs only to this mounted page.
+  const driver = {
+    identity,
+    overlay: (open) => host.classList.toggle('rk-open', open),
+    start() {
+      if (active) return
+      active = true
+      poll()
+      client
+        .giftTiers()
+        .then((items) => {
+          if (active)
+            driver.publish({
+              catalog: items.map((g, index) => ({
+                ...g,
+                id: index + 1,
+                type: 'collection',
+                price: g.priceTon,
+                collectionName: g.name,
+              })),
+            })
+        })
+        .catch((err) => notify(err.message))
+      interval = setInterval(poll, client.online ? 600 : 130)
+      tick = setInterval(() => {
+        if (round?.phase === 'fly' && !document.hidden) driver.publish({ multiplier: current() })
+      }, 50)
+      document.addEventListener('visibilitychange', poll)
+    },
+    stop() {
+      active = false
+      version++
+      clearInterval(interval)
+      clearInterval(tick)
+      clearTimeout(timeout)
+      document.removeEventListener('visibilitychange', poll)
+    },
+    subscribeToCashout(callback) {
+      onReward = callback
+      return () => {
+        onReward = null
+      }
+    },
+    async getUserGifts() {
+      if (client.online && !busy) await client.refresh()
+      balance()
+      return client.gifts
+    },
+    async sellGift(id) {
+      const res = await client.sellGift(id)
+      balance()
+      return res
+    },
+    placeTonBet(amount, enabled, auto) {
+      return place({ stake: Number(amount), auto: enabled ? Number(auto) : undefined })
+    },
+    placeBet(id, _price, _source, enabled, auto) {
+      const gift = client.gifts.find((g) => String(g.id) === String(id))
+      if (!gift) {
+        notify('Gift unavailable')
+        return Promise.reject(Error('Gift unavailable'))
+      }
+      return place({ gift, stake: gift.price, auto: enabled ? Number(auto) : undefined })
+    },
+    async cancelBet() {
+      if (queue && !busy) {
+        queue = null
+        driver.publish({ queued: undefined })
+        return
+      }
+      return transact(async () => {
+        const b = round.bets.find(own)
+        if (round.phase !== 'wait' || !b || b.gift) throw Error('Bet unavailable')
+        if (client.online) return client.api('live/cancel', { roundId: round.id })
+        if (demo.id !== round.id || Date.now() >= demo.startAt) throw Error('Round closed')
+        client.credit(b.amt)
+        demo.bets = demo.bets.filter((b) => !own(b))
+      })
+    },
+    cashOut(id) {
+      return transact(async () => {
+        const b = round.bets.find(own)
+        if (!b || player(b).betId !== id || b.out || round.phase !== 'fly') throw Error('Bet unavailable')
+        if (client.online) return client.api('live/cashout', { roundId: round.id })
+        const latest = practice(client)
+        const live = demo.bets.find(own)
+        if (latest.id !== round.id || latest.phase !== 'fly' || !live || live.out) throw Error('Round closed')
+        live.out = latest.value
+        client.credit(live.amt * live.out)
+      })
+    },
+  }
+  return driver
 }

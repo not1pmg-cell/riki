@@ -60,12 +60,18 @@ def show(page, screen, check):
     if not check:
         return
     if screen == "rocket":
-        page.get_by_test_id("button-place-bet").click(timeout=4000)
-        page.get_by_test_id("tab-bet-ton").click(timeout=3000)
-        page.get_by_test_id("input-bet-amount-dialog").wait_for(timeout=2000)
-        page.get_by_test_id("tab-bet-gifts").click()
-        page.get_by_test_id("button-close-bet-drawer").click()
-        page.locator("[data-rkt-card] img").first.wait_for(timeout=2000)
+        rocket = page.locator(".rk")
+        rocket.get_by_role("button", name="Place bet", exact=True).first.click(timeout=4000)
+        rocket.get_by_role("button", name="GRAM", exact=True).first.click(timeout=3000)
+        rocket.get_by_placeholder("GRAM amount").first.wait_for(timeout=2000)
+        rocket.get_by_role("button", name="Gifts", exact=True).first.click()
+        rocket.get_by_role("button", name="Close", exact=True).last.click(timeout=3000)
+        rocket.get_by_text("Astro", exact=True).first.wait_for(timeout=2000)
+        page.wait_for_function("""() => {
+            const root = document.querySelector('.rk').shadowRoot;
+            const avatars = root.querySelectorAll('img[src*="home-pvp-ava-"]');
+            return avatars.length >= 3 && [...avatars].every(img => img.naturalWidth > 0);
+        }""", timeout=4000)
     if screen in ("pvp", "tvt"):
         button = page.get_by_role("button", name="Gifts", exact=True).first
         if not button.is_enabled():

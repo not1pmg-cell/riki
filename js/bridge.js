@@ -510,12 +510,10 @@ const localGifts = new Set([
 // Use the supplied Epic PNGs for static gift cards, including the balance variants.
 const epicPng = new Set([
   'bondedring',
-  'hoarsehorse',
-  'icecream',
-  'lushbouquet',
-  'nekohelmet',
-  'spicedwine',
-  'westsidesign',
+  'gemsignet',
+  'grambalance0002',
+  'grambalance001',
+  'grambalance005',
   'grambalance01',
   'grambalance02',
   'grambalance03',
@@ -523,6 +521,25 @@ const epicPng = new Set([
   'grambalance10',
   'grambalance20',
   'grambalance50',
+  'heartlocket',
+  'hoarsehorse',
+  'icecream',
+  'ionicdryer',
+  'jollychimp',
+  'lushbouquet',
+  'mightyarm',
+  'nekohelmet',
+  'plushpepe',
+  'preciouspeach',
+  'resistancedog',
+  'scaredcat',
+  'signetring',
+  'snoopcigar',
+  'spicedwine',
+  'toybear',
+  'vicecream',
+  'westsidesign',
+  'whipcupcake',
 ])
 export function rikiImage(item) {
   const name = slug(item.collectionName || item.slug)
@@ -533,7 +550,6 @@ export function rikiImage(item) {
   if (['mythmask', 'finepen', 'luckylocket', 'miragelamp'].includes(name))
     return './assets/gifts/' + name + '.png'
   if (name.startsWith('grambalance')) return './assets/placeholders/grambalance01.png'
-  if (name === 'resistancedog') return './assets/placeholders/resistancedog.png'
 }
 const now = () => new Date().toISOString()
 const money = (n) => Math.round(n * 1e6) / 1e6

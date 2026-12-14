@@ -33,12 +33,13 @@ Standart avtomatik ulanish Cloudflare Quick Tunnel bilan ishlaydi. Doimiy HTTPS 
 | `assets/riki.js` va `assets/main-*.css` | Birinchi arxivdagi sahifalar va uslublar |
 | `js/epic-components.js` va `assets/epic-responsive.css` | Ikkinchi arxivdan moslashtirilgan sovg‘a animatsiyasi, avatar, belgi va moslashuvchan uslublar |
 | `js/bridge.js` | RIKI API ulanishi, o‘yin holati va brauzer demosi |
-| `js/rocket.js` | Asl arxivda alohida ochiladigan Rocket o‘rniga RIKI serveriga ulangan sahifa |
+| `assets/crashgame/` | RIKI-Epic.zip ichidagi Svelte Rocket sahifasi, uslublari va animatsiya kutubxonalari |
+| `js/rocket.js`, `js/rocket-session.js` | Rocket sahifasini ulash, RIKI serveridan raundlar va balansni olish hamda mahalliy sinov |
 | `boxes.json` | 28 ta qutining tartibi, narxlari va sovg‘alari |
 | `catalog.json` | Sovg‘alarning boshlang‘ich narxlari. Server yangilangan narxlarni yuklaydi |
 | `bot.py`, `wallet.py`, `games.py`, `race.py`, `tasks.py` | Telegram bot, hisob-kitoblar, raundlar va vazifalar |
 
-Arxivlar tayyor mijoz kodini o‘z ichiga oladi. EpicGift ichki serveri, jonli foydalanuvchilari, aniq yutuq ehtimollari va alohida Rocket ilovasi ularda yo‘q. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
+Arxivlar tayyor mijoz kodini o‘z ichiga oladi. Raundlar, balans va sovg‘alarni RIKI boshqaradi. EpicGift serveri arxivda yo‘q. Rocket uchun `original.json` va `crash.lottie` berilmagan. Ularning o‘rnida `assets/rockets/` ichidagi raketalar va `explosion.json` ishlatiladi. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
 
 ## Sinov
 
