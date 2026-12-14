@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#121212">
   <meta name="referrer" content="no-referrer">
-  <title>RIKI — NFT Gifts</title>
-  <link rel="icon" href="./icon.png">
+  <title>EPIC — NFT Gifts</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo_clean_bg.svg">
   <style>
     html, body { margin: 0; background: #121212; touch-action: pan-x pan-y }
     :root { --tg-viewport-stable-height: 100vh; --tg-viewport-stable-height: 100dvh }
-    #startup { margin: 35vh auto; color: #ccc; text-align: center; font: 15px system-ui }
-    #startup a { color: #bfaeff }
+    #startup { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: #fff; font: 800 29px system-ui; letter-spacing: .08em }
+    #startup a { position: absolute; top: calc(50% + 92px); color: #bfaeff; font: 15px system-ui; letter-spacing: normal; animation: show-reload 0s 6s backwards }
+    @keyframes show-reload { from { visibility: hidden } to { visibility: visible } }
   </style>
   <link rel="stylesheet" href="./assets/main-BGMrFd4c.css">
   <link rel="stylesheet" href="./assets/epic-responsive.css">
@@ -20,10 +21,19 @@
   <link rel="preload" as="image" href="./assets/play-hub/home-hub-bg.webp">
   <link rel="preload" as="image" href="./assets/pvp/home-pvp-bg.webp">
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-  <script src="./js/i18n.js" defer></script>
-  <script type="module" src="./assets/riki.js"></script>
+  <script src="./js/i18n.js?v=20261214-epic" defer></script>
+  <script type="importmap">
+    {"imports":{"./assets/riki.js":"./assets/riki.js?v=20261214-epic"}}
+  </script>
+  <script type="module" src="./assets/riki.js?v=20261214-epic"></script>
 </head>
 <body>
-  <div id="root"><div id="startup">RIKI<br><a href="">Reload</a></div></div>
+  <div id="root">
+    <div id="startup">
+      <img src="./assets/images/logo_clean_bg.svg" width="72" height="72" alt="">
+      <span>EPIC</span>
+      <a href="">Reload</a>
+    </div>
+  </div>
 </body>
 </html>

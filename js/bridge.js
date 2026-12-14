@@ -5,7 +5,6 @@ import { practiceRound, potRoll } from './battle-practice.js'
 const query = new URLSearchParams(location.search)
 const handle = (key, fallback) => (/^[\w]{3,32}$/.test(query.get(key) || '') ? query.get(key) : fallback)
 export const rikiBot = handle('bot', 'riki_gamebot')
-export const rikiGiftBot = handle('gb', 'Sewentyzz_riki')
 const telegram = window.Telegram?.WebApp
 const profile = telegram?.initDataUnsafe?.user || {}
 const apiOrigin = (() => {
@@ -36,7 +35,7 @@ const save = () => {
   if (!apiOrigin) localStorage.setItem(storageKey, JSON.stringify(wallet))
 }
 async function api(path, body) {
-  if (!apiOrigin) throw new Error('Open RIKI in Telegram to connect to the bot')
+  if (!apiOrigin) throw new Error('Open EPIC in Telegram to connect to the bot')
   const response = await fetch(apiOrigin + '/api/' + path, {
     method: body ? 'POST' : 'GET',
     redirect: 'error',
@@ -267,7 +266,7 @@ async function request(path, body, params) {
     const next = apiOrigin ? (await api('game/state')).dailyNext : (wallet.daily || 0) + 86400000
     return { available: next <= Date.now(), canOpen: next <= Date.now(), nextAvailableAt: next }
   }
-  throw new Error('Unavailable in RIKI')
+  throw new Error('Unavailable in EPIC')
 }
 export const rikiTransport = (AxiosError) => async (config) => {
   const path = config.url.split('?')[0]

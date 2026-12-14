@@ -73,7 +73,7 @@ const UZ = {
   'Earned today': 'Bugun ishlangan', 'My Invites': 'Takliflarim', 'No invites yet': "Hali taklif yo'q",
   // backpack
   'Your backpack is empty': "Ryukzakingiz bo'sh", 'Send gift': "Sovg'a yuborish", 'Buy Gifts': "Sovg'a sotib olish", 'Your Gifts': "Sovg'alaringiz",
-  'Gifts sent to the bot will appear here automatically.': "Botga yuborilgan sovg'alar bu yerda avtomatik paydo bo'ladi.",
+  'Check the recipient in Telegram before sending a gift.': "Sovg‘a yuborishdan oldin Telegramda qabul qiluvchini tekshiring.",
   'Withdraw': 'Yechib olish', 'Play Hub': 'Play Hub', 'Need help?': 'Yordam kerakmi?', 'support': 'yordam',
   // profil / VIP
   'VIP-STATUS': 'VIP-HOLAT', 'No status': "Holat yo'q", 'Turnover': 'Aylanma', 'VIP Levels': 'VIP darajalar',

@@ -104,7 +104,6 @@ MIN_TON_DEPOSIT = float(os.getenv("MIN_TON_DEPOSIT", "0.1"))
 PUBLIC_API_URL = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")   # doimiy domen bo'lsa shu yerga
 API_URL_FILE = os.getenv("API_URL_FILE", "").strip()   # maker.py: umumiy tunnel manzili shu faylda (o'zgarsa bot o'zi yangilaydi)
 API_PREFIX = os.getenv("API_PREFIX", "").strip().rstrip("/")   # maker.py: /t/<id> — umumiy tunnel ichidagi yo'l
-GIFT_BOT = os.getenv("GIFT_BOT", "").strip().lstrip("@")       # NFT sovg'a depozit akkaunti (bo'sh = ilovadagi standart)
 TG_API_BASE = os.getenv("TG_API_BASE", "").strip()             # lokal Bot API server (ixtiyoriy)
 CF_METRICS = os.getenv("CF_METRICS", "127.0.0.1:45678")                  # cloudflared --metrics manzili (avto-aniqlash)
 API_PUBLIC = {"url": PUBLIC_API_URL}
@@ -2290,7 +2289,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261213-rocket"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261214-epic"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:
@@ -2311,8 +2310,6 @@ def webapp_url(start_param: str = "") -> str:
         q.append("bot=" + quote(bot_ref["uname"], safe=""))
     if BRAND:
         q.append("brand=" + quote(BRAND, safe=""))
-    if GIFT_BOT:
-        q.append("gb=" + quote(GIFT_BOT, safe=""))
     if start_param:
         q.append("tgWebAppStartParam=" + quote(start_param, safe=""))
     url = re.sub(r"([?&])v=[^&]*&?", r"\1", url).rstrip("?&")
