@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs><linearGradient id="bg" x2="0" y2="1">
+    <stop stop-color="#b1e657"/><stop offset="1" stop-color="#38af55"/>
+  </linearGradient></defs>
+  <circle cx="48" cy="48" r="48" fill="url(#bg)"/>
+  <text x="48" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="41" fill="white">A</text>
+</svg>

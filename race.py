@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import math
 import secrets
 import time
 import uuid
@@ -10,7 +11,8 @@ from datetime import datetime, timezone
 from wallet import WalletError, to_t, to_u
 
 RACERS = ("pepe", "dog", "cat", "frog", "chimp", "snoop")
-CONFIG = dict(minBet=.1, maxBet=100, maxUserStake=200, maxUserPayout=3000,
+NO_BET_CAP = 2**53 - 1  # JavaScript Number.MAX_SAFE_INTEGER
+CONFIG = dict(minBet=.1, maxBet=NO_BET_CAP, maxUserStake=NO_BET_CAP, maxUserPayout=NO_BET_CAP,
               bettingMs=15000, raceMs=10000, resultMs=5000, coefficients=[5.7] * 6)
 CONFIG_TEXT = json.dumps(CONFIG, separators=(",", ":"))
 PERIOD = 30000
@@ -105,8 +107,6 @@ class Race:
             if body.get("configVersion") != 1:
                 raise WalletError("CONFIG_CHANGED")
             self._round(start, now)
-            totals = dict(self.db.execute("SELECT racer,SUM(stake) FROM race_bets WHERE start=? AND uid=? GROUP BY racer",
-                                          (start, uid)).fetchall())
             bets, used = [], []
             for line in lines:
                 if not isinstance(line, dict) or line.get("racerId") not in RACERS:
@@ -115,14 +115,13 @@ class Race:
                 gift = line.get("gift")
                 ids = [str(gift["id"])] if isinstance(gift, dict) else []
                 amount = float(line.get("amount") or 0)
-                if not 0 <= amount <= CONFIG["maxBet"]:
+                if not math.isfinite(amount) or amount < 0 or (ids and amount):
                     raise WalletError("INVALID_BET")
                 stake, items = self.games._stake(uid, amount, ids, "race")
                 if ids and to_u(float(gift["expectedPrice"])) != stake:
                     raise WalletError("PRICE_CHANGED")
                 used.extend(items)
-                totals[racer] = totals.get(racer, 0) + stake
-                if stake < to_u(CONFIG["minBet"]) or totals[racer] > to_u(CONFIG["maxBet"]) or sum(totals.values()) > to_u(CONFIG["maxUserStake"]):
+                if stake < to_u(CONFIG["minBet"]) or stake * 57 // 10 >= 2**63:
                     raise WalletError("BET_LIMIT")
                 cur = self.db.execute("""INSERT INTO race_bets(start,uid,command,racer,stake,potential,ts)
                                          VALUES (?,?,?,?,?,?,?)""", (start, uid, command, racer, stake, stake * 57 // 10, now))
@@ -151,6 +150,15 @@ class Race:
                 self.db.execute("ROLLBACK")
                 raise
 
+    def _summary(self, start):
+        stats = self.db.execute("""
+            SELECT SUM(stake), COUNT(DISTINCT uid),
+                   COUNT(DISTINCT CASE WHEN payout > 0 THEN uid END), SUM(payout), COUNT(*)
+            FROM race_bets WHERE start=?
+        """, (start,)).fetchone()
+        return dict(pot=to_t(stats[0] or 0), players=stats[1], winners=stats[2],
+                    paidOut=to_t(stats[3] or 0), bets=stats[4])
+
     def snapshot(self, uid, round_id=None):
         self.settle()
         with self.wallet.lock:
@@ -166,12 +174,11 @@ class Race:
                                        bets=len(group), players=len({r["uid"] for r in group})))
             mine = [self._view(r) for r in rows if r["uid"] == uid]
             current["mine"] = mine
-            current["summary"] = dict(pot=to_t(sum(r["stake"] for r in rows)), players=len({r["uid"] for r in rows}),
-                                      winners=len({r["uid"] for r in rows if r["payout"]}),
-                                      paidOut=to_t(sum(r["payout"] or 0 for r in rows)), bets=len(rows))
+            current["summary"] = self._summary(start)
             history = [self._round(r[0], now) for r in self.db.execute(
                 "SELECT start FROM race_rounds WHERE start<=? ORDER BY start DESC LIMIT 12", (now-FINISH,))]
             for race in history:
+                race["summary"] = self._summary(int(race["id"]))
                 race["mine"] = [self._view(r) for r in self.db.execute(
                     "SELECT * FROM race_bets WHERE uid=? AND start=?", (uid, int(race["id"])))]
             audience = [dict(self._view(r), isMine=r["uid"] == uid, firstName="You" if r["uid"] == uid else "Player",

@@ -106,6 +106,41 @@ class MiniAppTests(unittest.TestCase):
         self.assertEqual(last["summary"]["winners"], 1)
         self.assertAlmostEqual(self.wallet.balance(1), old - 6 + 5.7)
 
+    def test_race_large_bets_summary_and_history(self):
+        now = [30001]
+        race = Race(self.games, lambda: now[0])
+        body = {"clientCommandId": str(uuid.uuid4()), "configVersion": 1, "roundId": "30000",
+                "bets": [{"racerId": name, "amount": 100_000} for name in RACERS]}
+        race.bet(1, body)
+        self.assertTrue(race.bet(1, body)["replayed"])
+        self.assertEqual(self.wallet.balance(1), 400_000)
+        state = race.snapshot(1)
+        self.assertEqual(len(state["audience"]), 6)
+        self.assertEqual(sum(t["stake"] for t in state["totals"]), 600_000)
+        self.assertEqual(state["current"]["summary"]["players"], 1)
+        now[0] += 30000
+        record = race.snapshot(1)["history"][0]
+        self.assertEqual(record["summary"], dict(pot=600_000, players=1, bets=6, winners=1, paidOut=570_000))
+        self.assertEqual(record["summary"], race.snapshot(1, "30000")["current"]["summary"])
+        self.assertEqual(self.wallet.balance(1), 970_000)
+
+    def test_spins_large_bet_still_requires_balance(self):
+        for amount in (float("nan"), float("inf"), -1, 1_000_001):
+            with self.assertRaises(WalletError):
+                self.games.spins(1, amount, False)
+        self.assertEqual(self.wallet.balance(1), 1_000_000)
+        result = self.games.spins(1, 100_000, False)
+        self.assertEqual(result["bal0"], 900_000)
+
+    def test_bot_profiles_are_unique_and_local(self):
+        players = json.loads((ROOT / "bots.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(players), 16)
+        for field in ("uid", "name", "photo"):
+            self.assertEqual(len({p[field] for p in players}), len(players))
+        for player in players:
+            self.assertLess(player["uid"], 0)
+            self.assertTrue((ROOT / player["photo"]).is_file())
+
     def test_race_rejects_invalid_batch_atomically(self):
         race = Race(self.games, lambda: 30001)
         old = self.wallet.state(1)

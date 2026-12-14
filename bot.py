@@ -62,6 +62,8 @@ from aiogram.types import (
     PreCheckoutQuery,
 )
 
+from race import NO_BET_CAP, Race
+
 
 # ================================================================ sozlamalar
 def load_env(path: str = ".env") -> None:
@@ -162,7 +164,7 @@ def check_init_data(init_data: str) -> dict | None:
 # ================================================================ SOZLAMALAR (admin paneldan o'zgaradi)
 RTP_DEF = {"mines": 97.5, "dice": 98, "upgrade": 95, "cases": 92, "plinko": 100, "spins": 100}
 RK_PEPE_MIN0 = float(os.getenv("RK_PEPE_MIN", "10000"))   # Rocket: shu tikishdan Pepe beriladi
-DEF_CFG = {"rk_pepe_min": RK_PEPE_MIN0, "ch_id": "", "ch_url": "", "dep_addr": "", "tix_per_ton": 5000.0, "ref_tix": 5.0, "ref_tix_day": 50.0, "ref_pct": 10.0, "ref_ton": 0.0, "ref_ton_day": 20.0, "welcome_bonus": 0.0, "ton_rate": TON_RATE, "stars_rate": STARS_RATE, "bot_max": 1000.0, "bot_min": 0.1, "rk_min": 3, "rk_max": 4,
+DEF_CFG = {"rk_pepe_min": RK_PEPE_MIN0, "ch_id": "", "ch_url": "", "dep_addr": "", "tix_per_ton": 5000.0, "ref_tix": 5.0, "ref_tix_day": 50.0, "ref_pct": 10.0, "ref_ton": 0.0, "ref_ton_day": 20.0, "welcome_bonus": 0.0, "ton_rate": TON_RATE, "stars_rate": STARS_RATE, "bot_max": 1000.0, "bot_min": 0.1, "rk_min": 16, "rk_max": 16,
            "off": [], "maint": False, "rtp": RTP_DEF, "post_on": bool(CHANNEL_ID), "post_min": 1000.0,
            "ab_on": False, "ab_hours": 1.0, "ab_amount": 1000.0, "ab_uses": 500.0,      # avto bonus link
            "ds_on": False, "ds_hour": 21.0,                                                  # kunlik natijalar posti (Toshkent vaqti)
@@ -173,8 +175,8 @@ DEF_CFG = {"rk_pepe_min": RK_PEPE_MIN0, "ch_id": "", "ch_url": "", "dep_addr": "
            "poll_on": False, "poll_dow": 2.0, "poll_hour": 19.0,                              # haftalik "nima qo'shaylik?" so'rovnomasi                                                                      # premium emoji id'lari
            "subs": [], "subs_on": True,                                                      # majburiy obuna kanallari
            # RACE — standart qiymatlar Epic "Fairness" oynasidagi Config'dan (Screen_Recording_2026-11-27_145037.mp4, 1:00)
-           "race_cfg": {"coefficients": [50, 20, 12, 8, 4, 2], "minBet": 0.1, "maxBet": 200, "maxUserStake": 1200, "maxUserPayout": 10000,
-                        "maxRoundPayout": 50000, "bettingMs": 12000, "raceMs": 10100, "resultMs": 5000, "leaderboardMultiplier": 1},
+           "race_cfg": {"coefficients": [50, 20, 12, 8, 4, 2], "minBet": 0.1, "maxBet": NO_BET_CAP, "maxUserStake": NO_BET_CAP, "maxUserPayout": NO_BET_CAP,
+                        "maxRoundPayout": NO_BET_CAP, "bettingMs": 12000, "raceMs": 10100, "resultMs": 5000, "leaderboardMultiplier": 1},
            "race_bots": 2.0}
 GAMES = ["rocket", "race", "pvp", "tvt", "roulette", "mines", "dice", "plinko", "upgrade", "crafts", "spins", "cases"]
 
@@ -280,7 +282,6 @@ from admin_i18n import LANG, t, ty, loc   # noqa: E402
 from wallet import Wallet, WalletError, to_t   # noqa: E402
 
 W = Wallet(DB_FILE)   # balans va sovg'alar — faqat serverda
-from race import Race
 from games import Games, Catalog, tvt_result   # noqa: E402
 
 CATALOG = Catalog(os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json"))
@@ -1523,12 +1524,8 @@ async def giveaway_loop() -> None:
 # TvT          — Ice va Fire jamoalari
 # Rocket       — umumiy crash raund, cashout server vaqti bo'yicha
 LIVE_COLORS = ["#3df2ff", "#ff2d95", "#2563eb", "#ff6b5a", "#22c55e", "#f59e0b", "#8b5cf6", "#06b6d4", "#ef4444", "#eab308"]
-BOT_NAMES = {"roulette": "Roulette", "pvp": "PvP"}
-# PvP / TvT botlari — Epic videosi bo'yicha (408.mp4 6:04, 8:44): PvP'da bitta brend bot ("Ebic Gift" → RIKI),
-# TvT'da har jamoada bitta bot — nomi jamoa nomi ("Ice" / "Fire"), BOT belgisi bilan, reytingga kirmaydi (uid < 0).
-# Avatar — RIKI logotipi (icon.png). Chizilgan SVG/emoji avatarlar olib tashlandi.
+# Roulette alohida profil ishlatadi. Rocket, PvP va TvT profillari bots.json ichida.
 BOT_PROFILES = {-20: {"uid": -20, "name": BRAND, "photo": "icon.png"}}
-TVT_BOTS = {"ice": {"uid": -21, "name": "Ice", "photo": "icon.png"}, "fire": {"uid": -22, "name": "Fire", "photo": "icon.png"}}
 
 
 def bots_join(lst: list, want: int, chance: float) -> None:
@@ -1542,61 +1539,10 @@ def bots_join(lst: list, want: int, chance: float) -> None:
         b = random.choice(have)
         if b["amt"] < cfg("bot_max"):
             add_stake(lst, b, bot_amt(cfg("bot_max") - b["amt"]), [], True)
-# ---- Epic uslubidagi asosiy botlar: PvP'da 1 ta NFT, TvT'da Ice va Fire 3–4 tadan NFT (jamoalar teng-ma-teng)
-# avatar ilovada chiziladi — shuning uchun photo bo'sh
-PVP_BOT_NFT_MAX = 20.0   # PvP uy botining NFT narxi chegarasi (TON)
-HOUSE_PVP = {"uid": -30, "name": "PvP", "photo": ""}   # videodagidek: "PvP" + BOT
-HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": ""}
-HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": ""}
 
 
-def bot_nft_cap() -> float:
-    """Bot NFT'ining eng yuqori narxi: Plush Pepe narxigacha, lekin admin paneldagi 'Bot max bet' dan oshmaydi."""
-    pepe = (CATALOG.by_sh.get("plush_pepe") or {}).get("p") or max(x["p"] for x in CATALOG.nfts)
-    return max(1.0, min(float(pepe), float(cfg("bot_max"))))
-
-
-def _nft_dict(x: dict) -> dict:
-    return {"sh": x["g"]["sh"], "n": x["g"]["n"], "p": round(float(x["p"]), 2), "m": x["m"] or "", "ms": x["ms"] or "", "iid": ""}
-
-
-def bot_rand_nft(lo: float = 1.0, hi: float | None = None) -> dict | None:
-    """Narxi lo..hi oralig'ida tasodifiy NFT (log-taqsimot: arzon ham, qimmat ham chiqadi)."""
-    hi = min(hi or bot_nft_cap(), bot_nft_cap())
-    pool = [x for x in CATALOG.nfts if lo <= x["p"] <= hi] or [x for x in CATALOG.nfts if x["p"] <= hi]
-    if not pool:
-        return None
-    v = math.exp(random.uniform(math.log(max(lo, pool[0]["p"])), math.log(hi)))
-    near = sorted(pool, key=lambda x: abs(math.log(x["p"]) - math.log(v)))[:12]
-    return _nft_dict(random.choice(near))
-
-
-def bot_nft_set(k: int, target: float | None = None) -> list:
-    """k ta har xil NFT. target berilsa — jami qiymat target ga yaqin (±12%)."""
-    cap = bot_nft_cap()
-    best, err = [], 1e18
-    for _ in range(40):
-        if target:
-            parts = [random.uniform(.5, 1.5) for _ in range(k)]
-            sp = sum(parts)
-            items = [bot_rand_nft(max(1.0, target * w / sp * .8), max(1.2, target * w / sp * 1.25)) for w in parts]
-        else:
-            top = math.exp(random.uniform(math.log(5), math.log(cap)))   # bitta "asosiy" NFT, qolganlari kichikroq
-            items = [bot_rand_nft(max(1.0, top * .5), top)] + [bot_rand_nft(1.0, max(1.5, top * .6)) for _ in range(k - 1)]
-        items = [x for x in items if x]
-        if len(items) < k or len({(x["sh"], x["ms"]) for x in items}) < k:
-            continue
-        if not target:
-            return items
-        e = abs(sum(x["p"] for x in items) - target)
-        if e < err:
-            best, err = items, e
-        if e <= target * .12:
-            break
-    return best
-
-
-RK_BOTS = [(-10, "Astro"), (-11, "Comet"), (-12, "Nova"), (-13, "Orbit"), (-14, "Pulsar"), (-15, "Vega"), (-16, "Zenith"), (-17, "Quasar")]   # Rocket botlari (BOT belgisi bilan ko'rinadi)
+with open(os.path.join(os.path.dirname(__file__), "bots.json"), encoding="utf-8") as f:
+    RK_BOTS = json.load(f)
 
 
 def rk_bot_auto() -> float:
@@ -1727,6 +1673,30 @@ def race_check(R: dict, uid: int, racer: int, amt: float) -> str:
     return ""
 
 
+def add_stake(lst: list, who: dict, ton: float, gifts: list, bot: bool = False) -> dict:
+    p = next((x for x in lst if x["uid"] == who["uid"]), None)
+    if not p:
+        p = {**who, "ton": 0.0, "gifts": [], "amt": 0.0, "bot": bot, "c": LIVE_COLORS[len(lst) % len(LIVE_COLORS)],
+             "cs": uuid.uuid4().hex[:16]}   # o'yinchining client seed'i (provably fair)
+        lst.append(p)
+    p["ton"] = round(p["ton"] + ton, 2)
+    p["gifts"] += gifts
+    p["amt"] = round(p["ton"] + sum(x["p"] for x in p["gifts"]), 2)
+    return p
+
+
+def battle_bots(game: str, room: dict) -> None:
+    if not cfg("live_bots") or room.get("botsJoined"):
+        return
+    room["botsJoined"] = True
+    count = random.randint(10, len(RK_BOTS))
+    profiles = random.sample(RK_BOTS, count)
+    amounts = random.sample(range(100_000, 300_001, 5_000), count)
+    for i, profile in enumerate(profiles):
+        side = "players" if game == "pvp" else ("ice" if i % 2 else "fire")
+        add_stake(room[side], profile, amounts[i], [], True)
+
+
 def new_round(g: str, rid: int) -> dict:
     seed = uuid.uuid4().hex + uuid.uuid4().hex
     base = {"id": rid, "phase": "wait", "seed": seed, "hash": hashlib.sha256(seed.encode()).hexdigest(), "createdAt": now_ms()}
@@ -1734,12 +1704,19 @@ def new_round(g: str, rid: int) -> dict:
         r = random.random()
         crash = 1.0 if r < .03 else min(1000.0, max(1.0, int(0.97 / (1 - r) * 100) / 100))
         base.update({"startAt": now_ms() + int(RK_WAIT * 1000), "t0": 0, "crash": crash, "crashAt": 0, "bets": []})
+        low = min(len(RK_BOTS), max(0, int(cfg("rk_min"))))
+        high = min(len(RK_BOTS), max(low, int(cfg("rk_max"))))
+        base["bets"] = [{**profile, "amt": bot_amt(), "auto": rk_bot_auto(),
+                         "out": 0, "gift": False, "bot": True}
+                        for profile in random.sample(RK_BOTS, random.randint(low, high))]
     elif g == "tvt":
         base.update({"endAt": 0, "ice": [], "fire": [], "win": None, "doneAt": 0, "playAt": 0})
     elif g == "race":
         base.update(race_new(seed))
     else:
         base.update({"endAt": 0, "players": [], "winner": None, "spinAt": 0, "doneAt": 0})
+    if g in ("pvp", "tvt") and cfg("bots_always"):
+        battle_bots(g, base)
     return base
 
 
@@ -1771,18 +1748,6 @@ def pinfo(user: dict, body: dict) -> dict:
     if u.get("anonymous") or body.get("anonymous") is True:
         return {"uid": int(user["id"]), "name": "Anonymous", "photo": "./assets/avatars/bots/pvp.webp"}
     return {"uid": int(user["id"]), "name": clean_name(user, str(body.get("name", "") or u.get("name", ""))), "photo": str(body.get("photo", "") or u.get("photo", ""))[:300]}
-
-
-def add_stake(lst: list, who: dict, ton: float, gifts: list, bot: bool = False) -> dict:
-    p = next((x for x in lst if x["uid"] == who["uid"]), None)
-    if not p:
-        p = {**who, "ton": 0.0, "gifts": [], "amt": 0.0, "bot": bot, "c": LIVE_COLORS[len(lst) % len(LIVE_COLORS)],
-             "cs": uuid.uuid4().hex[:16]}   # o'yinchining client seed'i (provably fair)
-        lst.append(p)
-    p["ton"] = round(p["ton"] + ton, 2)
-    p["gifts"] += gifts
-    p["amt"] = round(p["ton"] + sum(x["p"] for x in p["gifts"]), 2)
-    return p
 
 
 def clean_gifts(raw) -> list:
@@ -1931,9 +1896,10 @@ def settle_tvt(R: dict) -> None:
     lose = "fire" if win == "ice" else "ice"
     R["win"] = win
 
-    # Faqat haqiqiy foydalanuvchilar mukofot oladi; botlar yutuq oluvchilar ro'yxatiga kirmaydi.
+    # Botlar jamoaning umumiy ulushida hisoblanadi. Faqat odamlarning hamyoniga to‘lov qilinadi.
     winners = [p for p in R[win] if int(p.get("uid", 0)) > 0 and not p.get("bot")]
     losing_ton = round(sum(float(p.get("ton", 0) or 0) for p in R[lose]), 2)
+    team_weight = sum(float(p["amt"]) for p in R[win])
     human_weight = sum(float(p.get("amt", 0) or 0) for p in winners)
 
     # Mag'lub jamoaning barcha NFT'larini yutgan haqiqiy o'yinchilar orasida
@@ -1966,11 +1932,11 @@ def settle_tvt(R: dict) -> None:
             reward(uid, {"kind": "gift", "from": "TvT", "win": True, "game": R["id"], **item}, 8)
             feed_add(uid, p["name"], "TvT", float(item.get("p", 0) or 0), item, delay=8)
 
-        # TON hisobida faqat TON tikishlar qatnashadi; NFT narxi bu summaga qo'shilmaydi.
+        # Raqibning pul tikishlari jamoa ulushiga mutanosib taqsimlanadi.
         own_ton = round(float(p.get("ton", 0) or 0), 2)
         share_losing_ton = round(
-            losing_ton * float(p.get("amt", 0) or 0) / human_weight, 2
-        ) if human_weight > 0 else 0.0
+            losing_ton * float(p.get("amt", 0) or 0) / team_weight, 2
+        ) if team_weight > 0 else 0.0
         cash_reward = round(own_ton + share_losing_ton, 2)
         p["tonPayout"] = cash_reward
         p["wonGifts"] = won_gifts
@@ -2003,17 +1969,11 @@ async def live_loop() -> None:
                     R = LIVE[g]
                     if R["phase"] == "wait":
                         humans = any(not p["bot"] for p in R["players"])
-                        if g == "pvp":   # PvP: bitta RIKI bot, bitta NFT (Plush Pepe gacha)
-                            if (humans or cfg("bots_always")) and not any(p["bot"] for p in R["players"]) and random.random() < (.06 if humans else .04):
-                                if random.random() < .5:   # skrinshotdagidek: kichik TON tikish (masalan 0.32)
-                                    hb = add_stake(R["players"], dict(HOUSE_PVP), round(random.uniform(.1, min(5.0, float(cfg("bot_max")))), 2), [], True)
-                                else:
-                                    nf = bot_rand_nft(1.0, PVP_BOT_NFT_MAX)   # PvP boti 20 TON dan qimmat NFT tikmaydi
-                                    hb = add_stake(R["players"], dict(HOUSE_PVP), 0.0, [nf], True) if nf else None
-                                if hb:
-                                    hb["c"] = "#8b5cf6"   # uy botining chap chizig'i doim binafsha
-                        elif humans or cfg("bots_always"):   # botlar doim o'ynaydi (BOT belgisi bilan), 3–4 tagacha
-                            bots_join(R["players"], int(cfg("live_bots")), .035 if humans else .05)
+                        if humans or cfg("bots_always"):
+                            if g == "pvp":
+                                battle_bots(g, R)
+                            else:
+                                bots_join(R["players"], int(cfg("live_bots")), .035 if humans else .05)
                         if len(R["players"]) >= 2 and not R["endAt"]:
                             R["endAt"] = t + int(BET_TIME * 1000)
                         if R["endAt"] and t >= R["endAt"]:
@@ -2026,22 +1986,8 @@ async def live_loop() -> None:
                 R = LIVE["tvt"]
                 if R["phase"] == "wait":
                     humans = any(not p["bot"] for p in R["ice"] + R["fire"])
-                    if humans or cfg("bots_always"):   # Ice va Fire botlari: har biri 3–4 ta NFT, jamoalar teng-ma-teng
-                        hb = {p["uid"] for p in R["ice"] + R["fire"]}
-                        first = R.setdefault("first", random.choice(("ice", "fire")))
-                        for team, prof in ((first, HOUSE_ICE if first == "ice" else HOUSE_FIRE),
-                                           ("fire" if first == "ice" else "ice", HOUSE_FIRE if first == "ice" else HOUSE_ICE)):
-                            if prof["uid"] in hb:
-                                continue
-                            other = "fire" if team == "ice" else "ice"
-                            if team != first and HOUSE_ICE["uid"] not in hb and HOUSE_FIRE["uid"] not in hb:
-                                break   # avval birinchi bot kiradi ("Waiting for Ice/Fire")
-                            if random.random() < (.05 if team == first else .03):
-                                ot = sum(p["amt"] for p in R[other])
-                                gifts = bot_nft_set(random.randint(3, 4), ot if ot > 0 else None)
-                                if gifts:
-                                    add_stake(R[team], dict(prof), 0.0, gifts, True)
-                            break
+                    if humans or cfg("bots_always"):
+                        battle_bots("tvt", R)
                     if R["ice"] and R["fire"] and not R["endAt"]:
                         R["endAt"] = t + 20000
                     if R["endAt"] and t >= R["endAt"]:
@@ -2064,13 +2010,6 @@ async def live_loop() -> None:
                 elif R["phase"] == "done" and t >= R["resAt"] + int(R["cfgd"]["resultMs"]):
                     LIVE["race"] = new_round("race", R["id"] + 1)
                 R = LIVE["rocket"]
-                if R["phase"] == "wait":
-                    if "nbots" not in R:
-                        R["nbots"] = random.randint(int(cfg("rk_min")), max(int(cfg("rk_min")), int(cfg("rk_max"))))
-                    have = [b for b in R["bets"] if b.get("bot")]
-                    if len(have) < min(R["nbots"], len(RK_BOTS)) and random.random() < .07:
-                        uid, nm = next(x for x in RK_BOTS if x[0] not in {b["uid"] for b in have})
-                        R["bets"].append({"uid": uid, "name": nm, "photo": "", "amt": bot_amt(), "auto": rk_bot_auto(), "out": 0, "gift": False, "bot": True})
                 if R["phase"] == "wait" and t >= R["startAt"]:
                     R["phase"] = "fly"; R["t0"] = t
                 if R["phase"] == "fly":
@@ -2162,7 +2101,12 @@ async def h_live_bet(request: web.Request) -> web.Response:
         return web.json_response({"error": "unknown game"}, status=400)
     if g in cfg("off"):
         return web.json_response({"error": "This game is temporarily disabled"}, status=403)
-    ton = round(float(b.get("ton", 0) or 0), 2)
+    try:
+        ton = round(float(b.get("ton", 0) or 0), 2)
+    except (TypeError, ValueError, OverflowError):
+        return web.json_response({"error": "Invalid bet"}, status=400)
+    if not math.isfinite(ton):
+        return web.json_response({"error": "Invalid bet"}, status=400)
     gifts = clean_gifts(b.get("gifts"))
     if ton < 0 or (ton < .1 and not gifts):
         return web.json_response({"error": "Minimum bet 0.10"}, status=400)
@@ -2930,13 +2874,13 @@ def set_kb() -> InlineKeyboardMarkup:
     B = InlineKeyboardButton
     off = cfg("off")
     rows = [[B(text=f"💱 1 TON = {fg(cfg('ton_rate'))}", callback_data="ad:sv:ton_rate"), B(text=f"⭐ 1 Star = {fg(cfg('stars_rate'))}", callback_data="ad:sv:stars_rate")],
-            [B(text=f"🤖 Bots: {'ON' if cfg('live_bots') else 'OFF'} ({fg(cfg('live_bots'))})", callback_data="ad:sv:live_bots"), B(text=f"🤖 Bot bet: {fg(cfg('bot_min'))}–{fg(cfg('bot_max'))}", callback_data="ad:sv:bot_rng")],
+            [B(text=f"🤖 Bots: {'ON (10–16)' if cfg('live_bots') else 'OFF'}", callback_data="ad:sv:live_bots"), B(text=f"🚀 Bot bet: {fg(cfg('bot_min'))}–{fg(cfg('bot_max'))}", callback_data="ad:sv:bot_rng")],
             [ B(text=f"🚀 Rocket bots: {cfg('rk_min')}–{cfg('rk_max')}", callback_data="ad:sv:rk")],
             [B(text=(f"🐸 Rocket Pepe from {fg(cfg('rk_pepe_min'))} TON" if cfg("rk_pepe_min") else "🐸 Rocket Pepe: OFF (TON)"), callback_data="ad:sv:rk_pepe_min")],
             [B(text=f"🤝 Referral: {fg(cfg('ref_pct'))}% of deposits", callback_data="ad:sv:ref_pct")],
             [B(text=f"👥 Per friend: {fg(cfg('ref_ton'))} {CUR_NAME}", callback_data="ad:sv:ref_ton"), B(text=f"📅 Paid friends/day: {fg(cfg('ref_ton_day'))}", callback_data="ad:sv:ref_ton_day")],
             [B(text=(f"🎁 Welcome bonus: {fg(cfg('welcome_bonus'))} {CUR_NAME}" if cfg("welcome_bonus") else "🎁 Welcome bonus: OFF"), callback_data="ad:sv:welcome_bonus")],
-            [B(text=f"🏁 Race: {' '.join(f'{fg(k)}x' for k in race_cfg()['coefficients'])} · bet {fg(race_cfg()['minBet'])}–{fg(race_cfg()['maxBet'])}", callback_data="ad:sv:race"),
+            [B(text=f"🏁 Race: {' '.join(f'{fg(k)}x' for k in race_cfg()['coefficients'])} · bet {fg(race_cfg()['minBet'])}–{fg(race_cfg()['maxBet']) if race_cfg()['maxBet'] < NO_BET_CAP else '∞'}", callback_data="ad:sv:race"),
              B(text=f"🏁 Race bots: {fg(cfg('race_bots'))}", callback_data="ad:sv:race_bots")],
             [B(text=f"🎟 Ref tickets: {fg(cfg('ref_tix'))}", callback_data="ad:sv:ref_tix"), B(text=f"📅 Max/day: {fg(cfg('ref_tix_day'))}", callback_data="ad:sv:ref_tix_day")],
             [B(text=("🟢 Bots always play" if cfg("bots_always") else "⚪ Bots only with players"), callback_data="ad:botal")],
@@ -3237,7 +3181,7 @@ async def on_admin_cb(cq: CallbackQuery, bot: Bot) -> None:
                 "bot_max": "max bot bet, e.g. <code>1000</code>", "bot_rng": "bot bet range as <code>min max</code>, e.g. <code>0.1 1000</code>",
                 "race": "Race config as <code>key value</code>. Keys: <code>coef</code> (6 numbers, e.g. <code>coef 50 20 12 8 4 2</code>), <code>minBet</code>, <code>maxBet</code>, <code>maxUserStake</code>, <code>maxUserPayout</code>, <code>maxRoundPayout</code>, <code>bettingMs</code>, <code>raceMs</code>, <code>resultMs</code>. Applies from the next round.",
                 "race_bots": "max bots per Race round, e.g. <code>2</code> (0–6)",
-                "live_bots": "bots in PvP/TvT: <code>0</code> = off, <code>1</code> = on (Epic: 1 bot per PvP round, 1 per TvT team)", "rk": "rocket bots per round as <code>min max</code>, e.g. <code>3 4</code> (0–8)",
+                "live_bots": "bots in PvP/TvT: <code>0</code> = off, <code>1</code> = on (10–16 bots, minimum stake 100,000)", "rk": "rocket bots per round as <code>min max</code>, e.g. <code>16 16</code> (0–16)",
                 "post_min": "minimum win to post in the channel, e.g. <code>1000</code>",
                 "ab_hours": "auto bonus interval in hours, e.g. <code>1</code> or <code>0.5</code>", "ab_amount": "TON per player, e.g. <code>1000</code>",
                 "ab_uses": "how many people, e.g. <code>500</code>",

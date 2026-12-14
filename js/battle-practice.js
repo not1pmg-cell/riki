@@ -1,16 +1,23 @@
 // Local-only practice. Keep the same round payloads and seed calculations as RIKI.
 const rooms = new Map()
 const total = (players) => Math.round(players.reduce((sum, p) => sum + p.amt, 0) * 100) / 100
-const bot = (uid, name, amt, team) => ({
-  uid,
-  name,
-  team,
-  amt,
-  ton: amt,
-  bot: true,
-  gifts: [],
-  cs: crypto.randomUUID(),
-})
+const profiles = await fetch(new URL('../bots.json', import.meta.url))
+  .then((response) => response.json())
+  .catch(() => Array.from({ length: 16 }, (_, i) => ({ uid: -101 - i, name: 'Player ' + (i + 1) })))
+
+function shuffle(values) {
+  const list = [...values]
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[list[i], list[j]] = [list[j], list[i]]
+  }
+  return list
+}
+export function roundBots(rocket = false) {
+  const all = shuffle(profiles)
+  return rocket ? all : all.slice(0, 10 + Math.floor(Math.random() * (all.length - 9)))
+}
+
 const hash = async (text) => {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, '0')).join('')
@@ -32,11 +39,12 @@ function start(key, previous) {
     ice: [],
     fire: [],
   }
-  if (key === 'pvp') round.players = [bot(-30, 'PvP', 1.25), bot(-21, 'Ice', 2), bot(-22, 'Fire', 1.5)]
-  else {
-    round.ice = [bot(-31, 'Ice', 2, 'ice')]
-    round.fire = [bot(-32, 'Fire', 2, 'fire')]
-  }
+  const steps = shuffle(Array.from({ length: 41 }, (_, i) => i))
+  roundBots().forEach((profile, i) => {
+    const side = key === 'pvp' ? 'players' : i % 2 ? 'ice' : 'fire'
+    const amt = 100000 + steps[i] * 5000
+    round[side].push({ ...profile, team: side, amt, ton: amt, bot: true, gifts: [], cs: crypto.randomUUID() })
+  })
   rooms.set(key, round)
   return round
 }
@@ -70,6 +78,7 @@ function settle(key, r, wallet) {
     rollHex: r.rollHex,
     t: r.doneAt,
     n: winner?.name,
+    photo: winner?.photo,
     bot: winner?.bot,
     wuid: r.winner,
     win: r.win,

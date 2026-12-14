@@ -2756,20 +2756,45 @@ var Bn = y(
   Nn = y(
     '<div class="absolute pointer-events-none z-30" style="width: min(128px, 17vh); height: min(128px, 17vh); transform: translate(-50%, -50%);"><div class="w-full h-full"></div></div>',
   );
+// Unpack once before the 1.2 s crash window. Lottie mutates its input, so
+// keep the source text and give the renderer a fresh copy on every round.
+async function loadCrashAnimation() {
+  const { DotLottieLoader } = await import("../../../vendor/dotlottie/chunk-TRZ6EGBZ.mjs");
+  const loader = new DotLottieLoader();
+  await loader.loadFromUrl(at("/assets/animation/crash.lottie"));
+  const data = await loader.getAnimation(loader.manifest.animations[0].id);
+  if (!data?.layers?.length) throw new Error("Empty Rocket animation");
+  return JSON.stringify(data);
+}
+const crashAnimation = loadCrashAnimation().catch(() => null);
+
 function En(r, t) {
   nt(t, !0);
   let s = We(t, "centered", 3, !0),
-    i = Ve(void 0),
-    g = !1;
-  let animation
+    i = Ve(void 0);
   ar(() => {
-    g = true
-    Promise.all([yn, fetch('./assets/rockets/explosion.json').then(response=>response.json())])
-      .then(([module,animationData])=>{
-        if(g && e(i)) animation=module.default.loadAnimation({container:e(i),renderer:'canvas',loop:false,autoplay:true,animationData})
-      }).catch(()=>{})
-  })
-  nr(()=>{g=false;animation?.destroy()})
+    let active = true, animation;
+    Promise.all([yn, crashAnimation])
+      .then(async ([module, source]) => {
+        if (!active) return;
+        const animationData = source
+          ? JSON.parse(source)
+          : await fetch(at("/assets/rockets/explosion.json")).then((response) => response.json());
+        if (active) animation = module.default.loadAnimation({
+          container: e(i),
+          renderer: "canvas",
+          loop: false,
+          autoplay: true,
+          animationData,
+          rendererSettings: { dpr: Math.min(window.devicePixelRatio || 1, 2), clearCanvas: true },
+        });
+      })
+      .catch((error) => console.warn("Failed to load Rocket explosion", error));
+    return () => {
+      active = false;
+      animation?.destroy();
+    };
+  });
   var x = Ke(),
     v = Se(x);
   {
@@ -3727,17 +3752,14 @@ function fl(r, t) {
                 var we = ll();
                 F((je) => Ne(we, "src", je), [() => at("/assets/images/gram_symbol.svg")]), f(Le, we);
               };
-              let de = U(() => Rt(i())),
-                pe = U(() => ee("PLACEHOLDERS.TON_AMOUNT"));
+              let pe = U(() => ee("PLACEHOLDERS.TON_AMOUNT"));
               io(m, {
                 get value() {
                   return e(u);
                 },
                 onChange: T,
                 min: 0.1,
-                get max() {
-                  return e(de);
-                },
+                max: Number.MAX_SAFE_INTEGER,
                 step: 0.1,
                 get placeholder() {
                   return e(pe);

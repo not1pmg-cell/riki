@@ -441,9 +441,10 @@ class Games:
     def spins(self, uid: int, bet: float, dc: bool, buy: bool = False) -> dict:
         self._check_on("spins")
         uid = int(uid)
-        bet = rnd2(float(bet))
-        if not 0.05 <= bet <= 500:
-            raise WalletError("bad", "Bet 0.05 – 500")
+        bet = float(bet)
+        if not math.isfinite(bet) or bet < 0.05:
+            raise WalletError("bad", "Minimum bet 0.05")
+        bet = rnd2(bet)
 
         def fn():
             r = self.W.db.execute("SELECT state FROM gstate WHERE uid=? AND game='spins'", (uid,)).fetchone()

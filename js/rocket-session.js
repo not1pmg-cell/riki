@@ -1,3 +1,4 @@
+import { roundBots } from './battle-practice.js'
 import { playerPhoto } from './bridge.js'
 let demo
 // Keep the displayed multiplier in sync with bot.py rk_mult.
@@ -41,12 +42,11 @@ function practice(client) {
       t0: now + 5000,
       crash: Math.max(1, Math.floor(97 / Math.max(0.01, Math.random())) / 100),
       hist: demo?.hist || [],
-      bets: ['Astro', 'Comet', 'Nova'].map((name, i) => ({
-        uid: -10 - i,
+      bets: roundBots(true).map((profile) => ({
+        ...profile,
         bot: true,
-        name,
-        amt: [5, 2, 1][i],
-        auto: [2.1, 1.6, 1.3][i],
+        amt: Math.round((0.1 + 999.9 * Math.random() ** 4) * 100) / 100,
+        auto: Math.round((1.15 + Math.random() * 3.85) * 100) / 100,
         out: 0,
       })),
     }
@@ -108,7 +108,7 @@ export function createRocketSession(client, setBalance, host, toast) {
     return {
       id,
       betId: id,
-      firstName: b.name || (mine ? identity.firstName : 'Player'),
+      firstName: b.bot ? 'BOT · ' + b.name : b.name || (mine ? identity.firstName : 'Player'),
       photoUrl: playerPhoto(b, 'rocket') || (mine ? identity.photoUrl : ''),
       status: won ? 'cashed_out' : round.phase === 'crash' ? 'crashed' : mine ? 'active' : 'betting',
       type: b.gift ? 'gift' : 'ton',

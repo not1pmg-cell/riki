@@ -1,3 +1,4 @@
+import { createPracticeRace } from './race-practice.js'
 import { practiceRound, potRoll } from './battle-practice.js'
 // Only this module talks to the RIKI bot. The UI's HTTP and event clients
 // both use it, including when the Mini App is opened on GitHub Pages.
@@ -329,7 +330,7 @@ async function eventRequest(event, data) {
   }
   if (event === 'dice:roll' || event === 'plinko:drop') return play(event, data)
   if (event.startsWith('pvp:') || event.startsWith('tvt:')) return live(event, data)
-  if (event.startsWith('race:')) return race(event, data)
+  if (event.startsWith('race:')) return race(event, data || {})
   console.warn('RIKI event', event)
   return { ok: false, error: 'UNAVAILABLE' }
 }
@@ -780,7 +781,7 @@ async function mines(action, b) {
       minMines: 1,
       maxMines: 24,
       minBetTon: 0.1,
-      maxBetTon: 100,
+      maxBetTon: Number.MAX_SAFE_INTEGER,
       multiplierTables: tables,
     }
   if (action === 'gifts') return { gifts: gifts() }
@@ -886,7 +887,7 @@ const spinConfig = {
   enabled: true,
   configVersion: 1,
   minBetTon: 0.05,
-  maxBetTon: 500,
+  maxBetTon: Number.MAX_SAFE_INTEGER,
   anteCostMultiplier: 1.25,
   buyFeatureCostMultiplier: 100,
   bonus: { spins: 10, retriggerSpins: 0 },
@@ -1037,7 +1038,7 @@ const tvtConfig = {
   maxGiftsPerStake: 10,
   minStakeTon: 0.1,
   minBetTon: 0.1,
-  maxBetTon: 1000,
+  maxBetTon: Number.MAX_SAFE_INTEGER,
   countdownMs: 20000,
   revealMs: 8700,
 }
@@ -1254,7 +1255,10 @@ async function liveRead(key) {
 async function hub() {
   const [solo, team] = await Promise.all([liveRead('pvp'), liveRead('tvt')])
   return {
-    online: { pvp: solo.players.length, tvt: team.ice.length + team.fire.length },
+    online: {
+      pvp: solo.players.filter((p) => !p.bot).length,
+      tvt: [...team.ice, ...team.fire].filter((p) => !p.bot).length,
+    },
     serverNow: solo.now,
     builtAt: solo.now,
     pvp: pvpView(solo),
@@ -1347,73 +1351,21 @@ async function pollLive() {
 setInterval(pollLive, online ? 900 : 450)
 document.addEventListener('visibilitychange', pollLive)
 
-const racers = ['pepe', 'dog', 'cat', 'frog', 'chimp', 'snoop']
-const raceConfig = {
-  minBet: 0.1,
-  maxBet: 100,
-  maxUserPayout: 3000,
-  maxUserStake: 200,
-  bettingMs: 15000,
-  raceMs: 10000,
-  resultMs: 5000,
-  coefficients: [5.7, 5.7, 5.7, 5.7, 5.7, 5.7],
-}
-let raceRound = online ? null : wallet.raceRound
-function raceState() {
-  const t = Date.now()
-  const start = Math.floor(t / 30000) * 30000
-  if (raceRound && !raceRound.paid && t >= raceRound.start + 25000) {
-    raceRound.paid = true
-    for (const bet of raceRound.mine) {
-      bet.payout = bet.racerId === raceRound.order[0] ? bet.potentialPayout : 0
-      bet.settled = true
-      bet.status = bet.payout ? 'WON' : 'LOST'
-      credit(bet.payout)
-    }
-    if (raceRound.mine.length) publish('balance:update', { newBalance: wallet.bal })
-  }
-  if (!raceRound || raceRound.start !== start) {
-    raceRound = { start, mine: [], order: [...racers] }
-    for (let i = racers.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[raceRound.order[i], raceRound.order[j]] = [raceRound.order[j], raceRound.order[i]]
-    }
-  }
-  const id = String(start)
-  const status = t < start + 15000 ? 'OPEN' : t < start + 25000 ? 'RACING' : 'FINISHED'
-  const { mine, order } = raceRound
-  const iso = (ms) => new Date(start + ms).toISOString()
-  return {
-    ok: true,
-    serverTime: t,
-    enabled: true,
-    balance: wallet.bal,
-    viewerId: 'guest',
-    mine,
-    history: [],
-    audience: [],
-    totals: mine.map((b) => ({ roundId: id, racerId: b.racerId, stake: b.stake, players: 1, bets: 1 })),
-    targetRoundId: status === 'OPEN' ? id : null,
-    current: {
-      id,
-      economy: { probabilities: racers.map(() => 1 / 6) },
-      number: Math.floor(start / 30000),
-      status,
-      config: raceConfig,
-      configVersion: 1,
-      opensAt: iso(0),
-      closesAt: iso(15000),
-      finishesAt: iso(25000),
-      endsAt: iso(30000),
-      finishOrder: status === 'OPEN' ? null : order,
-    },
-  }
-}
+const practiceRace = online
+  ? null
+  : createPracticeRace(wallet, save, (newBalance) => {
+      publish('balance:update', { newBalance })
+    })
+let pendingRace =
+  wallet.raceRound?.mine.length && !wallet.raceRound.paid ? String(wallet.raceRound.start) : null
 async function race(event, data = {}) {
-  if (online && event === 'race:bet') {
+  if (event === 'race:bet') {
     try {
-      const result = await game('race', data)
-      if (result.replayed) await user(true)
+      const result = online ? await game('race', data) : await practiceRace(data, true)
+      if (result.ok === false) return result
+      if (result.replayed && online) await user(true)
+      if (!result.replayed) pendingRace = data.roundId
+      publish('balance:update', { newBalance: wallet.bal })
       return { ok: true, bets: result.bets, balance: wallet.bal, replayed: result.replayed }
     } catch (e) {
       return { ok: false, error: e.code || 'ROUND_CLOSED' }
@@ -1422,7 +1374,8 @@ async function race(event, data = {}) {
   const roundId = data?.roundId
   const state = online
     ? await api('race' + (roundId ? '?round=' + encodeURIComponent(roundId) : ''))
-    : raceState()
+    : await practiceRace(data, false)
+  if (state.ok === false) return state
   if (event === 'race:verify') return { ok: true, ...state.current }
   if (event === 'race:get_history')
     return {
@@ -1434,65 +1387,52 @@ async function race(event, data = {}) {
   if (event === 'race:get_bets')
     return {
       ok: true,
-      items: state.audience,
+      items: state.audience.filter((b) => !data.racerId || data.racerId === b.racerId),
       totals: state.totals,
       summary: state.current.summary,
       nextCursor: null,
     }
-  if (event === 'race:get_result')
+  if (event === 'race:get_result') {
+    const winners = state.audience.filter((b) => b.payout > 0)
     return {
       ok: true,
       round: state.current,
-      winners: state.audience.filter((b) => b.payout > 0),
+      winners,
+      entries: state.audience,
+      counts: { won: winners.length, lost: state.audience.length - winners.length },
       totals: state.totals,
       nextCursor: null,
     }
-  if (event === 'race:get_state') return state
-  if (event === 'race:bet') {
-    if (state.targetRoundId !== data.roundId) return { ok: false, error: 'ROUND_CLOSED' }
-    const items = data.bets
-      .filter((b) => b.gift)
-      .map((b) => wallet.inv.find((g) => String(g.id) === String(b.gift.id)))
-    if (items.some((it) => !it) || new Set(items).size !== items.length)
-      return { ok: false, error: 'GIFT_UNAVAILABLE' }
-    const bets = data.bets
-      .map((b) => ({
-        ...b,
-        amount: b.gift ? items.find((g) => String(g.id) === String(b.gift.id)).v : b.amount,
-      }))
-      .map((b) => ({
-        id: uid(),
-        roundId: data.roundId,
-        stake: b.amount,
-        potentialPayout: money(b.amount * 5.7),
-        racerId: b.racerId,
-        status: 'ACTIVE',
-        createdAt: now(),
-        coefficient: 5.7,
-      }))
-    const total = data.bets.reduce((n, b) => n + (b.amount || 0), 0)
-    if (total > 0) debit(total)
-    wallet.inv = wallet.inv.filter((it) => !items.includes(it))
-    raceRound.mine.push(...bets)
-    wallet.raceRound = raceRound
-    save()
-    return { ok: true, bets, balance: wallet.bal }
+  }
+  if (event === 'race:get_state') {
+    if (!pendingRace && state.mine.some((b) => !b.settled)) pendingRace = state.current.id
+    return state
   }
   return { ok: true, rounds: [], bets: [], gifts: [], winners: [] }
 }
 let pollingRace = false
+let lastSettledRace
 setInterval(async () => {
-  if (pollingRace || document.hidden || (!location.hash.includes('/race') && !raceRound?.mine.length)) return
+  if (pollingRace || document.hidden || (!location.hash.includes('/race') && !pendingRace)) return
   pollingRace = true
   try {
     const snapshot = await race('race:get_state')
     publish('race:round', snapshot)
-    if (snapshot.mine.some((b) => b.settled)) {
-      publish('race:settled', { roundId: snapshot.current.id, bets: snapshot.mine })
-      if (wallet.bal !== snapshot.balance) {
+    const result =
+      pendingRace && snapshot.current.id !== pendingRace
+        ? snapshot.history.find((r) => r.id === pendingRace)
+        : snapshot.current
+    if (result?.mine?.some((b) => b.settled) && lastSettledRace !== result.id) {
+      lastSettledRace = result.id
+      pendingRace = null
+      publish('race:settled', { roundId: result.id, bets: result.mine })
+      if (online && wallet.bal !== snapshot.balance) {
         wallet.bal = snapshot.balance
         publish('balance:update', { newBalance: snapshot.balance })
       }
+    } else if (!result && pendingRace) {
+      if (online) await user(true)
+      pendingRace = null
     }
   } catch (e) {
     console.warn('Race refresh', e.message)

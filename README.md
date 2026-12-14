@@ -39,15 +39,22 @@ Standart avtomatik ulanish Cloudflare Quick Tunnel bilan ishlaydi. Doimiy HTTPS 
 | `catalog.json` | Sovg‘alarning boshlang‘ich narxlari. Server yangilangan narxlarni yuklaydi |
 | `bot.py`, `wallet.py`, `games.py`, `race.py`, `tasks.py` | Telegram bot, hisob-kitoblar, raundlar va vazifalar |
 
-Arxivlar tayyor mijoz kodini o‘z ichiga oladi. Raundlar, balans va sovg‘alarni RIKI boshqaradi. EpicGift serveri arxivda yo‘q. Rocket har raundda 41 ta animatsiyadan birini tasodifiy tanlaydi. [Shu havola](https://not1pmg-cell.github.io/riki/?rocket=original#/crash) orqali ochilganda har safar `original.json` ko‘rinadi. Portlash uchun `crash.lottie` berilmagani sababli `explosion.json` ishlatiladi. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
+Arxivlar tayyor mijoz kodini o‘z ichiga oladi. Raundlar, balans va sovg‘alarni RIKI boshqaradi. EpicGift serveri arxivda yo‘q. Rocket har raundda 41 ta animatsiyadan birini tasodifiy tanlaydi. [Shu havola](https://not1pmg-cell.github.io/riki/?rocket=original#/crash) orqali ochilganda har safar `original.json` ko‘rinadi. Raund oxirida `assets/animation/crash.lottie` ko‘rsatiladi. Fayl yoki pleyer yuklanmasa, `explosion.json` zaxira sifatida ishlatiladi. Ikkala arxivda uchraydigan sahifalar uchun asosiy EpicGift ilovasi ishlatiladi. Qo‘shimcha arxivdagi boshqa botlar, reklama va kuzatuv xizmatlari ulanmagan.
+
+## Raundlar va tikishlar
+
+`bots.json` faylida 16 ta profil bor. Ularning identifikatorlari manfiy, ilovada `BOT` belgisi bilan ko‘rsatiladi. Standart sozlamada Rocket’da barcha 16 ta bot har raundda turli summalarni tikadi. PvP va TvT’da har raund uchun 10–16 ta bot tanlanadi. Ular 100 000 dan 300 000 gacha tikadi. TvT’da umumiy summa ikkala jamoaning tikishlarini hisobga oladi. Botlar hamyonga pul olmaydi.
+
+Rocket va Play Hub’da o‘yinchi mavjud balansigacha tikishi mumkin. O‘yinlarning minimal summalari saqlanadi. Race’da raund 30 soniya davom etadi. Tikish uchun 15 soniya, poygaga 10 soniya, natijaga 5 soniya ajratiladi. Brauzerdagi demo oxirgi 12 ta yakunlangan raundni saqlaydi.
 
 ## Sinov
 
 ```sh
 python3 -m unittest discover -s tests
+node --test tests/practice.test.mjs
 ```
 
-Sinovlar vaqtinchalik SQLite bazasida ishlaydi. Ular quti narxlari va rasmlari, kunlik cheklov, promo, Mines qaytarimi, Plinko taxtasi, TvT tekshiruvi hamda Race natijalarining takror hisoblanmasligini tekshiradi.
+Python sinovlari vaqtinchalik SQLite bazasida ishlaydi. Node.js 22.7+ sinovlari demo botlarini va Race hisob-kitobini tekshiradi. Ular quti narxlari va rasmlari, kunlik cheklov, promo, Mines qaytarimi, Plinko taxtasi, TvT tekshiruvi hamda Race natijalarining takror hisoblanmasligini tekshiradi.
 
 
 ### Interfeysni tekshirish
