@@ -2851,7 +2851,7 @@ async function startRiki() {
   }
   rikiSocket.dice=FALLBACK_CONFIG;rikiSocket.plinko=FALLBACK_CONFIG$1;const alias={"/rocket":"/crash","/ton-rocket":"/crash","/profile":"/user/settings","/wallet":"/topup","/earn":"/giveaway","/crafts":"/contracts","/cards":"/pvp/classic","/epic-home":"/"};
   const current=location.hash.slice(1).split("?")[0];
-  if(alias[current])history.replaceState(history.state,"","#"+location.hash.slice(1).replace(current,alias[current]));
+  if(alias[current])window.history.replaceState(window.history.state,"","#"+location.hash.slice(1).replace(current,alias[current]));
   await init({debug:false,eruda:false,mockForMacOS:false});
   ConfigService.getConfig().catch(()=>{});
   root.render(jsxRuntimeExports.jsx(Root,{}));
