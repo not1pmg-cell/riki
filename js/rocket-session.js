@@ -108,7 +108,7 @@ export function createRocketSession(client, setBalance, host, toast) {
     return {
       id,
       betId: id,
-      firstName: b.bot ? 'BOT · ' + b.name : b.name || (mine ? identity.firstName : 'Player'),
+      firstName: b.name || (mine ? identity.firstName : 'Player'),
       photoUrl: playerPhoto(b, 'rocket') || (mine ? identity.photoUrl : ''),
       status: won ? 'cashed_out' : round.phase === 'crash' ? 'crashed' : mine ? 'active' : 'betting',
       type: b.gift ? 'gift' : 'ton',
