@@ -224,7 +224,7 @@ async function request(path, body, params) {
       const highlight = (r) =>
         r && {
           winner: r.n,
-          isBot: !!r.bot,
+          isBot: !!r.house,
           participants: r.pl?.length,
           amountTon: r.tot,
           chance: r.ch / 100,
@@ -1060,7 +1060,7 @@ function pvpView(r) {
       playerId: String(p.uid),
       username: p.name,
       photoUrl: playerPhoto(p),
-      isBot: p.bot,
+      isBot: !!p.house,
       bet: {
         ton: p.ton,
         tonAmount: p.ton,
@@ -1136,7 +1136,7 @@ function tvtView(r) {
         playerId: String(p.uid),
         username: p.name,
         photoUrl: playerPhoto(p, team),
-        isBot: p.bot,
+        isBot: !!p.house,
         stakeTon: p.amt,
         tonAmount: p.ton,
         giftsCount: p.gifts.length,

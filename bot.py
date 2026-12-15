@@ -1705,6 +1705,63 @@ def add_stake(lst: list, who: dict, ton: float, gifts: list, bot: bool = False) 
     return p
 
 
+# ---- Epic uy botlari: PvP'da "PvP", TvT'da "Ice" va "Fire" — ilovada BOT belgisi bilan (house=True).
+# Ismli botlar (bots.json) esa oddiy o'yinchidek, BOT belgisiz ko'rinadi.
+PVP_BOT_NFT_MAX = 20.0   # PvP uy botining NFT narxi chegarasi (TON)
+HOUSE_PVP = {"uid": -30, "name": "PvP", "photo": "./assets/avatars/bots/pvp.webp", "house": True}
+HOUSE_ICE = {"uid": -31, "name": "Ice", "photo": "./assets/avatars/bots/ice.webp", "house": True}
+HOUSE_FIRE = {"uid": -32, "name": "Fire", "photo": "./assets/avatars/bots/ember.webp", "house": True}
+
+
+def bot_nft_cap() -> float:
+    """Bot NFT'ining eng yuqori narxi: Plush Pepe narxigacha, lekin admin paneldagi 'Bot max bet' dan oshmaydi."""
+    pepe = (CATALOG.by_sh.get("plush_pepe") or {}).get("p") or max(x["p"] for x in CATALOG.nfts)
+    return max(1.0, min(float(pepe), float(cfg("bot_max"))))
+
+
+def _nft_dict(x: dict) -> dict:
+    return {"sh": x["g"]["sh"], "n": x["g"]["n"], "p": round(float(x["p"]), 2), "m": x["m"] or "", "ms": x["ms"] or "", "iid": ""}
+
+
+def bot_rand_nft(lo: float = 1.0, hi: float | None = None) -> dict | None:
+    """Narxi lo..hi oralig'ida tasodifiy NFT (log-taqsimot: arzon ham, qimmat ham chiqadi)."""
+    hi = min(hi or bot_nft_cap(), bot_nft_cap())
+    pool = [x for x in CATALOG.nfts if lo <= x["p"] <= hi] or [x for x in CATALOG.nfts if x["p"] <= hi]
+    if not pool:
+        return None
+    v = math.exp(random.uniform(math.log(max(lo, pool[0]["p"], 0.01)), math.log(max(hi, lo, 0.02))))
+    near = sorted(pool, key=lambda x: abs(math.log(max(x["p"], 0.01)) - math.log(v)))[:12]
+    return _nft_dict(random.choice(near))
+
+
+def bot_nft_set(k: int) -> list:
+    """k ta har xil NFT: bitta "asosiy", qolganlari arzonroq."""
+    cap = bot_nft_cap()
+    for _ in range(40):
+        top = math.exp(random.uniform(math.log(5), math.log(max(cap, 5.01))))
+        items = [bot_rand_nft(max(1.0, top * .5), top)] + [bot_rand_nft(1.0, max(1.5, top * .6)) for _ in range(k - 1)]
+        items = [x for x in items if x]
+        if len(items) == k and len({(x["sh"], x["ms"]) for x in items}) == k:
+            return items
+    return []
+
+
+def house_bots(game: str, room: dict) -> None:
+    """Epic'dagidek uy botlari: PvP — bitta "PvP" (kichik TON yoki bitta NFT), TvT — "Ice" va "Fire" (3–4 tadan NFT)."""
+    if game == "pvp":
+        if random.random() < .5:
+            add_stake(room["players"], dict(HOUSE_PVP), round(random.uniform(.1, min(5.0, float(cfg("bot_max")))), 2), [], True)
+        else:
+            nf = bot_rand_nft(1.0, PVP_BOT_NFT_MAX)
+            if nf:
+                add_stake(room["players"], dict(HOUSE_PVP), 0.0, [nf], True)
+    elif game == "tvt":
+        for team, prof in (("ice", HOUSE_ICE), ("fire", HOUSE_FIRE)):
+            gifts = bot_nft_set(random.randint(3, 4))
+            if gifts:
+                add_stake(room[team], dict(prof), 0.0, gifts, True)
+
+
 def battle_bots(game: str, room: dict) -> None:
     if not cfg("live_bots") or room.get("botsJoined"):
         return
@@ -1715,6 +1772,10 @@ def battle_bots(game: str, room: dict) -> None:
     for i, profile in enumerate(profiles):
         side = "players" if game == "pvp" else ("ice" if i % 2 else "fire")
         add_stake(room[side], profile, amounts[i], [], True)
+    try:
+        house_bots(game, room)
+    except Exception as e:  # noqa: BLE001 — uy boti bo'lmasa ham raund davom etadi
+        log.warning("house bots %s: %s", game, e)
 
 
 def new_round(g: str, rid: int) -> dict:
@@ -1893,9 +1954,9 @@ def settle_pot(g: str, R: dict) -> None:
             feed_add(w["uid"], w["name"], label, float(x.get("p", 0) or 0), x, delay=SPIN_TIME)
     LIVE_HIST[g].insert(0, {"id": R["id"], "n": w["name"], "photo": w.get("photo", ""), "tot": tot, "ch": round(w["amt"] / (tot or 1) * 100, 1),
                             "win": round(tot - w["amt"], 2), "t": now_ms() + int(SPIN_TIME * 1000), "uids": [p["uid"] for p in R["players"]],
-                            "wuid": w["uid"], "ton": ton, "bot": bool(w.get("bot")),
+                            "wuid": w["uid"], "ton": ton, "bot": bool(w.get("bot")), "house": bool(w.get("house")),
                             "hash": R["hash"], "seed": R["seed"], "roll": round(pot_roll(R["players"], R["seed"]), 4),
-                            "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "ton": p["ton"], "amt": p["amt"], "cs": p.get("cs", ""),
+                            "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "house": bool(p.get("house")), "ton": p["ton"], "amt": p["amt"], "cs": p.get("cs", ""),
                                     "gifts": [{k: x.get(k) for k in ("n", "sh", "p", "m", "ms")} for x in p["gifts"]]} for p in R["players"]]})
     del LIVE_HIST[g][50:]
     for p in R["players"]:
@@ -1972,7 +2033,7 @@ def settle_tvt(R: dict) -> None:
     LIVE_HIST["tvt"].insert(0, {"rollHex": R["rollHex"], "id": R["id"], "win": win, "i": round(it, 2), "f": round(ft, 2), "t": now_ms() + 8000,
                                 "hash": R["hash"], "seed": R["seed"], "roll": round(r, 8),
                                 "uids": [p["uid"] for p in R["ice"] + R["fire"]],
-                                "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "team": tm,
+                                "pl": [{"uid": p["uid"], "name": p["name"], "photo": p.get("photo", ""), "bot": p["bot"], "house": bool(p.get("house")), "team": tm,
                                         "amt": round(p["amt"], 2), "ton": p["ton"],
                                         "gifts": public_gifts(p["gifts"]), "received": public_gifts(p.get("wonGifts", [])),
                                         "tonPayout": p.get("tonPayout", 0)} for tm in ("ice", "fire") for p in R[tm]]})
@@ -2050,7 +2111,7 @@ async def live_loop() -> None:
 
 
 def pub_players(lst: list) -> list:
-    return [{**{k: p[k] for k in ("uid", "name", "photo", "ton", "gifts", "amt", "bot", "c")}, "cs": p.get("cs", "")} for p in lst]
+    return [{**{k: p[k] for k in ("uid", "name", "photo", "ton", "gifts", "amt", "bot", "c")}, "house": bool(p.get("house")), "cs": p.get("cs", "")} for p in lst]
 
 
 def pot_top(g: str, t: int) -> dict | None:
@@ -2061,7 +2122,7 @@ def pot_top(g: str, t: int) -> dict | None:
     ds = (int(time.time() + 5 * 3600) // 86400 * 86400 - 5 * 3600) * 1000
     for h in LIVE_HIST[g]:
         if isinstance(h, dict) and ds <= h.get("t", 0) <= t and (not best or h["tot"] > best["tot"]):
-            best = {"day": day, "n": h["n"], "photo": h.get("photo", ""), "tot": h["tot"], "ch": h["ch"], "bot": h.get("bot", False), "id": h["id"]}
+            best = {"day": day, "n": h["n"], "photo": h.get("photo", ""), "tot": h["tot"], "ch": h["ch"], "bot": h.get("bot", False), "house": h.get("house", False), "id": h["id"]}
             tops[g] = best
     return best
 
@@ -2310,7 +2371,7 @@ def make_app() -> web.Application:
 dp = Dispatcher()
 
 
-UI_VER = "20261215-names"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
+UI_VER = "20261215-house"   # Mini App kesh-buster (index.html ?v= bilan bir xil)
 
 
 async def set_menu_btn(bot) -> None:

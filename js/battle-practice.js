@@ -45,6 +45,15 @@ function start(key, previous) {
     const amt = 100000 + steps[i] * 5000
     round[side].push({ ...profile, team: side, amt, ton: amt, bot: true, gifts: [], cs: crypto.randomUUID() })
   })
+  // House bots as in Epic and bot.py: "PvP" in PvP, "Ice" and "Fire" in TvT, shown with the BOT pill.
+  const house = key === 'pvp'
+    ? [['players', -30, 'PvP', 'pvp']]
+    : [['ice', -31, 'Ice', 'ice'], ['fire', -32, 'Fire', 'ember']]
+  for (const [side, uid, name, art] of house) {
+    const amt = Math.round((key === 'pvp' ? 0.1 + Math.random() * 4.9 : 20 + Math.random() * 80) * 100) / 100
+    round[side].push({ uid, name, photo: './assets/avatars/bots/' + art + '.webp', house: true, team: side,
+      amt, ton: amt, bot: true, gifts: [], cs: crypto.randomUUID() })
+  }
   rooms.set(key, round)
   return round
 }
@@ -80,6 +89,7 @@ function settle(key, r, wallet) {
     n: winner?.name,
     photo: winner?.photo,
     bot: winner?.bot,
+    house: winner?.house,
     wuid: r.winner,
     win: r.win,
     pl,

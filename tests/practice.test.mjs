@@ -13,7 +13,11 @@ test('practice rounds draw distinct bots and split the teams evenly', async (t) 
   assert.equal(new Set(all.map((b) => b.uid)).size, 16)
   for (const mode of ['pvp', 'tvt']) {
     const round = await practiceRound(mode, { balance: () => 0 })
-    const players = mode === 'pvp' ? round.players : [...round.ice, ...round.fire]
+    const all = mode === 'pvp' ? round.players : [...round.ice, ...round.fire]
+    const house = all.filter((b) => b.house)
+    assert.deepEqual(house.map((b) => b.name).sort(), mode === 'pvp' ? ['PvP'] : ['Fire', 'Ice'])
+    if (mode === 'tvt') assert.deepEqual([round.ice, round.fire].map((side) => side.filter((b) => b.house).length), [1, 1])
+    const players = all.filter((b) => !b.house)
     assert.ok(players.length >= 10 && players.length <= 16)
     assert.equal(new Set(players.map((b) => b.uid)).size, players.length)
     assert.equal(new Set(players.map((b) => b.amt)).size, players.length)
