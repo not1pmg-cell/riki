@@ -296,6 +296,7 @@ def wallet_user(user: dict, uid: str) -> None:
     legacy = float(u.get("bal", 0) or 0) if not u.get("w_mig") else None
     W.ensure_user(int(uid), clean_name(user, u.get("name", "")), (user.get("username") or u.get("username") or "").lower(),
                   u.get("photo", ""), legacy_bal=legacy)
+    W.reprice_items(int(uid), item_price)   # eski narxsiz sovg'alar (Sell 0.00 xatosi)
     if not u.get("w_mig") and uid in store.d["users"]:
         x = store.d["users"][uid]
         x["w_mig"] = 1
@@ -315,9 +316,29 @@ FREEBOX_CAP = float(os.getenv("FREEBOX_CAP", "50"))   # promo-kodli bepul qutida
 REWARD_TYPE = {"Deposit": "deposit", "Bonus": "bonus", "Admin": "admin"}
 
 
+def catalog_price(sh: str = "", name: str = "", model: str = "") -> float:
+    """Sovg'aning katalogdagi narxi (model bo'lsa — model narxi). Topilmasa 0."""
+    g = CATALOG.by_sh.get(sh or "") or (CATALOG.name(name) if name else None)
+    if not g:
+        return 0.0
+    for m, _ms, mp in g["mods"]:
+        if model and m == model:
+            return float(mp)
+    return float(g["p"])
+
+
+def item_price(row: dict) -> float:
+    return catalog_price(row.get("sh") or "", row.get("nm") or "", row.get("m") or "")
+
+
 def push_reward(uid: str, item: dict, admin: int | None = None, delay_at: int | None = None) -> dict:
     """Server pulni/sovg'ani DARHOL bazaga yozadi; inbox faqat ilovada xabar ko'rsatish uchun."""
     it = {"id": item.get("id") or uuid.uuid4().hex[:10], **item}
+    if it.get("kind") == "gift" and not float(it.get("p", 0) or 0):   # narxsiz sovg'a (masalan reyting sovrini)
+        g = CATALOG.by_sh.get(it.get("sh") or "") or CATALOG.name(str(it.get("n") or ""))
+        if g:
+            it["sh"] = it.get("sh") or g["sh"]
+            it["p"] = catalog_price(g["sh"], g["n"], it.get("m") or "")
     if delay_at:
         it["at"] = delay_at
     k = it.get("kind")

@@ -239,6 +239,18 @@ class Wallet:
                 raise
             return to_t(v)
 
+    def reprice_items(self, uid: int, price_fn) -> int:
+        """Narxsiz (v=0) saqlangan sovg'alarga katalog narxini qo'yadi. price_fn(row) -> TON yoki None."""
+        with self.lock:
+            rows = self.db.execute("SELECT * FROM items WHERE uid=? AND v<=0", (int(uid),)).fetchall()
+            n = 0
+            for r in rows:
+                price = price_fn(dict(r))
+                if price and price > 0:
+                    self.db.execute("UPDATE items SET v=? WHERE id=? AND uid=? AND v<=0", (to_u(price), r["id"], int(uid)))
+                    n += 1
+            return n
+
     def give_items(self, uid: int, items: list[dict], typ: str, reason: str = "", game: str = "", idem: str | None = None) -> list[dict]:
         """Server bergan sovg'alar (giveaway, live yutuq, transfer qabul)."""
         out = []
@@ -344,8 +356,10 @@ class Wallet:
             self.db.execute("UPDATE users SET pb_claimed=pb_claimed+? WHERE id=?", (delta, uid))
             r = self._apply(uid, delta, "bonus", "PLAYBONUS", "pb", "app", idem=idem)
             return {"kind": "pb", "tx": r["tx"]}
-        # ---- sotish
-        if dels and not add and delta > 0:
+        # ---- sotish (to'lov serverdagi qiymatdan; telefon yuborgan summa ahamiyatsiz)
+        if dels and not add and (delta > 0 or game == "sell"):
+            if del_v <= 0:
+                raise WalletError("no_price", "This gift has no price yet — try again later")
             pay = int(del_v * SELL_RATE)
             drop_items()
             r = self._apply(uid, pay, "sell", f"Sold {len(dels)} gift(s)", game, "app", idem=idem, items=items_log)

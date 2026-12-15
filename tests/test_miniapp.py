@@ -162,3 +162,24 @@ class MiniAppTests(unittest.TestCase):
         with self.assertRaises(WalletError):
             self.games.box(1, "free")
         self.assertEqual(self.wallet.balance(1), before + 2.75)
+
+
+class SellZeroPriceTest(unittest.TestCase):
+    def test_unpriced_prize_is_repriced_and_sold_at_server_value(self):
+        wallet = Wallet(":memory:")
+        catalog = Catalog(str(Path(__file__).resolve().parents[1] / "catalog.json"))
+        uid = 7
+        wallet.ensure_user(uid, "Tester", "tester", "")
+        [item] = wallet.give_items(uid, [{"nm": "Precious Peach", "v": 0}], "gift_in")
+        with self.assertRaises(WalletError):
+            wallet.client_op(uid, {"id": uuid.uuid4().hex, "game": "sell", "del": [item["id"]], "delta": 0})
+
+        def price(row):
+            g = catalog.name(row["nm"])
+            return g["p"] if g else 0
+
+        self.assertEqual(wallet.reprice_items(uid, price), 1)
+        result = wallet.client_op(uid, {"id": uuid.uuid4().hex, "game": "sell", "del": [item["id"]], "delta": 0})
+        self.assertEqual(result["kind"], "sell")
+        self.assertAlmostEqual(result["bal"], catalog.name("Precious Peach")["p"], places=2)
+        self.assertEqual(wallet.items(uid), [])
