@@ -851,8 +851,11 @@ async function mines(action, b) {
 function vip() {
   const keys = ['iron', 'bronze', 'silver', 'gold', 'platinum', 'diamond', 'obsidian']
   const turnoverTon = wallet.turnover || wallet.wag || 0
+  // Ticket rewards match tasks.py VIP. The level card renders them.
+  const tickets = [1000, 2500, 5000, 10000, 25000, 100000, 500000]
   const levels = [1000, 5000, 10000, 25000, 50000, 250000, 1000000].map((thresholdTon, level) => ({
     thresholdTon,
+    taskTickets: tickets[level],
     level,
     key: keys[level],
     reached: thresholdTon <= turnoverTon,
