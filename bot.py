@@ -1457,9 +1457,16 @@ async def giveaway_loop() -> None:
 LIVE_COLORS = ["#3df2ff", "#ff2d95", "#2563eb", "#ff6b5a", "#22c55e", "#f59e0b", "#8b5cf6", "#06b6d4", "#ef4444", "#eab308"]
 BOT_NAMES = {"roulette": "Roulette", "pvp": "PvP"}
 # PvP / Roulette / TvT botlari: generik avatar (mashina, to'p…), BOT belgisi bilan ko'rinadi, reytingga kirmaydi (uid < 0)
-LIVE_BOTS = [(-20, "Maverick", "🏎️", "#ef4444", "#7f1d1d"), (-21, "Striker", "⚽", "#22c55e", "#14532d"), (-22, "Turbo", "🚗", "#3b82f6", "#1e3a8a"),
-             (-23, "Goal Machine", "🥅", "#a855f7", "#3b0764"), (-24, "Drift King", "🏁", "#f59e0b", "#78350f"), (-25, "Lucky Seven", "🍀", "#10b981", "#064e3b"),
-             (-26, "Ace", "🃏", "#ec4899", "#831843"), (-27, "Phoenix", "🔥", "#f97316", "#7c2d12")]
+LIVE_BOTS = [(-20, "Maverick", "🏎️", "#ef4444", "#7f1d1d"), (-21, "Саша Pro", "⚽", "#22c55e", "#14532d"), (-22, "أحمد", "🚗", "#3b82f6", "#1e3a8a"),
+             (-23, "Goal Machine", "🥅", "#a855f7", "#3b0764"), (-24, "Дрифт Кинг", "🏁", "#f59e0b", "#78350f"), (-25, "ملك الحظ", "🍀", "#10b981", "#064e3b"),
+             (-26, "Ace", "🃏", "#ec4899", "#831843"), (-27, "Феникс", "🔥", "#f97316", "#7c2d12"), (-28, "صقر", "🦅", "#06b6d4", "#164e63")]
+
+
+def live_bot_target(R: dict) -> int:
+    """Raund uchun botlar soni: har raundda tasodifiy 3–4 (admin 'live_bots' yuqori chegara)."""
+    if "nbots" not in R:
+        R["nbots"] = random.randint(3, 4)
+    return max(1, min(R["nbots"], int(cfg("live_bots"))))
 
 
 def bot_avatar(emoji: str, c1: str, c2: str) -> str:
@@ -1781,7 +1788,7 @@ async def live_loop() -> None:
                     if R["phase"] == "wait":
                         humans = any(not p["bot"] for p in R["players"])
                         if humans or cfg("bots_always"):   # botlar doim o'ynaydi (BOT belgisi bilan), 3–4 tagacha
-                            bots_join(R["players"], int(cfg("live_bots")), .035 if humans else .05)
+                            bots_join(R["players"], live_bot_target(R), .035 if humans else .05)
                         if len(R["players"]) >= 2 and not R["endAt"]:
                             R["endAt"] = t + int(BET_TIME * 1000)
                         if R["endAt"] and t >= R["endAt"]:
@@ -1799,7 +1806,9 @@ async def live_loop() -> None:
                             other = R["fire" if team == "ice" else "ice"]
                             taken = {p["uid"] for p in other}
                             lst = R[team]
-                            if sum(1 for p in lst if p["bot"]) < max(1, int(cfg("live_bots")) // 2) and random.random() < (.08 if not lst else .02):
+                            nb = live_bot_target(R)
+                            if (sum(1 for p in lst if p["bot"]) < (nb + 1) // 2 and sum(1 for p in R["ice"] + R["fire"] if p["bot"]) < nb
+                                    and random.random() < (.08 if not lst else .02)):
                                 free = [b for uid, b in BOT_PROFILES.items() if uid not in taken and not any(p["uid"] == uid for p in lst)]
                                 if free:
                                     add_tvt_bot_stake(lst, dict(random.choice(free)))
